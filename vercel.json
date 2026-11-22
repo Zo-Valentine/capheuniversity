@@ -7,6 +7,14 @@
       "destination": "http://54.144.93.210/api/:path*"
     }
   ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "capheuniversity.tech" }],
+      "destination": "https://www.capheuniversity.tech/$1",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/resources/(.*)",

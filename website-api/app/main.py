@@ -28,9 +28,9 @@ ALLOWED_ORIGINS = [
             "http://127.0.0.1:8000",
             "http://127.0.0.1:8001",
             # Vercel preview + production domains
-            "https://capheuniversity.vercel.app",
-            "https://www.capheuniversity.com",
-            "https://capheuniversity.com",
+            "https://capheuniversity-ui.vercel.app",
+            "https://www.capheuniversity.tech",
+            "https://capheuniversity.tech",
         ]),
     ).split(",") if o.strip()
 ]
