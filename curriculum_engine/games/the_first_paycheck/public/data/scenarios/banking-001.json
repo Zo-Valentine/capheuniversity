@@ -1,0 +1,41 @@
+{
+  "scenario_id": "banking_001",
+  "title": "Choose Your First Bank Account",
+  "concept": "C01",
+  "cde_topic": "PF-01",
+  "jumpstart_standard": "Saving 12-1a, 12-3a",
+  "objective": "Compare checking account fees and features; select the lower-cost option",
+  "context": "Zari at First Community Bank is showing you two checking account options. You need an account to deposit your paycheck. Compare the features carefully.",
+  "options": [
+    {
+      "id": "account_a",
+      "label": "Account A — Basic Checking",
+      "attributes": {
+        "Monthly Fee": "$0",
+        "Minimum Balance": "$0",
+        "Overdraft Fee": "$25",
+        "Mobile Deposit": "Yes",
+        "ATM Network": "Free (in-network)"
+      },
+      "feedback": "Account A has no monthly maintenance fee and no minimum balance requirement — ideal for someone starting out. You keep more of your money every month.",
+      "isPreferred": true,
+      "monthlyCostCents": 0
+    },
+    {
+      "id": "account_b",
+      "label": "Account B — Premier Checking",
+      "attributes": {
+        "Monthly Fee": "$12",
+        "Minimum Balance": "$0",
+        "Overdraft Fee": "$35",
+        "Mobile Deposit": "Yes",
+        "ATM Network": "Free nationwide"
+      },
+      "feedback": "Account B charges $12/month — that's $144/year. The nationwide ATM access might be useful, but weigh whether you'll actually use it enough to justify that ongoing cost.",
+      "isPreferred": false,
+      "monthlyCostCents": -1200
+    }
+  ],
+  "reflection_question": "What is the annual cost difference between these two accounts, and when might the more expensive account be worth it?",
+  "hint": "Multiply the monthly fee by 12 to find the annual cost difference. Think about whether the ATM benefit applies to your situation."
+}

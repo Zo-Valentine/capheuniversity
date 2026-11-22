@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 6: Budgeting — Caphé University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
+<style>
+:root{
+  --bg:#faf9f7;--surface:#f2ede6;--header-bg:#1a1917;
+  --accent:#b07d4f;--accent-light:#f0e6d8;--accent-dark:#8a5f38;
+  --text:#1a1917;--muted:#6b6460;--border:#e0d8ce;
+  --tag-bg:#e8e0d5;--session-1:#e8f0e8;--session-2:#e8eaf4;--session-3:#f4ece8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.7}
+.site-header{background:var(--header-bg);color:#fff;padding:28px 48px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.brand-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:500;letter-spacing:.04em;color:#fff}
+.brand-name span{color:var(--accent)}
+.brand-sub{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.55);margin-top:4px}
+.instructor-badge{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:10px 16px;text-align:right}
+.instructor-badge .label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.5);margin-bottom:3px}
+.instructor-badge .name{font-family:'Cormorant Garamond',Georgia,serif;font-size:16px;font-weight:500;color:#fff}
+.instructor-badge .title{font-size:11px;color:rgba(255,255,255,.65);margin-top:2px}
+/* MODULE HERO */
+.module-hero{background:linear-gradient(135deg,#2a2016 0%,#1a1917 100%);color:#fff;padding:48px}
+.module-tag{display:inline-block;background:var(--accent);color:#fff;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;padding:5px 12px;border-radius:4px;margin-bottom:16px}
+.module-hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:40px;font-weight:600;line-height:1.15;margin-bottom:8px}
+.module-hero .sub{font-size:16px;color:rgba(255,255,255,.65);margin-bottom:24px}
+.module-meta{display:flex;gap:24px;flex-wrap:wrap}
+.meta-item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:8px 14px}
+.meta-item .ml{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.5);margin-bottom:2px}
+.meta-item .mv{font-size:13px;font-weight:500;color:#fff}
+/* CONTENT */
+.content{max-width:900px;margin:0 auto;padding:48px 32px}
+h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:600;color:var(--text);margin:44px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--accent-light)}
+h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-dark);margin:24px 0 10px}
+p{margin-bottom:14px}
+/* OUTCOMES */
+.outcomes-list{display:grid;gap:10px;margin:16px 0 28px}
+.outcome{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--border);border-radius:8px;padding:14px 16px}
+.outcome-num{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;color:var(--accent);flex-shrink:0;line-height:1;padding-top:2px}
+.outcome-text{font-size:14px;color:var(--text);line-height:1.55}
+.outcome-level{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:.07em;background:var(--tag-bg);color:var(--muted);padding:2px 7px;border-radius:3px;margin-top:5px}
+/* SESSIONS */
+.sessions{display:flex;flex-direction:column;gap:24px;margin:20px 0}
+.session-card{border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+.session-header{padding:18px 24px;display:flex;align-items:center;gap:16px}
+.session-card:nth-child(1) .session-header{background:var(--session-1)}
+.session-card:nth-child(2) .session-header{background:var(--session-2)}
+.session-card:nth-child(3) .session-header{background:var(--session-3)}
+.session-num{font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;font-weight:600;color:var(--accent);line-height:1;min-width:36px}
+.session-info .s-title{font-size:15px;font-weight:600;color:var(--text)}
+.session-info .s-meta{font-size:12px;color:var(--muted);margin-top:2px}
+.session-body{background:#fff;padding:20px 24px}
+.agenda{display:flex;flex-direction:column;gap:0}
+.agenda-item{display:flex;gap:0;border-bottom:1px solid var(--border)}
+.agenda-item:last-child{border-bottom:none}
+.agenda-time{font-family:'Cormorant Garamond',Georgia,serif;font-size:13px;font-weight:500;color:var(--accent);min-width:52px;padding:12px 0;flex-shrink:0}
+.agenda-desc{padding:12px 16px;font-size:13px;color:var(--text);line-height:1.5}
+.agenda-desc strong{font-weight:600;display:block;margin-bottom:3px}
+.agenda-desc p{margin:0;color:var(--muted)}
+/* SCENARIO CARD */
+.scenario{background:var(--accent-light);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:20px 24px;margin:20px 0}
+.scenario .s-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--accent-dark);margin-bottom:8px}
+.scenario .s-name{font-size:16px;font-weight:600;color:var(--text);margin-bottom:8px}
+.scenario p{font-size:13px;color:var(--text);margin-bottom:0;line-height:1.6}
+/* VOCAB */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:16px 0 28px}
+.vocab-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:14px 16px}
+.vocab-term{font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px}
+.vocab-def{font-size:12px;color:var(--muted);line-height:1.5}
+/* CAPSTONE LINK */
+.capstone-link{background:var(--header-bg);border-radius:12px;padding:24px 28px;color:#fff;margin:32px 0;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.capstone-link .cl-icon{font-size:36px;flex-shrink:0}
+.capstone-link h3{color:var(--accent);margin:0 0 4px;font-size:13px}
+.capstone-link p{color:rgba(255,255,255,.75);font-size:13px;margin:0;line-height:1.5}
+/* FOOTER */
+.site-footer{background:var(--surface);padding:20px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-top:1px solid var(--border)}
+.site-footer p{font-size:11px;color:var(--muted)}
+@media(max-width:600px){
+  .site-header,.module-hero,.content,.site-footer{padding-left:20px;padding-right:20px}
+  .module-hero h1{font-size:28px}
+  .module-meta{gap:10px}
+  .agenda-time{min-width:42px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div>
+    <div class="brand-name">Caphé <span>University</span></div>
+    <div class="brand-sub">Financial Literacy · Los Angeles, CA</div>
+  </div>
+  <div class="instructor-badge">
+    <div class="label">Instructor</div>
+    <div class="name">Zo Valentine</div>
+    <div class="title">Professor of Information Systems</div>
+  </div>
+</header>
+
+<div class="module-hero">
+  <div class="module-tag">Module 6 of 18</div>
+  <h1>Budgeting &<br>Cash Flow</h1>
+  <div class="sub">Financial Systems Foundations · Spring 2027</div>
+  <div class="module-meta">
+    <div class="meta-item"><div class="ml">Week</div><div class="mv">Week 6 · Feb 10–14</div></div>
+    <div class="meta-item"><div class="ml">Sessions</div><div class="mv">3 × 50 minutes</div></div>
+    <div class="meta-item"><div class="ml">Quiz Weight</div><div class="mv">10% of final grade</div></div>
+    <div class="meta-item"><div class="ml">CA Standard</div><div class="mv">Personal Finance PF-02, PF-04</div></div>
+  </div>
+</div>
+
+<div class="content">
+
+  <h2>What You'll Be Able to Do</h2>
+  <p>By the end of this module, every student will be able to build a real monthly budget from scratch — and know what to do when it doesn't balance.</p>
+
+  <div class="outcomes-list">
+    <div class="outcome">
+      <div class="outcome-num">1</div>
+      <div>
+        <div class="outcome-text">Explain what cash flow means and calculate whether a budget is in surplus or deficit</div>
+        <div class="outcome-level">Know</div>
+      </div>
+    </div>
+    <div class="outcome">
+      <div class="outcome-num">2</div>
+      <div>
+        <div class="outcome-text">Sort every expense as fixed or variable, and as a need or a want</div>
+        <div class="outcome-level">Understand</div>
+      </div>
+    </div>
+    <div class="outcome">
+      <div class="outcome-num">3</div>
+      <div>
+        <div class="outcome-text">Build a complete monthly budget using real take-home income</div>
+        <div class="outcome-level">Apply</div>
+      </div>
+    </div>
+    <div class="outcome">
+      <div class="outcome-num">4</div>
+      <div>
+        <div class="outcome-text">Identify a budget deficit and propose sustainable adjustments — without just saying "spend less"</div>
+        <div class="outcome-level">Apply</div>
+      </div>
+    </div>
+    <div class="outcome">
+      <div class="outcome-num">5</div>
+      <div>
+        <div class="outcome-text">Explain how your monthly budget connects to your longer-term goals</div>
+        <div class="outcome-level">Analyze</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Key Vocabulary</h2>
+  <div class="vocab-grid">
+    <div class="vocab-card"><div class="vocab-term">Cash Flow</div><div class="vocab-def">Income minus expenses over a time period. Positive = surplus. Negative = deficit.</div></div>
+    <div class="vocab-card"><div class="vocab-term">Fixed Expense</div><div class="vocab-def">An expense that stays the same every month. Rent, phone plan, subscriptions.</div></div>
+    <div class="vocab-card"><div class="vocab-term">Variable Expense</div><div class="vocab-def">An expense that changes month to month. Groceries, gas, entertainment.</div></div>
+    <div class="vocab-card"><div class="vocab-term">Need vs. Want</div><div class="vocab-def">A need is required for basic health, safety, and employment. A want improves comfort but is optional.</div></div>
+    <div class="vocab-card"><div class="vocab-term">Surplus</div><div class="vocab-def">Your income is greater than your expenses. You have money left over.</div></div>
+    <div class="vocab-card"><div class="vocab-term">Deficit</div><div class="vocab-def">Your expenses exceed your income. You are spending more than you earn.</div></div>
+    <div class="vocab-card"><div class="vocab-term">50/30/20 Rule</div><div class="vocab-def">A budgeting guideline: 50% of take-home pay for needs, 30% for wants, 20% for savings.</div></div>
+    <div class="vocab-card"><div class="vocab-term">Sinking Fund</div><div class="vocab-def">A savings bucket earmarked for a specific future expense — holiday gifts, a car repair, a trip.</div></div>
+  </div>
+
+  <h2>Three-Session Plan</h2>
+
+  <div class="sessions">
+
+    <div class="session-card">
+      <div class="session-header">
+        <div class="session-num">S1</div>
+        <div class="session-info">
+          <div class="s-title">What Is a Budget and Why Does It Matter?</div>
+          <div class="s-meta">50 minutes · Session opens with a real decision, not a definition</div>
+        </div>
+      </div>
+      <div class="session-body">
+        <div class="agenda">
+          <div class="agenda-item">
+            <div class="agenda-time">8 min</div>
+            <div class="agenda-desc">
+              <strong>Opening decision</strong>
+              <p>You just got your first paycheck — $650 for two weeks. Rent is due, your friends want to go out Friday. What do you do first? Students talk in pairs, then share what information they'd need.</p>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <div class="agenda-time">15 min</div>
+            <div class="agenda-desc">
+              <strong>Direct instruction: vocabulary</strong>
+              <p>Income, expense, cash flow, surplus, deficit, fixed vs. variable, need vs. want. Each term is paired with a real-life example from the scenario.</p>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <div class="agenda-time">12 min</div>
+            <div class="agenda-desc">
+              <strong>Categorize this — class activity</strong>
+              <p>Instructor reads an expense. Students signal Fixed or Variable, then Need or Want. Items like gym membership and eating out generate productive debate — that's the point.</p>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <div class="agenda-time">5 min</div>
+            <div class="agenda-desc">
+              <strong>Preview of Session 2</strong>
+              <p>Next class: we build Alex's budget. Bring a calculator (your phone is fine).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="session-card">
+      <div class="session-header">
+        <div class="session-num">S2</div>
+        <div class="session-info">
+          <div class="s-title">Building Alex's Budget</div>
+          <div class="s-meta">50 minutes · Students build a real monthly budget from a simulated paycheck</div>
+        </div>
+      </div>
+      <div class="session-body">
+
+        <div class="scenario">
+          <div class="s-label">Class Scenario</div>
+          <div class="s-name">Meet Alex</div>
+          <p>Alex is 20 years old, lives in Los Angeles in a shared apartment, and works 30 hours/week at $16/hour. Take-home pay after taxes: <strong>$1,650/month</strong>. Alex has real bills: rent, utilities, groceries, transportation, phone, clothing, subscriptions, and spending money. The class builds Alex's budget together — and discovers something surprising along the way.</p>
+        </div>
+
+        <div class="agenda">
+          <div class="agenda-item">
+            <div class="agenda-time">5 min</div>
+            <div class="agenda-desc">
+              <strong>Scenario intro</strong>
+              <p>Introduce Alex. Distribute budget worksheet.</p>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <div class="agenda-time">20 min</div>
+            <div class="agenda-desc">
+              <strong>Guided budget construction</strong>
+              <p>Step by step: total expenses → cash flow → apply the 50/30/20 rule → discover that Alex's needs exceed the guideline. Pairs propose adjustments. Numbers required — no vague ideas.</p>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <div class="agenda-time">10 min</div>
+            <div class="agenda-desc">
+              <strong>Sinking funds — the missing piece</strong>
+              <p>What about December? The dentist? A new phone? Introduces the idea of earmarking money for known future expenses before they arrive.</p>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <div class="agenda-time">15 min</div>
+            <div class="agenda-desc">
+              <strong>Exit ticket</strong>
+              <p>Three short questions: Alex's cash flow, one fixed and one variable expense, one realistic cut to build savings. Ungraded — used to pace Session 3.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="session-card">
+      <div class="session-header">
+        <div class="session-num">S3</div>
+        <div class="session-info">
+          <div class="s-title">When a Budget Breaks — and Your Own Budget</div>
+          <div class="s-meta">50 minutes · Students build their own budget; capstone preview</div>
+        </div>
+      </div>
+      <div class="session-body">
+
+        <div class="scenario">
+          <div class="s-label">Month 3 Update</div>
+          <div class="s-name">Alex's budget takes a hit</div>
+          <p>The bus pass went up $15. Alex's hours were cut from 30 to 25/week. A dental bill arrived for $180. New take-home: <strong>~$1,375</strong>. Cash flow: <strong>−$260</strong>. What does Alex do?</p>
+        </div>
+
+        <div class="agenda">
+          <div class="agenda-item">
+            <div class="agenda-time">10 min</div>
+            <div class="agenda-desc">
+              <strong>Deficit response — class discussion</strong>
+              <p>Pairs propose a plan. Then: instructor walks through the four ways to respond to a deficit, ranked by long-term cost. Spoiler: carrying a credit card balance is last resort, not first option.</p>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <div class="agenda-time">20 min</div>
+            <div class="agenda-desc">
+              <strong>Build your own budget</strong>
+              <p>Using $1,100/month take-home (part-time, entry level), students create their own budget. No right answer on categories — but income must equal allocations and cash flow must be calculated.</p>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <div class="agenda-time">10 min</div>
+            <div class="agenda-desc">
+              <strong>Capstone preview</strong>
+              <p>In 13 weeks, students will do this for real in The First Paycheck simulation — a paycheck, a full expense list, and an unexpected event. This budget is the warmup.</p>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <div class="agenda-time">10 min</div>
+            <div class="agenda-desc">
+              <strong>Exit reflection (submitted)</strong>
+              <p>"What is one financial decision you will make differently this month because of Module 6?" Read by the instructor to shape Module 7 pacing. Not graded.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="capstone-link">
+    <div class="cl-icon">🎯</div>
+    <div>
+      <h3>Capstone Connection</h3>
+      <p>Module 6 maps directly to <em>The First Paycheck</em> simulation — specifically the budget construction section, which is worth 30 of 100 capstone points. Students who score below 70% on the Module 6 quiz will receive a personal check-in from the instructor before Capstone Week.</p>
+    </div>
+  </div>
+
+  <h2>Assessment</h2>
+  <p>The <strong>Module 6 Quiz</strong> (10 questions, 25 minutes) is available after Session 3 and is due within 7 days. Notes and the course glossary are allowed. This is an application test — it asks you to solve problems using what you learned, not recite definitions.</p>
+  <p>Resubmission: students may retake the quiz once after reviewing their feedback. The higher score is recorded.</p>
+
+</div>
+
+<footer class="site-footer">
+  <p>Caphé University · Module 6 · Budgeting & Cash Flow · Spring 2027</p>
+  <p>Instructor: Zo Valentine · Professor of Information Systems</p>
+</footer>
+
+</body>
+</html>

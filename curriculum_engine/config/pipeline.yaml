@@ -1,0 +1,27 @@
+pipeline:
+  id: caphe-ca-curriculum-intake
+  version: 0.1.0
+  mode: guided_human_approval
+  jurisdiction: US-CA
+  local_focus: Los Angeles County
+  initial_subject: personal_finance
+  grade_band: 9-12
+  timezone: America/Los_Angeles
+storage:
+  originals: object://caphe-curriculum/originals/
+  extracted: object://caphe-curriculum/extracted/
+  review: object://caphe-curriculum/review/
+  approved: object://caphe-curriculum/approved/
+processing:
+  hash: sha256
+  preserve_original: true
+  page_level_references: required
+  ocr_fallback: true
+  ai_extraction_requires_human_validation: true
+  automatic_legal_approval: false
+integrations:
+  lms: existing_moodle
+  api: fastapi
+  frontend: react
+  orchestration: n8n
+  publish_only_approved_versions: true

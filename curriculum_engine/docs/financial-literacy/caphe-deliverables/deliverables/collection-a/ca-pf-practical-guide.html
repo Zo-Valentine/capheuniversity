@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>California Personal Finance Requirement: A Practical Guide — Caphè University</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cu-dark: #0D1F2D;
+    --cu-teal: #1A5C6B;
+    --cu-teal-lt: #2E8A9E;
+    --cu-gold: #E8A020;
+    --cu-sand: #F5EFE0;
+    --cu-muted: #6B8291;
+    --cu-rule: #CBD8E0;
+    --cu-activity: #EAF4F7;
+    --body-font: 'Georgia', serif;
+    --ui-font: 'Arial', sans-serif;
+  }
+  @media print {
+    body { margin: 0; }
+    .page { page-break-after: always; }
+    .no-break { page-break-inside: avoid; }
+    .cover { background: var(--cu-dark) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  body { font-family: var(--body-font); color: var(--cu-dark); background: #fff; font-size: 11pt; line-height: 1.55; }
+  .cover {
+    background: var(--cu-dark);
+    color: var(--cu-sand);
+    padding: 48px 56px 40px;
+    min-height: 160px;
+  }
+  .cover-eyebrow { font-family: var(--ui-font); font-size: 9pt; color: var(--cu-gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+  .cover-title { font-size: 22pt; font-weight: bold; color: #fff; line-height: 1.2; margin-bottom: 8px; }
+  .cover-subtitle { font-size: 11pt; color: var(--cu-sand); opacity: 0.85; margin-bottom: 20px; }
+  .cover-meta { font-family: var(--ui-font); font-size: 8.5pt; color: var(--cu-muted); border-top: 1px solid rgba(255,255,255,0.15); padding-top: 12px; }
+  .page { padding: 36px 56px; max-width: 780px; margin: 0 auto; }
+  .section-header {
+    background: var(--cu-teal);
+    color: #fff;
+    font-family: var(--ui-font);
+    font-size: 10pt;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    margin: 24px 0 14px;
+    border-radius: 3px;
+  }
+  h2 { font-size: 14pt; color: var(--cu-teal); margin-bottom: 8px; margin-top: 20px; }
+  h3 { font-size: 11pt; color: var(--cu-dark); font-family: var(--ui-font); margin-bottom: 5px; margin-top: 14px; }
+  p { margin-bottom: 9px; }
+  .gold-rule { border: none; border-top: 3px solid var(--cu-gold); margin: 18px 0; }
+  /* Topic table */
+  table.topics { width: 100%; border-collapse: collapse; font-size: 10pt; margin: 10px 0; }
+  table.topics th { background: var(--cu-teal); color: #fff; font-family: var(--ui-font); padding: 6px 10px; text-align: left; font-size: 9.5pt; }
+  table.topics td { padding: 5px 10px; border-bottom: 1px solid var(--cu-rule); vertical-align: top; }
+  table.topics tr:nth-child(even) td { background: var(--cu-activity); }
+  /* Audience cards */
+  .audience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+  .audience-card { border: 1.5px solid var(--cu-teal); border-radius: 6px; padding: 14px; }
+  .audience-card .aud-label { font-family: var(--ui-font); font-size: 9pt; font-weight: bold; color: var(--cu-gold); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+  .audience-card .aud-action { font-weight: bold; color: var(--cu-teal); font-size: 10.5pt; margin-bottom: 4px; }
+  .audience-card p { font-size: 10pt; color: #333; margin-bottom: 0; }
+  /* Module list */
+  .module-row { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--cu-rule); font-size: 10pt; }
+  .module-row:last-child { border-bottom: none; }
+  .module-id { font-family: var(--ui-font); font-weight: bold; color: var(--cu-teal); min-width: 36px; }
+  /* Timeline */
+  .timeline { margin: 14px 0; }
+  .timeline-item { display: flex; gap: 16px; margin-bottom: 14px; align-items: flex-start; }
+  .timeline-date { font-family: var(--ui-font); font-weight: bold; font-size: 10pt; color: #fff; background: var(--cu-teal); padding: 4px 10px; border-radius: 3px; min-width: 90px; text-align: center; }
+  .timeline-text { font-size: 10pt; }
+  /* Callout */
+  .callout { background: var(--cu-sand); border-left: 4px solid var(--cu-gold); padding: 12px 16px; border-radius: 0 4px 4px 0; margin: 14px 0; font-size: 10pt; }
+  /* Footer */
+  .doc-footer { font-family: var(--ui-font); font-size: 8pt; color: var(--cu-muted); border-top: 1px solid var(--cu-rule); padding-top: 10px; margin-top: 28px; }
+  .disclaimer { font-family: var(--ui-font); font-size: 8pt; color: var(--cu-muted); background: #f8f8f8; border: 1px solid var(--cu-rule); padding: 8px 12px; border-radius: 3px; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-eyebrow">Caphè University · California Financial Literacy Initiative</div>
+  <div class="cover-title">California Personal Finance<br>Requirement: A Practical Guide</div>
+  <div class="cover-subtitle">Understanding AB 2927, the new graduation requirement, and what it means for students, teachers, schools, and families</div>
+  <div class="cover-meta">Document COL-A-01 · CAPHE-CA-PF-001 · 2026–2027 · All Audiences · Free Public Resource</div>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page">
+
+  <div class="section-header">1. What AB 2927 Requires</div>
+
+  <p>California Assembly Bill 2927 — now codified as <strong>Education Code §51284.5</strong> — creates a new graduation requirement for California high school students: a one-semester course (or equivalent) in <strong>personal finance</strong>.</p>
+
+  <p>The law establishes two key deadlines:</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-date">2027–28</div>
+      <div class="timeline-text"><strong>Schools must offer the course.</strong> Every California public high school must have a personal finance course available for enrollment by the 2027–28 school year.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">2030–31</div>
+      <div class="timeline-text"><strong>Students must complete it to graduate.</strong> Students in the graduating class of 2030–31 (entering high school around 2027) must complete a personal finance course as a graduation requirement.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Now</div>
+      <div class="timeline-text"><strong>Schools should assess readiness.</strong> Curriculum selection, instructor preparation, and local review processes take time. Schools that wait until 2027 risk missing the window.</div>
+    </div>
+  </div>
+
+  <p>The course must address all <strong>13 statutory topic areas</strong> defined in the law and the California Personal Finance Curriculum Guide (PFCG), adopted by the State Board of Education in March 2026.</p>
+
+  <div class="section-header">2. The 13 Topic Areas at a Glance</div>
+
+  <table class="topics">
+    <thead>
+      <tr><th>Topic</th><th>Title</th><th>Scope</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>PF-01</td><td>Banking for Personal Use</td><td>Checking and savings accounts, minimizing fees</td></tr>
+      <tr><td>PF-02</td><td>Budgeting for Independent Living</td><td>Allocating income to expenses; planning for housing, utilities, food, transportation</td></tr>
+      <tr><td>PF-03</td><td>Employment and Net Income</td><td>Pay stubs, deductions, understanding take-home pay</td></tr>
+      <tr><td>PF-04</td><td>Credit and Debt</td><td>Credit scores, interest, responsible borrowing</td></tr>
+      <tr><td>PF-05</td><td>Loans and Student Loans</td><td>Loan costs, student loan repayment, forgiveness programs</td></tr>
+      <tr><td>PF-06</td><td>Insurance</td><td>Home, auto, health, and life insurance basics</td></tr>
+      <tr><td>PF-07</td><td>Taxes</td><td>Personal income tax, filing, W-2/1040 forms, pay stubs</td></tr>
+      <tr><td>PF-08</td><td>Investing and Wealth Building</td><td>Retirement accounts, stocks, bonds, mutual funds, index funds</td></tr>
+      <tr><td>PF-09</td><td>Consumer Protection</td><td>Scams, fraud, identity theft prevention</td></tr>
+      <tr><td>PF-10</td><td>Financing Education and Career Pathways</td><td>College costs, financial aid, apprenticeships, CalKIDS, CA Dream Act</td></tr>
+      <tr><td>PF-11</td><td>Psychology and Financial Well-Being</td><td>Behavioral finance, decision biases, goal setting</td></tr>
+      <tr><td>PF-12</td><td>Charitable Giving</td><td>Philanthropy, tithing, community support, donor-advised funds</td></tr>
+      <tr><td>PF-13</td><td>Other Relevant Personal Finance Topics</td><td>Renting, buying a home, vehicles, digital finance, predatory lending, CA-specific programs</td></tr>
+    </tbody>
+  </table>
+
+  <p style="font-size:9.5pt; color: var(--cu-muted);">Source: California Education Code §51284.5 and the Personal Finance Curriculum Guide (SBE, March 2026).</p>
+
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+
+  <div class="section-header">3. What This Means — By Audience</div>
+
+  <div class="audience-grid">
+    <div class="audience-card">
+      <div class="aud-label">For Students</div>
+      <div class="aud-action">You will take this course.</div>
+      <p>If you are entering high school around 2027 or later, you will need to complete a personal finance course to graduate. This course will teach you how to manage a paycheck, build a budget, understand credit, avoid scams, and plan for your financial future. It is one of the most practical courses you will take in high school.</p>
+    </div>
+    <div class="audience-card">
+      <div class="aud-label">For Teachers</div>
+      <div class="aud-action">You will teach this course.</div>
+      <p>By 2027–28, your school must offer a personal finance course covering all 13 statutory topics. You need curriculum that is standards-aligned, locally reviewable, and classroom-ready. Caphè University provides free open resources, lesson plans, and student materials aligned to the PFCG and Jump$tart 2021 standards.</p>
+    </div>
+    <div class="audience-card">
+      <div class="aud-label">For Schools and Administrators</div>
+      <div class="aud-action">You must offer this course.</div>
+      <p>The 2027–28 course-offering deadline requires curriculum selection, instructor assignment, and local curriculum review (LEA review) well in advance. Schools that have not begun their readiness assessment should do so now. Use the Caphè University 2027–28 School Readiness Checklist (COL-D-01) as your starting point.</p>
+    </div>
+    <div class="audience-card">
+      <div class="aud-label">For Parents and Families</div>
+      <div class="aud-action">Your student will need this.</div>
+      <p>Personal finance education is now a graduation requirement. Ask your school what personal finance course they are offering and when. Encourage your student to take the course seriously — the skills covered (budgeting, credit, taxes, insurance) are ones most adults wish they had learned earlier.</p>
+    </div>
+  </div>
+
+  <div class="section-header">4. How Caphè University Aligns</div>
+
+  <p>Caphè University's <strong>CAPHE-CA-PF-001</strong> is a 12-module course sequence designed to cover all 13 statutory personal finance topic areas required under AB 2927.</p>
+
+  <div class="callout">
+    <strong>CAPHE-CA-PF-001 covers all 13 PF topics</strong> across 12 instructional modules — verified in the California Standards Alignment and Unit Guide (CA-ALIGN-001), available at no cost.
+  </div>
+
+  <div style="margin: 10px 0;">
+    <div class="module-row"><span class="module-id">M01</span><span>Money Systems and Banking · <em>PF-01</em></span></div>
+    <div class="module-row"><span class="module-id">M02</span><span>Budgeting and Independent Living · <em>PF-02</em></span></div>
+    <div class="module-row"><span class="module-id">M03</span><span>Employment, Income, and Taxes · <em>PF-03, PF-07</em></span></div>
+    <div class="module-row"><span class="module-id">M04</span><span>Credit, Debt, and Borrowing · <em>PF-04, PF-05</em></span></div>
+    <div class="module-row"><span class="module-id">M05</span><span>Insurance and Risk · <em>PF-06</em></span></div>
+    <div class="module-row"><span class="module-id">M06</span><span>Investing and Long-Term Wealth · <em>PF-08</em></span></div>
+    <div class="module-row"><span class="module-id">M07</span><span>Consumer Protection and Digital Finance · <em>PF-09, PF-13</em></span></div>
+    <div class="module-row"><span class="module-id">M08</span><span>Education and Career Financing · <em>PF-10</em></span></div>
+    <div class="module-row"><span class="module-id">M09</span><span>Financial Psychology and Well-Being · <em>PF-11</em></span></div>
+    <div class="module-row"><span class="module-id">M10</span><span>Giving and Community Finance · <em>PF-12</em></span></div>
+    <div class="module-row"><span class="module-id">M11</span><span>Housing and Vehicle Decisions · <em>PF-13</em></span></div>
+    <div class="module-row"><span class="module-id">M12</span><span>Integrated Financial Decision Capstone · <em>All 13 PF Topics</em></span></div>
+  </div>
+
+  <p style="font-size:10pt;">Additionally, Caphè University offers <strong>The First Paycheck</strong> — a browser-based educational simulation game covering M01 (Banking) and M02 (Budgeting) in an interactive format, designed for in-class or independent use. <em>Coming soon at caphe.university/games.</em></p>
+
+  <div class="section-header">5. Key Dates and What to Do Now</div>
+
+  <table class="topics">
+    <thead><tr><th>Deadline</th><th>Who</th><th>Action Required</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Now</strong></td><td>Schools</td><td>Begin readiness assessment; evaluate curriculum options; identify instructor</td></tr>
+      <tr><td><strong>2026–27</strong></td><td>Schools</td><td>Complete local curriculum review (LEA review); finalize curriculum selection; begin instructor PD</td></tr>
+      <tr><td><strong>2027–28</strong></td><td>All CA high schools</td><td><strong>Personal finance course must be available for enrollment</strong></td></tr>
+      <tr><td><strong>2030–31</strong></td><td>Graduating students</td><td><strong>Personal finance course required for graduation</strong></td></tr>
+    </tbody>
+  </table>
+
+  <div class="disclaimer">
+    <strong>DISCLAIMER:</strong> This document is a summary for educational and planning purposes only. Requirements are defined in California Education Code §51284.5 and the Personal Finance Curriculum Guide (SBE, March 2026). Verify all requirements against current law and official CDE guidance before making institutional decisions.
+  </div>
+
+  <div class="doc-footer">
+    Caphè University · California Financial Literacy Initiative · COL-A-01 · CAPHE-CA-PF-001 · 2026–2027<br>
+    Free public resource · caphe.university · <em>Illustrative values only — not financial advice.</em>
+  </div>
+
+</div>
+</body>
+</html>

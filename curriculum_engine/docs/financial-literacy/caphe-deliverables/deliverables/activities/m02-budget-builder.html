@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M02 Budget Builder — Independent Activity OUT-M02-04</title>
+<style>
+:root { --bg:#fff; --fg:#1a1a1a; --accent:#b07d4f; --muted:#666; --border:#ddd; }
+@media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) { --bg:#1c1c1e; --fg:#f0ede8; --accent:#d4a76a; --muted:#aaa; --border:#3a3a3c; } }
+body { font-family: Georgia, serif; background:var(--bg); color:var(--fg); max-width:780px; margin:0 auto; padding:2rem 1.5rem; line-height:1.7; }
+h1 { font-size:1.6rem; color:var(--accent); border-bottom:3px solid var(--accent); padding-bottom:.5rem; }
+h2 { font-size:1.1rem; color:var(--accent); margin-top:1.5rem; }
+table { width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0; }
+th { background:var(--accent);color:#fff;padding:.4rem .75rem;text-align:left; }
+td { padding:.5rem .75rem;border:1px solid var(--border); }
+.input-row td:last-child { min-width:80px; }
+.total-row { font-weight:bold;background:color-mix(in srgb, var(--accent) 12%, var(--bg)); }
+.check-box { border:1px solid var(--border);border-radius:6px;padding:.8rem 1rem;margin:1rem 0;font-size:.9rem; }
+footer { font-size:.8rem; color:var(--muted); margin-top:3rem; border-top:1px solid var(--border); padding-top:1rem; }
+</style>
+</head>
+<body>
+<h1>Budget Builder Worksheet</h1>
+<p style="font-size:.88rem;color:var(--muted)">OUT-M02-04 · D04-04 · Independent Activity · LO-05 · 10-point rubric (RUB-01)</p>
+
+<p><strong>Name:</strong> _____________________________ <strong>Date:</strong> _____________ <strong>Period:</strong> _____</p>
+<p><strong>Scenario:</strong> You just received your first full-time paycheck in California. You earn <strong>$17.00/hour × 40 hrs/week</strong>.</p>
+
+<h2>Step 1 — Calculate Your Income</h2>
+<table>
+  <thead><tr><th>Income Type</th><th>Calculation</th><th>Monthly Amount</th></tr></thead>
+  <tbody>
+    <tr><td>Gross Monthly Pay</td><td>$17.00 × 40 hrs × 4.33 weeks</td><td>≈ $<span style="font-size:.85rem;color:var(--muted)">______</span></td></tr>
+    <tr><td>Estimated Deductions (taxes + FICA ≈ 17%)</td><td>Gross × 0.17</td><td>≈ $<span style="font-size:.85rem;color:var(--muted)">______</span></td></tr>
+    <tr class="total-row"><td>Net Monthly Take-Home</td><td>Gross − Deductions</td><td>≈ $<span style="font-size:.85rem;color:var(--muted)">______</span></td></tr>
+  </tbody>
+</table>
+<p style="font-size:.82rem;color:var(--muted)">Hint: Gross ≈ $2,890. Deductions ≈ $490. Net ≈ $2,400.</p>
+
+<h2>Step 2 — Build Your Monthly Budget</h2>
+<p style="font-size:.88rem">Fill in every row. Mark each expense as <strong>F</strong>ixed or <strong>V</strong>ariable, and <strong>N</strong>eed or <strong>W</strong>ant. Use California figures where you can.</p>
+<table>
+  <thead><tr><th style="width:35%">Expense Category</th><th style="width:12%">F or V</th><th style="width:12%">N or W</th><th style="width:20%">Your Monthly Amount ($)</th><th style="width:21%">Notes / CA Reference</th></tr></thead>
+  <tbody>
+    <tr class="input-row"><td>Housing (rent, shared or solo)</td><td></td><td></td><td></td><td></td></tr>
+    <tr class="input-row"><td>Renter's insurance</td><td></td><td></td><td></td><td></td></tr>
+    <tr class="input-row"><td>Groceries / food at home</td><td></td><td></td><td></td><td></td></tr>
+    <tr class="input-row"><td>Transportation (bus pass, gas, or car)</td><td></td><td></td><td></td><td></td></tr>
+    <tr class="input-row"><td>Cell phone plan</td><td></td><td></td><td></td><td></td></tr>
+    <tr class="input-row"><td>Utilities (electric, internet)</td><td></td><td></td><td></td><td></td></tr>
+    <tr class="input-row"><td>Health care / Medi-Cal co-pays</td><td></td><td></td><td></td><td></td></tr>
+    <tr class="input-row"><td>Dining out / restaurants</td><td></td><td></td><td></td><td></td></tr>
+    <tr class="input-row"><td>Entertainment / streaming</td><td></td><td></td><td></td><td></td></tr>
+    <tr class="input-row"><td>Clothing</td><td></td><td></td><td></td><td></td></tr>
+    <tr class="input-row"><td>Personal care / hygiene</td><td></td><td></td><td></td><td></td></tr>
+    <tr class="input-row"><td>Savings (emergency fund)</td><td></td><td></td><td></td><td></td></tr>
+    <tr class="input-row"><td>Other: ____________________</td><td></td><td></td><td></td><td></td></tr>
+    <tr class="total-row"><td>TOTAL</td><td></td><td></td><td>$</td><td>Must equal net pay</td></tr>
+  </tbody>
+</table>
+
+<h2>Step 3 — 50/30/20 Check</h2>
+<table>
+  <thead><tr><th>Bucket</th><th>Your Total ($)</th><th>Your % of Net Pay</th><th>Target</th><th>✓ or ✗</th></tr></thead>
+  <tbody>
+    <tr><td>Needs (housing, food, transport, insurance, health)</td><td>$</td><td>%</td><td>≤ 50% ($1,200)</td><td></td></tr>
+    <tr><td>Wants (dining, entertainment, clothing, streaming)</td><td>$</td><td>%</td><td>≤ 30% ($720)</td><td></td></tr>
+    <tr><td>Savings + Debt Payoff</td><td>$</td><td>%</td><td>≥ 20% ($480)</td><td></td></tr>
+    <tr class="total-row"><td>Total</td><td>$2,400</td><td>100%</td><td>Must = 100%</td><td></td></tr>
+  </tbody>
+</table>
+
+<h2>Step 4 — Reflection (3–5 sentences)</h2>
+<div class="check-box">
+  <p style="margin:.3rem 0">1. Did your budget meet the 50/30/20 targets? Which bucket was hardest to control? Why?</p>
+  <div style="border-bottom:1px solid var(--border);height:3rem;margin:.3rem 0"></div>
+  <p style="margin:.3rem 0">2. What California-specific factor (rent costs, min wage, transportation) had the biggest impact on your budget?</p>
+  <div style="border-bottom:1px solid var(--border);height:3rem;margin:.3rem 0"></div>
+  <p style="margin:.3rem 0">3. If you could make one change to this budget next month, what would it be?</p>
+  <div style="border-bottom:1px solid var(--border);height:3rem;margin:.3rem 0"></div>
+</div>
+
+<p style="font-size:.82rem;color:var(--muted)">Privacy note: You may use Ayden's scenario numbers or your own estimates — your personal financial information will never be shared or graded on content, only on completion and application of concepts.</p>
+
+<footer>CAPHE-FIN-001 · OUT-M02-04 Budget Builder · D04-04 · v0.1.0 · 2026-11-13</footer>
+</body>
+</html>

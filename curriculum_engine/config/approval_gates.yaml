@@ -1,0 +1,39 @@
+gates:
+  - id: G01_SOURCE
+    owner: curriculum_admin
+    evidence: [exact_url, publisher, jurisdiction, version, retrieval_date, sha256]
+    pass: origin_and_authority_verified
+  - id: G02_RIGHTS
+    owner: rights_reviewer
+    evidence: [license, attribution, adaptation_permission, redistribution_permission, commercial_use_permission]
+    pass: intended_use_authorized
+    fail_state: quarantined
+  - id: G03_EXTRACTION
+    owner: content_operator
+    evidence: [processor_version, page_references, extraction_warnings, corrections]
+    pass: content_traceable_and_reviewable
+  - id: G04_STANDARDS
+    owner: curriculum_reviewer
+    evidence: [standards_map, source_citations, gap_analysis, scope_check]
+    pass: required_scope_mapped_and_claims_supported
+  - id: G05_INSTRUCTIONAL
+    owner: qualified_instructional_reviewer
+    evidence: [scope_sequence, objectives, lessons, assessments, teacher_support, age_fit]
+    pass: instructional_review_signed
+  - id: G06_ACCESSIBILITY
+    owner: accessibility_reviewer
+    evidence: [keyboard, screen_reader, captions, alt_text, accessible_documents, accommodations]
+    pass: required_checks_passed_or_remediation_approved
+  - id: G07_PRIVACY
+    owner: privacy_admin
+    evidence: [data_inventory, minimization, sponsor_boundary, retention, third_party_tools]
+    pass: data_handling_approved
+  - id: G08_LOCAL_REVIEW
+    owner: receiving_institution
+    required_for_local_deployment: true
+    evidence: [teacher_review, local_checklist, local_decision_reference]
+    pass: receiving_LEA_confirms_its_own_process
+  - id: G09_PUBLICATION
+    owner: platform_admin
+    evidence: [immutable_version, package_manifest, moodle_target, publish_result, rollback_reference]
+    pass: approved_package_verified

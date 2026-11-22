@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caphè University — Financial Literacy Learning System</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap">
+<style>
+:root {
+  --espresso: #2c1810;
+  --copper: #b07d4f;
+  --gold: #d4a76a;
+  --cream: #faf6f0;
+  --warm-white: #fff9f4;
+  --fog: #8a7968;
+  --border: #e8ddd0;
+  --bg: var(--warm-white);
+  --fg: var(--espresso);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.65;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* ── Header ── */
+.brief-header {
+  background: var(--espresso);
+  color: var(--cream);
+  padding: 2.5rem 2rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.brief-header::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: radial-gradient(ellipse at 80% 50%, rgba(176,125,79,.22) 0%, transparent 70%);
+  pointer-events: none;
+}
+.brief-logo-row {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 1.5rem;
+}
+.brief-logo-mark {
+  width: 40px; height: 40px;
+  background: var(--copper);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: #fff;
+  font-style: italic;
+  flex-shrink: 0;
+}
+.brief-logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  letter-spacing: .04em;
+  color: var(--gold);
+}
+.brief-logo-text span { color: var(--cream); font-style: normal; font-weight: 300; }
+
+.brief-eyebrow {
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: .6rem;
+}
+.brief-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  line-height: 1.2;
+  color: var(--cream);
+  max-width: 580px;
+  margin-bottom: .75rem;
+}
+.brief-sub {
+  font-size: 1rem;
+  color: rgba(250,246,240,.8);
+  max-width: 540px;
+  line-height: 1.6;
+}
+.brief-meta {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 1.5rem;
+  font-size: .78rem;
+  color: rgba(250,246,240,.6);
+  flex-wrap: wrap;
+}
+.brief-meta span { display: flex; align-items: center; gap: .3rem; }
+
+/* ── Body ── */
+.brief-body {
+  padding: 2rem;
+  display: grid;
+  gap: 1.75rem;
+}
+
+/* ── Section ── */
+.section-label {
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--copper);
+  margin-bottom: .5rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--espresso);
+  margin-bottom: .6rem;
+}
+p.body-text {
+  font-size: .93rem;
+  color: #3a2d24;
+  line-height: 1.7;
+  margin-bottom: .6rem;
+}
+
+/* ── Experience row ── */
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: .75rem;
+}
+.exp-card {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: .9rem 1rem;
+}
+.exp-icon { font-size: 1.3rem; margin-bottom: .4rem; }
+.exp-title { font-weight: 600; font-size: .88rem; color: var(--espresso); margin-bottom: .3rem; }
+.exp-desc { font-size: .82rem; color: var(--fog); line-height: 1.5; }
+
+/* ── Game spotlight ── */
+.game-spotlight {
+  background: var(--espresso);
+  color: var(--cream);
+  border-radius: 10px;
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+@media (max-width: 540px) { .game-spotlight { grid-template-columns: 1fr; } }
+.game-left .game-tag {
+  display: inline-block;
+  background: var(--copper);
+  color: #fff;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  padding: .15rem .5rem;
+  margin-bottom: .6rem;
+}
+.game-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  margin-bottom: .5rem;
+  color: var(--gold);
+}
+.game-desc { font-size: .88rem; color: rgba(250,246,240,.85); line-height: 1.6; }
+.game-stats { margin-top: .9rem; display: flex; flex-direction: column; gap: .4rem; }
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: .82rem;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  padding-bottom: .3rem;
+}
+.stat-label { color: rgba(250,246,240,.65); }
+.stat-val { color: var(--gold); font-weight: 600; }
+
+.game-right .game-outcomes {
+  font-size: .85rem;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+.outcome-item {
+  background: rgba(176,125,79,.15);
+  border-left: 3px solid var(--copper);
+  padding: .4rem .6rem;
+  border-radius: 0 4px 4px 0;
+}
+.outcome-num { font-size: .7rem; font-weight: 600; color: var(--gold); margin-bottom: .1rem; }
+
+/* ── Course snapshot ── */
+.course-snapshot {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+.course-snap-head {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 1rem;
+}
+.course-snap-badge {
+  background: var(--copper);
+  color: #fff;
+  font-size: .78rem;
+  font-weight: 600;
+  border-radius: 20px;
+  padding: .2rem .7rem;
+  flex-shrink: 0;
+}
+.course-snap-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--espresso);
+}
+.module-flow {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+  margin-top: .5rem;
+}
+.mod-chip {
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: .75rem;
+  padding: .2rem .6rem;
+  color: var(--fog);
+}
+.mod-chip.focal {
+  background: var(--copper);
+  color: #fff;
+  border-color: var(--copper);
+  font-weight: 600;
+}
+
+/* ── Deliverables ── */
+.deliverables-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: .6rem;
+  margin-top: .75rem;
+}
+.del-item {
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+  font-size: .82rem;
+  color: #3a2d24;
+  line-height: 1.4;
+}
+.del-dot {
+  width: 8px; height: 8px;
+  background: var(--copper);
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: .35rem;
+}
+
+/* ── Ebook connection ── */
+.ebook-band {
+  background: linear-gradient(135deg, var(--copper) 0%, #9a6a3e 100%);
+  color: #fff;
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+.ebook-icon { font-size: 2rem; flex-shrink: 0; margin-top: .1rem; }
+.ebook-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; margin-bottom: .3rem; }
+.ebook-desc { font-size: .85rem; color: rgba(255,255,255,.88); line-height: 1.55; }
+
+/* ── CTA ── */
+.cta-band {
+  background: var(--cream);
+  border: 2px solid var(--copper);
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.cta-text { font-size: .95rem; color: var(--espresso); }
+.cta-text strong { font-family: 'Playfair Display', serif; display: block; font-size: 1.15rem; margin-bottom: .2rem; }
+.cta-contact { font-size: .82rem; color: var(--fog); }
+.cta-pill {
+  background: var(--copper);
+  color: #fff;
+  border-radius: 20px;
+  padding: .5rem 1.25rem;
+  font-weight: 600;
+  font-size: .88rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── Footer ── */
+.brief-footer {
+  border-top: 1px solid var(--border);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: .75rem;
+  color: var(--fog);
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="brief-header">
+  <div class="brief-logo-row">
+    <div class="brief-logo-mark">c</div>
+    <div class="brief-logo-text">Caphè <span>University</span></div>
+  </div>
+  <p class="brief-eyebrow">Financial Literacy Learning System · Educator Overview</p>
+  <h1 class="brief-headline">Real money decisions.<br>California context.<br>Built for the classroom.</h1>
+  <p class="brief-sub">Caphè University delivers a complete financial literacy learning system — game-anchored, standards-aligned, and ready to teach — so California educators can close the gap between curriculum and life.</p>
+  <div class="brief-meta">
+    <span>Dr. Zo Valentine · Caphè University</span>
+    <span>AB 2927 · CDE PF-01 through PF-13</span>
+    <span>Grades 9–12 · Spring 2027</span>
+    <span>caphe-university-brief · v1.0 · 2026-11-13</span>
+  </div>
+</header>
+
+<!-- BODY -->
+<div class="brief-body">
+
+  <!-- THE CAPHE EXPERIENCE -->
+  <section>
+    <p class="section-label">The Caphè Experience</p>
+    <h2 class="section-title">A learning system, not just a lesson</h2>
+    <p class="body-text">Most financial literacy programs hand educators a PDF and call it a curriculum. Caphè University builds the full stack — a live simulation game, structured lesson plans, assessments, differentiation guides, and an instructor readiness system — so the teacher can walk in prepared and the student walks out with a plan.</p>
+    <p class="body-text">The anchor is <em>The First Paycheck</em> — a budgeting simulation that puts students in the shoes of Ayden, a recent California high school graduate navigating their first real paycheck. Every concept maps directly to what happens on day one of financial independence.</p>
+
+    <div class="experience-grid">
+      <div class="exp-card">
+        <div class="exp-icon">🎮</div>
+        <div class="exp-title">Live Simulation</div>
+        <div class="exp-desc">BudgetScene game — no login, session-local, keyboard-accessible, paper fallback included</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">📋</div>
+        <div class="exp-title">Full Lesson Plans</div>
+        <div class="exp-desc">4 structured units with timing, facilitation notes, and 4 documented misconceptions</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">📊</div>
+        <div class="exp-title">Assessment Suite</div>
+        <div class="exp-desc">Pre-assessment, 4 formative checks, rubrics, final exam, and answer keys included</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🏫</div>
+        <div class="exp-title">Moodle-Ready</div>
+        <div class="exp-desc">18-module LMS course shell built, gradebook weighted, quiz bank imported</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">♿</div>
+        <div class="exp-title">Accessible by Design</div>
+        <div class="exp-desc">WCAG 2.1 AA, Gr 8–9 reading level, keyboard nav, ELL and IEP/504 guides</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🎓</div>
+        <div class="exp-title">Professor Ready</div>
+        <div class="exp-desc">10-domain instructor readiness scorecard, facilitation guide, competency checks</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME SPOTLIGHT -->
+  <section>
+    <p class="section-label">The Anchor Activity</p>
+    <div class="game-spotlight">
+      <div class="game-left">
+        <div class="game-tag">Live · No login required</div>
+        <h2 class="game-name">The First Paycheck<br>BudgetScene</h2>
+        <p class="game-desc">Students allocate Ayden's $2,400 monthly net income across fixed costs, flexible spending, and savings — in real time, with real trade-offs. Two live scenario events test their plan mid-simulation.</p>
+        <div class="game-stats">
+          <div class="stat-row"><span class="stat-label">Net monthly income</span><span class="stat-val">$2,400</span></div>
+          <div class="stat-row"><span class="stat-label">Fixed costs (locked)</span><span class="stat-val">$1,040</span></div>
+          <div class="stat-row"><span class="stat-label">Student-controlled budget</span><span class="stat-val">$1,360</span></div>
+          <div class="stat-row"><span class="stat-label">Savings target</span><span class="stat-val">10% / month</span></div>
+          <div class="stat-row"><span class="stat-label">Session time</span><span class="stat-val">40 minutes</span></div>
+          <div class="stat-row"><span class="stat-label">California wage basis</span><span class="stat-val">$17/hr min wage</span></div>
+        </div>
+      </div>
+      <div class="game-right">
+        <div style="font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem">Learning Outcomes</div>
+        <div class="game-outcomes">
+          <div class="outcome-item"><div class="outcome-num">LO-02</div>Classify fixed, variable, and discretionary expenses from a sample budget</div>
+          <div class="outcome-item"><div class="outcome-num">LO-03</div>Apply the 50/30/20 rule to a CA minimum-wage income scenario</div>
+          <div class="outcome-item"><div class="outcome-num">LO-04</div>Evaluate 3 budgeting methods and select one for a given scenario</div>
+          <div class="outcome-item"><div class="outcome-num">LO-05</div>Build a personal 1-year independent living budget with CA grounding</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSE SNAPSHOT -->
+  <section>
+    <p class="section-label">The Course</p>
+    <div class="course-snapshot">
+      <div class="course-snap-head">
+        <div class="course-snap-badge">CAPHE-FIN-001</div>
+        <div class="course-snap-title">Financial Systems Foundations — 18 Modules · Spring 2027</div>
+      </div>
+      <p class="body-text" style="font-size:.88rem">A complete 18-module personal finance course covering all 13 California statutory topics (AB 2927 / Ed Code §51284.5). Module 02 — Budgeting + Cash Flow — is the focal module anchored to BudgetScene. Every module follows the same game-first, vocabulary-second instructional philosophy.</p>
+      <div class="module-flow">
+        <span class="mod-chip">M01 Foundations</span>
+        <span class="mod-chip focal">★ M02 Budgeting</span>
+        <span class="mod-chip">M03 Banking</span>
+        <span class="mod-chip">M04 Income</span>
+        <span class="mod-chip">M05 Taxes</span>
+        <span class="mod-chip">M06–M09 Credit + Debt</span>
+        <span class="mod-chip">M10 Consumer Protection</span>
+        <span class="mod-chip">Midterm</span>
+        <span class="mod-chip">M11–M14 Savings + Investing</span>
+        <span class="mod-chip">M15–M18 Psychology + Capstone</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT EDUCATORS RECEIVE -->
+  <section>
+    <p class="section-label">Educator Package — Module 02</p>
+    <h2 class="section-title">Everything a professor needs to deliver with confidence</h2>
+    <div class="deliverables-row">
+      <div class="del-item"><div class="del-dot"></div>Course Syllabus (CA-aligned)</div>
+      <div class="del-item"><div class="del-dot"></div>4 Unit Lesson Plans</div>
+      <div class="del-item"><div class="del-dot"></div>9-Slide Presentation Deck</div>
+      <div class="del-item"><div class="del-dot"></div>Student Workbook PDF</div>
+      <div class="del-item"><div class="del-dot"></div>Budget Builder Worksheet</div>
+      <div class="del-item"><div class="del-dot"></div>Group Activity Guide</div>
+      <div class="del-item"><div class="del-dot"></div>Capstone Project Brief</div>
+      <div class="del-item"><div class="del-dot"></div>Pre-Assessment (5 Qs)</div>
+      <div class="del-item"><div class="del-dot"></div>4 Formative Exit Tickets</div>
+      <div class="del-item"><div class="del-dot"></div>Final Assessment (3-Part)</div>
+      <div class="del-item"><div class="del-dot"></div>Rubrics (Budget Builder + Group)</div>
+      <div class="del-item"><div class="del-dot"></div>Complete Answer Keys</div>
+      <div class="del-item"><div class="del-dot"></div>Differentiation Guide (3 tiers)</div>
+      <div class="del-item"><div class="del-dot"></div>Accessibility Review (WCAG 2.1)</div>
+      <div class="del-item"><div class="del-dot"></div>Instructor Facilitation Guide</div>
+      <div class="del-item"><div class="del-dot"></div>Moodle Course Shell (live)</div>
+    </div>
+  </section>
+
+  <!-- EBOOK CONNECTION -->
+  <section>
+    <p class="section-label">Connected Resource</p>
+    <div class="ebook-band">
+      <div class="ebook-icon">📖</div>
+      <div>
+        <div class="ebook-title">Caphè Financial Literacy E-Book — The Complete Guide</div>
+        <p class="ebook-desc">The course connects directly to the Caphè Financial Literacy E-Book — a 13-topic student reference covering every CA personal finance standard from banking and budgeting through investing and retirement. The e-book serves as the take-home companion to the BudgetScene experience, deepening vocabulary and anchoring classroom concepts to real California numbers. Available in HTML and PDF. Included with every educator package.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="cta-band">
+      <div class="cta-text">
+        <strong>Ready to bring Caphè University to your classroom?</strong>
+        Request the full educator package for Module 02 — Budgeting + Cash Flow — including the BudgetScene simulation and all 16 deliverables listed above. Spring 2027 cohort enrollment is open.
+        <div class="cta-contact" style="margin-top:.5rem">Dr. Zo Valentine · zovalentinen@gmail.com · Caphè University</div>
+      </div>
+      <div class="cta-pill">Request Package →</div>
+    </div>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="brief-footer">
+  <span>Caphè University · Dr. Zo Valentine · 2026–2027</span>
+  <span>CAPHE-FIN-001 · AB 2927 Aligned · CDE PF-01–PF-13</span>
+  <span>caphe-university-brief · v1.0 · 2026-11-13</span>
+</footer>
+
+</body>
+</html>

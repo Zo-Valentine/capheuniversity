@@ -1,0 +1,19 @@
+course:
+  code: CAPHE-CA-PF-001
+  title: Caphé Financial Literacy — California
+  version: 0.1.0
+  status: proposed
+  jurisdiction: US-CA
+  local_focus: Los Angeles County
+  grade_band: [9, 10, 11, 12]
+  course_type: standalone_semester
+  intended_school_year: 2027-2028
+  framework_id: CA-EC-51284-5-PERSONAL-FINANCE
+  delivery: [instructor_led, blended, self_paced]
+  audience: [students, educators, school_administrators]
+  required_topic_ids: [PF-01, PF-02, PF-03, PF-04, PF-05, PF-06, PF-07, PF-08, PF-09, PF-10, PF-11, PF-12, PF-13]
+  exclusions:
+    - individualized financial, tax, legal, or investment advice
+    - sponsor product promotion presented as neutral instruction
+    - unnecessary collection of student financial account data
+  local_adoption_status: not_submitted

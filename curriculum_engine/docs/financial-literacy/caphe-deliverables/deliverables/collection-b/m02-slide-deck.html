@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M02 Slide Deck — Budgeting and Independent Living</title>
+<style>
+  :root {
+    --navy: #0D1F2D;
+    --teal: #2E8A9E;
+    --gold: #E8A020;
+    --cream: #F5EFE0;
+    --slate: #6B8291;
+    --success: #28a745;
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #1a1a2e;
+    padding: 24px 16px;
+    color: var(--navy);
+  }
+  .deck-header {
+    text-align: center;
+    color: var(--cream);
+    margin-bottom: 32px;
+  }
+  .deck-header h1 { font-size: 22px; color: var(--gold); margin-bottom: 4px; }
+  .deck-header p { font-size: 13px; color: var(--slate); }
+
+  /* ── SLIDE WRAPPER ── */
+  .slide {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 28px auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    page-break-inside: avoid;
+  }
+  .slide-num {
+    position: absolute;
+    bottom: 10px;
+    right: 14px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    font-family: monospace;
+  }
+  .slide-tag {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* ── SLIDE THEMES ── */
+  .s-title { background: linear-gradient(135deg, var(--navy) 0%, #163044 100%); color: var(--cream); }
+  .s-dark  { background: var(--navy); color: var(--cream); }
+  .s-teal  { background: linear-gradient(135deg, #1a4a56 0%, var(--teal) 100%); color: var(--cream); }
+  .s-light { background: #f8fafc; color: var(--navy); }
+  .s-gold  { background: linear-gradient(135deg, #2a1a00 0%, #3d2600 100%); color: var(--cream); }
+  .s-split { background: var(--navy); color: var(--cream); }
+
+  /* ── LAYOUT HELPERS ── */
+  .pad { padding: 32px 44px; }
+  .pad-sm { padding: 20px 36px; }
+  .center { justify-content: center; align-items: center; text-align: center; }
+  .col2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; height: 100%; }
+  .col3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .rows { display: flex; flex-direction: column; justify-content: center; }
+
+  /* ── TYPOGRAPHY ── */
+  .eyebrow { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; font-weight: 700; }
+  .slide-title { font-size: 28px; font-weight: 800; line-height: 1.2; }
+  .slide-subtitle { font-size: 14px; color: var(--slate); margin-top: 6px; }
+  .section-head { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+  .body-text { font-size: 13px; line-height: 1.6; }
+  .small { font-size: 11px; line-height: 1.5; }
+  .gold { color: var(--gold); }
+  .teal { color: var(--teal); }
+
+  /* ── COMPONENTS ── */
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 10px; font-weight: 700; }
+  .pill-gold { background: var(--gold); color: var(--navy); }
+  .pill-teal { background: var(--teal); color: white; }
+  .pill-slate { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.7); }
+
+  .card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .card-light {
+    background: white;
+    border: 1px solid #e0e8f0;
+    border-radius: 8px;
+    padding: 14px 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .card-head { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .bar-label { font-size: 11px; width: 110px; flex-shrink: 0; }
+  .bar-track { flex: 1; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; }
+
+  .obj-list { list-style: none; }
+  .obj-list li { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 13px; display: flex; gap: 10px; align-items: flex-start; }
+  .obj-list li::before { content: "→"; color: var(--gold); flex-shrink: 0; }
+
+  .matrix { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; border: 2px solid var(--teal); border-radius: 6px; overflow: hidden; font-size: 12px; }
+  .matrix-cell { padding: 12px 14px; }
+  .matrix-head { background: var(--teal); color: white; font-weight: 700; text-align: center; font-size: 11px; }
+  .m-need-fixed { background: rgba(40,167,69,0.2); }
+  .m-need-var   { background: rgba(46,138,158,0.2); }
+  .m-want-fixed { background: rgba(232,160,32,0.15); }
+  .m-want-var   { background: rgba(220,53,69,0.1); }
+
+  .method-row { display: flex; gap: 8px; margin-bottom: 10px; align-items: flex-start; }
+  .method-badge { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900; flex-shrink: 0; }
+
+  .steps { counter-reset: step; list-style: none; }
+  .steps li { counter-increment: step; padding: 7px 0 7px 32px; position: relative; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .steps li::before { content: counter(step); position: absolute; left: 0; top: 7px; width: 20px; height: 20px; background: var(--gold); color: var(--navy); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900; }
+
+  .accent-bar { height: 4px; background: linear-gradient(90deg, var(--gold), var(--teal)); width: 60px; margin: 10px 0; }
+  .divider { height: 1px; background: rgba(255,255,255,0.1); margin: 12px 0; }
+
+  .standards-row { display: flex; gap: 8px; align-items: flex-start; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 11px; }
+  .std-code { font-family: monospace; background: rgba(46,138,158,0.3); padding: 1px 6px; border-radius: 3px; flex-shrink: 0; color: var(--teal); font-size: 10px; font-weight: 700; }
+
+  .discussion-box { background: rgba(232,160,32,0.12); border-left: 3px solid var(--gold); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-bottom: 10px; font-size: 12px; font-style: italic; }
+
+  .caphe-footer { position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--gold), var(--teal)); }
+  .caphe-logo { font-size: 11px; color: rgba(255,255,255,0.3); letter-spacing: 2px; text-transform: uppercase; }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .slide { margin: 0 0 2px 0; border-radius: 0; box-shadow: none; page-break-after: always; }
+    .deck-header { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="deck-header">
+  <h1>M02 · Budgeting and Independent Living</h1>
+  <p>Teacher Slide Deck · CAPHE-CA-PF-001 · CDE PF-02 · 20 Slides</p>
+</div>
+
+<!-- ══════════════════ SLIDE 1 — TITLE ══════════════════ -->
+<div class="slide s-title pad center" style="display:flex;">
+  <div>
+    <div class="eyebrow">Caphè University · CAPHE-CA-PF-001 · Module 02</div>
+    <h1 class="slide-title" style="font-size:36px; color:var(--gold);">Budgeting and<br>Independent Living</h1>
+    <div class="accent-bar" style="margin:14px auto;"></div>
+    <p style="font-size:14px; color:var(--slate); max-width:400px; margin:0 auto;">California Education Code §51284.5 · PF-02<br>90-minute instructional unit · Grades 9–12</p>
+    <p style="margin-top:20px; font-size:12px; color:rgba(255,255,255,0.3);">Jump$tart: Spending 12-1b · 12-1c · 12-1d · 12-9a</p>
+  </div>
+  <div class="caphe-footer"></div>
+</div>
+
+<!-- ══════════════════ SLIDE 2 — LEARNING OBJECTIVES ══════════════════ -->
+<div class="slide s-dark pad" style="display:flex; flex-direction:column; justify-content:center;">
+  <div class="eyebrow">Session Goals</div>
+  <div class="section-head">By the end of this unit, students will:</div>
+  <div class="accent-bar"></div>
+  <ul class="obj-list" style="margin-top:8px;">
+    <li>Explain why budgets matter for independent living in California</li>
+    <li>Classify expenses as needs vs. wants and fixed vs. variable using the 2×2 framework</li>
+    <li>Compare at least three budgeting methods and select one appropriate to their income pattern</li>
+    <li>Build a complete monthly budget from a California net income scenario</li>
+    <li>Identify tools for tracking spending and explain when to use each</li>
+  </ul>
+  <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
+    <span class="pill pill-teal">PF-02 Aligned</span>
+    <span class="pill pill-gold">Jump$tart 2021</span>
+    <span class="pill pill-slate">Bloom's: Apply + Evaluate</span>
+  </div>
+  <div class="caphe-footer"></div>
+  <span class="slide-num">2 / 20</span>
+</div>
+
+<!-- ══════════════════ SLIDE 3 — STANDARDS ══════════════════ -->
+<div class="slide s-teal pad" style="display:flex; flex-direction:column; justify-content:center;">
+  <div class="eyebrow">Standards Alignment</div>
+  <div class="section-head">What We Are Teaching to</div>
+  <div class="accent-bar"></div>
+  <div class="standards-row" style="color:var(--cream);">
+    <span class="std-code">PF-02</span>
+    <span>CDE §51284.5 — Budgeting for independent living; managing real living expenses including housing, utilities, and groceries</span>
+  </div>
+  <div class="standards-row" style="color:var(--cream);">
+    <span class="std-code">J12-1b</span>
+    <span>Develop a budget to allocate income to necessary and desired spending, including fixed and variable expenses</span>
+  </div>
+  <div class="standards-row" style="color:var(--cream);">
+    <span class="std-code">J12-1c</span>
+    <span>Explain methods for adjusting a budget for unexpected expenses or emergencies</span>
+  </div>
+  <div class="standards-row" style="color:var(--cream);">
+    <span class="std-code">J12-9a</span>
+    <span>Explain how a system for financial record-keeping makes financial decisions easier</span>
+  </div>
+  <div class="caphe-footer"></div>
+  <span class="slide-num">3 / 20</span>
+</div>
+
+<!-- ══════════════════ SLIDE 4 — DISCUSSION OPENER ══════════════════ -->
+<div class="slide s-gold pad" style="display:flex; flex-direction:column; justify-content:center;">
+  <div class="eyebrow">Discussion · 3 min</div>
+  <div class="section-head" style="font-size:22px; color:var(--gold);">Opening Question</div>
+  <div class="accent-bar"></div>
+  <p style="font-size:20px; color:var(--cream); font-style:italic; margin:16px 0; line-height:1.4;">"If you got your first full-time paycheck tomorrow — $2,400 net — what would happen to that money by the end of the month?"</p>
+  <div style="display:flex; gap:12px; margin-top:12px;">
+    <div class="card" style="flex:1;">
+      <div class="card-head gold">Teacher Note</div>
+      <p class="small" style="color:var(--slate);">Don't correct responses yet. Capture on board. Revisit at Slide 20 to show how the budget changes the answer.</p>
+    </div>
+    <div class="card" style="flex:1;">
+      <div class="card-head gold">California Anchor</div>
+      <p class="small" style="color:var(--slate);">$2,400/mo ≈ 20 hrs/wk at CA minimum wage ($16/hr) after taxes. This is a real scenario for many students in this class.</p>
+    </div>
+  </div>
+  <div class="caphe-footer"></div>
+  <span class="slide-num">4 / 20</span>
+</div>
+
+<!-- ══════════════════ SLIDE 5 — C01 WHY BUDGETS MATTER ══════════════════ -->
+<div class="slide s-dark pad" style="display:flex; flex-direction:column; justify-content:center;">
+  <div class="eyebrow">Concept C01</div>
+  <div class="section-head">Why Budgets Matter</div>
+  <div class="accent-bar"></div>
+  <div class="col2" style="margin-top:8px; align-items:start; height:auto;">
+    <div>
+      <div class="card" style="margin-bottom:10px;">
+        <div class="card-head teal">Overspending Prevention</div>
+        <p class="small" style="color:var(--slate);">Creates a ceiling on discretionary spending before money leaves your account.</p>
+      </div>
+      <div class="card">
+        <div class="card-head teal">Financial Direction</div>
+        <p class="small" style="color:var(--slate);">Replaces reactive spending with proactive planning — every dollar has a job.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:10px;">
+        <div class="card-head teal">Better Decisions</div>
+        <p class="small" style="color:var(--slate);">Every yes to one thing is a no to something else. Budgeting makes trade-offs visible.</p>
+      </div>
+      <div class="card">
+        <div class="card-head teal">Stress Reduction</div>
+        <p class="small" style="color:var(--slate);">Converting unknown future costs into known, managed quantities reduces financial anxiety.</p>
+      </div>
+    </div>
+  </div>
+  <p class="small" style="color:var(--slate); margin-top:12px;">📍 CA context: statewide minimum wage vs. metro cost-of-living index. The gap is the reason budgeting is not optional.</p>
+  <div class="caphe-footer"></div>
+  <span class="slide-num">5 / 20</span>
+</div>
+
+<!-- ══════════════════ SLIDE 6 — C02 GOAL TAXONOMY ══════════════════ -->
+<div class="slide s-teal pad" style="display:flex; flex-direction:column; justify-content:center;">
+  <div class="eyebrow">Concept C02</div>
+  <div class="section-head">Financial Goal Taxonomy</div>
+  <div class="accent-bar"></div>
+  <div class="col3" style="margin-top:8px;">
+    <div class="card">
+      <div class="card-head gold">Short-Term</div>
+      <div style="font-size:18px; font-weight:900; color:var(--gold); margin-bottom:4px;">0–12 mo</div>
+      <p class="small" style="color:rgba(255,255,255,0.7);">Emergency cushion, used phone, transit pass, clothing for first job</p>
+    </div>
+    <div class="card">
+      <div class="card-head teal" style="color:white;">Mid-Term</div>
+      <div style="font-size:18px; font-weight:900; color:var(--teal); margin-bottom:4px;">1–5 yr</div>
+      <p class="small" style="color:rgba(255,255,255,0.7);">Used car, first/last month deposit, vocational cert, community college</p>
+    </div>
+    <div class="card">
+      <div class="card-head" style="color:rgba(255,255,255,0.5);">Long-Term</div>
+      <div style="font-size:18px; font-weight:900; color:rgba(255,255,255,0.4); margin-bottom:4px;">5+ yr</div>
+      <p class="small" style="color:rgba(255,255,255,0.5);">CSU/UC, homeownership, retirement — compound growth strategies apply</p>
+    </div>
+  </div>
+  <div class="discussion-box" style="margin-top:14px;">
+    Discussion: "Which of these goals is on your list right now? What would it cost and how long would it take at current savings?"
+  </div>
+  <div class="caphe-footer"></div>
+  <span class="slide-num">6 / 20</span>
+</div>
+
+<!-- ══════════════════ SLIDE 7 — C03 INCOME & EXPENSE DATA ══════════════════ -->
+<div class="slide s-dark pad" style="display:flex; flex-direction:column; justify-content:center;">
+  <div class="eyebrow">Concept C03</div>
+  <div class="section-head">Know Your Money: Data Collection</div>
+  <div class="accent-bar"></div>
+  <ul class="steps" style="margin-top:8px;">
+    <li><strong>Income documentation</strong> — Pay stubs, 1099s, cash income logs. Net pay (after-tax take-home) is the only number that enters a budget.</li>
+    <li><strong>Expense documentation</strong> — Bank statements, utility bills, subscription confirmations. Establishes spending reality vs. assumed spending.</li>
+    <li><strong>Gap analysis</strong> — Income − documented expenses = surplus (save/invest) or deficit (cut or earn more).</li>
+  </ul>
+  <div class="card" style="margin-top:14px;">
+    <div class="card-head gold">📱 Real artifacts your students already have</div>
+    <p class="small" style="color:var(--slate);">Zelle / Venmo history · Apple Pay receipts · CashApp transactions · Instagram Shop receipts</p>
+  </div>
+  <div class="caphe-footer"></div>
+  <span class="slide-num">7 / 20</span>
+</div>
+
+<!-- ══════════════════ SLIDE 8 — C04 EXPENSE 2×2 MATRIX ══════════════════ -->
+<div class="slide s-light pad-sm" style="display:flex; flex-direction:column; justify-content:center;">
+  <div class="eyebrow" style="color:var(--teal);">Concept C04 · Caphè Expansion</div>
+  <div class="section-head">Expense Classification: The 2×2 Matrix</div>
+  <p style="font-size:12px; color:var(--slate); margin-bottom:12px;">EVERFI uses a simple need/want binary. Caphè uses the 2×2 — more practically useful for independent living.</p>
+  <div class="matrix">
+    <div class="matrix-head"></div>
+    <div class="matrix-head">Fixed (same every period)</div>
+    <div class="matrix-head">Variable (fluctuates)</div>
+    <div class="matrix-cell matrix-head" style="background:rgba(40,167,69,0.3); color:#155724;">NEED</div>
+    <div class="matrix-cell m-need-fixed"><strong style="color:#155724;">Rent · Utilities · Loan payments</strong><br><span class="small">Must pay; amount locked in</span></div>
+    <div class="matrix-cell m-need-var"><strong style="color:var(--teal);">Groceries · Gas · Healthcare</strong><br><span class="small">Must spend; amount varies</span></div>
+    <div class="matrix-cell matrix-head" style="background:rgba(232,160,32,0.25); color:#856404;">WANT</div>
+    <div class="matrix-cell m-want-fixed"><strong style="color:#856404;">Subscriptions · Gym · Storage</strong><br><span class="small">Optional; amount locked in</span></div>
+    <div class="matrix-cell m-want-var"><strong style="color:#c0392b;">Dining out · Entertainment · Clothes</strong><br><span class="small">Optional; most flexible to cut</span></div>
+  </div>
+  <p class="small" style="color:var(--slate); margin-top:10px;">💡 Add a third layer for CA context: <em>contextual needs</em> — a car is a need in rural CA, a want in San Francisco with transit access.</p>
+  <span class="slide-num">8 / 20</span>
+</div>
+
+<!-- ══════════════════ SLIDE 9 — C05 BUDGETING METHODS ══════════════════ -->
+<div class="slide s-dark pad" style="display:flex; flex-direction:column; justify-content:center;">
+  <div class="eyebrow">Concept C05 · Methods 1–3</div>
+  <div class="section-head">Budgeting Methods</div>
+  <div class="accent-bar"></div>
+  <div class="method-row">
+    <div class="method-badge" style="background:var(--gold); color:var(--navy);">50/30</div>
+    <div>
+      <strong class="gold">50/30/20 Method</strong> — 50% needs, 30% wants, 20% savings+debt. Best for predictable, steady income.<br>
+      <span class="small" style="color:var(--slate); font-family:monospace;">$2,400 → $1,200 needs | $720 wants | $480 savings</span>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="method-row">
+    <div class="method-badge" style="background:var(--teal); color:white;">✉</div>
+    <div>
+      <strong style="color:var(--teal);">Envelope Method</strong> — Cash (or digital) divided into category envelopes at start of period. Spending stops when envelope is empty.<br>
+      <span class="small" style="color:var(--slate);">Digital equivalent: separate sub-accounts or prepaid debit cards per category</span>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="method-row">
+    <div class="method-badge" style="background:var(--success); color:white;">$1</div>
+    <div>
+      <strong style="color:var(--success);">Pay Yourself First</strong> — Savings transferred immediately upon income, before any spending occurs.<br>
+      <span class="small" style="color:var(--slate);">Automate on payday. Budget the remainder for all other categories.</span>
+    </div>
+  </div>
+  <div class="caphe-footer"></div>
+  <span class="slide-num">9 / 20</span>
+</div>
+
+<!-- ══════════════════ SLIDE 10 — C05 METHODS 4–5 (CA ADDITION) ══════════════════ -->
+<div class="slide s-teal pad" style="display:flex; flex-direction:column; justify-content:center;">
+  <div class="eyebrow">Concept C05 · Methods 4–5 · Caphè Adds</div>
+  <div class="section-head">Two More Methods — Including a California-First Approach</div>
+  <div class="accent-bar"></div>
+  <div class="method-row" style="margin-bottom:12px;">
+    <div class="method-badge" style="background:#0D1F2D; color:white;">$0</div>
+    <div>
+      <strong style="color:var(--gold);">Zero-Based Budgeting</strong> — Every dollar assigned a job. Net income − all allocations = $0.<br>
+      <span class="small" style="color:rgba(255,255,255,0.6);">Forces full intentionality. Good for variable income when tracking is tight.</span>
+    </div>
+  </div>
+  <div class="card" style="border-color:var(--gold);">
+    <div class="card-head gold">🏠 Proportional Rent Budgeting — CA Context (not in EVERFI)</div>
+    <p class="small" style="color:rgba(255,255,255,0.8);">Works <em>backward</em> from California average rent to determine required income and remaining allocations.<br>
+    <strong>Formula:</strong> <code style="background:rgba(0,0,0,0.3); padding:1px 5px; border-radius:3px;">required_income = monthly_rent ÷ 0.30</code></p>
+    <p class="small" style="color:var(--gold); margin-top:6px;">Example: $1,200 studio in Fresno → need $4,000/mo gross · $900 Inglewood → need $3,000/mo gross</p>
+  </div>
+  <div class="caphe-footer"></div>
+  <span class="slide-num">10 / 20</span>
+</div>
+
+<!-- ══════════════════ SLIDE 11 — METHOD SELECTOR ══════════════════ -->
+<div class="slide s-light pad-sm" style="display:flex; flex-direction:column; justify-content:center;">
+  <div class="eyebrow" style="color:var(--teal);">Concept C05 · Decision Tool</div>
+  <div class="section-head">Which Method Fits Your Situation?</div>
+  <table style="width:100%; border-collapse:collapse; font-size:11px; margin-top:10px;">
+    <tr style="background:var(--navy); color:white;">
+      <th style="padding:7px 10px; text-align:left;">Method</th>
+      <th style="padding:7px 10px; text-align:left;">Best for</th>
+      <th style="padding:7px 10px; text-align:left;">Income type</th>
+      <th style="padding:7px 10px; text-align:left;">Effort</th>
+    </tr>
+    <tr style="border-bottom:1px solid #e0e8f0;">
+      <td style="padding:7px 10px; font-weight:700; color:var(--navy);">50/30/20</td>
+      <td style="padding:7px 10px; color:var(--slate);">Starting out, steady paycheck</td>
+      <td style="padding:7px 10px; color:var(--slate);">Regular W-2</td>
+      <td style="padding:7px 10px;">⭐</td>
+    </tr>
+    <tr style="background:#f8fafc; border-bottom:1px solid #e0e8f0;">
+      <td style="padding:7px 10px; font-weight:700; color:var(--navy);">Envelope</td>
+      <td style="padding:7px 10px; color:var(--slate);">Overspenders who need hard limits</td>
+      <td style="padding:7px 10px; color:var(--slate);">Any</td>
+      <td style="padding:7px 10px;">⭐⭐</td>
+    </tr>
+    <tr style="border-bottom:1px solid #e0e8f0;">
+      <td style="padding:7px 10px; font-weight:700; color:var(--navy);">Pay Yourself First</td>
+      <td style="padding:7px 10px; color:var(--slate);">Building savings habit, any income</td>
+      <td style="padding:7px 10px; color:var(--slate);">Any</td>
+      <td style="padding:7px 10px;">⭐</td>
+    </tr>
+    <tr style="background:#f8fafc; border-bottom:1px solid #e0e8f0;">
+      <td style="padding:7px 10px; font-weight:700; color:var(--navy);">Zero-Based</td>
+      <td style="padding:7px 10px; color:var(--slate);">Variable income, detail-oriented</td>
+      <td style="padding:7px 10px; color:var(--slate);">Gig / freelance</td>
+      <td style="padding:7px 10px;">⭐⭐⭐</td>
+    </tr>
+    <tr>
+      <td style="padding:7px 10px; font-weight:700; color:var(--gold);">Proportional Rent</td>
+      <td style="padding:7px 10px; color:var(--slate);">CA students planning first apartment</td>
+      <td style="padding:7px 10px; color:var(--slate);">Any CA context</td>
+      <td style="padding:7px 10px;">⭐⭐</td>
+    </tr>
+  </table>
+  <span class="slide-num">11 / 20</span>
+</div>
+
+<!-- ══════════════════ SLIDE 12 — C06 RESERVES ══════════════════ -->
+<div class="slide s-dark pad" style="display:flex; flex-direction:column; justify-content:center;">
+  <div class="eyebrow">Concept C06</div>
+  <div class="section-head">Budget Planning Reserves</div>
+  <div class="accent-bar"></div>
+  <div class="col2" style="margin-top:8px; height:auto; align-items:stretch;">
+    <div>
+      <div class="card" style="margin-bottom:10px;">
+        <div class="card-head teal">Savings Allocation</div>
+        <p class="small" style="color:var(--slate);">Planned percentage set aside in every budget cycle — before discretionary spending, not after.</p>
+        <div style="font-size:18px; font-weight:900; color:var(--gold); margin-top:6px;">≥10%</div>
+        <p class="small" style="color:var(--slate);">of net income — the Jump$tart benchmark</p>
+      </div>
+      <div class="card">
+        <div class="card-head gold">Debt Management</div>
+        <p class="small" style="color:var(--slate);">Minimum payments are a floor, not a goal. Treat debt repayment as a fixed line item.</p>
+      </div>
+    </div>
+    <div class="card" style="border-color:var(--gold);">
+      <div class="card-head gold">🛡 Emergency Fund</div>
+      <div style="font-size:28px; font-weight:900; color:var(--gold); margin:8px 0;">3–6 months</div>
+      <p class="small" style="color:rgba(255,255,255,0.7);">of essential expenses, stored separately from spending accounts.</p>
+      <div class="divider"></div>
+      <p class="small" style="color:rgba(255,255,255,0.5); margin-top:8px;">Example: $1,315/mo in fixed needs × 3 = <strong style="color:var(--gold);">$3,945 target</strong> for Jordan's emergency fund</p>
+    </div>
+  </div>
+  <div class="caphe-footer"></div>
+  <span class="slide-num">12 / 20</span>
+</div>
+
+<!-- ══════════════════ SLIDE 13 — C07 TOOLS ══════════════════ -->
+<div class="slide s-teal pad" style="display:flex; flex-direction:column; justify-content:center;">
+  <div class="eyebrow">Concept C07</div>
+  <div class="section-head">Budget Tracking Tools</div>
+  <div class="accent-bar"></div>
+  <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;">
+    <div class="card" style="flex:1; min-width:150px;">
+      <div style="font-size:22px; margin-bottom:4px;">📓</div>
+      <div class="card-head">Paper / Notebook</div>
+      <p class="small" style="color:rgba(255,255,255,0.6);">High friction, high awareness. Good for learning.</p>
+    </div>
+    <div class="card" style="flex:1; min-width:150px; border-color:var(--gold);">
+      <div style="font-size:22px; margin-bottom:4px;">📊</div>
+      <div class="card-head gold">Spreadsheet ★</div>
+      <p class="small" style="color:rgba(255,255,255,0.6);">Free, formula-driven, portable. <strong style="color:var(--gold);">Recommended first tool.</strong></p>
+    </div>
+    <div class="card" style="flex:1; min-width:150px;">
+      <div style="font-size:22px; margin-bottom:4px;">📱</div>
+      <div class="card-head">Budgeting Apps</div>
+      <p class="small" style="color:rgba(255,255,255,0.6);">YNAB, Monarch, Copilot. Bank-linked. Privacy trade-off.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:12px;">
+    <div class="card-head gold">Caphè Guidance: Spreadsheet → App Progression</div>
+    <p class="small" style="color:rgba(255,255,255,0.7);">Understand before automating. App-first removes the learning. Free tools: Google Sheets, CFPB Money Smart templates.</p>
+  </div>
+  <div class="caphe-footer"></div>
+  <span class="slide-num">13 / 20</span>
+</div>
+
+<!-- ══════════════════ SLIDE 14 — BUDGET BUILD ACTIVITY ══════════════════ -->
+<div class="slide s-gold pad" style="display:flex; flex-direction:column; justify-content:center;">
+  <div class="eyebrow">Activity · 20 min</div>
+  <div class="section-head" style="font-size:22px; color:var(--gold);">Build Jordan's Budget</div>
+  <div class="accent-bar"></div>
+  <div class="col2" style="height:auto; gap:16px; align-items:stretch; margin-top:8px;">
+    <div class="card">
+      <div class="card-head gold">Income Scenario</div>
+      <p class="small" style="color:var(--cream);">Jordan earns $16/hr, 30 hrs/wk in Fresno. Net monthly: <strong style="color:var(--gold);">$2,400</strong></p>
+      <div class="divider"></div>
+      <div class="bar-row" style="margin-top:8px;">
+        <span class="bar-label small" style="color:var(--slate);">Rent</span>
+        <div class="bar-track"><div class="bar-fill" style="width:37.5%; background:var(--success);"></div></div>
+        <span class="small" style="color:var(--gold);">$900</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label small" style="color:var(--slate);">Utilities</span>
+        <div class="bar-track"><div class="bar-fill" style="width:5.8%; background:var(--teal);"></div></div>
+        <span class="small" style="color:var(--gold);">$140</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label small" style="color:var(--slate);">Groceries</span>
+        <div class="bar-track"><div class="bar-fill" style="width:12.5%; background:var(--teal);"></div></div>
+        <span class="small" style="color:var(--gold);">$300</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label small" style="color:var(--slate);">Transport</span>
+        <div class="bar-track"><div class="bar-fill" style="width:7.5%; background:var(--teal);"></div></div>
+        <span class="small" style="color:var(--gold);">$180</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label small" style="color:var(--slate);">Phone</span>
+        <div class="bar-track"><div class="bar-fill" style="width:2.7%; background:var(--slate);"></div></div>
+        <span class="small" style="color:var(--gold);">$65</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head gold">Student Task</div>
+      <ul class="obj-list" style="font-size:12px;">
+        <li>Classify each expense (need/want × fixed/variable)</li>
+        <li>Add savings allocation (target ≥10%)</li>
+        <li>Add discretionary spending</li>
+        <li>Bring remaining balance to ≥ $0</li>
+      </ul>
+      <div class="divider"></div>
+      <p class="small" style="color:var(--slate); margin-top:8px;">Optional extension: Run the same scenario in Fresno vs. Los Angeles using local rent data.</p>
+    </div>
+  </div>
+  <div class="caphe-footer"></div>
+  <span class="slide-num">14 / 20</span>
+</div>
+
+<!-- ══════════════════ SLIDE 15 — THE FIRST PAYCHECK GAME ══════════════════ -->
+<div class="slide s-dark pad" style="display:flex; flex-direction:column; justify-content:center;">
+  <div class="eyebrow">Digital Learning · DL-02</div>
+  <div class="section-head">The First Paycheck — Interactive Game</div>
+  <div class="accent-bar"></div>
+  <div class="col2" style="height:auto; gap:16px; margin-top:8px; align-items:start;">
+    <div>
+      <p class="body-text" style="color:var(--slate);">Students play as Jordan navigating their first month: understanding their paycheck, opening a bank account, building a budget, and handling an unexpected expense.</p>
+      <div class="divider"></div>
+      <div class="card" style="margin-top:10px;">
+        <div class="card-head teal">5 Scenes</div>
+        <p class="small" style="color:var(--slate);">Paycheck · Banking · Budget Builder · Unexpected Expense · Monthly Review</p>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="border-color:var(--gold);">
+        <div class="card-head gold">Teacher Launch Checklist</div>
+        <ul class="obj-list" style="font-size:11px;">
+          <li>Run game in class after Slide 14 activity</li>
+          <li>Score report shows concept/reasoning/planning/reflection dims</li>
+          <li>Budget Scene (Scene 3) directly applies C05/C06</li>
+          <li>Unexpected Expense (Scene 4) tests C06 emergency fund reasoning</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="caphe-footer"></div>
+  <span class="slide-num">15 / 20</span>
+</div>
+
+<!-- ══════════════════ SLIDE 16 — DISSONANCE NOTE FOR TEACHERS ══════════════════ -->
+<div class="slide s-teal pad" style="display:flex; flex-direction:column; justify-content:center;">
+  <div class="eyebrow">Teacher Context · EVERFI vs. CDE</div>
+  <div class="section-head">What EVERFI Doesn't Cover — Our Job</div>
+  <div class="accent-bar"></div>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px; font-size:11px;">
+    <div class="card"><strong style="color:var(--gold);">D01 Life-stage framing</strong><br><span style="color:rgba(255,255,255,0.6);">EVERFI: consumer spending habits. CDE: independent living. We use first-apartment scenarios.</span></div>
+    <div class="card"><strong style="color:var(--gold);">D02 Income realism</strong><br><span style="color:rgba(255,255,255,0.6);">EVERFI: generic income. We use CA minimum wage + 3 regional tiers.</span></div>
+    <div class="card"><strong style="color:var(--gold);">D03 Needs/Wants depth</strong><br><span style="color:rgba(255,255,255,0.6);">EVERFI: binary. We use the 2×2 matrix + contextual needs.</span></div>
+    <div class="card"><strong style="color:var(--gold);">D04 Method selection</strong><br><span style="color:rgba(255,255,255,0.6);">EVERFI: neutral list. We add Proportional Rent + a decision flowchart.</span></div>
+    <div class="card"><strong style="color:var(--gold);">D06 Tools framing</strong><br><span style="color:rgba(255,255,255,0.6);">EVERFI: equivalents. We use paper→spreadsheet→app progression.</span></div>
+    <div class="card"><strong style="color:var(--gold);">D07 Debt integration</strong><br><span style="color:rgba(255,255,255,0.6);">EVERFI: footnote. We include debt as an explicit budget line item.</span></div>
+  </div>
+  <div class="caphe-footer"></div>
+  <span class="slide-num">16 / 20</span>
+</div>
+
+<!-- ══════════════════ SLIDE 17 — ASSESSMENT OVERVIEW ══════════════════ -->
+<div class="slide s-light pad" style="display:flex; flex-direction:column; justify-content:center;">
+  <div class="eyebrow" style="color:var(--teal);">Assessment · COL-B-05</div>
+  <div class="section-head">M02 Student Self-Assessment</div>
+  <div class="col2" style="height:auto; gap:16px; margin-top:10px; align-items:start;">
+    <div>
+      <div class="card-light" style="margin-bottom:10px;">
+        <div class="card-head" style="color:var(--teal);">Part 1 · Concept Check (6 MCQ)</div>
+        <p class="small" style="color:var(--slate);">Tests C01, C02, C04, C05, C06, C07 at recall and comprehension levels</p>
+      </div>
+      <div class="card-light" style="margin-bottom:10px;">
+        <div class="card-head" style="color:var(--teal);">Part 2 · Applied Scenario</div>
+        <p class="small" style="color:var(--slate);">50/30/20 calculation using real CA income scenario. Shows calculation, not just multiple choice.</p>
+      </div>
+      <div class="card-light">
+        <div class="card-head" style="color:var(--teal);">Part 3 · Reflection</div>
+        <p class="small" style="color:var(--slate);">Open-ended: "What one change would you make to Jordan's budget and why?"</p>
+      </div>
+    </div>
+    <div>
+      <div class="card-light" style="border-left:3px solid var(--gold);">
+        <div class="card-head" style="color:var(--gold);">Scoring</div>
+        <p class="small" style="color:var(--slate);">Part 1: 1pt each = 6pts<br>Part 2: 4-point rubric<br>Part 3: 4-point rubric (Bloom's evaluate)</p>
+        <div class="divider"></div>
+        <p class="small" style="color:var(--slate);">Full rubric in COL-B-05 PDF + Administrator Guide</p>
+      </div>
+    </div>
+  </div>
+  <span class="slide-num">17 / 20</span>
+</div>
+
+<!-- ══════════════════ SLIDE 18 — DIFFERENTIATION ══════════════════ -->
+<div class="slide s-dark pad" style="display:flex; flex-direction:column; justify-content:center;">
+  <div class="eyebrow">Facilitation Notes</div>
+  <div class="section-head">Differentiation &amp; Extension Strategies</div>
+  <div class="accent-bar"></div>
+  <div class="col2" style="height:auto; gap:16px; margin-top:8px; align-items:start;">
+    <div>
+      <div class="card" style="margin-bottom:10px;">
+        <div class="card-head teal">Scaffolding (support)</div>
+        <ul class="obj-list" style="font-size:11px;">
+          <li>Pre-fill the income and rent in the budget template</li>
+          <li>Provide the need/want 2×2 as a reference card</li>
+          <li>Partner activity for the Method Selector slide</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-head teal">English Learners</div>
+        <ul class="obj-list" style="font-size:11px;">
+          <li>Glossary cards for: net pay, fixed, variable, allocation, reserve</li>
+          <li>Realia: bring a real pay stub as a physical prop</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="border-color:var(--gold);">
+        <div class="card-head gold">Extension Activities</div>
+        <ul class="obj-list" style="font-size:11px;">
+          <li>Research county median rent via CHFA data; recalculate Proportional Rent scenario</li>
+          <li>Build a 3-month budget spreadsheet with savings goal tracker</li>
+          <li>Compare two budgeting apps: privacy policy + fee analysis</li>
+          <li>Write a one-page "budget plan for my first apartment" in their actual target city</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="caphe-footer"></div>
+  <span class="slide-num">18 / 20</span>
+</div>
+
+<!-- ══════════════════ SLIDE 19 — MODULE SEQUENCE ══════════════════ -->
+<div class="slide s-teal pad" style="display:flex; flex-direction:column; justify-content:center;">
+  <div class="eyebrow">CAPHE-CA-PF-001 · 12-Module Course</div>
+  <div class="section-head">Where M02 Fits in the Course</div>
+  <div class="accent-bar"></div>
+  <div style="display:grid; grid-template-columns: repeat(4,1fr); gap:8px; margin-top:12px; font-size:11px;">
+    <div class="card"><strong>M01</strong><br>Banking Basics<br><span style="color:var(--slate);">PF-01, PF-04</span></div>
+    <div class="card" style="border-color:var(--gold);">
+      <strong style="color:var(--gold);">M02 ← HERE</strong><br>Budgeting<br><span style="color:var(--gold);">PF-02</span>
+    </div>
+    <div class="card"><strong>M03</strong><br>Earning Income<br><span style="color:var(--slate);">PF-03</span></div>
+    <div class="card"><strong>M04</strong><br>Saving &amp; Investing<br><span style="color:var(--slate);">PF-05, PF-06</span></div>
+    <div class="card"><strong>M05</strong><br>Credit<br><span style="color:var(--slate);">PF-07</span></div>
+    <div class="card"><strong>M06</strong><br>Risk &amp; Insurance<br><span style="color:var(--slate);">PF-08</span></div>
+    <div class="card"><strong>M07</strong><br>Consumer Rights<br><span style="color:var(--slate);">PF-09</span></div>
+    <div class="card"><strong>M08</strong><br>Housing<br><span style="color:var(--slate);">PF-10</span></div>
+    <div class="card"><strong>M09</strong><br>Taxes<br><span style="color:var(--slate);">PF-11</span></div>
+    <div class="card"><strong>M10</strong><br>Digital Finance<br><span style="color:var(--slate);">PF-12</span></div>
+    <div class="card"><strong>M11</strong><br>Career Finance<br><span style="color:var(--slate);">PF-13</span></div>
+    <div class="card"><strong>M12</strong><br>Capstone<br><span style="color:var(--slate);">All PF topics</span></div>
+  </div>
+  <div class="caphe-footer"></div>
+  <span class="slide-num">19 / 20</span>
+</div>
+
+<!-- ══════════════════ SLIDE 20 — CLOSE ══════════════════ -->
+<div class="slide s-title pad center" style="display:flex;">
+  <div>
+    <div class="eyebrow">Module Complete</div>
+    <h2 style="font-size:28px; color:var(--gold); margin-bottom:8px;">M02 · Budgeting and<br>Independent Living</h2>
+    <div class="accent-bar" style="margin:12px auto;"></div>
+    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:16px;">
+      <span class="pill pill-gold">PF-02 Complete</span>
+      <span class="pill pill-teal">Jump$tart 12-1b · 12-1c · 12-9a</span>
+      <span class="pill pill-slate">Concepts C01–C07</span>
+    </div>
+    <div class="col3" style="max-width:600px; margin:12px auto 0; gap:12px;">
+      <div class="card" style="text-align:left;">
+        <div class="card-head gold">Next</div>
+        <p class="small" style="color:var(--slate);">M03 — Earning Income (PF-03)</p>
+      </div>
+      <div class="card" style="text-align:left;">
+        <div class="card-head teal">Student Materials</div>
+        <p class="small" style="color:var(--slate);">COL-C-02 · COL-B-05 · Game</p>
+      </div>
+      <div class="card" style="text-align:left;">
+        <div class="card-head">Admin Docs</div>
+        <p class="small" style="color:var(--slate);">OUT-M02-02 Admin Guide · OUT-M02-03 Inst. Overview</p>
+      </div>
+    </div>
+  </div>
+  <div class="caphe-footer"></div>
+  <span class="slide-num">20 / 20</span>
+</div>
+
+</body>
+</html>

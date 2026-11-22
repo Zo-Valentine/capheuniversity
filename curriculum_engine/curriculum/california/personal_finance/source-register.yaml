@@ -1,0 +1,240 @@
+sources:
+  - id: CA-CDE-PF-001
+    title: CDE Personal Finance curriculum page and guide landing page
+    publisher: California Department of Education
+    url: https://www.cde.ca.gov/ci/cr/cf/personalfinance.asp
+    authority: state_agency_official
+    priority: P0
+    use: guide, statutory topics, implementation references
+    rights: verify_each_linked_asset
+
+  # --- CDE PFCG downloadable files (all retrieved 2026-11-05) ---
+  - id: CA-CDE-PF-002
+    title: Personal Finance Curriculum Guide — Final Draft
+    label: PFCG Main Guide
+    publisher: California Department of Education
+    url: https://www.cde.ca.gov/ci/cr/cf/documents/pfcg-finaldraft.docx
+    local_path: sources/california/cde-personal-finance/pfcg-finaldraft.docx
+    file_type: docx
+    sha256: e92d808fa300e471f49020385ee9f251330d190cea61f015db200b985ef7b98a
+    size_bytes: 2709688
+    retrieved: "2026-11-05"
+    authority: state_agency_official
+    priority: P0
+    use: primary curriculum guide; extract 13 statutory topic scopes, learning standards, assessment criteria
+    rights: CDE public document — verify redistribution terms before packaging; attribution required
+
+  - id: CA-CDE-PF-APDX1
+    title: PFCG Appendix 1 — Fallbrook High School Course Overview
+    label: PFCG Appendix 1 · Fallbrook HS
+    publisher: California Department of Education
+    url: https://www.cde.ca.gov/ci/cr/cf/documents/pfcgapdx1fallbrookhs.pdf
+    local_path: sources/california/cde-personal-finance/pfcgapdx1fallbrookhs.pdf
+    file_type: pdf
+    sha256: f4901c3e77ddadd0674113e84ad44757e7e1ad52a23131cf68721c9e1c315721
+    size_bytes: 142363
+    retrieved: "2026-11-05"
+    authority: state_agency_official
+    priority: P1
+    use: local district implementation example; scope and sequence reference
+    rights: CDE public document — same as PFCG main
+
+  - id: CA-CDE-PF-APDX2
+    title: PFCG Appendix 2 — Keyes Union School District Course Overview
+    label: PFCG Appendix 2 · Keyes USD
+    publisher: California Department of Education
+    url: https://www.cde.ca.gov/ci/cr/cf/documents/pfcgapdx2keyesusd.pdf
+    local_path: sources/california/cde-personal-finance/pfcgapdx2keyesusd.pdf
+    file_type: pdf
+    sha256: ff0167c11274a20e14728e11c3b65e75766c5472b79e196c17d4045a50457042
+    size_bytes: 182241
+    retrieved: "2026-11-05"
+    authority: state_agency_official
+    priority: P1
+    use: rural district example; compare scope/sequence to Fallbrook and FUSD
+    rights: CDE public document — same as PFCG main
+
+  - id: CA-CDE-PF-APDX3
+    title: PFCG Appendix 3 — Foresthill Continuation School Course Scope and Sequence
+    label: PFCG Appendix 3 · Foresthill Sem
+    publisher: California Department of Education
+    url: https://www.cde.ca.gov/ci/cr/cf/documents/pfcgapdx3foresthill.pdf
+    local_path: sources/california/cde-personal-finance/pfcgapdx3foresthill.pdf
+    file_type: pdf
+    sha256: 802f75bcfe65c667c440375390884db7a3257dfb0f84b62b351e0972eb69c308
+    size_bytes: 176103
+    retrieved: "2026-11-05"
+    authority: state_agency_official
+    priority: P1
+    use: continuation school model; relevant for adult/workforce learner pathways
+    rights: CDE public document — same as PFCG main
+
+  - id: CA-CDE-PF-APDX4
+    title: PFCG Appendix 4 — Fresno Unified School District Pilot Course
+    label: PFCG Appendix 4 · FUSD Pilot
+    publisher: California Department of Education
+    url: https://www.cde.ca.gov/ci/cr/cf/documents/pfcgapdx4fusdpilot.pdf
+    local_path: sources/california/cde-personal-finance/pfcgapdx4fusdpilot.pdf
+    file_type: pdf
+    sha256: 6b0542b561d42dec226c0af7eb5195cb9c1988b63594d97226b3e0d8ea50aeee
+    size_bytes: 186437
+    retrieved: "2026-11-05"
+    authority: state_agency_official
+    priority: P1
+    use: large urban district pilot; baseline for Caphè CAPHE-CA-PF-001 sequencing decisions
+    rights: CDE public document — same as PFCG main
+
+  - id: CA-CDE-PF-APDX5
+    title: PFCG Appendix 5 — Fresno Unified School District Revised Course
+    label: PFCG Appendix 5 · FUSD Revised
+    publisher: California Department of Education
+    url: https://www.cde.ca.gov/ci/cr/cf/documents/pfcgapdx5fresnousdrev.pdf
+    local_path: sources/california/cde-personal-finance/pfcgapdx5fresnousdrev.pdf
+    file_type: pdf
+    sha256: 69fc166f5dda0342343b18d8a67aa4f9c081b320ad12d516a888073911f58905
+    size_bytes: 180194
+    retrieved: "2026-11-05"
+    authority: state_agency_official
+    priority: P1
+    use: compare pilot to revised; understand iteration reasoning
+    rights: CDE public document — same as PFCG main
+
+  - id: CA-CDE-PF-APDX6
+    title: PFCG Appendix 6 — PF Curriculum Provider Alignment Tool
+    label: PFCG Appendix 6 · Provider Alignment Tool
+    publisher: California Department of Education
+    url: https://www.cde.ca.gov/ci/cr/cf/documents/pfcgapdx6pfcurrtool.pdf
+    local_path: sources/california/cde-personal-finance/pfcgapdx6pfcurrtool.pdf
+    file_type: pdf
+    sha256: a56abe9b39e53812fa1f8c40b65ce02f2509334c1a511dca334c87f2ad806563
+    size_bytes: 220392
+    retrieved: "2026-11-05"
+    authority: state_agency_official
+    priority: P0
+    use: CRITICAL — alignment rubric Caphè must map CAPHE-CA-PF-001 against to demonstrate standards compliance
+    rights: CDE public document — same as PFCG main
+
+  - id: CA-CDE-PF-APDX7
+    title: PFCG Appendix 7 — EVERFI Semester Course
+    label: PFCG Appendix 7 · EVERFI Semester
+    publisher: California Department of Education
+    url: https://www.cde.ca.gov/ci/cr/cf/documents/pfcgapdx7everfi.pdf
+    local_path: sources/california/cde-personal-finance/pfcgapdx7everfi.pdf
+    file_type: pdf
+    sha256: 9c5c9c1ab6c198f87e1270b1e6a1f242d5a91eeba09d0e79d4fa678abe78fec2
+    size_bytes: 543143
+    retrieved: "2026-11-05"
+    authority: state_agency_official
+    priority: P2
+    use: competitor/benchmarking only — do NOT reuse content; use for scope and sequencing comparison
+    rights: EVERFI proprietary content approved for CDE listing; no reuse/adaptation
+
+  - id: CA-CDE-PF-APDX8
+    title: PFCG Appendix 8 — Intuit for Education CA Financial Literacy Syllabus + Scope
+    label: PFCG Appendix 8 · Intuit for Education
+    publisher: California Department of Education
+    url: https://www.cde.ca.gov/ci/cr/cf/documents/pfcgapdx8intuitfored.pdf
+    local_path: sources/california/cde-personal-finance/pfcgapdx8intuitfored.pdf
+    file_type: pdf
+    sha256: d135a1288427181b0c1573e915d1f4e5dfbf5b9f47c40990e336151bfda458de
+    size_bytes: 263606
+    retrieved: "2026-11-05"
+    authority: state_agency_official
+    priority: P2
+    use: competitor/benchmarking; Intuit brand assets restricted — scope comparison only
+    rights: Intuit proprietary; no reuse/adaptation
+
+  - id: CA-CDE-PF-APDX9
+    title: PFCG Appendix 9 — JA Financial Literacy Course
+    label: PFCG Appendix 9 · Junior Achievement
+    publisher: California Department of Education
+    url: https://www.cde.ca.gov/ci/cr/cf/documents/pfcgapdx9jafinlit.pdf
+    local_path: sources/california/cde-personal-finance/pfcgapdx9jafinlit.pdf
+    file_type: pdf
+    sha256: 91b52e834e9cab9a801edfbec3d4b11d0c0141482638fd78af8bdd30f6398f02
+    size_bytes: 658414
+    retrieved: "2026-11-05"
+    authority: state_agency_official
+    priority: P2
+    use: Junior Achievement curriculum benchmarking; confirm reuse license before any content adoption
+    rights: JA proprietary — verify before any adaptation
+
+  - id: CA-CDE-PF-APDX10
+    title: PFCG Appendix 10 — IBSI CA State Resources
+    label: PFCG Appendix 10 · IBSI
+    publisher: California Department of Education
+    url: https://www.cde.ca.gov/ci/cr/cf/documents/pfcgapdx10ibsi.pdf
+    local_path: sources/california/cde-personal-finance/pfcgapdx10ibsi.pdf
+    file_type: pdf
+    sha256: 85e5ee15d14aaade64cc3e6dfdba00f19f93c67ad11e97d65ff8e8717736322c
+    size_bytes: 175858
+    retrieved: "2026-11-05"
+    authority: state_agency_official
+    priority: P2
+    use: IBSI state resources benchmarking; rights unknown — verify before reuse
+    rights: IBSI proprietary — verify before any adaptation
+
+  - id: CA-CDE-PF-APDX11
+    title: PFCG Appendix 11 — EVERFI Achieve Professional Learning Alignment for California
+    label: PFCG Appendix 11 · EVERFI Achieve PD
+    publisher: California Department of Education
+    url: https://www.cde.ca.gov/ci/cr/cf/documents/apdix11everfisachieve.pdf
+    local_path: sources/california/cde-personal-finance/apdix11everfisachieve.pdf
+    file_type: pdf
+    sha256: bf59925b625ae6f686a64306075de9cd4d33e7dbabcc18f9cca13f4a6f3abdae
+    size_bytes: 287825
+    retrieved: "2026-11-05"
+    authority: state_agency_official
+    priority: P2
+    use: teacher professional development model; benchmarking for Caphè instructor onboarding design
+    rights: EVERFI proprietary — no reuse/adaptation
+
+  - id: CA-CDE-PF-APDX12
+    title: PFCG Appendix 12 — Intuit for Education Professional Development Offerings for Educators
+    label: PFCG Appendix 12 · Intuit PD
+    publisher: California Department of Education
+    url: https://www.cde.ca.gov/ci/cr/cf/documents/apdix12intuitpdoffer.pdf
+    local_path: sources/california/cde-personal-finance/apdix12intuitpdoffer.pdf
+    file_type: pdf
+    sha256: 9a345066d702ead0af4d7ca29cdf192f3e4ec54c6f8f1575991a8f55a18d09a1
+    size_bytes: 215599
+    retrieved: "2026-11-05"
+    authority: state_agency_official
+    priority: P2
+    use: teacher PD benchmarking; Intuit brand restricted — model reference only
+    rights: Intuit proprietary — no reuse/adaptation
+  - id: CA-STATUTE-PF-001
+    title: California Education Code / AB 2927 enacted source
+    publisher: California Legislature
+    url: https://leginfo.legislature.ca.gov/
+    authority: statutory_primary
+    priority: P0
+    use: legal scope; register exact enacted section/version
+  - id: CA-CDE-IMA-001
+    title: Local Instructional Materials Adoptions
+    publisher: California Department of Education
+    url: https://www.cde.ca.gov/ci/cr/cf/glima.asp
+    authority: state_agency_official
+    priority: P0
+    use: local review dossier design
+  - id: LAUSD-IMA-001
+    title: Selection and Review Policy for School Instructional Materials, BUL-145709
+    publisher: Los Angeles Unified School District
+    url: https://my.lausd.net/webcenter/content/conn/WCCConn/path/Enterprise%20Libraries/eLibrary/BUL-145709%20-%20Selection%20and%20Review%20Policy%20for%20School%20Instructional%20Materials.pdf
+    authority: local_agency_official
+    priority: P1
+    use: LAUSD-specific reference; verify it remains current
+  - id: CCEE-CAPFIT-001
+    title: California Personal Finance Instructional Toolkit
+    publisher: California Council on Economic Education
+    url: https://ccee.org/capfit/
+    authority: public_institutional
+    priority: P2
+    use: candidate teacher support; confirm reuse license
+  - id: CA-CDE-FRAMEWORKS-001
+    title: CDE Curriculum Frameworks and Instructional Materials
+    publisher: California Department of Education
+    url: https://www.cde.ca.gov/ci/cr/cf/index.asp
+    authority: state_agency_official
+    priority: P2
+    use: future subject expansion

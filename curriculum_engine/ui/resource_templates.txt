@@ -1,0 +1,421 @@
+The five resources should function as a **commercially intelligent educator resource ecosystem**: useful enough that teachers want to use them, credible enough that institutions trust Caphé, and deliberately structured so that deeper implementation, instructional design and institutional intelligence remain paid services.
+
+The distinction is important:
+
+**Caphé gives away educational utility, not its entire operating methodology.**
+
+You are not building a nonprofit resource library. You are building a commercial education platform with free entry-level resources, proprietary instructional capabilities, institutional services and sponsor-funded programs.
+
+I recommend positioning the resource collection as:
+
+# **Caphé University | California Financial Literacy Educator Series**
+
+Free educator resources · Professor-led instruction · Institutional curriculum services
+
+## **1. The commercial resource architecture**
+
+Think about the resources as five stages of a customer journey.
+
+FREE ENTRY
+
+**1. Educator Starter Kit**
+
+Introduces the California requirement, establishes credibility and helps teachers understand what needs to be prepared.
+
+FREE ENTRY
+
+**2. Course Blueprint**
+
+Helps educators understand how a course can be organized, without providing Caphé's complete instructional design system.
+
+FREE ENTRY
+
+**3. Student Workbook**
+
+Demonstrates the quality and practical nature of Caphé's learning experiences.
+
+FREE ENTRY
+
+**4. 13-Topic Alignment Matrix**
+
+Demonstrates standards awareness and introduces the need for documented curriculum alignment.
+
+FREE ENTRY
+
+**5. Instructor & Facilitator Guide**
+
+Shows educators what effective delivery requires and creates a natural entry into professor-led development and workshops.
+
+PAID SERVICES
+
+**Caphé Professional Services**
+
+- Professor Readiness Audit
+- Curriculum Alignment Audit
+- Course Blueprint Development
+- Instructor Workshops
+- Institutional Readiness Audit
+- Custom curriculum and LMS implementation
+
+The free materials demonstrate *what good financial literacy education looks like*. Paid services provide the expertise, customization, evidence, implementation and ongoing support to make it work in a particular institution.
+
+## **2. Recommended template for each resource**
+
+### **Resource 01 — California Personal Finance Educator Starter Kit**
+
+[Sustainable Finance Education Charter Report | PDF | Sustainability](https://images.openai.com/static-rsc-4/6O-mvJuAGbCpP94MuTpPBal8fHEDtuJj3-URYuVgFBl7DxuGL5RVcPieWKIZstTKbkLEtXuj8UsIRJpmRc2vrOfNQxw5vfilGcdhmJSlVHVdsDLkzUzvQokKPXsatB11VZPfiamjnmGQjytNtDXlesTg0AFMQfH0shiwRy32v0k?purpose=inline)
+
+**Purpose:** Establish Caphé as a credible California financial literacy resource and generate educator registrations.
+
+**Length:** Approximately 12–18 pages.
+
+**Audience:** Teachers, department chairs, curriculum coordinators and school administrators.
+
+Recommended contents:
+
+| Section                    | Content                                                   |
+| -------------------------- | --------------------------------------------------------- |
+| 1. Welcome                 | Caphé's instructional philosophy and purpose              |
+| 2. California context      | AB 2927, implementation timeline and official references  |
+| 3. The 13 topic areas      | Accessible overview of statutory coverage                 |
+| 4. Course preparation      | Questions educators should ask about existing instruction |
+| 5. Educator readiness      | Subject knowledge, teaching resources and preparation     |
+| 6. Institutional readiness | Scheduling, staffing, materials and review                |
+| 7. First steps             | A practical school preparation checklist                  |
+| 8. Next steps              | How Caphé can support educators and institutions          |
+
+**Keep proprietary:** The full Caphé institutional readiness assessment, diagnostic scoring, curriculum intake methodology, source normalization, instructional quality rubric and implementation workflow.
+
+**Conversion hook:** Request a Professor Readiness Audit or Institutional Readiness Audit.
+
+### **Resource 02 — California Personal Finance Course Blueprint**
+
+[High School Program of Studies - 2026 - 2027 | Clearview Regional High School District](https://images.openai.com/static-rsc-4/S7S5TaIAnlBUlJxR10HxicD7xfqSmGcTleR1v9CseCblr5dbAyfpjc-PU0ZoVFeyQuwi8FeEwiLJBVpIXKo1bouzK6YwHzsy-PHt4RP6-j7OOEIJn0vgMI6UwgJXpFc8JB-D4Q0hvGwZW7WW85nTbg76dto3s0Ftsq_R-8F1OeI?purpose=inline)
+
+**Purpose:** Demonstrate Caphé's course architecture expertise while giving educators a usable starting point.
+
+**Length:** Approximately 15–22 pages.
+
+**Audience:** Teachers, department chairs, instructional designers and curriculum leaders.
+
+Recommended contents:
+
+1. Course description and instructional purpose.
+2. Intended audience and prerequisites.
+3. Sample semester scope and sequence.
+4. Unit descriptions.
+5. Example learning objectives.
+6. Sample lesson structure.
+7. Example classroom activities.
+8. Assessment examples.
+9. Suggested instructional materials.
+10. Course review checklist.
+
+Include a sample unit such as:
+
+**Unit 1: Understanding Your First Paycheck**
+
+- Gross pay versus net pay.
+- Payroll deductions.
+- Reading a pay statement.
+- Understanding employment income.
+- Student scenario: comparing two job offers.
+- Sample formative assessment.
+
+**Keep proprietary:** Complete unit architecture, comprehensive lesson library, instructional sequencing rules, differentiated teaching plans, proprietary assessment bank, answer keys for full course packages, curriculum mapping methodology and course production templates.
+
+**Conversion hook:** Commission a complete Course Blueprint or Curriculum Alignment Audit.
+
+### **Resource 03 — Student Financial Life Workbook**
+
+[The Mandy Money Book: Your Real World Money Guide](https://images.openai.com/static-rsc-4/C6SrD9QbOl_tNMLCN49Y9a8ETVhajJRPTybvtoGY40NPAi2s8EgCbC1Gv7pTC4IOO-E3XNhCuGcuvVCEn42YV7_yu7cRZKZ9n3mzOFFjiw-Ckg9tmSQZMWmtmzQh-C9ZPEcdS4H5JFdxtUh6U7Peiy04PgN59sdyn1mQaWMLfRA?purpose=inline)
+
+**Purpose:** Let students and teachers experience Caphé's educational approach directly.
+
+**Length:** Approximately 20–30 pages.
+
+**Audience:** High school students and their educators.
+
+Recommended contents:
+
+| Module                 | Student activity                        |
+| ---------------------- | --------------------------------------- |
+| 1. First paycheck      | Understand gross and net income         |
+| 2. Banking             | Compare account fees and features       |
+| 3. Budgeting           | Allocate a monthly income               |
+| 4. Credit              | Explore borrowing and interest          |
+| 5. Consumer protection | Identify common financial scams         |
+| 6. Financial planning  | Establish a savings goal                |
+| 7. Reflection          | Explain the reasoning behind a decision |
+
+Include:
+
+- Short scenarios.
+- Fill-in worksheets.
+- Budget tables.
+- Reflection questions.
+- Vocabulary glossary.
+- A short knowledge check.
+- A teacher discussion prompt.
+
+Use illustrative scenarios and clearly explain that examples are not personal financial advice.
+
+**Keep proprietary:** The complete interactive simulator, branching scenario engine, adaptive feedback, assessment analytics, student performance intelligence and Moodle-linked learning records.
+
+**Conversion hook:** Experience a Caphé classroom demonstration or request a professor-led financial literacy workshop.
+
+### **Resource 04 — California 13-Topic Alignment Matrix**
+
+[WIDA PRIME 2020: Curriculum Alignment Tool | PDF | Rubric (Academic) | Curriculum](https://images.openai.com/static-rsc-4/OmD1kFpg3U2FzKCiJ6uqFZvD6w_kni2vQf4xadO2he8l6A2OkTeB3IZILxV4ob4Ki6C7wU8bt2xlYV4IkR43StT53DSMK6TeToQ-1OHFFTikGwjEE-sxH0Wm8RAzqb4rRx77ENTEAfozOa404Rdo3ne0SVS4QZJ0hi4fNIPVCTA?purpose=inline)
+
+**Purpose:** Show institutional buyers that Caphé understands curriculum alignment as an evidence-based process.
+
+**Length:** Approximately 10–15 pages plus printable worksheets.
+
+**Audience:** Curriculum directors, school administrators, department chairs and educators.
+
+Recommended contents:
+
+1. How to use the matrix.
+2. Official statutory topic references.
+3. Blank coverage matrix.
+4. Example of a completed topic.
+5. Lesson and assessment evidence fields.
+6. Course review questions.
+7. Gap identification checklist.
+8. Official source references.
+
+Suggested worksheet structure:
+
+| Field               | Example                        |
+| ------------------- | ------------------------------ |
+| Statutory topic     | Budgeting                      |
+| Course unit         | Managing monthly expenses      |
+| Learning objective  | Categorize income and expenses |
+| Lesson evidence     | Sample budgeting activity      |
+| Assessment evidence | Student budget exercise        |
+| Review status       | Example only                   |
+
+The matrix should be a **basic documentation aid**, not a complete compliance certification tool.
+
+**Keep proprietary:** Automated standards mapping, evidence validation, cross-document comparisons, gap scoring, jurisdictional intelligence, version monitoring and approval dossier generation.
+
+**Conversion hook:** Curriculum Alignment Audit, Institutional Readiness Audit or a curriculum development engagement.
+
+### **Resource 05 — Instructor & Facilitator Guide**
+
+[Engaged Teaching A Handbook For College Faculty (Elizabeth F. Barkley, Claire Howell Major) (Z-Library) | PDF](https://images.openai.com/static-rsc-4/p7Rdq1Etrgxw3HcImssoR0T9hsRRAWHsWblXxQXkE3UdghDHQhzH4NcmXApzP5JdMHKXXpEcgKiEVy5Nx38ERAAIv7_FhBjMECSMT2SCXsnu0Z9V4hLbctBTB166CamKAYqM9elzq6ckcscBCeWl9pUCJcywpdemNeUcBsAT6zw?purpose=inline)
+
+**Purpose:** Establish the professor-led identity of Caphé and create demand for instructional services.
+
+**Length:** Approximately 15–20 pages.
+
+**Audience:** Teachers, adjunct instructors, department chairs and professional learning coordinators.
+
+Recommended contents:
+
+1. Instructor role and course expectations.
+2. Preparing to teach financial literacy.
+3. Facilitating financial discussions.
+4. Using real-world financial scenarios.
+5. Addressing common student misconceptions.
+6. Supporting diverse learners.
+7. Managing classroom activities.
+8. Evaluating student understanding.
+9. Instructor self-reflection.
+10. Professional development checklist.
+
+Include one fully developed sample facilitation plan:
+
+**Topic: Banking and Account Fees**
+
+- Learning objective.
+- Preparation requirements.
+- Materials.
+- 10-minute introduction.
+- 20-minute comparison activity.
+- 10-minute class discussion.
+- 5-minute assessment.
+- Reflection prompt.
+
+**Keep proprietary:** Caphé's full professor-led teaching system, instructor evaluation instruments, observation rubrics, professional development sequence, complete facilitator scripts and custom course delivery methods.
+
+**Conversion hook:** Instructor Workshop, Professor Readiness Audit or custom faculty development.
+
+## **3. The sovereign intellectual property boundary**
+
+This is the most important design decision.
+
+I would divide Caphé's intellectual property into three layers.
+
+**Layer 1 — Public educational resources**
+
+Free
+
+- General financial literacy explanations.
+- Sample activities and worksheets.
+- Basic course planning examples.
+- Official public source references.
+- Introductory teaching resources.
+
+**Layer 2 — Caphé professional methodology**
+
+Proprietary
+
+- Curriculum development methodology.
+- Standards mapping and evidence architecture.
+- Instructional quality assurance.
+- Professor readiness evaluation.
+- Institutional implementation frameworks.
+- Proprietary assessment and teaching systems.
+
+**Layer 3 — Platform intelligence**
+
+Platform / contract
+
+- Automated curriculum ingestion.
+- Version-controlled curriculum intelligence.
+- Institutional dashboards.
+- Moodle deployment workflows.
+- Learning analytics.
+- Sponsor reporting and program intelligence.
+
+One important distinction: statutory language, public CDE guidance and third-party materials do not become Caphé intellectual property simply because you organize them. Protect your original analysis, original instructional materials, software, workflows and proprietary compilations where legally protectable. Document source rights and licenses.
+
+Your commercial advantage is not hiding the state's 13 topics. It is developing the expertise and systems that help institutions turn those topics into effective instruction.
+
+## **4. How each free resource creates a paid service opportunity**
+
+This is the commercial bridge I would build into the final page of every PDF.
+
+| Free resource        | Natural paid engagement                      |
+| -------------------- | -------------------------------------------- |
+| Educator Starter Kit | Institutional Readiness Audit                |
+| Course Blueprint     | Course Blueprint Development                 |
+| Student Workbook     | Professor-led Workshop                       |
+| 13-Topic Matrix      | Curriculum Alignment Audit                   |
+| Instructor Guide     | Professor Readiness Audit / Faculty Workshop |
+
+The paid service should be described as an available professional engagement—not a compulsory upgrade to access statutory information or basic educational content.
+
+### **Recommended service positioning**
+
+**Caphé Professional Instructional Services**
+
+*Designed and delivered by an instructional designer and professor of information systems.*
+
+- **Professor Readiness Audit** — starting at $750
+- **Education Intelligence Brief** — starting at $750
+- **Instructor Workshop** — starting at $1,500
+- **Course Blueprint Development** — starting at $2,000
+- **Institutional Readiness Audit** — starting at $2,000
+- **Curriculum Alignment Audit** — starting at $2,500
+
+Previously established starting-price hypotheses; confirm scope and pricing before publishing. Custom engagements are quoted separately.
+
+This is where your identity matters: Caphé is not merely distributing worksheets. It has a professor-led instructional service capability behind the resources.
+
+## **5. The bank sponsor and CRA-facing positioning**
+
+I would create a separate institutional partnership section across the website and in the Starter Kit.
+
+Avoid making the teacher resource itself read like a bank sponsorship pitch. The educational resource should remain credible and institutionally useful.
+
+The sponsor-facing proposition should instead be:
+
+**Caphé helps financial institutions support measurable financial education programs through school partnerships, educator resources, instruction and technology-enabled engagement.**
+
+Sponsor reporting should distinguish:
+
+| Reporting category | Evidence                                      |
+| ------------------ | --------------------------------------------- |
+| Investment         | Cash and in-kind contributions                |
+| Access             | Participating schools, educators and learners |
+| Engagement         | Participation, activity starts and completion |
+| Learning           | Knowledge and skill assessments               |
+| Program outcomes   | Workshops, projects and follow-on activities  |
+
+For banks, the proposition can be relevant to community development and financial education initiatives. However, CRA eligibility and consideration are determined by the bank and applicable regulatory requirements—not by Caphé's marketing language. Do not promise CRA credit or imply that sponsorship guarantees qualification.
+
+**The strongest commercial model:** banks underwrite a defined educational program, Caphé provides the instructional architecture and implementation, schools receive accessible resources and instruction, and the bank receives documented aggregate program evidence.
+
+## **6. Standard PDF design template**
+
+All five resources should look like they came from one publishing house.
+
+[Design business pdf, lead-magnet, arbeitsmappen-layout, cheatsheet, freebie, e-books](https://images.openai.com/static-rsc-4/1IB269k2VlEEC8Bxt9NdKk5M4dlnBKUjpgqvGBFErZ9JmQQ0LYrCrM0WAxCi-10E_x-WlTtvPtkrW_X-waOjgaAx7REI4FNxlks5M8bSfJM_GcvKgPUMZnl-v0GQGh7g7DM-EuuNP2xTimjnNLrg-O7D1HrHNjfwT6RcspOZrZ0?purpose=inline)
+
+[Introducing the Financial Literacy Curriculum](https://images.openai.com/static-rsc-4/j9o9u7I52qOdGapyMMsUYXDvqEHbobajuAV6CEDrEW86Fc3CQbwesnM-MAS-IIm73yZsf0RtpEI6GT3ckTHoHQrAxDYs7dDkU7MdnhS5Vr1SArQupx7gX-vZegoytINHptwHHiy_whubyEnO3i1X0xfGJI3cjSnRyvzyyTjrjV4?purpose=inline)
+
+[Design | Mote Oo](https://images.openai.com/static-rsc-4/emHubimZawrRzgcwYDMksyVJxtja8vnj7wEGOTzFUGRgnQlhpFCZB-iIqv4JbZo41q6XhpzCz075uhOn5D6sfetgMXVmC2-drS8N_JnOXpt7wHM1oXcXfUfWIz7Ty5QDBIaJ_ZEf9pdJqJOi87rbPLtG5V0zF_-CUELgstDl-KU?purpose=inline)
+
+10
+
+Recommended design system:
+
+| Element         | Standard                                  |
+| --------------- | ----------------------------------------- |
+| Brand           | Caphé University                          |
+| Colors          | Forest green, ivory, sage, muted gold     |
+| Typography      | Playfair Display + DM Sans                |
+| Page size       | US Letter                                 |
+| Cover           | Editorial academic publication            |
+| Interior        | Clean grids, callout notes and worksheets |
+| Footer          | Caphé University · Resource ID · Version  |
+| Accessibility   | Tagged PDF, headings, readable contrast   |
+| Document status | Free educator edition                     |
+| Licensing       | Explicit permitted-use terms              |
+
+Every document should have:
+
+- A cover and publication date.
+- A clear intended audience.
+- A table of contents.
+- Learning or usage objectives.
+- Practical examples.
+- Source references.
+- A Caphé professional services page.
+- Version and revision information.
+- Contact and website information.
+
+I would label each document:
+
+**Caphé University | California Financial Literacy Educator Series | Free Educator Edition**
+
+And include this disclaimer:
+
+> This resource is an independently developed educational publication by Caphé University. It is intended to support financial literacy instruction and educator preparation. It is not an official California Department of Education publication, state approval, legal advice or individualized financial advice. Refer to current official state sources for authoritative requirements.
+
+## **7. What I would publish first**
+
+Do not attempt to finish all five documents simultaneously.
+
+| Priority | Resource                  | Why                                         |
+| -------- | ------------------------- | ------------------------------------------- |
+| 1        | Educator Starter Kit      | Lead-generation and credibility             |
+| 2        | 13-Topic Alignment Matrix | Strong institutional buyer relevance        |
+| 3        | Student Workbook          | Demonstrates instructional quality          |
+| 4        | Instructor Guide          | Establishes professor-led differentiation   |
+| 5        | Course Blueprint          | Creates demand for higher-value development |
+
+The Course Blueprint is intentionally last because its full version is closest to a paid professional deliverable. The public edition should be a framework and sample, not a substitute for a commissioned course.
+
+## **8. The strategic distinction**
+
+I would use this positioning across the website, PDFs and sponsor materials:
+
+# **Caphé University**
+
+**Financial education resources. Professor-led instruction. Institutional curriculum solutions.**
+
+Caphé University provides accessible financial literacy resources for educators and students while delivering professional instructional design, curriculum development and institutional implementation services.
+
+Our approach connects educational content, classroom instruction and institutional program delivery through a scalable learning platform.
+
+This gives Caphé three distinct revenue and distribution channels:
+
+1. **Resource acquisition:** free materials bring teachers and schools into the ecosystem.
+2. **Professional services:** professor-led expertise converts institutional needs into paid engagements.
+3. **Sponsored programs:** banks, employers and foundations support defined education initiatives with measurable aggregate outcomes.
+
+**My recommendation:** build the five resources as a coordinated Caphé publishing series, not five unrelated PDFs. Each should teach something useful, demonstrate one piece of your expertise, and create a natural path toward a paid Caphé engagement.

@@ -1,0 +1,32 @@
+**Yes—include your title and credentials on the Caphé University PDFs, with one strategic adjustment.**
+
+Instead of labeling yourself solely as "Head Instructor" (which sounds like a single tutor or course creator), pair your **institutional title** with your **Systems Architect** foundation. That turns the PDF from a simple class handout into an authoritative curriculum framework—which directly builds trust with school department chairs, CRA bank officers, and local business sponsors.
+
+---
+
+### How to Title Yourself on the PDFs
+
+| Document Type | Best Title Placement & Framing | Why It Works |
+| --- | --- | --- |
+| **Student Workbooks & Lesson Guides** | **Valentine Nibo**  <br>
+
+<br>*Founder & Principal Learning Systems Architect, Caphé University* | Establishes executive ownership and educational authority without boxing you into a single classroom role. |
+| **Sponsor / CRA Bank & District Packets** | **Authored by Valentine Nibo**  <br>
+
+<br>*Systems Architect & Founder, Caphé University* | Signals to bank compliance officers and administrators that the program is backed by engineered telemetry and infrastructure, not just static worksheets. |
+| **Modular Course Syllabi (AB 2927)** | **Lead Curriculum Architect: Valentine Nibo**  <br>
+
+<br>*Caphé University* | Matches academic vocabulary that department chairs and school boards expect when reviewing courses for approval. |
+
+---
+
+### Where and How to Place It (Keep It Clean)
+
+1. **Cover Page Byline (1 Line):** Put a clean, understated line near the bottom of the cover page:
+`Curriculum & Systems Architecture by Valentine Nibo | Caphé University`
+2. **Back Cover / Final Page Bio (50–75 Words, Third Person):** Writing your author bio in the third person builds objective institutional credibility and gives sponsors a ready-made blurb when pitching your program internally. Keep it focused strictly on your systems and educational authority:
+> **About the Architect**
+> **Valentine Nibo** is a Systems Architect and the Founder of **Caphé University**, an independent financial literacy platform preparing high school students and educators for California's AB 2927 graduation mandate. Specializing in modular learning infrastructure, observability systems, and interactive financial simulations, he designs turnkey curriculum engines that connect classrooms, community sponsors, and real-world capital literacy.
+
+
+3. **Do Not Put It on Every Page Header:** Keep page headers focused on the module title and **Caphé University** branding so the document feels like an institutional textbook rather than a personal brochure.

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M02 Unit 3 Lesson Plan — The First Paycheck Simulation</title>
+<style>
+:root { --bg:#fff; --fg:#1a1a1a; --accent:#b07d4f; --muted:#666; --border:#ddd; }
+@media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) { --bg:#1c1c1e; --fg:#f0ede8; --accent:#d4a76a; --muted:#aaa; --border:#3a3a3c; } }
+body { font-family: Georgia, serif; background:var(--bg); color:var(--fg); max-width:780px; margin:0 auto; padding:2rem 1.5rem; line-height:1.7; }
+h1 { font-size:1.6rem; color:var(--accent); border-bottom:3px solid var(--accent); padding-bottom:.5rem; }
+h2 { font-size:1.1rem; color:var(--accent); margin-top:1.5rem; border-left:4px solid var(--accent); padding-left:.75rem; }
+table { width:100%; border-collapse:collapse; font-size:.9rem; margin:1rem 0; }
+th { background:var(--accent); color:#fff; padding:.45rem .75rem; text-align:left; }
+td { padding:.4rem .75rem; border-bottom:1px solid var(--border); vertical-align:top; }
+.tag { display:inline-block; background:color-mix(in srgb, var(--accent) 15%, var(--bg)); color:var(--accent); border-radius:3px; padding:.1rem .4rem; font-size:.8rem; }
+.scenario-box { background:color-mix(in srgb, var(--accent) 10%, var(--bg)); border:2px solid var(--accent); border-radius:6px; padding:1rem 1.25rem; margin:1rem 0; }
+.scenario-box h3 { margin:0 0 .5rem; color:var(--accent); }
+.budget-row { display:flex; justify-content:space-between; padding:.2rem 0; border-bottom:1px solid var(--border); font-size:.9rem; }
+.box { border:1px solid var(--border); border-radius:6px; padding:.8rem 1rem; margin:1rem 0; font-size:.9rem; }
+footer { font-size:.8rem; color:var(--muted); margin-top:3rem; border-top:1px solid var(--border); padding-top:1rem; }
+</style>
+</head>
+<body>
+<h1>M02 — Unit 3 Lesson Plan: The First Paycheck Simulation</h1>
+<p><span class="tag">Unit 3 of 4</span> <span class="tag">40 minutes</span> <span class="tag">LO-02 · LO-03 · LO-04</span> <span class="tag">D03-02 · D04-03</span></p>
+
+<h2>Objective</h2>
+<p>Students use the BudgetScene simulation to allocate Ayden's $2,400 monthly net income across fixed costs, flexible spending, and savings. They experience the trade-offs of budgeting decisions in real time and emerge with a completed budget that reflects 50/30/20 logic.</p>
+
+<div class="scenario-box">
+  <h3>Ayden's Starting Scenario — budget-001.json</h3>
+  <div class="budget-row"><span>Monthly net income (CA min wage, full-time)</span><strong>$2,400</strong></div>
+  <div class="budget-row"><span>Fixed costs — locked in simulation</span><strong>$1,040</strong></div>
+  <div class="budget-row" style="padding-left:1rem;font-size:.85rem"><span>→ Rent share (room in shared housing, Riverside CA)</span><span>$750</span></div>
+  <div class="budget-row" style="padding-left:1rem;font-size:.85rem"><span>→ Renter's insurance</span><span>$18</span></div>
+  <div class="budget-row" style="padding-left:1rem;font-size:.85rem"><span>→ Phone plan (required for work)</span><span>$45</span></div>
+  <div class="budget-row" style="padding-left:1rem;font-size:.85rem"><span>→ Bus pass (Riverside Transit Agency)</span><span>$65</span></div>
+  <div class="budget-row" style="padding-left:1rem;font-size:.85rem"><span>→ Utilities share</span><span>$80</span></div>
+  <div class="budget-row" style="padding-left:1rem;font-size:.85rem"><span>→ Medi-Cal co-pays (estimated)</span><span>$35</span></div>
+  <div class="budget-row" style="padding-left:1rem;font-size:.85rem"><span>→ Loan minimum payment (financial aid)</span><span>$47</span></div>
+  <div class="budget-row"><span>Remaining for allocation</span><strong>$1,360</strong></div>
+  <div class="budget-row"><span>10% savings target (pay yourself first)</span><strong>$240 / month</strong></div>
+</div>
+
+<h2>Simulation Flow</h2>
+<table>
+  <thead><tr><th>Phase</th><th>Time</th><th>What Students Do</th><th>Instructor Role</th></tr></thead>
+  <tbody>
+    <tr><td>Launch</td><td>0:00–5:00</td><td>Navigate to game URL or paper fallback; read Ayden's scenario intro; note income, fixed costs, and remaining amount.</td><td>Confirm all students are on the scenario page. For paper fallback, distribute BudgetScene worksheet.</td></tr>
+    <tr><td>Allocate</td><td>5:00–20:00</td><td>Drag/assign $1,360 across 8 spending categories: Groceries, Transportation, Clothing, Entertainment, Dining Out, Savings, Debt Extra, Personal Care. Must assign 100% of remaining funds.</td><td>Circulate. Prompt: "How much would you put in savings?" if students skip it.</td></tr>
+    <tr><td>Scenario Events</td><td>20:00–30:00</td><td>Simulation introduces 2 events: (1) car needs a $200 repair — Ayden doesn't own a car; (2) friend's birthday dinner costs $45 — discretionary. Students decide how to respond within their budget.</td><td>Pause class after each event. Ask 2–3 students to share their decision and reasoning.</td></tr>
+    <tr><td>Results Screen</td><td>30:00–38:00</td><td>View results: 50/30/20 breakdown compared to their actual allocation. Note if savings target was met or missed. Write one-sentence reflection.</td><td>Project class average on board if possible. Note how many met the 10% savings target.</td></tr>
+    <tr><td>Wrap</td><td>38:00–40:00</td><td>Confirm completion on paper check or digital log.</td><td>Transition to Unit 4.</td></tr>
+  </tbody>
+</table>
+
+<h2>4 Critical Facilitation Moments</h2>
+<div class="box">
+  <strong>Moment 1 — The 2×2 Debate:</strong> When a student says "food is always a need," ask: "Is $12 fast food a need when $4 groceries provide the same calories?" The goal isn't to shame; it's to show that the category (variable need vs. variable want) depends on <em>how</em> you spend, not <em>what category</em> the item is.<br><br>
+  <strong>Moment 2 — BudgetScene Debrief:</strong> Ask students who <em>didn't</em> meet the savings target to explain why. Normalize it: "About 60% of people starting their first job miss this target in their first month." Ask what one change would have made the difference.<br><br>
+  <strong>Moment 3 — CA Rent Reality:</strong> Show the class: at Ayden's income, rent in LA would consume 75% of take-home pay. Ayden uses a shared housing arrangement in Riverside ($750 share). Without it, the budget doesn't work. This is real for many CA students.<br><br>
+  <strong>Moment 4 — Personal Financial Data:</strong> Students are <em>never required</em> to share their actual income or family finances. Ayden's scenario is fictional but California-calibrated. If students want to use their own numbers for the capstone, that is their choice and those documents are private.
+</div>
+
+<h2>Technology Continuity</h2>
+<p>If the BudgetScene game is unavailable: use the paper-based "Ayden's Budget Worksheet" (OUT-M02-04). All learning outcomes are achievable. Students manually allocate $1,360 across the 8 categories, then apply the 50/30/20 check calculation.</p>
+
+<h2>Differentiation</h2>
+<ul>
+  <li><strong>Below grade level:</strong> Pre-fill Groceries ($250) and Personal Care ($50) in the paper version; students allocate remaining $1,060.</li>
+  <li><strong>Above grade level:</strong> Ask students to build a second scenario where Ayden moves to a solo apartment ($1,500/mo rent) and calculate whether the budget still works.</li>
+  <li><strong>ELL:</strong> Provide the game scenario in both English and Spanish if available; paper fallback allows slower reading pace.</li>
+</ul>
+
+<footer>CAPHE-FIN-001 · M02 Unit 3 Lesson Plan · D03-02 · v0.1.0 · 2026-11-13</footer>
+</body>
+</html>

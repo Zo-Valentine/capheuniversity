@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Financial Systems Foundations — Student Portal</title>
+<!-- CAPHE-FIN-001 · Headless UI Shell · v1.0 -->
+<!-- Moodle role: Course overview page resource / LTI frame host -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&display=swap">
+<style>
+:root{
+  --bg:#faf9f7;--surface:#f2ede6;--border:#e0d8ce;
+  --header:#1a1917;--accent:#b07d4f;--accent-light:#f0e6d8;--accent-dark:#8a5f38;
+  --text:#1a1917;--muted:#6b6460;
+  --teal:#2e8a9e;--teal-bg:#e8f4f7;
+  --green:#2d6a4f;--green-bg:#edf5f1;
+  --amber:#c8820a;--amber-bg:#fff8ed;
+  --locked:#c8c3bb;
+  --unit1:#3d6b8c;--unit2:#b07d4f;--unit3:#2d6a4f;--unit4:#7c3f7a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.6}
+
+/* TOP NAV */
+.top-nav{background:var(--header);padding:0 32px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:#fff}
+.nav-brand span{color:var(--accent)}
+.nav-meta{display:flex;align-items:center;gap:16px}
+.nav-student{font-size:12px;color:rgba(255,255,255,.55)}
+.nav-student strong{color:rgba(255,255,255,.85);display:block}
+.nav-badge{background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:4px}
+
+/* HERO STRIPE */
+.hero{background:linear-gradient(135deg,#1a1917 0%,#2a2010 100%);padding:28px 32px 24px;border-bottom:1px solid #2a2520}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:#fff;margin-bottom:4px}
+.hero .h-code{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:6px}
+.hero .h-sub{font-size:13px;color:rgba(255,255,255,.5)}
+.progress-ring-wrap{flex-shrink:0;text-align:center}
+.progress-ring-wrap .pr-num{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--accent)}
+.progress-ring-wrap .pr-label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.4)}
+
+/* PROGRESS BAR */
+.hero-progress{margin-top:20px}
+.progress-label{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.4);margin-bottom:6px}
+.progress-label strong{color:rgba(255,255,255,.7)}
+.progress-bar-track{background:rgba(255,255,255,.1);border-radius:4px;height:8px;overflow:hidden}
+.progress-bar-fill{background:var(--accent);height:100%;border-radius:4px;transition:width .4s ease;width:5%}
+
+/* STAT STRIP */
+.stat-strip{background:var(--surface);border-bottom:1px solid var(--border);display:flex;overflow-x:auto;gap:0}
+.stat-cell{flex:1;min-width:120px;padding:14px 20px;border-right:1px solid var(--border);text-align:center}
+.stat-cell:last-child{border-right:none}
+.stat-cell .sc-num{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--accent)}
+.stat-cell .sc-label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:1fr 300px;gap:0;min-height:calc(100vh - 200px)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+
+/* MAIN COURSE FEED */
+.course-feed{padding:28px 32px;border-right:1px solid var(--border)}
+
+/* UNIT HEADER */
+.unit-label{display:flex;align-items:center;gap:10px;margin:32px 0 16px}
+.unit-label:first-child{margin-top:0}
+.unit-pill{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;padding:4px 10px;border-radius:4px;color:#fff}
+.unit-pill.u1{background:var(--unit1)}
+.unit-pill.u2{background:var(--unit2)}
+.unit-pill.u3{background:var(--unit3)}
+.unit-pill.u4{background:var(--unit4)}
+.unit-title{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--text)}
+.unit-weeks{font-size:11px;color:var(--muted);margin-left:auto}
+
+/* MODULE ROW */
+.module-card{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:10px;display:flex;transition:box-shadow .15s}
+.module-card:hover:not(.locked){box-shadow:0 2px 8px rgba(0,0,0,.08);cursor:pointer}
+.module-card.locked{opacity:.6}
+.module-card.focal{border-color:var(--accent);border-width:2px}
+.module-card.complete{border-color:var(--green)}
+
+.mod-left{width:72px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 8px;border-right:1px solid var(--border)}
+.mod-left .ml-num{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--accent)}
+.mod-left .ml-status{width:22px;height:22px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px}
+.ml-status.done{background:var(--green);border-color:var(--green);color:#fff}
+.ml-status.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.ml-status.locked{background:var(--surface);border-color:var(--border);color:var(--muted)}
+
+.mod-body{padding:12px 16px;flex:1;min-width:0}
+.mod-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mod-title .focal-tag{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;background:var(--amber-bg);color:var(--amber);border:1px solid #f0c97a;padding:2px 6px;border-radius:3px}
+.mod-dates{font-size:11px;color:var(--muted);margin-bottom:5px}
+.mod-tags{display:flex;flex-wrap:wrap;gap:4px}
+.mod-tag{font-size:10px;font-weight:600;padding:2px 6px;border-radius:3px;background:var(--surface);color:var(--muted)}
+.mod-tag.pf{background:var(--teal-bg);color:var(--teal)}
+.mod-tag.assess{background:var(--amber-bg);color:var(--amber);border:1px solid #f0c97a}
+
+.mod-right{padding:12px 14px;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:8px;flex-shrink:0}
+.mod-action{font-size:11px;font-weight:700;padding:5px 10px;border-radius:5px;text-decoration:none;border:none;cursor:pointer}
+.mod-action.open{background:var(--accent);color:#fff}
+.mod-action.resume{background:var(--teal-bg);color:var(--teal);border:1px solid var(--teal)}
+.mod-action.view{background:var(--green-bg);color:var(--green);border:1px solid var(--green)}
+.mod-action.disabled{background:var(--surface);color:var(--locked);cursor:not-allowed}
+.mod-score{font-size:12px;font-weight:700;color:var(--green)}
+
+/* SPECIAL ROWS */
+.module-card.midterm{border-left:4px solid var(--teal)}
+.module-card.capstone-row{border-left:4px solid var(--accent);background:var(--accent-light)}
+.module-card.final-row{border-left:4px solid var(--header);background:#f8f6f3}
+
+/* SIDEBAR */
+.sidebar{padding:24px 20px;background:var(--surface)}
+
+.side-block{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px}
+.side-block h3{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:var(--text);margin-bottom:12px}
+
+.grade-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px}
+.grade-row:last-child{border-bottom:none}
+.grade-row .gr-name{color:var(--muted)}
+.grade-row .gr-val{font-weight:700;color:var(--text)}
+.grade-row .gr-val.earned{color:var(--green)}
+.grade-row .gr-val.pending{color:var(--amber)}
+
+.cert-block{background:linear-gradient(135deg,#1a1917,#2a2010);border-radius:10px;padding:16px;color:#fff}
+.cert-block .cert-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:8px}
+.cert-block p{font-size:12px;color:rgba(255,255,255,.6);line-height:1.5}
+.cert-reqs{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.cert-req{font-size:12px;color:rgba(255,255,255,.75);display:flex;align-items:center;gap:6px}
+.cert-req::before{content:'○';color:var(--accent);font-size:10px}
+
+.upcoming{display:flex;flex-direction:column;gap:8px}
+.up-row{display:flex;gap:10px;align-items:flex-start}
+.up-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:5px}
+.up-text{font-size:12px;color:var(--text)}
+.up-text strong{display:block;font-weight:600}
+.up-text span{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV ─ Headless UI Shell (Moodle: embed as course overview iframe or LTI frame) -->
+<nav class="top-nav" aria-label="Course navigation">
+  <div class="nav-brand">Caphé <span>University</span></div>
+  <div class="nav-meta">
+    <div class="nav-student">
+      <strong>Student Name</strong>
+      CAPHE-FIN-001 · Spring 2027
+    </div>
+    <div class="nav-badge">Active</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" aria-labelledby="course-title">
+  <div class="hero-top">
+    <div>
+      <div class="h-code">CAPHE-FIN-001</div>
+      <h1 id="course-title">Financial Systems Foundations</h1>
+      <div class="h-sub">Instructor: Zo Valentine · Spring 2027 · Jan 6 – May 23</div>
+    </div>
+    <div class="progress-ring-wrap" aria-label="Course completion 5%">
+      <div class="pr-num">5%</div>
+      <div class="pr-label">Complete</div>
+    </div>
+  </div>
+  <div class="hero-progress">
+    <div class="progress-label">
+      <span>Course progress</span>
+      <strong>1 of 18 modules started</strong>
+    </div>
+    <div class="progress-bar-track" role="progressbar" aria-valuenow="5" aria-valuemin="0" aria-valuemax="100">
+      <div class="progress-bar-fill" style="width:5%"></div>
+    </div>
+  </div>
+</header>
+
+<!-- STAT STRIP -->
+<div class="stat-strip" role="list" aria-label="Course stats">
+  <div class="stat-cell" role="listitem"><div class="sc-num">18</div><div class="sc-label">Modules</div></div>
+  <div class="stat-cell" role="listitem"><div class="sc-num">20</div><div class="sc-label">Weeks</div></div>
+  <div class="stat-cell" role="listitem"><div class="sc-num">—</div><div class="sc-label">Current Grade</div></div>
+  <div class="stat-cell" role="listitem"><div class="sc-num">25%</div><div class="sc-label">Capstone</div></div>
+  <div class="stat-cell" role="listitem"><div class="sc-num">25%</div><div class="sc-label">Final</div></div>
+</div>
+
+<div class="layout">
+
+  <!-- MAIN FEED -->
+  <main class="course-feed" aria-label="Course modules">
+
+    <!-- UNIT 1 -->
+    <div class="unit-label">
+      <div class="unit-pill u1">Unit 1</div>
+      <div class="unit-title">Foundations</div>
+      <div class="unit-weeks">Weeks 1–5</div>
+    </div>
+
+    <article class="module-card complete" aria-label="Module 1 — Complete">
+      <div class="mod-left"><div class="ml-num">1</div><div class="ml-status done" aria-label="Complete">✓</div></div>
+      <div class="mod-body">
+        <div class="mod-title">Introduction + Financial Foundations</div>
+        <div class="mod-dates">Week 1 · Jan 6–10</div>
+        <div class="mod-tags"><span class="mod-tag">Capstone intro</span><span class="mod-tag">Pre-assessment</span></div>
+      </div>
+      <div class="mod-right"><button class="mod-action view">Review</button><div class="mod-score">✓ Done</div></div>
+    </article>
+
+    <article class="module-card" aria-label="Module 2 — Available">
+      <div class="mod-left"><div class="ml-num">2</div><div class="ml-status active" aria-label="Active">→</div></div>
+      <div class="mod-body">
+        <div class="mod-title">Goals + Decision-Making</div>
+        <div class="mod-dates">Week 2 · Jan 13–17</div>
+        <div class="mod-tags"><span class="mod-tag pf">PF-11</span><span class="mod-tag">Opportunity cost</span></div>
+      </div>
+      <div class="mod-right"><button class="mod-action open">Open</button></div>
+    </article>
+
+    <article class="module-card locked" aria-label="Module 3 — Locked" aria-disabled="true">
+      <div class="mod-left"><div class="ml-num">3</div><div class="ml-status locked" aria-label="Locked">🔒</div></div>
+      <div class="mod-body">
+        <div class="mod-title">Banking + Financial Services</div>
+        <div class="mod-dates">Week 3 · Jan 20–24</div>
+        <div class="mod-tags"><span class="mod-tag pf">PF-01</span><span class="mod-tag assess">Quiz · 5%</span></div>
+      </div>
+      <div class="mod-right"><button class="mod-action disabled" disabled>Locked</button></div>
+    </article>
+
+    <article class="module-card locked" aria-label="Module 4 — Locked" aria-disabled="true">
+      <div class="mod-left"><div class="ml-num">4</div><div class="ml-status locked" aria-label="Locked">🔒</div></div>
+      <div class="mod-body">
+        <div class="mod-title">Income + Pay</div>
+        <div class="mod-dates">Week 4 · Jan 27–31</div>
+        <div class="mod-tags"><span class="mod-tag pf">PF-03</span><span class="mod-tag">Pay stub lab</span></div>
+      </div>
+      <div class="mod-right"><button class="mod-action disabled" disabled>Locked</button></div>
+    </article>
+
+    <article class="module-card locked" aria-label="Module 5 — Locked" aria-disabled="true">
+      <div class="mod-left"><div class="ml-num">5</div><div class="ml-status locked" aria-label="Locked">🔒</div></div>
+      <div class="mod-body">
+        <div class="mod-title">Taxes + Filing</div>
+        <div class="mod-dates">Week 5 · Feb 3–7</div>
+        <div class="mod-tags"><span class="mod-tag pf">PF-07</span><span class="mod-tag assess">Quiz · 5%</span></div>
+      </div>
+      <div class="mod-right"><button class="mod-action disabled" disabled>Locked</button></div>
+    </article>
+
+    <!-- UNIT 2 -->
+    <div class="unit-label">
+      <div class="unit-pill u2">Unit 2</div>
+      <div class="unit-title">The Core Decision Stack</div>
+      <div class="unit-weeks">Weeks 6–10</div>
+    </div>
+
+    <article class="module-card focal locked" aria-label="Module 6 — Budgeting (Focal, Locked)" aria-disabled="true">
+      <div class="mod-left"><div class="ml-num">6</div><div class="ml-status locked" aria-label="Locked">🔒</div></div>
+      <div class="mod-body">
+        <div class="mod-title">Budgeting + Cash Flow <span class="focal-tag">★ Focal</span></div>
+        <div class="mod-dates">Week 6 · Feb 10–14</div>
+        <div class="mod-tags"><span class="mod-tag pf">PF-02</span><span class="mod-tag pf">PF-04</span><span class="mod-tag assess">Quiz · 10%</span><span class="mod-tag">3 sessions</span></div>
+      </div>
+      <div class="mod-right"><button class="mod-action disabled" disabled>Locked</button></div>
+    </article>
+
+    <article class="module-card locked" aria-label="Module 7 — Locked" aria-disabled="true">
+      <div class="mod-left"><div class="ml-num">7</div><div class="ml-status locked" aria-label="Locked">🔒</div></div>
+      <div class="mod-body">
+        <div class="mod-title">Credit + Credit Score</div>
+        <div class="mod-dates">Week 7 · Feb 17–21</div>
+        <div class="mod-tags"><span class="mod-tag pf">PF-05</span></div>
+      </div>
+      <div class="mod-right"><button class="mod-action disabled" disabled>Locked</button></div>
+    </article>
+
+    <article class="module-card locked" aria-label="Module 8 — Locked" aria-disabled="true">
+      <div class="mod-left"><div class="ml-num">8</div><div class="ml-status locked" aria-label="Locked">🔒</div></div>
+      <div class="mod-body">
+        <div class="mod-title">Loans + Debt</div>
+        <div class="mod-dates">Week 8 · Feb 24–28</div>
+        <div class="mod-tags"><span class="mod-tag pf">PF-06</span><span class="mod-tag assess">Quiz · 5%</span></div>
+      </div>
+      <div class="mod-right"><button class="mod-action disabled" disabled>Locked</button></div>
+    </article>
+
+    <article class="module-card locked" aria-label="Module 9 — Locked" aria-disabled="true">
+      <div class="mod-left"><div class="ml-num">9</div><div class="ml-status locked" aria-label="Locked">🔒</div></div>
+      <div class="mod-body">
+        <div class="mod-title">Insurance + Risk</div>
+        <div class="mod-dates">Week 9 · Mar 3–7</div>
+        <div class="mod-tags"><span class="mod-tag pf">PF-09</span></div>
+      </div>
+      <div class="mod-right"><button class="mod-action disabled" disabled>Locked</button></div>
+    </article>
+
+    <article class="module-card locked" aria-label="Module 10 — Locked" aria-disabled="true">
+      <div class="mod-left"><div class="ml-num">10</div><div class="ml-status locked" aria-label="Locked">🔒</div></div>
+      <div class="mod-body">
+        <div class="mod-title">Consumer Protection</div>
+        <div class="mod-dates">Week 10 · Mar 10–14</div>
+        <div class="mod-tags"><span class="mod-tag pf">PF-13</span></div>
+      </div>
+      <div class="mod-right"><button class="mod-action disabled" disabled>Locked</button></div>
+    </article>
+
+    <!-- MIDTERM -->
+    <article class="module-card midterm locked" aria-label="Midterm Assessment — Locked" aria-disabled="true">
+      <div class="mod-left" style="background:#e8f4f7"><div class="ml-num" style="color:var(--teal)">M</div><div class="ml-status locked">🔒</div></div>
+      <div class="mod-body">
+        <div class="mod-title">Midterm Assessment</div>
+        <div class="mod-dates">Week 11 · Mar 17–21 · Spring break follows (Mar 22–28)</div>
+        <div class="mod-tags"><span class="mod-tag assess">20% of grade</span><span class="mod-tag pf">M01–M09</span></div>
+      </div>
+      <div class="mod-right"><button class="mod-action disabled" disabled>Locked</button></div>
+    </article>
+
+    <!-- UNIT 3 -->
+    <div class="unit-label">
+      <div class="unit-pill u3">Unit 3</div>
+      <div class="unit-title">Building Long-Term Wealth</div>
+      <div class="unit-weeks">Weeks 12–16</div>
+    </div>
+
+    <article class="module-card locked" aria-label="Module 11 — Locked" aria-disabled="true">
+      <div class="mod-left"><div class="ml-num">11</div><div class="ml-status locked">🔒</div></div>
+      <div class="mod-body"><div class="mod-title">Saving + Emergency Fund</div><div class="mod-dates">Week 12 · Mar 31–Apr 4</div><div class="mod-tags"><span class="mod-tag pf">PF-10</span></div></div>
+      <div class="mod-right"><button class="mod-action disabled" disabled>Locked</button></div>
+    </article>
+
+    <article class="module-card locked" aria-label="Module 12 — Locked" aria-disabled="true">
+      <div class="mod-left"><div class="ml-num">12</div><div class="ml-status locked">🔒</div></div>
+      <div class="mod-body"><div class="mod-title">Education + Career Financing</div><div class="mod-dates">Week 13 · Apr 7–11</div><div class="mod-tags"><span class="mod-tag pf">PF-10</span><span class="mod-tag pf">PF-13</span></div></div>
+      <div class="mod-right"><button class="mod-action disabled" disabled>Locked</button></div>
+    </article>
+
+    <article class="module-card locked" aria-label="Module 13 — Locked" aria-disabled="true">
+      <div class="mod-left"><div class="ml-num">13</div><div class="ml-status locked">🔒</div></div>
+      <div class="mod-body"><div class="mod-title">Investing + Wealth Building</div><div class="mod-dates">Week 14 · Apr 14–18</div><div class="mod-tags"><span class="mod-tag pf">PF-08</span><span class="mod-tag assess">Quiz · 5%</span></div></div>
+      <div class="mod-right"><button class="mod-action disabled" disabled>Locked</button></div>
+    </article>
+
+    <article class="module-card locked" aria-label="Module 14 — Locked" aria-disabled="true">
+      <div class="mod-left"><div class="ml-num">14</div><div class="ml-status locked">🔒</div></div>
+      <div class="mod-body"><div class="mod-title">Retirement Planning</div><div class="mod-dates">Week 15 · Apr 21–25</div><div class="mod-tags"><span class="mod-tag pf">PF-08</span></div></div>
+      <div class="mod-right"><button class="mod-action disabled" disabled>Locked</button></div>
+    </article>
+
+    <article class="module-card locked" aria-label="Module 15 — Locked" aria-disabled="true">
+      <div class="mod-left"><div class="ml-num">15</div><div class="ml-status locked">🔒</div></div>
+      <div class="mod-body"><div class="mod-title">Charitable Giving</div><div class="mod-dates">Week 16 · Apr 28–May 2</div><div class="mod-tags"><span class="mod-tag pf">PF-12</span></div></div>
+      <div class="mod-right"><button class="mod-action disabled" disabled>Locked</button></div>
+    </article>
+
+    <!-- UNIT 4 -->
+    <div class="unit-label">
+      <div class="unit-pill u4">Unit 4</div>
+      <div class="unit-title">Major Decisions + Capstone</div>
+      <div class="unit-weeks">Weeks 17–20</div>
+    </div>
+
+    <article class="module-card locked" aria-label="Module 16 — Locked" aria-disabled="true">
+      <div class="mod-left"><div class="ml-num">16</div><div class="ml-status locked">🔒</div></div>
+      <div class="mod-body"><div class="mod-title">Major Decisions — Vehicle + Housing</div><div class="mod-dates">Week 17 · May 5–9</div><div class="mod-tags"><span class="mod-tag pf">PF-13</span></div></div>
+      <div class="mod-right"><button class="mod-action disabled" disabled>Locked</button></div>
+    </article>
+
+    <article class="module-card locked" aria-label="Module 17 — Locked" aria-disabled="true">
+      <div class="mod-left"><div class="ml-num">17</div><div class="ml-status locked">🔒</div></div>
+      <div class="mod-body"><div class="mod-title">Financial Psychology</div><div class="mod-dates">Week 18 · May 12–16</div><div class="mod-tags"><span class="mod-tag pf">PF-11</span></div></div>
+      <div class="mod-right"><button class="mod-action disabled" disabled>Locked</button></div>
+    </article>
+
+    <article class="module-card locked" aria-label="Module 18 — Locked" aria-disabled="true">
+      <div class="mod-left"><div class="ml-num">18</div><div class="ml-status locked">🔒</div></div>
+      <div class="mod-body"><div class="mod-title">Life Planning + Capstone Prep</div><div class="mod-dates">Week 18 · May 12–16</div><div class="mod-tags"><span class="mod-tag">Capstone briefing</span></div></div>
+      <div class="mod-right"><button class="mod-action disabled" disabled>Locked</button></div>
+    </article>
+
+    <article class="module-card capstone-row locked" aria-label="Capstone — Locked" aria-disabled="true">
+      <div class="mod-left" style="background:var(--accent-light)"><div class="ml-num" style="color:var(--accent-dark)">★</div><div class="ml-status locked">🔒</div></div>
+      <div class="mod-body">
+        <div class="mod-title">The First Paycheck — Capstone Simulation</div>
+        <div class="mod-dates">Week 19 · May 19–21 · Individual simulation</div>
+        <div class="mod-tags"><span class="mod-tag assess">25% of grade</span><span class="mod-tag pf">PF-01</span><span class="mod-tag pf">PF-02</span><span class="mod-tag pf">PF-03</span></div>
+      </div>
+      <div class="mod-right"><button class="mod-action disabled" disabled>Locked</button></div>
+    </article>
+
+    <article class="module-card final-row locked" aria-label="Final Assessment — Locked" aria-disabled="true">
+      <div class="mod-left" style="background:#f2ede6"><div class="ml-num">F</div><div class="ml-status locked">🔒</div></div>
+      <div class="mod-body">
+        <div class="mod-title">Final Assessment + Certificate Issuance</div>
+        <div class="mod-dates">Week 20 · May 19–23 · Certificate issued within 7 days</div>
+        <div class="mod-tags"><span class="mod-tag assess">25% of grade</span><span class="mod-tag">All 13 PF topics</span></div>
+      </div>
+      <div class="mod-right"><button class="mod-action disabled" disabled>Locked</button></div>
+    </article>
+
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" aria-label="Grade summary and upcoming">
+
+    <div class="side-block">
+      <h3>Grade Summary</h3>
+      <div class="grade-row"><span class="gr-name">M03 Quiz · 5%</span><span class="gr-val pending">Not yet</span></div>
+      <div class="grade-row"><span class="gr-name">M04 Quiz · 5%</span><span class="gr-val pending">Not yet</span></div>
+      <div class="grade-row"><span class="gr-name">M06 Quiz · 10%</span><span class="gr-val pending">Not yet</span></div>
+      <div class="grade-row"><span class="gr-name">M07 Quiz · 5%</span><span class="gr-val pending">Not yet</span></div>
+      <div class="grade-row"><span class="gr-name">Midterm · 20%</span><span class="gr-val pending">Not yet</span></div>
+      <div class="grade-row"><span class="gr-name">M13 Quiz · 5%</span><span class="gr-val pending">Not yet</span></div>
+      <div class="grade-row"><span class="gr-name">Capstone · 25%</span><span class="gr-val pending">Not yet</span></div>
+      <div class="grade-row"><span class="gr-name">Final · 25%</span><span class="gr-val pending">Not yet</span></div>
+      <div class="grade-row" style="font-weight:700"><span class="gr-name">Current grade</span><span class="gr-val">—</span></div>
+    </div>
+
+    <div class="cert-block" role="region" aria-label="Certificate requirements">
+      <div class="cert-label">Certificate</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:#fff;margin-bottom:8px">Caphé Certificate of Financial Literacy Foundations</div>
+      <p>Earn a C or above, complete the capstone, and score 70%+ on the final.</p>
+      <div class="cert-reqs">
+        <div class="cert-req">Final Assessment ≥ 70%</div>
+        <div class="cert-req">Complete all 4 capstone modules</div>
+        <div class="cert-req">Overall course grade ≥ C (70%)</div>
+      </div>
+    </div>
+
+    <div class="side-block">
+      <h3>Upcoming</h3>
+      <div class="upcoming">
+        <div class="up-row"><div class="up-dot"></div><div class="up-text"><strong>M02 — Goals + Decision-Making</strong><span>Week 2 · Jan 13</span></div></div>
+        <div class="up-row"><div class="up-dot"></div><div class="up-text"><strong>M03 Banking Quiz</strong><span>Week 3 · Jan 24 · 5%</span></div></div>
+        <div class="up-row"><div class="up-dot"></div><div class="up-text"><strong>M06 Budgeting (Focal)</strong><span>Week 6 · Feb 10 · Quiz 10%</span></div></div>
+      </div>
+    </div>
+
+  </aside>
+
+</div>
+
+<!--
+  ═══════════════════════════════════════════════════════
+  MOODLE INTEGRATION NOTES (developer reference, not visible to students)
+
+  File: ui/student-portal.html
+  Role: Headless UI shell for CAPHE-FIN-001 course overview
+
+  Moodle embedding options (Phase 1 → Phase 2):
+    Phase 1 (static): Upload as Moodle "Page" resource at top of course
+    Phase 2 (dynamic): Serve from Next.js via districtbridge LTI frame
+
+  Data-wired properties (replace with Moodle REST API values in Phase 2):
+    - Student name in .nav-student
+    - Progress % in .pr-num + progress bar width
+    - Module lock state via .locked class (driven by course completion rules)
+    - Grade values in .grade-row .gr-val
+    - .mod-action button href → Moodle activity/module URLs
+
+  Moodle REST endpoints to map (Phase 2):
+    core_enrol_get_users_courses  → course enrollment status
+    core_completion_get_activities_completion_status → module lock/unlock
+    gradereport_user_get_grade_items → sidebar grade values
+    core_course_get_contents → module list (validate against this file)
+  ═══════════════════════════════════════════════════════
+-->
+</body>
+</html>

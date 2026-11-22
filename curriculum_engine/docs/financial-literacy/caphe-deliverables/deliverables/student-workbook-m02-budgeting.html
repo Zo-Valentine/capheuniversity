@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Budgeting for Independent Living — Caphè University</title>
+<style>
+  /* ── Reset & Base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cu-dark:    #0D1F2D;
+    --cu-teal:    #1A5C6B;
+    --cu-teal-lt: #2E8A9E;
+    --cu-gold:    #E8A020;
+    --cu-sand:    #F5EFE0;
+    --cu-muted:   #6B8291;
+    --cu-rule:    #CBD8E0;
+    --cu-activity:#EAF4F7;
+    --cu-warn:    #FFF3DC;
+    --body-font:  'Georgia', serif;
+    --ui-font:    'Arial', sans-serif;
+  }
+
+  @media print {
+    body { margin: 0; }
+    .page { page-break-after: always; }
+    .no-break { page-break-inside: avoid; }
+    .cover { background: var(--cu-dark) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .activity-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  body {
+    font-family: var(--body-font);
+    font-size: 11pt;
+    line-height: 1.65;
+    color: var(--cu-dark);
+    background: #e8e8e8;
+  }
+
+  /* ── Page shells ── */
+  .page {
+    width: 8.5in;
+    min-height: 11in;
+    margin: 0.5in auto;
+    background: #fff;
+    padding: 0.65in 0.75in;
+    position: relative;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+  }
+
+  /* ── Cover page ── */
+  .cover {
+    background: var(--cu-dark);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 0.75in;
+    min-height: 11in;
+  }
+  .cover-eyebrow {
+    font-family: var(--ui-font);
+    font-size: 10pt;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--cu-gold);
+    margin-bottom: 0.5in;
+  }
+  .cover-module-id {
+    font-family: var(--ui-font);
+    font-size: 11pt;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase;
+    margin-bottom: 0.18in;
+  }
+  .cover-title {
+    font-size: 42pt;
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -2px;
+    margin-bottom: 0.2in;
+    color: #fff;
+  }
+  .cover-subtitle {
+    font-size: 15pt;
+    color: rgba(255,255,255,0.65);
+    max-width: 4.5in;
+    line-height: 1.4;
+    margin-bottom: 0.5in;
+  }
+  .cover-rule {
+    width: 0.6in;
+    height: 4px;
+    background: var(--cu-gold);
+    margin-bottom: 0.4in;
+  }
+  .cover-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.25in;
+    margin-bottom: auto;
+  }
+  .cover-meta-item label {
+    display: block;
+    font-family: var(--ui-font);
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 4px;
+  }
+  .cover-meta-item .meta-line {
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    height: 24px;
+    color: rgba(255,255,255,0.8);
+    font-size: 11pt;
+  }
+  .cover-footer {
+    margin-top: 0.5in;
+    padding-top: 0.2in;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .cover-footer .institution {
+    font-family: var(--ui-font);
+    font-size: 10pt;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+  .cover-footer .standards-note {
+    font-family: var(--ui-font);
+    font-size: 8.5pt;
+    color: rgba(255,255,255,0.45);
+    text-align: right;
+  }
+  .cover-accent-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 100%;
+    background: var(--cu-gold);
+  }
+
+  /* ── Section header band ── */
+  .section-header {
+    background: var(--cu-teal);
+    color: #fff;
+    padding: 14px 20px;
+    margin: 0 -0.75in 0.3in -0.75in;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .section-header .s-num {
+    font-family: var(--ui-font);
+    font-size: 9pt;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--cu-gold);
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-family: var(--ui-font);
+    font-size: 15pt;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+  }
+  .section-header .concept-ref {
+    font-family: var(--ui-font);
+    font-size: 8pt;
+    color: rgba(255,255,255,0.5);
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  /* ── Concept card ── */
+  .concept-card {
+    border-left: 5px solid var(--cu-teal);
+    background: var(--cu-sand);
+    padding: 14px 18px;
+    margin-bottom: 0.2in;
+    border-radius: 0 4px 4px 0;
+  }
+  .concept-card .cc-label {
+    font-family: var(--ui-font);
+    font-size: 8pt;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cu-teal);
+    margin-bottom: 4px;
+  }
+  .concept-card p {
+    font-size: 10.5pt;
+    color: var(--cu-dark);
+  }
+
+  /* ── Key concept grid ── */
+  .key-concept-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 0.15in 0;
+  }
+  .kc-item {
+    border: 1.5px solid var(--cu-rule);
+    border-radius: 5px;
+    padding: 12px 14px;
+  }
+  .kc-item .kc-num {
+    font-family: var(--ui-font);
+    font-size: 9pt;
+    font-weight: 900;
+    color: var(--cu-gold);
+    margin-bottom: 4px;
+  }
+  .kc-item .kc-label {
+    font-family: var(--ui-font);
+    font-size: 10pt;
+    font-weight: 700;
+    color: var(--cu-teal);
+    margin-bottom: 4px;
+  }
+  .kc-item p {
+    font-size: 9.5pt;
+    color: var(--cu-muted);
+  }
+
+  /* ── Activity box ── */
+  .activity-box {
+    background: var(--cu-activity);
+    border: 1.5px dashed var(--cu-teal-lt);
+    border-radius: 6px;
+    padding: 16px 18px;
+    margin: 0.2in 0;
+  }
+  .activity-box .act-label {
+    font-family: var(--ui-font);
+    font-size: 8pt;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cu-teal);
+    margin-bottom: 8px;
+  }
+  .activity-box .act-title {
+    font-family: var(--ui-font);
+    font-size: 11pt;
+    font-weight: 900;
+    color: var(--cu-dark);
+    margin-bottom: 8px;
+  }
+  .activity-box p {
+    font-size: 10pt;
+    margin-bottom: 10px;
+  }
+
+  /* ── Write line ── */
+  .write-line {
+    border-bottom: 1px solid #b0c4ce;
+    min-height: 26px;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .write-line-lg {
+    border-bottom: 1px solid #b0c4ce;
+    min-height: 48px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  /* ── Tables ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+    margin: 0.1in 0;
+  }
+  thead th {
+    background: var(--cu-teal);
+    color: #fff;
+    font-family: var(--ui-font);
+    font-weight: 700;
+    font-size: 8.5pt;
+    padding: 7px 10px;
+    text-align: left;
+    letter-spacing: 0.5px;
+  }
+  tbody td {
+    border-bottom: 1px solid var(--cu-rule);
+    padding: 8px 10px;
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: #f5f9fb; }
+  td.write-cell { min-height: 28px; }
+
+  /* ── Callout / note box ── */
+  .callout {
+    border-left: 4px solid var(--cu-gold);
+    background: var(--cu-warn);
+    padding: 12px 16px;
+    margin: 0.15in 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .callout .callout-label {
+    font-family: var(--ui-font);
+    font-size: 8pt;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cu-gold);
+    margin-bottom: 4px;
+  }
+  .callout p { font-size: 10pt; }
+
+  /* ── 2×2 matrix ── */
+  .matrix-2x2 {
+    display: grid;
+    grid-template-columns: 100px 1fr 1fr;
+    grid-template-rows: 36px 1fr 1fr;
+    gap: 6px;
+    margin: 0.15in 0;
+    font-family: var(--ui-font);
+    font-size: 9.5pt;
+  }
+  .matrix-2x2 .mx-corner { }
+  .matrix-2x2 .mx-col-label {
+    background: var(--cu-teal);
+    color: #fff;
+    font-weight: 900;
+    font-size: 8.5pt;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 4px;
+    text-align: center;
+    padding: 4px;
+  }
+  .matrix-2x2 .mx-row-label {
+    background: var(--cu-teal);
+    color: #fff;
+    font-weight: 900;
+    font-size: 8.5pt;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 4px;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    text-align: center;
+    padding: 4px;
+  }
+  .matrix-2x2 .mx-cell {
+    border: 1.5px solid var(--cu-rule);
+    border-radius: 4px;
+    padding: 10px 12px;
+    min-height: 90px;
+  }
+  .matrix-2x2 .mx-cell .cell-title {
+    font-weight: 900;
+    color: var(--cu-teal);
+    font-size: 9pt;
+    margin-bottom: 4px;
+  }
+  .matrix-2x2 .mx-cell .cell-ex {
+    font-size: 8.5pt;
+    color: var(--cu-muted);
+    font-style: italic;
+  }
+
+  /* ── Method comparison table ── */
+  .method-row td:first-child {
+    font-family: var(--ui-font);
+    font-weight: 900;
+    color: var(--cu-teal);
+    white-space: nowrap;
+  }
+
+  /* ── Budget template ── */
+  .budget-template {
+    border: 2px solid var(--cu-teal);
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 0.15in 0;
+    font-family: var(--ui-font);
+    font-size: 9.5pt;
+  }
+  .budget-template .bt-section-head {
+    background: var(--cu-teal);
+    color: #fff;
+    padding: 6px 12px;
+    font-weight: 900;
+    font-size: 9pt;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .budget-template .bt-row {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1.2fr;
+    border-bottom: 1px solid var(--cu-rule);
+    padding: 6px 12px;
+    gap: 8px;
+    align-items: center;
+  }
+  .budget-template .bt-row:last-child { border-bottom: none; }
+  .budget-template .bt-row.total {
+    background: var(--cu-sand);
+    font-weight: 700;
+    border-top: 2px solid var(--cu-teal);
+  }
+  .budget-template .bt-col-head {
+    font-size: 8pt;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--cu-muted);
+  }
+  .budget-template .bt-write {
+    border-bottom: 1px solid #b0c4ce;
+    min-height: 20px;
+  }
+
+  /* ── Spending tracker ── */
+  .tracker-table td { font-size: 8.5pt; padding: 5px 8px; }
+  .tracker-table thead th { font-size: 8pt; padding: 6px 8px; }
+  .cat-badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-size: 7.5pt;
+    font-weight: 700;
+    font-family: var(--ui-font);
+  }
+  .cat-need { background: #d4edda; color: #155724; }
+  .cat-want { background: #fff3cd; color: #856404; }
+
+  /* ── Page footer ── */
+  .page-footer {
+    position: absolute;
+    bottom: 0.35in;
+    left: 0.75in;
+    right: 0.75in;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--cu-rule);
+    padding-top: 6px;
+    font-family: var(--ui-font);
+    font-size: 7.5pt;
+    color: var(--cu-muted);
+  }
+
+  /* ── Utilities ── */
+  h3 {
+    font-family: var(--ui-font);
+    font-size: 11.5pt;
+    font-weight: 900;
+    color: var(--cu-teal);
+    margin: 0.15in 0 0.08in;
+    letter-spacing: -0.3px;
+  }
+  h4 {
+    font-family: var(--ui-font);
+    font-size: 10pt;
+    font-weight: 700;
+    color: var(--cu-dark);
+    margin: 0.1in 0 0.05in;
+  }
+  p { margin-bottom: 0.08in; }
+  ul, ol { padding-left: 1.2em; margin-bottom: 0.08in; }
+  li { margin-bottom: 3px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.2in; }
+  .spacer { height: 0.15in; }
+  .gold { color: var(--cu-gold); }
+  .teal { color: var(--cu-teal); }
+  .small { font-size: 9pt; color: var(--cu-muted); }
+  strong { color: var(--cu-dark); }
+  .scenario-box {
+    background: var(--cu-sand);
+    border: 1.5px solid var(--cu-rule);
+    border-radius: 5px;
+    padding: 14px 16px;
+    margin: 0.1in 0;
+    font-size: 10pt;
+  }
+  .scenario-box .s-label {
+    font-family: var(--ui-font);
+    font-size: 8pt;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cu-muted);
+    margin-bottom: 6px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 1 — COVER
+     ══════════════════════════════════════════════════════════ -->
+<div class="page cover" style="position:relative; padding:0.75in;">
+  <div class="cover-accent-bar"></div>
+  <div style="padding-left: 0.15in;">
+    <div class="cover-eyebrow">Caphè University · Financial Literacy Series</div>
+    <div class="cover-module-id">Module 02 · Student Workbook</div>
+    <div class="cover-title">Budgeting<br>for Independent<br>Living</div>
+    <div class="cover-rule"></div>
+    <div class="cover-subtitle">A practical guide to managing your money, understanding your expenses, and building a budget that works in the real world.</div>
+
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <label>Student Name</label>
+        <div class="meta-line"></div>
+      </div>
+      <div class="cover-meta-item">
+        <label>Class / Period</label>
+        <div class="meta-line"></div>
+      </div>
+      <div class="cover-meta-item" style="margin-top:14px;">
+        <label>School / Institution</label>
+        <div class="meta-line"></div>
+      </div>
+      <div class="cover-meta-item" style="margin-top:14px;">
+        <label>Date</label>
+        <div class="meta-line"></div>
+      </div>
+    </div>
+
+    <div style="margin-top: 0.5in; padding: 16px 18px; border: 1px solid rgba(255,255,255,0.12); border-radius: 5px;">
+      <div style="font-family: var(--ui-font); font-size: 8.5pt; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: var(--cu-gold); margin-bottom: 10px;">What You Will Be Able To Do</div>
+      <ul style="list-style: none; padding: 0;">
+        <li style="font-family: var(--ui-font); font-size: 10pt; color: rgba(255,255,255,0.78); padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.08);">✓ &nbsp;Explain why budgets are a tool for independence, not restriction</li>
+        <li style="font-family: var(--ui-font); font-size: 10pt; color: rgba(255,255,255,0.78); padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.08);">✓ &nbsp;Categorize your income and expenses using a 2×2 framework</li>
+        <li style="font-family: var(--ui-font); font-size: 10pt; color: rgba(255,255,255,0.78); padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.08);">✓ &nbsp;Set short-, mid-, and long-term financial goals</li>
+        <li style="font-family: var(--ui-font); font-size: 10pt; color: rgba(255,255,255,0.78); padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.08);">✓ &nbsp;Choose and apply a budgeting method that fits your life</li>
+        <li style="font-family: var(--ui-font); font-size: 10pt; color: rgba(255,255,255,0.78); padding: 5px 0;">✓ &nbsp;Build and track your first real monthly budget</li>
+      </ul>
+    </div>
+
+    <div class="cover-footer">
+      <div>
+        <div class="institution">CAPHÈ UNIVERSITY</div>
+        <div style="font-family: var(--ui-font); font-size: 8pt; color: rgba(255,255,255,0.35); margin-top: 3px;">California Financial Literacy Initiative · 2026–27</div>
+      </div>
+      <div class="standards-note">
+        Aligned to CDE §51284.5 PF-02<br>
+        Jump$tart 2021: Spending 12-1b, 1c, 1d, 9a, 9b
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 2 — SECTION 1: WHY BUDGETS MATTER (C01)
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <span class="s-num">Section 1</span>
+    <h2>Why Budgets Matter</h2>
+    <span class="concept-ref">Concept C01</span>
+  </div>
+
+  <div class="scenario-box">
+    <div class="s-label">Meet Dani</div>
+    <strong>Dani</strong> is 18, working 20 hours a week at $16/hr at a Fresno warehouse while taking classes at Fresno City College. Her take-home pay is about <strong>$1,215/month</strong> after taxes. She wants to move out of her parents' house within the next year. She has $340 in her checking account and no savings.<br><br>
+    <em>By the end of this workbook, Dani — and you — will have a plan.</em>
+  </div>
+
+  <p>A budget is a written plan that tells your money where to go before it arrives. Without one, money follows convenience — the easiest purchase wins, and the most important goals wait.</p>
+
+  <h3>Four Reasons a Budget Changes Everything</h3>
+
+  <div class="key-concept-grid">
+    <div class="kc-item">
+      <div class="kc-num">01</div>
+      <div class="kc-label">Stops Overspending</div>
+      <p>A budget sets a ceiling on each category before the month begins. When the ceiling is visible, you spend within it. Without a ceiling, you spend until it's gone.</p>
+    </div>
+    <div class="kc-item">
+      <div class="kc-num">02</div>
+      <div class="kc-label">Creates Direction</div>
+      <p>A budget translates income into decisions. Every dollar has a category — housing, food, savings — which means every purchase connects to something you chose, not something that just happened.</p>
+    </div>
+    <div class="kc-item">
+      <div class="kc-num">03</div>
+      <div class="kc-label">Improves Decisions</div>
+      <p>When you see your full financial picture in writing, every spending decision becomes a trade-off. Saying yes to something means knowing what you're saying no to.</p>
+    </div>
+    <div class="kc-item">
+      <div class="kc-num">04</div>
+      <div class="kc-label">Reduces Financial Stress</div>
+      <p>Financial anxiety comes from uncertainty — not knowing if you'll have enough. A budget replaces uncertainty with a plan. You can still be short, but you're no longer surprised.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">California Reality Check</div>
+    <p>California's minimum wage is <strong>$16/hr</strong> (2024). A full-time worker at minimum wage earns roughly <strong>$2,430/month gross</strong> — about <strong>$2,075/month take-home</strong> after taxes. The median rent for a studio apartment in a California metro area exceeds <strong>$1,600/month</strong>. That leaves about <strong>$475</strong> for everything else: food, transportation, utilities, phone, and emergencies. A budget is not optional in this environment. It is survival math.</p>
+  </div>
+
+  <div class="activity-box">
+    <div class="act-label">Activity 1.1</div>
+    <div class="act-title">Your Budget Reality Check</div>
+    <p>Answer honestly. These are your numbers, not a grade.</p>
+    <p><strong>1.</strong> Do you currently track where your money goes? (Circle one) &nbsp;&nbsp; <strong>Yes &nbsp;/&nbsp; No &nbsp;/&nbsp; Sometimes</strong></p>
+    <div class="spacer"></div>
+    <p><strong>2.</strong> Think about the last week. Write down 3 things you spent money on:</p>
+    <span class="write-line"></span>
+    <span class="write-line"></span>
+    <span class="write-line"></span>
+    <p style="margin-top:8px;"><strong>3.</strong> Do you have a financial goal right now — something you're saving toward? Describe it:</p>
+    <span class="write-line-lg"></span>
+    <p><strong>4.</strong> In one sentence: what would change in your life if you always knew exactly how much money you had and where it was going?</p>
+    <span class="write-line-lg"></span>
+  </div>
+
+  <div class="page-footer">
+    <span>Caphè University · M02 Budgeting for Independent Living</span>
+    <span>Section 1 of 6</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 3 — SECTION 2: KNOW YOUR MONEY (C02, C03)
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <span class="s-num">Section 2</span>
+    <h2>Know Your Money</h2>
+    <span class="concept-ref">Concepts C02 · C03</span>
+  </div>
+
+  <p>Before you can build a budget, you need two things: <strong>a clear picture of what you earn</strong> and <strong>an honest picture of what you spend.</strong> Most people are off on both counts.</p>
+
+  <h3>Setting Financial Goals First</h3>
+  <p>A budget without a goal is just math. Goals give the numbers meaning. Financial goals fall into three time horizons:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Horizon</th>
+        <th>Timeframe</th>
+        <th>What it requires</th>
+        <th>California Examples</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Short-term</strong></td>
+        <td>0–12 months</td>
+        <td>Saving a fixed amount from current income each pay period</td>
+        <td>Emergency cushion ($500), a used phone, driver's license fees</td>
+      </tr>
+      <tr>
+        <td><strong>Mid-term</strong></td>
+        <td>1–5 years</td>
+        <td>Consistent monthly savings over time, may require habit change</td>
+        <td>Used car ($4,000–$8,000), first/last month rent deposit, AA degree tuition gap</td>
+      </tr>
+      <tr>
+        <td><strong>Long-term</strong></td>
+        <td>5+ years</td>
+        <td>Compound interest; needs automation and time</td>
+        <td>CSU/UC tuition, CalKIDS savings account, retirement (yes, now)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="activity-box">
+    <div class="act-label">Activity 2.1</div>
+    <div class="act-title">Your Goal Map</div>
+    <p>Write one financial goal for each horizon. Be specific — include a dollar amount and a target date.</p>
+    <div class="spacer"></div>
+    <p><strong>Short-term goal</strong> (within 12 months):</p>
+    <span class="write-line"></span>
+    <p style="font-size:9pt; color:var(--cu-muted);">Amount needed: $_______ &nbsp;&nbsp; Target date: _____________</p>
+    <div class="spacer"></div>
+    <p><strong>Mid-term goal</strong> (1–5 years):</p>
+    <span class="write-line"></span>
+    <p style="font-size:9pt; color:var(--cu-muted);">Amount needed: $_______ &nbsp;&nbsp; Target date: _____________</p>
+    <div class="spacer"></div>
+    <p><strong>Long-term goal</strong> (5+ years):</p>
+    <span class="write-line"></span>
+    <p style="font-size:9pt; color:var(--cu-muted);">Amount needed: $_______ &nbsp;&nbsp; Target date: _____________</p>
+  </div>
+
+  <h3>Step 1: Document Your Income</h3>
+  <p>Use your <strong>net pay</strong> (take-home after taxes) — not your hourly rate or gross pay. That's the only money that actually hits your account.</p>
+
+  <div class="concept-card">
+    <div class="cc-label">Why net pay matters</div>
+    <p>If you earn $16/hr for 20 hrs/week, your <em>gross</em> pay is $1,386/month. But after CA state tax, federal tax, Social Security, Medicare, and CA SDI, your <em>take-home</em> is closer to <strong>$1,215/month</strong>. Budgeting from your gross pay means planning money you never actually receive.</p>
+  </div>
+
+  <div class="activity-box">
+    <div class="act-label">Activity 2.2</div>
+    <div class="act-title">Your Income Audit</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Income Source</th>
+          <th>Gross (before taxes)</th>
+          <th>Net (take-home)</th>
+          <th>Frequency</th>
+          <th>Monthly Equivalent</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Job / wages</td><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td></tr>
+        <tr><td>Side income / gigs</td><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td></tr>
+        <tr><td>Benefits / support</td><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td><td class="write-cell"></td></tr>
+        <tr><td><strong>TOTAL MONTHLY INCOME</strong></td><td></td><td></td><td></td><td class="write-cell" style="font-weight:700; border-bottom: 2px solid var(--cu-teal);"></td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-top:8px;">If you're paid every two weeks, multiply your paycheck amount × 26 ÷ 12 to get your monthly equivalent.</p>
+  </div>
+
+  <div class="page-footer">
+    <span>Caphè University · M02 Budgeting for Independent Living</span>
+    <span>Section 2 of 6</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 4 — SECTION 3: NEEDS vs. WANTS (C04)
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <span class="s-num">Section 3</span>
+    <h2>Needs vs. Wants: The 2×2 Framework</h2>
+    <span class="concept-ref">Concept C04</span>
+  </div>
+
+  <p>Most budgeting courses teach a simple rule: <em>needs are things you must have, wants are things you'd like to have.</em> That's a start. But in real life — especially in California — the line is blurrier. The 2×2 framework adds a second dimension that makes the distinction actually useful.</p>
+
+  <h3>Two Dimensions, Four Categories</h3>
+
+  <div class="matrix-2x2">
+    <div class="mx-corner"></div>
+    <div class="mx-col-label">NEED</div>
+    <div class="mx-col-label">WANT</div>
+
+    <div class="mx-row-label">FIXED</div>
+    <div class="mx-cell">
+      <div class="cell-title">Fixed Need</div>
+      <p style="font-size:9pt;">Same cost every month. Must pay. No flexibility.</p>
+      <div class="cell-ex">Rent, loan payment, required insurance, phone plan (if needed for work)</div>
+    </div>
+    <div class="mx-cell">
+      <div class="cell-title">Fixed Want</div>
+      <p style="font-size:9pt;">Same cost every month. Optional. Easiest to cancel.</p>
+      <div class="cell-ex">Streaming subscriptions, gym membership, premium apps</div>
+    </div>
+
+    <div class="mx-row-label">VARIABLE</div>
+    <div class="mx-cell">
+      <div class="cell-title">Variable Need</div>
+      <p style="font-size:9pt;">Changes monthly. Must pay. Can optimize the amount.</p>
+      <div class="cell-ex">Groceries, gas, utilities, medication, transit pass</div>
+    </div>
+    <div class="mx-cell">
+      <div class="cell-title">Variable Want</div>
+      <p style="font-size:9pt;">Changes monthly. Optional. Easiest to flex when cash is tight.</p>
+      <div class="cell-ex">Dining out, entertainment, clothing beyond basics, travel</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">The California Wrinkle: Contextual Needs</div>
+    <p>Some expenses are needs in certain circumstances but not others. A car is a <em>Fixed Need</em> in Fresno (no viable transit), but a <em>Variable Want</em> in San Francisco (transit available). Your budget categories should reflect your actual life situation, not a generic template.</p>
+  </div>
+
+  <h3>Expense Types Within Each Category</h3>
+  <p>All fixed and variable expenses are also either <strong>recurring</strong> (they come back every period on a schedule) or <strong>one-time</strong>. Recurring expenses must be built into the budget as permanent line items. One-time expenses need to be planned for — they don't just go away.</p>
+
+  <div class="activity-box">
+    <div class="act-label">Activity 3.1</div>
+    <div class="act-title">Categorize Your Last Month</div>
+    <p>List up to 12 things you spent money on in the past month. Place each one in the correct box in the 2×2 above by writing its number. Then complete the table below.</p>
+    <table class="tracker-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Expense</th>
+          <th>Approx. Amount</th>
+          <th>Category</th>
+          <th>Recurring?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td class="write-cell"></td><td class="write-cell">$</td><td class="write-cell"></td><td class="write-cell">Y / N</td></tr>
+        <tr><td>2</td><td class="write-cell"></td><td class="write-cell">$</td><td class="write-cell"></td><td class="write-cell">Y / N</td></tr>
+        <tr><td>3</td><td class="write-cell"></td><td class="write-cell">$</td><td class="write-cell"></td><td class="write-cell">Y / N</td></tr>
+        <tr><td>4</td><td class="write-cell"></td><td class="write-cell">$</td><td class="write-cell"></td><td class="write-cell">Y / N</td></tr>
+        <tr><td>5</td><td class="write-cell"></td><td class="write-cell">$</td><td class="write-cell"></td><td class="write-cell">Y / N</td></tr>
+        <tr><td>6</td><td class="write-cell"></td><td class="write-cell">$</td><td class="write-cell"></td><td class="write-cell">Y / N</td></tr>
+        <tr><td>7</td><td class="write-cell"></td><td class="write-cell">$</td><td class="write-cell"></td><td class="write-cell">Y / N</td></tr>
+        <tr><td>8</td><td class="write-cell"></td><td class="write-cell">$</td><td class="write-cell"></td><td class="write-cell">Y / N</td></tr>
+        <tr><td>9</td><td class="write-cell"></td><td class="write-cell">$</td><td class="write-cell"></td><td class="write-cell">Y / N</td></tr>
+        <tr><td>10</td><td class="write-cell"></td><td class="write-cell">$</td><td class="write-cell"></td><td class="write-cell">Y / N</td></tr>
+        <tr><td>11</td><td class="write-cell"></td><td class="write-cell">$</td><td class="write-cell"></td><td class="write-cell">Y / N</td></tr>
+        <tr><td>12</td><td class="write-cell"></td><td class="write-cell">$</td><td class="write-cell"></td><td class="write-cell">Y / N</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:10px;"><strong>Reflection:</strong> Where did most of your spending fall? What surprised you?</p>
+    <span class="write-line-lg"></span>
+  </div>
+
+  <div class="page-footer">
+    <span>Caphè University · M02 Budgeting for Independent Living</span>
+    <span>Section 3 of 6</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 5 — SECTION 4: BUDGET METHODS (C05)
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <span class="s-num">Section 4</span>
+    <h2>Choosing Your Budget Method</h2>
+    <span class="concept-ref">Concept C05</span>
+  </div>
+
+  <p>There is no single correct way to budget. Different methods work for different income patterns and personality types. The best budget is the one you will actually use.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Method</th>
+        <th>How It Works</th>
+        <th>Best For</th>
+        <th>Watch Out For</th>
+      </tr>
+    </thead>
+    <tbody class="method-row">
+      <tr>
+        <td>50/30/20</td>
+        <td>50% needs · 30% wants · 20% savings &amp; debt</td>
+        <td>Steady, predictable income. Good starting framework.</td>
+        <td>In CA, 50% for needs is often not enough. May need to adjust to 60/20/20.</td>
+      </tr>
+      <tr>
+        <td>Envelope Method</td>
+        <td>Divide cash (or digital equivalent) into labeled envelopes per category. Stop when it's empty.</td>
+        <td>Overspenders. Visual, tactile learners. Builds hard limits.</td>
+        <td>Inconvenient for digital-only spending. Requires discipline to not borrow between envelopes.</td>
+      </tr>
+      <tr>
+        <td>Pay Yourself First</td>
+        <td>Transfer savings immediately when income arrives — before any spending.</td>
+        <td>People who save whatever is "left over" (usually zero). Automates the most important step.</td>
+        <td>Requires a separate savings account. Doesn't manage spending categories on its own.</td>
+      </tr>
+      <tr>
+        <td>Zero-Based Budget</td>
+        <td>Assign every dollar a job: income minus all allocations = $0. Nothing unassigned.</td>
+        <td>Detail-oriented people. Variable income. Forces full intentionality.</td>
+        <td>Time-intensive. Needs monthly recalculation. Steep learning curve.</td>
+      </tr>
+      <tr style="background: #EAF4F7;">
+        <td style="color: var(--cu-gold); font-weight:900;">★ Proportional Rent (CA)</td>
+        <td>Start from your largest fixed expense (rent). Required income = rent ÷ 0.30. Build remaining categories from what's left.</td>
+        <td>Anyone moving toward independent living in California. Reverse-engineers from reality.</td>
+        <td>Reveals the income gap before it becomes a crisis — which is exactly the point.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="scenario-box">
+    <div class="s-label">Dani's 50/30/20 — Pre-Filled Example</div>
+    <strong>Monthly Take-Home: $1,215</strong>
+    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:10px; margin-top:10px; font-family: var(--ui-font); font-size:9.5pt;">
+      <div style="background:#d4edda; padding:10px; border-radius:4px;">
+        <div style="font-weight:900; color:#155724; margin-bottom:4px;">NEEDS · 50%</div>
+        <div style="font-size:22pt; font-weight:900; color:#155724;">$607</div>
+        <div style="color:#155724; font-size:8.5pt;">Rent share, groceries, transit, phone</div>
+        <div style="margin-top:6px; font-size:8pt; color:#666;">Average Fresno shared room: ~$500/mo<br>Leaves $107 for all other needs.</div>
+      </div>
+      <div style="background:#fff3cd; padding:10px; border-radius:4px;">
+        <div style="font-weight:900; color:#856404; margin-bottom:4px;">WANTS · 30%</div>
+        <div style="font-size:22pt; font-weight:900; color:#856404;">$364</div>
+        <div style="color:#856404; font-size:8.5pt;">Dining out, entertainment, clothing</div>
+        <div style="margin-top:6px; font-size:8pt; color:#666;">If needs exceed $607, this shrinks first.</div>
+      </div>
+      <div style="background:#cce5ff; padding:10px; border-radius:4px;">
+        <div style="font-weight:900; color:#004085; margin-bottom:4px;">SAVINGS+DEBT · 20%</div>
+        <div style="font-size:22pt; font-weight:900; color:#004085;">$243</div>
+        <div style="color:#004085; font-size:8.5pt;">Emergency fund, savings goals, debt</div>
+        <div style="margin-top:6px; font-size:8pt; color:#666;">At $243/mo, emergency fund of $1,000 takes 4 months.</div>
+      </div>
+    </div>
+    <p style="font-size:9pt; color:var(--cu-muted); margin-top:10px;"><em>Key insight: At $16/hr part-time, Dani cannot afford to live alone in a California metro area. The budget reveals this before she commits to a lease she can't sustain.</em></p>
+  </div>
+
+  <div class="activity-box">
+    <div class="act-label">Activity 4.1</div>
+    <div class="act-title">Which Method Fits You?</div>
+    <p>Circle the number that best describes you, then read the recommendation.</p>
+    <table style="font-size:9.5pt;">
+      <tbody>
+        <tr><td style="width:60%;"><strong>1.</strong> My income is the same amount every month.</td><td>Yes &nbsp;/&nbsp; No &nbsp;/&nbsp; Varies</td></tr>
+        <tr><td><strong>2.</strong> I tend to spend money without thinking about categories.</td><td>Often &nbsp;/&nbsp; Sometimes &nbsp;/&nbsp; Rarely</td></tr>
+        <tr><td><strong>3.</strong> I want to automate as much as possible.</td><td>Yes &nbsp;/&nbsp; No &nbsp;/&nbsp; Maybe</td></tr>
+        <tr><td><strong>4.</strong> I am planning to move out within the next 2 years.</td><td>Yes &nbsp;/&nbsp; No &nbsp;/&nbsp; Maybe</td></tr>
+      </tbody>
+    </table>
+    <div class="spacer"></div>
+    <p><strong>The method I will try first:</strong> <span class="write-line" style="display:inline-block; width:3in;"></span></p>
+    <p><strong>Why I chose it:</strong></p>
+    <span class="write-line-lg"></span>
+  </div>
+
+  <div class="page-footer">
+    <span>Caphè University · M02 Budgeting for Independent Living</span>
+    <span>Section 4 of 6</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 6 — SECTION 5: BUILD YOUR FIRST BUDGET (C05, C06)
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <span class="s-num">Section 5</span>
+    <h2>Build Your First Budget</h2>
+    <span class="concept-ref">Concepts C05 · C06</span>
+  </div>
+
+  <p>Use your income from Activity 2.2 and your expense categories from Section 3 to fill in the budget template below. Use the method you chose in Section 4, or use the 50/30/20 as your starting framework.</p>
+
+  <div class="concept-card" style="margin-bottom:0.15in;">
+    <div class="cc-label">The Three Non-Negotiables</div>
+    <p>Every budget must include three reserves — even a small amount in each. <strong>Savings</strong> (a planned percentage each month, before wants), <strong>Emergency Fund</strong> (liquid cash for unexpected events, target: 3–6 months of essential expenses), and <strong>Debt Payments</strong> (minimum payments are a floor, not a goal).</p>
+  </div>
+
+  <div class="budget-template">
+    <div class="bt-section-head">Monthly Budget — Your Numbers</div>
+    <div class="bt-row" style="border-bottom: 2px solid var(--cu-rule);">
+      <div></div>
+      <div class="bt-col-head">Monthly Amount</div>
+      <div class="bt-col-head">% of Income</div>
+    </div>
+
+    <div class="bt-section-head" style="background: #1A5C6B88; font-size:8pt;">INCOME</div>
+    <div class="bt-row"><div>Total Monthly Take-Home</div><div class="bt-write">$</div><div class="bt-write">100%</div></div>
+
+    <div class="bt-section-head" style="background: #155724cc; font-size:8pt;">NEEDS — Fixed</div>
+    <div class="bt-row"><div>Rent / Housing</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+    <div class="bt-row"><div>Phone / Plan</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+    <div class="bt-row"><div>Insurance</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+    <div class="bt-row"><div>Loan / Debt Minimum Payments</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+    <div class="bt-row"><div>Other fixed need:</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+
+    <div class="bt-section-head" style="background: #155724cc; font-size:8pt;">NEEDS — Variable</div>
+    <div class="bt-row"><div>Groceries</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+    <div class="bt-row"><div>Transportation (gas, transit pass)</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+    <div class="bt-row"><div>Utilities (if separate from rent)</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+    <div class="bt-row"><div>Other variable need:</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+    <div class="bt-row total"><div>TOTAL NEEDS</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+
+    <div class="bt-section-head" style="background: #856404cc; font-size:8pt;">WANTS</div>
+    <div class="bt-row"><div>Dining out / food delivery</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+    <div class="bt-row"><div>Entertainment / subscriptions</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+    <div class="bt-row"><div>Clothing / personal care</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+    <div class="bt-row"><div>Other want:</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+    <div class="bt-row total"><div>TOTAL WANTS</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+
+    <div class="bt-section-head" style="background: #004085cc; font-size:8pt;">SAVINGS &amp; RESERVES</div>
+    <div class="bt-row"><div>Emergency Fund (until 3–6 months saved)</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+    <div class="bt-row"><div>Short-term goal savings</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+    <div class="bt-row"><div>Long-term / retirement (even $10/mo counts)</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+    <div class="bt-row total"><div>TOTAL SAVINGS</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+
+    <div class="bt-row total" style="border-top: 3px solid var(--cu-teal);">
+      <div style="font-size:10pt;">INCOME MINUS ALL CATEGORIES</div>
+      <div class="bt-write" style="font-weight:900;">$</div>
+      <div style="font-size:8.5pt; color:var(--cu-muted);">Goal: $0 or small positive</div>
+    </div>
+  </div>
+
+  <div class="activity-box" style="margin-top:0.15in;">
+    <div class="act-label">Budget Check</div>
+    <div class="act-title">Gap Analysis</div>
+    <p><strong>If your total exceeds your income:</strong> Which category do you adjust first, and by how much?</p>
+    <span class="write-line"></span>
+    <p><strong>If you have money left over:</strong> Where does it go — and is that intentional?</p>
+    <span class="write-line"></span>
+    <p><strong>Proportional Rent Check:</strong> Divide your rent by your monthly income. If the result is above 0.35 (35%), your housing cost will constrain every other category. What is yours?</p>
+    <p style="font-size:10pt;">Rent ÷ Income = $_______ ÷ $_______ = <span style="font-size:14pt; font-weight:900;">_______</span></p>
+  </div>
+
+  <div class="page-footer">
+    <span>Caphè University · M02 Budgeting for Independent Living</span>
+    <span>Section 5 of 6</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 7 — SECTION 6: TRACK IT (C07) + REFLECTION
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <span class="s-num">Section 6</span>
+    <h2>Track It: 30-Day Spending Log</h2>
+    <span class="concept-ref">Concept C07</span>
+  </div>
+
+  <p>A budget is a plan. A spending log is the reality check. Use this tracker for the next 30 days. Record every purchase — including small ones. Small purchases are often where budgets quietly collapse.</p>
+
+  <div class="concept-card">
+    <div class="cc-label">Choosing Your Tracking Tool</div>
+    <p><strong>Start with this paper log</strong> for at least two weeks — the act of writing builds awareness that an app automates away. Once you understand your patterns, move to a free spreadsheet (Google Sheets has budget templates), then consider an app only after you understand what you're automating. Free tools: Google Sheets · CFPB Money Smart · Your bank's built-in tracking.</p>
+  </div>
+
+  <div class="spacer"></div>
+
+  <table class="tracker-table">
+    <thead>
+      <tr>
+        <th style="width:8%;">Date</th>
+        <th style="width:28%;">What I Bought</th>
+        <th style="width:12%;">Amount</th>
+        <th style="width:14%;">Category</th>
+        <th style="width:10%;">N or W</th>
+        <th style="width:10%;">Fixed or Var.</th>
+        <th style="width:18%;">Budget Line</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 20 rows for tracking -->
+      <tr><td>&nbsp;</td><td></td><td>$</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td>$</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td>$</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td>$</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td>$</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td>$</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td>$</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td>$</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td>$</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td>$</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td>$</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td>$</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td>$</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td>$</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td>$</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td>$</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td>$</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td>$</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td>$</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td style="font-weight:700; font-family: var(--ui-font);" colspan="2">MONTHLY TOTAL</td><td style="font-weight:700; border-bottom:2px solid var(--cu-teal);">$</td><td colspan="4"></td></tr>
+    </tbody>
+  </table>
+
+  <div class="spacer"></div>
+  <p class="small"><strong>N</strong> = Need · <strong>W</strong> = Want · <strong>Fixed</strong> = same every month · <strong>Variable</strong> = changes month to month · <strong>Budget Line</strong> = which section of your Section 5 budget this came from</p>
+
+  <div class="page-footer">
+    <span>Caphè University · M02 Budgeting for Independent Living</span>
+    <span>Section 6 of 6</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 8 — END-OF-UNIT REFLECTION + STANDARDS
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-header">
+    <span class="s-num">Reflection</span>
+    <h2>What Did You Learn? Where Do You Go Next?</h2>
+    <span class="concept-ref">Unit M02 Close</span>
+  </div>
+
+  <p>Take 10 minutes with these questions. Honest answers — not perfect ones — are what make this useful.</p>
+
+  <div class="activity-box">
+    <div class="act-label">End-of-Unit Reflection</div>
+    <div class="act-title">Your Budget, Your Plan</div>
+
+    <p><strong>1.</strong> Before this unit, how did you think about budgeting? After this unit, how has that changed?</p>
+    <span class="write-line-lg"></span>
+    <span class="write-line-lg"></span>
+
+    <p><strong>2.</strong> Look at the monthly budget you built in Section 5. What is the single biggest adjustment you need to make to your spending habits to reach your short-term goal from Section 2?</p>
+    <span class="write-line-lg"></span>
+
+    <p><strong>3.</strong> Using the Proportional Rent method: based on where you want to live in the next 2 years, what monthly take-home income do you need? How does that compare to what you earn or expect to earn?</p>
+    <span class="write-line-lg"></span>
+    <span class="write-line"></span>
+
+    <p><strong>4.</strong> Which budgeting method did you choose? After seeing your actual budget numbers, do you still think it's the right fit? Why or why not?</p>
+    <span class="write-line-lg"></span>
+
+    <p><strong>5.</strong> Name one financial decision you will make differently this month because of what you learned.</p>
+    <span class="write-line-lg"></span>
+  </div>
+
+  <div class="spacer"></div>
+
+  <div class="two-col">
+    <div>
+      <h3>Standards This Unit Addresses</h3>
+      <div style="font-family: var(--ui-font); font-size: 9pt;">
+        <p style="margin-bottom:6px;"><strong>California Education Code §51284.5</strong></p>
+        <ul style="font-size:8.5pt; color:var(--cu-muted);">
+          <li>PF-02: Budgeting for independent living</li>
+        </ul>
+        <p style="margin: 8px 0 6px;"><strong>Jump$tart National Standards 2021</strong></p>
+        <ul style="font-size:8.5pt; color:var(--cu-muted);">
+          <li>Spending 12-1b: Develop a budget allocating income to fixed and variable expenses</li>
+          <li>Spending 12-1c: Adjust budget for unexpected expenses</li>
+          <li>Spending 12-1d: Evaluate budgeting tools</li>
+          <li>Spending 12-9a: Financial record-keeping for decision-making</li>
+          <li>Spending 12-9b: System for tracking spending, saving, investing</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <h3>What Comes Next</h3>
+      <div style="font-family: var(--ui-font); font-size: 9pt; color: var(--cu-muted);">
+        <p style="margin-bottom:8px;">This workbook is <strong>Module 02</strong> in the Caphè University Personal Finance series.</p>
+        <ul style="font-size:8.5pt;">
+          <li style="margin-bottom:4px;"><strong>M01</strong> · Money Systems &amp; Banking</li>
+          <li style="margin-bottom:4px; color: var(--cu-teal); font-weight:700;">M02 · Budgeting for Independent Living ← You are here</li>
+          <li style="margin-bottom:4px;"><strong>M03</strong> · Employment, Income &amp; Taxes</li>
+          <li style="margin-bottom:4px;"><strong>M04</strong> · Credit, Debt &amp; Borrowing</li>
+          <li style="margin-bottom:4px;"><strong>M05</strong> · Insurance &amp; Risk</li>
+          <li style="margin-bottom:4px;"><strong>M06</strong> · Investing &amp; Long-Term Wealth</li>
+        </ul>
+      </div>
+      <div class="callout" style="margin-top:0.15in;">
+        <div class="callout-label">California Resources</div>
+        <p style="font-size:8.5pt;">
+          <strong>CalFresh</strong> — food assistance for income-eligible students<br>
+          <strong>CalKIDS</strong> — state college savings accounts<br>
+          <strong>CFPB Money Smart</strong> — free budgeting tools<br>
+          <strong>CA Student Aid Commission</strong> — financial aid for CA students
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:0.3in; padding:14px 18px; border:1px solid var(--cu-rule); border-radius:5px; background: var(--cu-sand); font-family: var(--ui-font); font-size:9pt; display:flex; justify-content:space-between; align-items:flex-end;">
+    <div>
+      <div style="font-weight:900; font-size:11pt; color:var(--cu-dark); letter-spacing:-0.3px;">CAPHÈ UNIVERSITY</div>
+      <div style="color:var(--cu-muted); font-size:8pt; margin-top:3px;">California Financial Literacy Initiative · Module M02 · 2026–27</div>
+      <div style="color:var(--cu-muted); font-size:8pt; margin-top:2px;">Original content. Framework derived from CDE §51284.5 and Jump$tart 2021 standards.</div>
+    </div>
+    <div style="text-align:right; color:var(--cu-muted); font-size:8pt;">
+      OUT-M02-01<br>
+      Student Workbook<br>
+      8 pages
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Caphè University · M02 Budgeting for Independent Living</span>
+    <span>caphe.edu · 2026–27</span>
+  </div>
+</div>
+
+</body>
+</html>

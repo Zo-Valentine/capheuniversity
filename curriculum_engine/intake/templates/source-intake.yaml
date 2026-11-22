@@ -1,0 +1,31 @@
+source_id: ""
+title: ""
+publisher_or_author: ""
+exact_source_url: ""
+source_type: ""
+jurisdiction: US-CA
+local_entity: ""
+grade_band: []
+subject_areas: []
+publication_date: null
+effective_date: null
+retrieved_at: ""
+version_label: ""
+file_name: ""
+mime_type: ""
+sha256: ""
+storage_key: ""
+authority_level: ""
+license:
+  name: ""
+  url: ""
+  attribution_required: null
+  adaptation_allowed: null
+  redistribution_allowed: null
+  commercial_use_allowed: null
+  permission_evidence: ""
+  reviewer: ""
+  status: pending
+intended_use: [internal_reference]
+intake_owner: ""
+status: registered

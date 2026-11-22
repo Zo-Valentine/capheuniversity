@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Client Packet Checklist — Caphé University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
+<style>
+:root{
+  --bg:#faf9f7;--surface:#f2ede6;--header-bg:#1a1917;
+  --accent:#b07d4f;--accent-light:#f0e6d8;--accent-dark:#8a5f38;
+  --text:#1a1917;--muted:#6b6460;--border:#e0d8ce;
+  --done-bg:#edf5f1;--done-border:#b7d9c8;--done-text:#2d6a4f;
+  --partial-bg:#fff8ed;--partial-border:#f4c97a;--partial-text:#8a5f00;
+  --missing-bg:#fdf0ee;--missing-border:#f4a79a;--missing-text:#8a2d2d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.7}
+/* HEADER */
+.site-header{background:var(--header-bg);color:#fff;padding:28px 48px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.brand-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:500;letter-spacing:.04em;color:#fff}
+.brand-name span{color:var(--accent)}
+.brand-sub{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.55);margin-top:4px}
+.instructor-badge{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:10px 16px;text-align:right}
+.instructor-badge .label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.5);margin-bottom:3px}
+.instructor-badge .name{font-family:'Cormorant Garamond',Georgia,serif;font-size:16px;font-weight:500;color:#fff}
+.instructor-badge .title{font-size:11px;color:rgba(255,255,255,.65);margin-top:2px}
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--accent-dark) 0%,#1a1917 100%);color:#fff;padding:48px}
+.hero-label{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.55);margin-bottom:12px}
+.hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:36px;font-weight:600;line-height:1.2;margin-bottom:10px}
+.hero p{font-size:16px;color:rgba(255,255,255,.75);max-width:560px;line-height:1.6}
+/* PROGRESS BAR */
+.progress-wrap{background:var(--surface);padding:28px 48px;border-bottom:1px solid var(--border)}
+.progress-label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between}
+.progress-bar-track{height:10px;background:var(--border);border-radius:5px;overflow:hidden}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent) 0%,var(--accent-dark) 100%);border-radius:5px;width:38%;transition:width .4s ease}
+.progress-counts{display:flex;gap:24px;margin-top:14px;flex-wrap:wrap}
+.pc{display:flex;align-items:center;gap:8px;font-size:13px}
+.pc-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+/* CONTENT */
+.content{max-width:980px;margin:0 auto;padding:48px 32px}
+h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:600;color:var(--text);margin:44px 0 6px;padding-bottom:8px;border-bottom:2px solid var(--accent-light)}
+.section-desc{font-size:13px;color:var(--muted);margin-bottom:20px}
+/* AUDIENCE TABS */
+.audience-band{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:20px 0 28px;display:flex;gap:16px;flex-wrap:wrap}
+.audience-band .ab-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);align-self:center;white-space:nowrap}
+.audience-tags{display:flex;gap:8px;flex-wrap:wrap}
+.a-tag{font-size:12px;font-weight:600;padding:4px 11px;border-radius:16px;border:1px solid}
+.a-tag.school{background:#e8ebf4;border-color:#b0bde0;color:#2d4a8a}
+.a-tag.student{background:#e8f0eb;border-color:#b0d4bc;color:#2d6a4f}
+.a-tag.instructor{background:var(--accent-light);border-color:#d4a876;color:var(--accent-dark)}
+.a-tag.parent{background:#f0eaf4;border-color:#c4a8d4;color:#6a2d8a}
+/* CHECKLIST */
+.section-block{margin-bottom:32px}
+.item-list{display:flex;flex-direction:column;gap:10px}
+.item{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;position:relative}
+.item.done{background:var(--done-bg);border-color:var(--done-border)}
+.item.partial{background:var(--partial-bg);border-color:var(--partial-border)}
+.item.missing{background:var(--missing-bg);border-color:var(--missing-border)}
+.item-status{width:28px;height:28px;border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;margin-top:1px}
+.done .item-status{background:var(--done-text);color:#fff}
+.partial .item-status{background:var(--partial-text);color:#fff}
+.missing .item-status{background:#ccc;color:#fff}
+.item-body{flex:1;min-width:0}
+.item-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px}
+.item.done .item-title{color:var(--done-text)}
+.item.partial .item-title{color:var(--partial-text)}
+.item.missing .item-title{color:var(--missing-text)}
+.item-desc{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:6px}
+.item-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.im-tag{font-size:10px;font-weight:600;padding:2px 8px;border-radius:3px;text-transform:uppercase;letter-spacing:.06em}
+.im-tag.ready{background:var(--done-bg);color:var(--done-text);border:1px solid var(--done-border)}
+.im-tag.partial{background:var(--partial-bg);color:var(--partial-text);border:1px solid var(--partial-border)}
+.im-tag.needed{background:var(--missing-bg);color:var(--missing-text);border:1px solid var(--missing-border)}
+.im-tag.format{background:var(--surface);color:var(--muted);border:1px solid var(--border)}
+.im-tag.audience{background:#f0eaf4;color:#6a2d8a;border:1px solid #c4a8d4}
+.item-file{font-size:11px;font-family:'Courier New',monospace;color:var(--accent-dark);background:var(--accent-light);padding:2px 7px;border-radius:3px}
+/* SECTION SCORE */
+.section-score{display:flex;justify-content:flex-end;margin:8px 0 0}
+.ss{font-size:12px;color:var(--muted)}
+.ss strong{color:var(--text)}
+/* NEXT STEPS */
+.next-steps{background:var(--header-bg);border-radius:12px;padding:28px 32px;margin:32px 0;color:#fff}
+.next-steps h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;font-weight:500;color:var(--accent);margin-bottom:16px}
+.ns-list{display:flex;flex-direction:column;gap:10px}
+.ns-item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:12px 16px}
+.ns-num{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;font-weight:600;color:var(--accent);flex-shrink:0;line-height:1;padding-top:2px}
+.ns-body .ns-title{font-size:13px;font-weight:600;color:#fff;margin-bottom:2px}
+.ns-body .ns-desc{font-size:12px;color:rgba(255,255,255,.65);line-height:1.5}
+.ns-date{font-size:11px;font-weight:600;color:var(--accent);white-space:nowrap;margin-top:4px}
+/* FOOTER */
+.site-footer{background:var(--surface);padding:20px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-top:1px solid var(--border)}
+.site-footer p{font-size:11px;color:var(--muted)}
+/* RESPONSIVE */
+@media(max-width:600px){
+  .site-header,.hero,.progress-wrap,.content,.site-footer{padding-left:20px;padding-right:20px}
+  .hero h1{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div>
+    <div class="brand-name">Caphé <span>University</span></div>
+    <div class="brand-sub">Financial Literacy · Los Angeles, CA</div>
+  </div>
+  <div class="instructor-badge">
+    <div class="label">Instructor</div>
+    <div class="name">Zo Valentine</div>
+    <div class="title">Professor of Information Systems</div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-label">Internal Working Document · Client Packet</div>
+  <h1>Full Client Digital Packet<br>Completion Checklist</h1>
+  <p>Tracks every deliverable needed to send a complete, professional packet to a school district, administrator, or institutional partner considering Caphé University's financial literacy course.</p>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-label">
+    <span>Packet Completion Progress</span>
+    <span>9 of 24 items ready</span>
+  </div>
+  <div class="progress-bar-track">
+    <div class="progress-bar-fill" style="width:38%"></div>
+  </div>
+  <div class="progress-counts">
+    <div class="pc"><span class="pc-dot" style="background:#2d6a4f"></span> <span>9 Ready to send</span></div>
+    <div class="pc"><span class="pc-dot" style="background:#8a5f00"></span> <span>7 Needs polish / final version</span></div>
+    <div class="pc"><span class="pc-dot" style="background:#8a2d2d"></span> <span>8 Not yet built</span></div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- SECTION 1 -->
+  <h2>Section 1 — Course Identity</h2>
+  <div class="section-desc">The first things a decision-maker reads. Must answer: What is this course, who is it for, and why does it matter?</div>
+
+  <div class="audience-band">
+    <span class="ab-label">Primary audience:</span>
+    <div class="audience-tags">
+      <span class="a-tag school">District Administrator</span>
+      <span class="a-tag school">Curriculum Coordinator</span>
+      <span class="a-tag parent">Parent / Guardian</span>
+    </div>
+  </div>
+
+  <div class="item-list">
+    <div class="item partial">
+      <div class="item-status">◑</div>
+      <div class="item-body">
+        <div class="item-title">Course One-Pager / Overview Sheet</div>
+        <div class="item-desc">A single-page summary: what the course is, who it's for, what students walk away with, and how it aligns to California's AB 2927 personal finance requirement. The first document in every client packet.</div>
+        <div class="item-meta">
+          <span class="im-tag partial">Needs build</span>
+          <span class="im-tag format">PDF · 1 page</span>
+          <span class="im-tag audience">District Admin</span>
+        </div>
+      </div>
+    </div>
+    <div class="item done">
+      <div class="item-status">✓</div>
+      <div class="item-body">
+        <div class="item-title">Course Calendar — Spring 2027</div>
+        <div class="item-desc">Full 20-week schedule with module titles, assessment dates, certificate issuance, and course rules. Ready to send.</div>
+        <div class="item-meta">
+          <span class="im-tag ready">Ready</span>
+          <span class="im-tag format">PDF</span>
+          <span class="im-file">03-course-calendar-spring2027.pdf</span>
+        </div>
+      </div>
+    </div>
+    <div class="item missing">
+      <div class="item-status">✗</div>
+      <div class="item-body">
+        <div class="item-title">Student Learning Outcomes Summary</div>
+        <div class="item-desc">A concise list of what every student is expected to know and be able to do by the end of the course — written in plain language for parents and administrators, not in Bloom's taxonomy jargon.</div>
+        <div class="item-meta">
+          <span class="im-tag needed">Not built</span>
+          <span class="im-tag format">PDF · 1 page</span>
+          <span class="im-tag audience">Parent · Admin</span>
+        </div>
+      </div>
+    </div>
+    <div class="item missing">
+      <div class="item-status">✗</div>
+      <div class="item-body">
+        <div class="item-title">California Standards Alignment Summary</div>
+        <div class="item-desc">A client-friendly version of the AB 2927 alignment — not a technical filing, but a one-page visual showing all 13 required personal finance topics and where each is covered. The question it answers: "Does this course meet the law?"</div>
+        <div class="item-meta">
+          <span class="im-tag needed">Not built</span>
+          <span class="im-tag format">PDF · 1 page</span>
+          <span class="im-tag audience">District Admin · Curriculum Coord</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="section-score"><span class="ss">Section 1: <strong>1 of 4 ready</strong></span></div>
+
+  <!-- SECTION 2 -->
+  <h2>Section 2 — Instructional Quality</h2>
+  <div class="section-desc">Evidence that the course is well-designed and professionally delivered. Answers: "Is this actually a good course?"</div>
+
+  <div class="audience-band">
+    <span class="ab-label">Primary audience:</span>
+    <div class="audience-tags">
+      <span class="a-tag school">Curriculum Coordinator</span>
+      <span class="a-tag instructor">Academic Director</span>
+      <span class="a-tag school">Principal</span>
+    </div>
+  </div>
+
+  <div class="item-list">
+    <div class="item done">
+      <div class="item-status">✓</div>
+      <div class="item-body">
+        <div class="item-title">Sample Lesson — Module 6: Budgeting &amp; Cash Flow</div>
+        <div class="item-desc">Full three-session lesson plan with learning objectives, vocabulary, classroom activities, student scenarios, and capstone connection. Ready to share as a quality sample.</div>
+        <div class="item-meta">
+          <span class="im-tag ready">Ready</span>
+          <span class="im-tag format">PDF</span>
+          <span class="im-file">02-m06-budgeting-lesson-guide.pdf</span>
+        </div>
+      </div>
+    </div>
+    <div class="item partial">
+      <div class="item-status">◑</div>
+      <div class="item-body">
+        <div class="item-title">Assessment Overview</div>
+        <div class="item-desc">A client-facing summary of how students are assessed — quiz structure, final exam, capstone simulation rubric overview. The full bank exists internally; this is the 1-page version for external sharing.</div>
+        <div class="item-meta">
+          <span class="im-tag partial">Internal version exists — needs client format</span>
+          <span class="im-tag format">PDF · 1–2 pages</span>
+        </div>
+      </div>
+    </div>
+    <div class="item partial">
+      <div class="item-status">◑</div>
+      <div class="item-body">
+        <div class="item-title">The First Paycheck — Simulation Overview</div>
+        <div class="item-desc">A 1-page description of the capstone for administrators and parents: what it is, what it asks students to do, and why it matters as a financial literacy capstone.</div>
+        <div class="item-meta">
+          <span class="im-tag partial">Game exists — overview doc not built</span>
+          <span class="im-tag format">PDF · 1 page</span>
+          <span class="im-tag audience">Admin · Parent · Student</span>
+        </div>
+      </div>
+    </div>
+    <div class="item missing">
+      <div class="item-status">✗</div>
+      <div class="item-body">
+        <div class="item-title">Student Work Sample</div>
+        <div class="item-desc">An anonymized example of a completed capstone submission — showing what a strong student response looks like. This is powerful social proof for curriculum coordinators.</div>
+        <div class="item-meta">
+          <span class="im-tag needed">Not built — requires pilot delivery first</span>
+          <span class="im-tag format">PDF</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="section-score"><span class="ss">Section 2: <strong>1 of 4 ready</strong></span></div>
+
+  <!-- SECTION 3 -->
+  <h2>Section 3 — Instructor Credentials</h2>
+  <div class="section-desc">Evidence that the instructor is qualified and prepared. Answers: "Who is teaching this, and are they ready?"</div>
+
+  <div class="audience-band">
+    <span class="ab-label">Primary audience:</span>
+    <div class="audience-tags">
+      <span class="a-tag school">HR / Hiring Admin</span>
+      <span class="a-tag school">Principal</span>
+      <span class="a-tag school">Curriculum Coordinator</span>
+    </div>
+  </div>
+
+  <div class="item-list">
+    <div class="item done">
+      <div class="item-status">✓</div>
+      <div class="item-body">
+        <div class="item-title">Instructor Preparation Guide</div>
+        <div class="item-desc">The full Caphé instructor preparation system: eight stages, competency table, capstone facilitation guide, preparation timeline, and certificate requirements.</div>
+        <div class="item-meta">
+          <span class="im-tag ready">Ready</span>
+          <span class="im-tag format">PDF</span>
+          <span class="im-file">04-instructor-preparation-guide.pdf</span>
+        </div>
+      </div>
+    </div>
+    <div class="item partial">
+      <div class="item-status">◑</div>
+      <div class="item-body">
+        <div class="item-title">Instructor Bio / Credential Sheet — Zo Valentine</div>
+        <div class="item-desc">A one-page professional profile: title, relevant experience, subject-matter background in financial literacy and information systems, and the Caphé Certificate of Instructor Preparation once issued.</div>
+        <div class="item-meta">
+          <span class="im-tag partial">Certificate pending — Dec 20 target</span>
+          <span class="im-tag format">PDF · 1 page</span>
+        </div>
+      </div>
+    </div>
+    <div class="item missing">
+      <div class="item-status">✗</div>
+      <div class="item-body">
+        <div class="item-title">Signed Caphé Certificate of Instructor Preparation</div>
+        <div class="item-desc">The completed and signed readiness record. This is the document that closes the credentialing question. Issued after Stage 8 sign-off.</div>
+        <div class="item-meta">
+          <span class="im-tag needed">Pending — target Dec 20, 2026</span>
+          <span class="im-tag format">PDF</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="section-score"><span class="ss">Section 3: <strong>1 of 3 ready</strong></span></div>
+
+  <!-- SECTION 4 -->
+  <h2>Section 4 — Student Experience</h2>
+  <div class="section-desc">What students actually receive. Answers: "What does my student get out of this course?"</div>
+
+  <div class="audience-band">
+    <span class="ab-label">Primary audience:</span>
+    <div class="audience-tags">
+      <span class="a-tag student">Student</span>
+      <span class="a-tag parent">Parent / Guardian</span>
+      <span class="a-tag school">School Counselor</span>
+    </div>
+  </div>
+
+  <div class="item-list">
+    <div class="item done">
+      <div class="item-status">✓</div>
+      <div class="item-body">
+        <div class="item-title">Learner Support &amp; Accessibility Guide</div>
+        <div class="item-desc">What support looks like, how to ask for it, and how the course accommodates every learner. Consumer-friendly and ready to share with students and families.</div>
+        <div class="item-meta">
+          <span class="im-tag ready">Ready</span>
+          <span class="im-tag format">PDF</span>
+          <span class="im-file">01-learner-support.pdf</span>
+        </div>
+      </div>
+    </div>
+    <div class="item partial">
+      <div class="item-status">◑</div>
+      <div class="item-body">
+        <div class="item-title">Student Workbook — Sample Pages</div>
+        <div class="item-desc">A preview of the student-facing workbook showing what materials students receive. The Module 2 budgeting workbook exists; needs to be extended to cover Module 6 and the capstone.</div>
+        <div class="item-meta">
+          <span class="im-tag partial">M02 built — M06 and capstone pages needed</span>
+          <span class="im-tag format">PDF</span>
+          <span class="im-tag audience">Student · Parent</span>
+        </div>
+      </div>
+    </div>
+    <div class="item missing">
+      <div class="item-status">✗</div>
+      <div class="item-body">
+        <div class="item-title">Certificate of Financial Literacy Foundations — Sample</div>
+        <div class="item-desc">A designed mock-up of the student certificate so decision-makers and families can see what students earn. Should be visually branded and feel like a real credential.</div>
+        <div class="item-meta">
+          <span class="im-tag needed">Not built — design needed</span>
+          <span class="im-tag format">PDF</span>
+          <span class="im-tag audience">Student · Parent · Admin</span>
+        </div>
+      </div>
+    </div>
+    <div class="item missing">
+      <div class="item-status">✗</div>
+      <div class="item-body">
+        <div class="item-title">Free Resource: California Personal Finance Explainer</div>
+        <div class="item-desc">The top-of-funnel free resource for the Linktree and direct outreach. A plain-language guide to what California's AB 2927 personal finance requirement means for students. Sources exist; PDF not yet generated.</div>
+        <div class="item-meta">
+          <span class="im-tag partial">Source material ready — PDF generation needed</span>
+          <span class="im-tag format">PDF · 2–4 pages</span>
+          <span class="im-tag audience">Student · Parent · Admin</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="section-score"><span class="ss">Section 4: <strong>1 of 4 ready</strong></span></div>
+
+  <!-- SECTION 5 -->
+  <h2>Section 5 — Partnership &amp; Services</h2>
+  <div class="section-desc">The commercial layer. Answers: "How do we work together and what does it cost?"</div>
+
+  <div class="audience-band">
+    <span class="ab-label">Primary audience:</span>
+    <div class="audience-tags">
+      <span class="a-tag school">District Administrator</span>
+      <span class="a-tag school">Budget / Procurement</span>
+      <span class="a-tag instructor">Academic Director</span>
+    </div>
+  </div>
+
+  <div class="item-list">
+    <div class="item partial">
+      <div class="item-status">◑</div>
+      <div class="item-body">
+        <div class="item-title">Services Overview — Entry Package</div>
+        <div class="item-desc">A client-facing description of the three entry services: Education Intelligence Brief ($750), Professor Readiness Audit ($750), and Course Blueprint ($2,000). One page each with deliverables, process, and next steps.</div>
+        <div class="item-meta">
+          <span class="im-tag partial">Service definitions exist — landing pages not built</span>
+          <span class="im-tag format">PDF · 1 page per service</span>
+        </div>
+      </div>
+    </div>
+    <div class="item missing">
+      <div class="item-status">✗</div>
+      <div class="item-body">
+        <div class="item-title">Partnership Agreement Template</div>
+        <div class="item-desc">A simple one-page agreement outlining what Caphé delivers, what the partner institution provides, and the terms of a pilot engagement. Keeps the sales conversation from getting stuck on "where does the contract come from?"</div>
+        <div class="item-meta">
+          <span class="im-tag needed">Not built</span>
+          <span class="im-tag format">PDF / DOCX</span>
+        </div>
+      </div>
+    </div>
+    <div class="item missing">
+      <div class="item-status">✗</div>
+      <div class="item-body">
+        <div class="item-title">Pricing &amp; Pilot FAQ</div>
+        <div class="item-desc">A short Q&amp;A that answers the most common procurement questions: pricing, what a pilot looks like, timeline, what technology is required, and how student data is handled.</div>
+        <div class="item-meta">
+          <span class="im-tag needed">Not built</span>
+          <span class="im-tag format">PDF · 1 page</span>
+        </div>
+      </div>
+    </div>
+    <div class="item missing">
+      <div class="item-status">✗</div>
+      <div class="item-body">
+        <div class="item-title">Discovery Call One-Pager</div>
+        <div class="item-desc">The leave-behind after an initial meeting. Summarizes what was discussed, what happens next, and links to the booking page. Keeps momentum between first contact and decision.</div>
+        <div class="item-meta">
+          <span class="im-tag needed">Not built</span>
+          <span class="im-tag format">PDF · 1 page</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="section-score"><span class="ss">Section 5: <strong>0 of 4 ready</strong></span></div>
+
+  <!-- SECTION 6 -->
+  <h2>Section 6 — Trust &amp; Proof</h2>
+  <div class="section-desc">Evidence that this is real and credible. Answers: "Why should we trust Caphé University?"</div>
+
+  <div class="audience-band">
+    <span class="ab-label">Primary audience:</span>
+    <div class="audience-tags">
+      <span class="a-tag school">District Administrator</span>
+      <span class="a-tag school">Board Member</span>
+    </div>
+  </div>
+
+  <div class="item-list">
+    <div class="item done">
+      <div class="item-status">✓</div>
+      <div class="item-body">
+        <div class="item-title">California Standards Compliance Filing (Appendix 6)</div>
+        <div class="item-desc">The completed CDE Appendix 6 provider alignment tool — all 13 personal finance statutory topics confirmed as covered. Available on request.</div>
+        <div class="item-meta">
+          <span class="im-tag ready">Complete — internal; share on request</span>
+          <span class="im-tag format">PDF</span>
+        </div>
+      </div>
+    </div>
+    <div class="item done">
+      <div class="item-status">✓</div>
+      <div class="item-body">
+        <div class="item-title">Privacy &amp; Data Policy Summary</div>
+        <div class="item-desc">Framework covering FERPA, COPPA, California student privacy, synthetic data use in simulations, and no collection of real student financial data. Available on request.</div>
+        <div class="item-meta">
+          <span class="im-tag ready">Framework exists — client summary version needed</span>
+          <span class="im-tag format">PDF · 1 page</span>
+        </div>
+      </div>
+    </div>
+    <div class="item partial">
+      <div class="item-status">◑</div>
+      <div class="item-body">
+        <div class="item-title">Los Angeles Local Review Summary</div>
+        <div class="item-desc">Evidence that the course has been reviewed in the context of Los Angeles schools, demographics, and local financial literacy needs.</div>
+        <div class="item-meta">
+          <span class="im-tag partial">Document exists — review completion status to verify</span>
+          <span class="im-tag format">PDF</span>
+        </div>
+      </div>
+    </div>
+    <div class="item missing">
+      <div class="item-status">✗</div>
+      <div class="item-body">
+        <div class="item-title">Pilot Outcomes Report</div>
+        <div class="item-desc">Post-delivery: a summary of the first pilot cohort's outcomes (completion rate, certificate issuance, instructor readiness sign-off). This becomes the most powerful trust document in the packet — but can only be built after the first delivery.</div>
+        <div class="item-meta">
+          <span class="im-tag needed">Build after pilot — target June 2027</span>
+          <span class="im-tag format">PDF</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="section-score"><span class="ss">Section 6: <strong>2 of 4 ready</strong></span></div>
+
+  <!-- NEXT STEPS -->
+  <div class="next-steps">
+    <h3>What to Build Next</h3>
+    <div class="ns-list">
+      <div class="ns-item">
+        <div class="ns-num">1</div>
+        <div class="ns-body">
+          <div class="ns-title">Course One-Pager (Section 1)</div>
+          <div class="ns-desc">The first thing every client reads. Keep it to one page: course name, who it's for, what students earn, AB 2927 compliance statement, and CTA to book a discovery call.</div>
+          <div class="ns-date">Target: Nov 20</div>
+        </div>
+      </div>
+      <div class="ns-item">
+        <div class="ns-num">2</div>
+        <div class="ns-body">
+          <div class="ns-title">California Standards Alignment Summary (Section 1)</div>
+          <div class="ns-desc">One-page visual of all 13 PF topics with a checkmark and the module that covers each. The compliance filing already exists — this is the client-facing version.</div>
+          <div class="ns-date">Target: Nov 20</div>
+        </div>
+      </div>
+      <div class="ns-item">
+        <div class="ns-num">3</div>
+        <div class="ns-body">
+          <div class="ns-title">The First Paycheck Simulation Overview (Section 2)</div>
+          <div class="ns-desc">One page describing the capstone for a parent or administrator. What it is, what it asks, what a student learns from it. The game exists — write the explainer.</div>
+          <div class="ns-date">Target: Nov 25</div>
+        </div>
+      </div>
+      <div class="ns-item">
+        <div class="ns-num">4</div>
+        <div class="ns-body">
+          <div class="ns-title">Certificate Mock-Up (Section 4)</div>
+          <div class="ns-desc">Design the student certificate. This is a visual asset — route to Antigravity or build the branded HTML version. It is a core part of the student experience story.</div>
+          <div class="ns-date">Target: Dec 1</div>
+        </div>
+      </div>
+      <div class="ns-item">
+        <div class="ns-num">5</div>
+        <div class="ns-body">
+          <div class="ns-title">Instructor Bio + Signed Certificate (Section 3)</div>
+          <div class="ns-desc">Write the instructor bio now. Sign the readiness record after completing all 8 preparation stages. The signed certificate closes the credentialing gap.</div>
+          <div class="ns-date">Target: Dec 20</div>
+        </div>
+      </div>
+      <div class="ns-item">
+        <div class="ns-num">6</div>
+        <div class="ns-body">
+          <div class="ns-title">Services Overview + Pricing FAQ (Section 5)</div>
+          <div class="ns-desc">Package the three entry services into client-facing one-pagers. Add the Pricing FAQ to deflect procurement friction before it starts. These are prerequisites to any outreach.</div>
+          <div class="ns-date">Target: Dec 15</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  <p>Caphé University · Client Packet Checklist · 2026-11-12</p>
+  <p>Instructor: Zo Valentine · Professor of Information Systems · Internal working document</p>
+</footer>
+
+</body>
+</html>

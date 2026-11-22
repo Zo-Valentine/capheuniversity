@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "deliverable_id",
+    "course_version_id",
+    "type",
+    "format",
+    "status"
+  ],
+  "properties": {
+    "deliverable_id": {
+      "type": "string"
+    },
+    "course_version_id": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "format": {
+      "type": "string"
+    },
+    "storage_key": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "review",
+        "approved",
+        "published",
+        "withdrawn"
+      ]
+    },
+    "access_level": {
+      "enum": [
+        "public",
+        "educator",
+        "institution",
+        "sponsor_aggregate",
+        "internal"
+      ]
+    }
+  }
+}

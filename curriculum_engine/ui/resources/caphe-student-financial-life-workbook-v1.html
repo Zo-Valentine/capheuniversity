@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Financial Life Workbook — Caphé University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/* ── Design tokens ─────────────────────────────────────── */
+:root {
+  --forest:      #173f35;
+  --forest-deep: #102f29;
+  --forest-soft: #285c4d;
+  --forest-lt:   #3a7363;
+  --ivory:       #f7f5ee;
+  --paper:       #fffefa;
+  --sage:        #dce5d9;
+  --sage-dark:   #aebfae;
+  --gold:        #c9a86a;
+  --gold-lt:     #e3c68e;
+  --ink:         #202b27;
+  --muted:       #68736d;
+  --rule:        #e0e3d8;
+  --serif:       "Playfair Display", Georgia, serif;
+  --sans:        "DM Sans", Arial, sans-serif;
+  --act-bg:      #f0f7f5;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: #c8c8c0;
+  font-size: 10.5pt;
+  line-height: 1.6;
+}
+
+/* ── Page shell ─────────────────────────────────────────── */
+.page {
+  width: 8.5in;
+  min-height: 11in;
+  margin: 0.4in auto;
+  background: var(--paper);
+  padding: 0.65in 0.8in 0.7in;
+  position: relative;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.18);
+  page-break-after: always;
+}
+
+/* ── Cover ──────────────────────────────────────────────── */
+.cover {
+  background: var(--forest-deep);
+  min-height: 11in;
+  margin: 0.4in auto;
+  width: 8.5in;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.22);
+}
+.cover-gold-spine {
+  position: absolute; top: 0; left: 0;
+  width: 10px; height: 100%; background: var(--gold);
+}
+.cover-body {
+  flex: 1; padding: 1in 0.9in 0.6in 1.05in;
+  display: flex; flex-direction: column;
+}
+.cover-series {
+  font-family: var(--sans); font-size: 8pt; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold);
+  margin-bottom: 0.9in;
+}
+.cover-label {
+  font-family: var(--sans); font-size: 8.5pt; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255,255,255,0.45); margin-bottom: 14px;
+}
+.cover-title {
+  font-family: var(--serif); font-size: 34pt; font-weight: 700;
+  color: #fff; line-height: 1.08; margin-bottom: 20px; max-width: 5.5in;
+}
+.cover-rule { width: 60px; height: 4px; background: var(--gold); margin-bottom: 18px; }
+.cover-subtitle {
+  font-size: 11pt; color: rgba(255,255,255,0.72);
+  line-height: 1.55; max-width: 5in; margin-bottom: 0.2in;
+}
+.cover-byline { font-size: 8pt; color: rgba(255,255,255,0.5); letter-spacing: 0.03em; margin-bottom: 0.25in; }
+.cover-byline em { font-style: italic; }
+.cover-student-fields {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 14px 32px; margin-top: auto; margin-bottom: 0.3in;
+}
+.cover-field-label {
+  font-family: var(--sans); font-size: 7.5pt; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255,255,255,0.4); margin-bottom: 5px;
+}
+.cover-field-line {
+  border-bottom: 1px solid rgba(255,255,255,0.22); height: 24px;
+}
+.cover-outcomes {
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 6px; padding: 14px 18px; margin-bottom: 0.5in;
+}
+.cover-outcomes-label {
+  font-family: var(--sans); font-size: 7.5pt; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 10px;
+}
+.cover-outcomes li {
+  font-family: var(--sans); font-size: 9.5pt; color: rgba(255,255,255,0.75);
+  padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+  list-style: none;
+}
+.cover-outcomes li:last-child { border-bottom: none; }
+.cover-footer-strip {
+  background: rgba(0,0,0,0.25); padding: 14px 1.05in;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--sans); font-size: 7.5pt; color: rgba(255,255,255,0.4);
+}
+
+/* ── Page furniture ─────────────────────────────────────── */
+.page-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 10px; margin-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.page-header-brand {
+  font-family: var(--sans); font-size: 7.5pt; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--forest-soft);
+}
+.page-header-section { font-family: var(--sans); font-size: 7.5pt; color: var(--muted); }
+.page-footer {
+  position: absolute; bottom: 0.42in; left: 0.8in; right: 0.8in;
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 7px; border-top: 1px solid var(--rule);
+  font-family: var(--sans); font-size: 7pt; color: var(--muted);
+}
+.page-num { color: var(--forest-soft); font-weight: 700; }
+
+/* ── Section band ───────────────────────────────────────── */
+.section-band {
+  background: var(--forest); color: #fff;
+  margin: 0 -0.8in 20px; padding: 10px 0.8in;
+  display: flex; align-items: baseline; gap: 14px;
+}
+.section-band .s-num {
+  font-family: var(--sans); font-size: 8pt; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-lt);
+  flex-shrink: 0;
+}
+.section-band h2 {
+  font-family: var(--serif); font-size: 15pt; font-weight: 600;
+  color: #fff; line-height: 1.2;
+}
+.section-band .s-ref {
+  font-family: var(--sans); font-size: 8pt; color: rgba(255,255,255,0.4);
+  margin-left: auto; flex-shrink: 0;
+}
+
+/* ── Typography ─────────────────────────────────────────── */
+h3 {
+  font-family: var(--serif); font-size: 12.5pt; font-weight: 600;
+  color: var(--forest); margin: 18px 0 7px;
+}
+p { font-size: 10pt; line-height: 1.65; margin-bottom: 9px; color: var(--ink); }
+p.muted { color: var(--muted); }
+ul, ol { padding-left: 1.3em; margin-bottom: 9px; }
+li { margin-bottom: 3px; font-size: 10pt; }
+strong { color: var(--ink); }
+
+/* ── Components ─────────────────────────────────────────── */
+.gold-rule { height: 3px; background: linear-gradient(90deg, var(--gold), transparent); border: none; margin: 16px 0; width: 72px; }
+
+/* Activity box */
+.activity {
+  background: var(--act-bg);
+  border: 1.5px dashed var(--forest-soft);
+  border-radius: 6px; padding: 14px 16px; margin: 14px 0;
+}
+.activity .act-label {
+  font-family: var(--sans); font-size: 7.5pt; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--forest-soft); margin-bottom: 5px;
+}
+.activity .act-title {
+  font-family: var(--serif); font-size: 11.5pt; font-weight: 600;
+  color: var(--forest); margin-bottom: 7px;
+}
+.activity p { font-size: 9.5pt; margin-bottom: 7px; }
+
+/* Write lines */
+.wl { display: block; border-bottom: 1px solid var(--sage-dark); min-height: 25px; margin-bottom: 8px; }
+.wl-lg { display: block; border-bottom: 1px solid var(--sage-dark); min-height: 44px; margin-bottom: 10px; }
+.wl-inline { display: inline-block; border-bottom: 1px solid var(--sage-dark); width: 2.8in; vertical-align: bottom; }
+
+/* Callout */
+.callout {
+  background: var(--ivory); border-left: 4px solid var(--gold);
+  padding: 11px 15px; border-radius: 0 6px 6px 0; margin: 14px 0;
+  font-size: 9.5pt; line-height: 1.55;
+}
+.callout strong { display: block; color: var(--forest); margin-bottom: 3px; font-size: 10pt; }
+
+/* Concept box */
+.concept-box {
+  background: var(--ivory); border: 1.5px solid var(--rule);
+  border-radius: 6px; padding: 13px 16px; margin: 12px 0;
+}
+.concept-box .cc-label {
+  font-family: var(--sans); font-size: 7.5pt; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 5px;
+}
+.concept-box p { font-size: 9.5pt; margin-bottom: 0; }
+
+/* Two-column */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0; }
+
+/* Info card */
+.info-card { border: 1.5px solid var(--rule); border-radius: 7px; padding: 13px 16px; }
+.info-card .card-label {
+  font-family: var(--sans); font-size: 7.5pt; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 5px;
+}
+.info-card .card-heading {
+  font-family: var(--serif); font-size: 11pt; font-weight: 600;
+  color: var(--forest); margin-bottom: 6px;
+}
+.info-card p { font-size: 9pt; color: var(--muted); margin-bottom: 0; }
+
+/* Pay stub */
+.paystub {
+  border: 2px solid var(--forest); border-radius: 7px;
+  overflow: hidden; margin: 12px 0; font-family: var(--sans); font-size: 9.5pt;
+}
+.paystub-header {
+  background: var(--forest); color: #fff; padding: 8px 14px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.paystub-header .ph-employer { font-size: 8pt; color: rgba(255,255,255,0.65); }
+.stub-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 14px; border-bottom: 1px solid var(--rule);
+}
+.stub-row:last-child { border-bottom: none; }
+.stub-row.gross-row { background: var(--ivory); font-weight: 600; }
+.stub-row.deduction .stub-amount { color: #b94040; }
+.stub-row.deduction .stub-label { color: var(--muted); }
+.stub-row.net-row {
+  background: var(--sage); border-top: 2px solid var(--forest);
+  font-weight: 700;
+}
+.stub-row.net-row .stub-label { color: var(--forest); font-size: 10.5pt; }
+.stub-row.net-row .stub-amount { color: var(--forest); font-size: 12pt; }
+.stub-tag {
+  display: inline-block; background: var(--muted); color: #fff;
+  font-size: 7pt; padding: 1px 5px; border-radius: 2px; margin-left: 5px;
+}
+
+/* Budget template */
+.budget-tmpl {
+  border: 2px solid var(--forest); border-radius: 6px;
+  overflow: hidden; margin: 12px 0; font-family: var(--sans); font-size: 9.5pt;
+}
+.bt-band {
+  background: var(--forest); color: #fff; padding: 5px 12px;
+  font-size: 8.5pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.bt-subband {
+  background: var(--forest-soft); color: rgba(255,255,255,0.9); padding: 4px 12px;
+  font-size: 8pt; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.bt-row {
+  display: grid; grid-template-columns: 2fr 1.1fr 1.1fr;
+  border-bottom: 1px solid var(--rule); padding: 5px 12px; gap: 8px; align-items: center;
+}
+.bt-row.total { background: var(--ivory); font-weight: 700; border-top: 2px solid var(--forest); }
+.bt-col-head { font-size: 7.5pt; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.bt-write { border-bottom: 1px dashed var(--sage-dark); min-height: 18px; }
+
+/* Checklist */
+.checklist { list-style: none; padding: 0; margin: 10px 0; }
+.checklist li {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 6px 0; border-bottom: 1px solid var(--rule);
+  font-size: 9.5pt; line-height: 1.5;
+}
+.checklist li:last-child { border-bottom: none; }
+.check-box {
+  width: 15px; height: 15px; min-width: 15px; border: 1.5px solid var(--sage-dark);
+  border-radius: 3px; margin-top: 1px; background: #fff;
+}
+
+/* Stat strip */
+.stat-strip {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: var(--rule); border: 1px solid var(--rule); border-radius: 7px;
+  overflow: hidden; margin: 14px 0;
+}
+.stat-cell { background: var(--paper); padding: 12px 14px; text-align: center; }
+.stat-num { font-family: var(--serif); font-size: 22pt; color: var(--forest); display: block; }
+.stat-label { font-family: var(--sans); font-size: 8pt; color: var(--muted); display: block; margin-top: 3px; }
+
+/* Credit score bar */
+.score-bar { margin: 12px 0; }
+.score-track {
+  height: 14px; border-radius: 7px;
+  background: linear-gradient(90deg, #c0392b 0%, #e67e22 25%, #f1c40f 48%, #2ecc71 72%, #27ae60 100%);
+  position: relative; overflow: visible;
+}
+.score-zones { display: grid; grid-template-columns: 1fr 1fr 0.8fr 1fr 1fr; margin-top: 4px; gap: 2px; }
+.score-zone { text-align: center; font-family: var(--sans); font-size: 7.5pt; color: var(--muted); }
+
+/* Table */
+.data-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 10px 0; }
+.data-table thead th {
+  background: var(--forest); color: #fff; font-family: var(--sans);
+  font-size: 8.5pt; font-weight: 600; padding: 6px 10px; text-align: left;
+}
+.data-table tbody td { padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.data-table tbody tr:nth-child(even) td { background: var(--ivory); }
+
+/* Disclaimer */
+.disclaimer {
+  background: var(--ivory); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 10px 14px; font-family: var(--sans); font-size: 7.5pt;
+  color: var(--muted); line-height: 1.5; margin-top: 18px;
+}
+
+/* ── Print ──────────────────────────────────────────────── */
+@media print {
+  body { background: #fff; }
+  .cover, .page { width: 8.5in; min-height: 11in; margin: 0; box-shadow: none; page-break-after: always; }
+  .cover { background: var(--forest-deep) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cover-gold-spine { background: var(--gold) !important; }
+  .section-band { background: var(--forest) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .paystub-header { background: var(--forest) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .bt-band { background: var(--forest) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .bt-subband { background: var(--forest-soft) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .data-table thead th { background: var(--forest) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .stub-row.net-row { background: var(--sage) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .no-break { page-break-inside: avoid; }
+}
+@media screen {
+  .print-btn {
+    position: fixed; top: 16px; right: 16px; z-index: 100;
+    padding: 10px 18px; background: var(--forest); color: #fff;
+    font-family: var(--sans); font-size: 11px; font-weight: 700;
+    border: none; border-radius: 6px; cursor: pointer; letter-spacing: 0.05em;
+  }
+  .print-btn:hover { background: var(--forest-soft); }
+}
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">Save as PDF ↓</button>
+
+<!-- ══════════════════════════════════════════════════════
+     COVER
+══════════════════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-gold-spine"></div>
+  <div class="cover-body">
+
+    <div class="cover-series">Caphé University · California Financial Literacy Educator Series</div>
+
+    <div class="cover-label">Resource 03 · Free Student Edition</div>
+    <div class="cover-title">Student<br>Financial Life<br>Workbook</div>
+    <div class="cover-rule"></div>
+    <div class="cover-subtitle">
+      A practical workbook for California students — your first paycheck,
+      banking, budgeting, credit, and saving. Write in it.
+    </div>
+    <div class="cover-byline">Zo Valentine &nbsp;·&nbsp; <em>Founder &amp; Principal Learning Systems Architect, Caphé University</em></div>
+
+    <div class="cover-outcomes">
+      <div class="cover-outcomes-label">By the end of this workbook you will be able to</div>
+      <ul>
+        <li>✓  Read a pay stub and explain gross vs. net pay</li>
+        <li>✓  Choose and open the right bank account</li>
+        <li>✓  Build a monthly budget using your real numbers</li>
+        <li>✓  Explain how credit works and how to protect yours</li>
+        <li>✓  Start a savings habit and understand compound growth</li>
+      </ul>
+    </div>
+
+    <div class="cover-student-fields">
+      <div>
+        <div class="cover-field-label">Student Name</div>
+        <div class="cover-field-line"></div>
+      </div>
+      <div>
+        <div class="cover-field-label">Class / Period</div>
+        <div class="cover-field-line"></div>
+      </div>
+      <div>
+        <div class="cover-field-label">School</div>
+        <div class="cover-field-line"></div>
+      </div>
+      <div>
+        <div class="cover-field-label">Date</div>
+        <div class="cover-field-line"></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="cover-footer-strip">
+    <span>CU-RES-003-v1 · 2026–2027</span>
+    <span>caphe.university</span>
+    <span>Free Student Edition · Aligned: CDE §51284.5</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE 1 — SECTION 1: HOW TO USE THIS WORKBOOK
+══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · Student Financial Life Workbook</span>
+    <span class="page-header-section">Section 1</span>
+  </div>
+
+  <div class="section-band">
+    <span class="s-num">Section 1</span>
+    <h2>Welcome — How to Use This Workbook</h2>
+  </div>
+
+  <p>
+    This workbook is for you. It covers the financial decisions you're
+    going to face in real life — probably sooner than you think.
+    Your first job. Your first bank account. Your first time figuring out
+    where your money went before the month ended.
+  </p>
+  <p>
+    You don't have to have money right now for this to matter.
+    <strong>You just have to be paying attention.</strong>
+  </p>
+
+  <h3>What's in This Workbook</h3>
+  <div class="two-col" style="margin-bottom:14px;">
+    <div class="info-card">
+      <div class="card-label">§2 — Your First Paycheck</div>
+      <div class="card-heading">Gross vs. Net Pay</div>
+      <p>Read a pay stub. Understand where your money goes before it reaches you.</p>
+    </div>
+    <div class="info-card">
+      <div class="card-label">§3 — Banking Basics</div>
+      <div class="card-heading">Accounts &amp; Fees</div>
+      <p>Choose the right account, avoid fees, and use direct deposit.</p>
+    </div>
+    <div class="info-card">
+      <div class="card-label">§4 — Budgeting for Real Life</div>
+      <div class="card-heading">Your Money Plan</div>
+      <p>Build a real monthly budget using your actual numbers.</p>
+    </div>
+    <div class="info-card">
+      <div class="card-label">§5 — Credit and Debt</div>
+      <div class="card-heading">Your Credit Score</div>
+      <p>Understand how credit works and what it costs to borrow.</p>
+    </div>
+    <div class="info-card">
+      <div class="card-label">§6 — Saving and Getting Started</div>
+      <div class="card-heading">Start Now</div>
+      <p>Emergency funds, compound interest, and why starting early matters.</p>
+    </div>
+    <div class="info-card">
+      <div class="card-label">§7 — Financial Life Checklist</div>
+      <div class="card-heading">Your Milestones</div>
+      <p>Practical steps for building a financial foundation as a young adult.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>How to use this workbook</strong>
+    Every section has a few minutes of reading and a short activity. The activities use a person named <strong>Jordan</strong> (illustrative examples — not real financial advice) or ask for your own numbers. Your own numbers are always optional — the goal is to practice the thinking, not share personal information.
+  </div>
+
+  <div class="activity">
+    <div class="act-label">Before You Start</div>
+    <div class="act-title">Your Relationship with Money</div>
+    <p>Answer these honestly. No grade for the content.</p>
+    <p><strong>1.</strong> How often do you think about money? (Circle) &nbsp; <strong>Rarely &nbsp;/&nbsp; Sometimes &nbsp;/&nbsp; A lot</strong></p>
+    <p style="margin-top:8px;"><strong>2.</strong> Name one financial decision you will face in the next 1–2 years:</p>
+    <span class="wl"></span>
+    <p><strong>3.</strong> What is one thing about money you wish someone had already explained to you?</p>
+    <span class="wl-lg"></span>
+  </div>
+
+  <div class="page-footer">
+    <span class="page-footer-doc">Caphé University · CU-RES-003-v1 · Free Student Edition · 2026–27</span>
+    <span class="page-num">2</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE 2 — SECTION 2: YOUR FIRST PAYCHECK
+══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · Student Financial Life Workbook</span>
+    <span class="page-header-section">Section 2</span>
+  </div>
+
+  <div class="section-band">
+    <span class="s-num">Section 2</span>
+    <h2>Your First Paycheck</h2>
+    <span class="s-ref">PF-01 · PF-03</span>
+  </div>
+
+  <p>
+    You get a job offer: <strong>$16.00/hour</strong>. You do the math: 20 hours × $16 = $320/week.
+    Then your first paycheck arrives and it says $272.14. What happened?
+  </p>
+  <p>
+    Welcome to the difference between <strong>gross pay</strong> (what you earn) and
+    <strong>net pay</strong> (what you actually receive). That gap is mandatory — it
+    is not a mistake.
+  </p>
+
+  <div class="two-col" style="margin:12px 0;">
+    <div style="border: 2px solid var(--forest); border-radius: 7px; padding: 14px; text-align:center;">
+      <div style="font-family:var(--sans); font-size:8pt; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:6px;">Gross Pay</div>
+      <div style="font-family:var(--serif); font-size:26pt; font-weight:600; color:var(--forest);">$1,000</div>
+      <p style="font-size:9pt; color:var(--muted); margin-bottom:0;">What your employer agrees to pay. Hours × rate, before anything is taken out.</p>
+    </div>
+    <div style="border: 2px solid var(--forest-soft); background: var(--sage); border-radius: 7px; padding: 14px; text-align:center;">
+      <div style="font-family:var(--sans); font-size:8pt; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:6px;">Net Pay (Take-Home)</div>
+      <div style="font-family:var(--serif); font-size:26pt; font-weight:600; color:var(--forest);">$762</div>
+      <p style="font-size:9pt; color:var(--muted); margin-bottom:0;">What you actually receive. This is what your budget must be built from.</p>
+    </div>
+  </div>
+
+  <h3>Sample Pay Stub — Jordan's First Paycheck</h3>
+  <p class="muted" style="font-size:8.5pt; margin-bottom:8px;">Jordan earns $12.50/hr at Green Valley Community Center. This pay period: 80 hours. Numbers are illustrative.</p>
+
+  <div class="paystub no-break">
+    <div class="paystub-header">
+      <div>
+        <div style="font-weight:700;">EARNINGS STATEMENT</div>
+        <div class="ph-employer">Green Valley Community Center · Pay Period: 2 weeks · 80.0 hours @ $12.50/hr</div>
+      </div>
+    </div>
+    <div class="stub-row gross-row">
+      <span class="stub-label">Gross Pay</span>
+      <span class="stub-amount">$1,000.00</span>
+    </div>
+    <div class="stub-row deduction">
+      <span class="stub-label">Federal Income Tax <span class="stub-tag">~11%</span></span>
+      <span class="stub-amount">− $110.00</span>
+    </div>
+    <div class="stub-row deduction">
+      <span class="stub-label">California State Income Tax <span class="stub-tag">~4%</span></span>
+      <span class="stub-amount">− $40.00</span>
+    </div>
+    <div class="stub-row deduction">
+      <span class="stub-label">Social Security <span class="stub-tag">6.2%</span></span>
+      <span class="stub-amount">− $62.00</span>
+    </div>
+    <div class="stub-row deduction">
+      <span class="stub-label">Medicare <span class="stub-tag">1.45%</span></span>
+      <span class="stub-amount">− $14.50</span>
+    </div>
+    <div class="stub-row deduction">
+      <span class="stub-label">California SDI <span class="stub-tag">1.1%</span></span>
+      <span class="stub-amount">− $11.00</span>
+    </div>
+    <div class="stub-row net-row">
+      <span class="stub-label">NET PAY</span>
+      <span class="stub-amount">$762.50</span>
+    </div>
+  </div>
+
+  <p class="muted" style="font-size:8pt;">Federal and CA state tax rates are estimates based on standard withholding for this income level. Actual withholding varies by W-4 filing status and other factors.</p>
+
+  <div class="activity" style="margin-top:12px;">
+    <div class="act-label">Activity 2.1</div>
+    <div class="act-title">Pay Stub Check</div>
+    <p>Use Jordan's pay stub above to answer:</p>
+    <p><strong>1.</strong> What percentage of Jordan's gross pay went to deductions? <span class="wl-inline"></span></p>
+    <p style="margin-top:8px;"><strong>2.</strong> If Jordan's rent for a shared apartment is $500/month, what percentage of their net take-home does rent take up? (Multiply net pay × 2 for monthly first.) <span class="wl-inline"></span></p>
+    <p style="margin-top:8px;"><strong>3.</strong> Jordan wants to save $1,000 in an emergency fund. At this income, how many months will that take if they save $100/month? <span class="wl-inline"></span></p>
+  </div>
+
+  <div class="page-footer">
+    <span class="page-footer-doc">Caphé University · CU-RES-003-v1 · Free Student Edition · 2026–27</span>
+    <span class="page-num">3</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE 3 — SECTION 3: BANKING BASICS
+══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · Student Financial Life Workbook</span>
+    <span class="page-header-section">Section 3</span>
+  </div>
+
+  <div class="section-band">
+    <span class="s-num">Section 3</span>
+    <h2>Banking Basics</h2>
+    <span class="s-ref">PF-01</span>
+  </div>
+
+  <p>
+    Before you budget, you need somewhere safe to put your money.
+    Not all bank accounts are the same — and some have fees that quietly
+    drain your balance every month.
+  </p>
+
+  <h3>Checking vs. Savings Accounts</h3>
+  <div class="two-col" style="margin-bottom:12px;">
+    <div class="info-card">
+      <div class="card-label">Checking Account</div>
+      <div class="card-heading">Everyday Money</div>
+      <p>For daily spending: pay bills, debit card purchases, receive direct deposit. Easy access. Watch for monthly fees and overdraft fees.</p>
+    </div>
+    <div class="info-card">
+      <div class="card-label">Savings Account</div>
+      <div class="card-heading">Money You Keep</div>
+      <p>For goals and emergencies. Earns a small amount of interest. Harder to access on impulse — which is the point.</p>
+    </div>
+  </div>
+
+  <h3>Fees to Know and Avoid</h3>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Fee Type</th>
+        <th>What It Is</th>
+        <th>How to Avoid It</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Monthly maintenance fee</strong></td>
+        <td>Charged just for having the account</td>
+        <td>Choose a no-fee or Bank On account; some banks waive it with direct deposit</td>
+      </tr>
+      <tr>
+        <td><strong>Overdraft fee</strong></td>
+        <td>Charged when you spend more than you have (~$35)</td>
+        <td>Turn off overdraft "protection"; use a prepaid debit card or low-balance alerts</td>
+      </tr>
+      <tr>
+        <td><strong>Out-of-network ATM fee</strong></td>
+        <td>Charged when you use a competitor's ATM ($2–$5 per use)</td>
+        <td>Use your bank's ATMs; get cash back at grocery stores instead</td>
+      </tr>
+      <tr>
+        <td><strong>Minimum balance fee</strong></td>
+        <td>Charged if your balance falls below a set amount</td>
+        <td>Choose accounts with no minimum balance requirement</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Bank On California accounts</strong>
+    California participates in the national Bank On program, which certifies bank and credit union accounts that meet minimum standards: no overdraft fees, low or no monthly fees, and no minimum balance requirement. If you're opening your first account, look for a Bank On-certified account. Many local banks and credit unions offer them.
+  </div>
+
+  <h3>Direct Deposit</h3>
+  <p>
+    When you start a job, your employer will ask if you want direct deposit.
+    <strong>Always say yes.</strong> Your paycheck is automatically deposited to your account
+    on payday — no waiting for a paper check to clear, no fee to cash it.
+    Many banks also waive monthly fees if you have direct deposit.
+  </p>
+
+  <div class="activity">
+    <div class="act-label">Activity 3.1</div>
+    <div class="act-title">Account Check</div>
+    <p>If you have a bank account: What type is it? Does it have any monthly fees?</p>
+    <span class="wl"></span>
+    <p>If you don't have one yet: What one fee or feature matters most to you when you open one?</p>
+    <span class="wl"></span>
+    <p><strong>Scenario:</strong> Jordan is charged a $12 monthly fee and uses an out-of-network ATM twice ($3 each time). How much in bank fees does Jordan pay in a year?</p>
+    <p>$_______ per month × 12 = $_______/year. That's <span class="wl-inline" style="width:0.5in;"></span>% of Jordan's monthly take-home pay.</p>
+  </div>
+
+  <div class="page-footer">
+    <span class="page-footer-doc">Caphé University · CU-RES-003-v1 · Free Student Edition · 2026–27</span>
+    <span class="page-num">4</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE 4 — SECTION 4: BUDGETING FOR REAL LIFE
+══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · Student Financial Life Workbook</span>
+    <span class="page-header-section">Section 4</span>
+  </div>
+
+  <div class="section-band">
+    <span class="s-num">Section 4</span>
+    <h2>Budgeting for Real Life</h2>
+    <span class="s-ref">PF-02</span>
+  </div>
+
+  <p>
+    A budget is a written plan that tells your money where to go
+    <em>before it arrives</em>. Without one, money follows the easiest
+    purchase — and your most important goals wait.
+  </p>
+
+  <div class="stat-strip">
+    <div class="stat-cell">
+      <span class="stat-num">$16</span>
+      <span class="stat-label">California minimum wage per hour (2024)</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num">$1,600+</span>
+      <span class="stat-label">Median studio apartment rent in CA metros</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num">$475</span>
+      <span class="stat-label">Left for everything else on min-wage take-home</span>
+    </div>
+  </div>
+
+  <h3>Needs vs. Wants</h3>
+  <p>
+    Not every expense is equal. <strong>Needs</strong> are things you must pay to survive and function (housing, food, transportation to work). <strong>Wants</strong> are things that make life better but could be cut if necessary.
+  </p>
+  <p>
+    Both needs and wants can be <strong>fixed</strong> (same cost every month) or <strong>variable</strong> (amount changes). Knowing which is which helps you find where to cut when things get tight.
+  </p>
+
+  <h3>The 50/30/20 Starting Framework</h3>
+  <p>A simple starting point: allocate 50% of take-home pay to needs, 30% to wants, 20% to savings and debt repayment. In California, 50% for needs often isn't enough — many people need to adjust to 60/20/20.</p>
+
+  <div class="concept-box">
+    <div class="cc-label">Jordan's example ($1,215/month take-home · 20 hrs/week · $16/hr)</div>
+    <div class="two-col" style="margin-top:8px; gap:10px;">
+      <div style="background:#e8f5e9; border-radius:5px; padding:10px 12px;">
+        <div style="font-family:var(--sans); font-size:8pt; font-weight:700; color:#2e7d32; margin-bottom:3px;">NEEDS · 50%</div>
+        <div style="font-family:var(--serif); font-size:20pt; color:#2e7d32;">$607</div>
+        <div style="font-size:8.5pt; color:#2e7d32;">Shared room rent ~$500 → leaves $107 for all other needs</div>
+      </div>
+      <div style="background:#fff8e1; border-radius:5px; padding:10px 12px;">
+        <div style="font-family:var(--sans); font-size:8pt; font-weight:700; color:#f57f17; margin-bottom:3px;">WANTS · 30%</div>
+        <div style="font-family:var(--serif); font-size:20pt; color:#f57f17;">$364</div>
+        <div style="font-size:8.5pt; color:#f57f17;">Dining, entertainment, clothing</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Build Your Monthly Budget</h3>
+  <div class="budget-tmpl">
+    <div class="bt-band">Monthly Budget</div>
+    <div class="bt-row" style="border-bottom:2px solid var(--rule);">
+      <div></div><div class="bt-col-head">Monthly $</div><div class="bt-col-head">% of Income</div>
+    </div>
+    <div class="bt-subband">Income</div>
+    <div class="bt-row"><div>Total Monthly Take-Home (net)</div><div class="bt-write">$</div><div class="bt-write">100%</div></div>
+    <div class="bt-subband">Needs</div>
+    <div class="bt-row"><div>Housing / rent</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+    <div class="bt-row"><div>Groceries / food</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+    <div class="bt-row"><div>Transportation (gas, transit pass)</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+    <div class="bt-row"><div>Phone plan</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+    <div class="bt-row"><div>Other need: _______________</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+    <div class="bt-row total"><div>Total Needs</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+    <div class="bt-subband">Wants</div>
+    <div class="bt-row"><div>Dining out / food delivery</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+    <div class="bt-row"><div>Entertainment / subscriptions</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+    <div class="bt-row"><div>Clothing / personal care</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+    <div class="bt-row total"><div>Total Wants</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+    <div class="bt-subband">Savings &amp; Reserves</div>
+    <div class="bt-row"><div>Emergency fund</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+    <div class="bt-row"><div>Savings goal: _______________</div><div class="bt-write">$</div><div class="bt-write">%</div></div>
+    <div class="bt-row total" style="border-top:3px solid var(--forest);">
+      <div style="font-size:10pt;">Income − All Categories</div>
+      <div class="bt-write" style="font-weight:700;">$</div>
+      <div style="font-size:8pt; color:var(--muted);">Goal: $0 or small positive</div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span class="page-footer-doc">Caphé University · CU-RES-003-v1 · Free Student Edition · 2026–27</span>
+    <span class="page-num">5</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE 5 — SECTION 5: CREDIT AND DEBT
+══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · Student Financial Life Workbook</span>
+    <span class="page-header-section">Section 5</span>
+  </div>
+
+  <div class="section-band">
+    <span class="s-num">Section 5</span>
+    <h2>Credit and Debt</h2>
+    <span class="s-ref">PF-04</span>
+  </div>
+
+  <p>
+    Credit is borrowed money. When you use a credit card, take out a car loan,
+    or borrow for college, you're using credit. Used carefully, credit helps you
+    access things you can't pay for all at once. Used carelessly, it costs you a
+    lot of money in interest.
+  </p>
+
+  <h3>What Is a Credit Score?</h3>
+  <p>
+    A credit score is a 3-digit number (usually 300–850) that tells lenders how
+    likely you are to repay what you borrow. <strong>Higher is better.</strong> Your score
+    is based on your payment history, how much credit you use, the age of your accounts,
+    and other factors.
+  </p>
+
+  <div class="score-bar">
+    <div class="score-track"></div>
+    <div class="score-zones">
+      <div class="score-zone">Poor<br>300–579</div>
+      <div class="score-zone">Fair<br>580–669</div>
+      <div class="score-zone">Good<br>670–739</div>
+      <div class="score-zone">Very Good<br>740–799</div>
+      <div class="score-zone">Exceptional<br>800–850</div>
+    </div>
+  </div>
+
+  <h3>Why Your Credit Score Matters Now</h3>
+  <p>
+    Your credit score affects more than loans. Landlords run credit checks before
+    renting to you. Some employers check it. Insurance companies may use it.
+    <strong>Building good credit early gives you more options later.</strong>
+  </p>
+
+  <h3>The Real Cost of Debt</h3>
+  <div class="concept-box">
+    <div class="cc-label">Interest — the price of borrowing</div>
+    <p>
+      If you carry a $1,000 balance on a credit card with an 18% annual interest rate and make
+      only the minimum payment each month, it takes you <strong>over 7 years</strong> to pay it off
+      and you pay more than <strong>$650 in interest alone</strong> — on top of the original $1,000.
+      Borrowing is not free.
+    </p>
+  </div>
+
+  <table class="data-table" style="margin-top:14px;">
+    <thead>
+      <tr><th>Responsible Credit Habit</th><th>What It Does for You</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Pay on time, every time</strong></td><td>Payment history is the biggest factor in your score (35%). One late payment can drop your score significantly.</td></tr>
+      <tr><td><strong>Keep credit utilization low</strong></td><td>Don't use more than 30% of your credit limit. Using $300 of a $1,000 limit is better than $900.</td></tr>
+      <tr><td><strong>Don't open many accounts at once</strong></td><td>Each application causes a "hard inquiry" that temporarily lowers your score.</td></tr>
+      <tr><td><strong>Keep old accounts open</strong></td><td>Longer credit history improves your score. Don't close your oldest card unless it has a fee.</td></tr>
+      <tr><td><strong>Check your free credit report</strong></td><td>Once a year at AnnualCreditReport.com — verify there are no errors that hurt your score.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="activity">
+    <div class="act-label">Activity 5.1</div>
+    <div class="act-title">Credit Scenario</div>
+    <p>Jordan gets their first credit card with a $500 limit and an 18% APR. In month one, Jordan spends $400 on it.</p>
+    <p><strong>1.</strong> What is Jordan's credit utilization percentage? <span class="wl-inline" style="width:0.6in;"></span></p>
+    <p style="margin-top:8px;"><strong>2.</strong> Is that above or below the 30% recommended level? <span class="wl-inline" style="width:0.5in;"></span></p>
+    <p style="margin-top:8px;"><strong>3.</strong> If Jordan pays the full $400 balance before the due date, how much interest will Jordan pay? <span class="wl-inline" style="width:0.5in;"></span></p>
+    <p style="margin-top:8px;"><strong>4.</strong> What would Jordan's score-building strategy be, in one sentence?</p>
+    <span class="wl-lg"></span>
+  </div>
+
+  <div class="page-footer">
+    <span class="page-footer-doc">Caphé University · CU-RES-003-v1 · Free Student Edition · 2026–27</span>
+    <span class="page-num">6</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE 6 — SECTION 6: SAVING AND GETTING STARTED
+══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · Student Financial Life Workbook</span>
+    <span class="page-header-section">Section 6</span>
+  </div>
+
+  <div class="section-band">
+    <span class="s-num">Section 6</span>
+    <h2>Saving and Getting Started</h2>
+    <span class="s-ref">PF-08</span>
+  </div>
+
+  <p>
+    Saving is not about how much you earn. It is about starting a habit
+    before spending feels automatic. The earlier you start, the more
+    time your money has to grow.
+  </p>
+
+  <h3>Step 1: Build an Emergency Fund First</h3>
+  <p>
+    Before anything else, build a small cash cushion you don't touch unless
+    you have to. The goal is <strong>$500–$1,000 to start</strong>, then 3–6 months
+    of your essential expenses. This prevents one unexpected bill — a car repair,
+    a medical co-pay, a lost job — from turning into credit card debt.
+  </p>
+  <div class="concept-box">
+    <div class="cc-label">The rule: Pay Yourself First</div>
+    <p>When your paycheck arrives, transfer your savings amount immediately — before you pay any bills or spend anything. Whatever is "left over" at the end of the month is usually zero. The only way to reliably save is to treat it like a bill you owe yourself.</p>
+  </div>
+
+  <h3>Compound Growth — Why Starting Now Matters</h3>
+  <p>
+    Compound growth means your savings earn interest, and then that interest
+    earns interest too. The difference between starting at 20 versus starting at 30
+    is not 10 years — it's dramatically different final amounts.
+  </p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Start Age</th>
+        <th>Monthly Contribution</th>
+        <th>Years to Retirement (65)</th>
+        <th>Total Contributed</th>
+        <th>Estimated Balance*</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>20</strong></td>
+        <td>$50/mo</td>
+        <td>45 years</td>
+        <td>$27,000</td>
+        <td><strong>$178,000+</strong></td>
+      </tr>
+      <tr>
+        <td><strong>30</strong></td>
+        <td>$50/mo</td>
+        <td>35 years</td>
+        <td>$21,000</td>
+        <td>$97,000</td>
+      </tr>
+      <tr>
+        <td><strong>40</strong></td>
+        <td>$50/mo</td>
+        <td>25 years</td>
+        <td>$15,000</td>
+        <td>$46,000</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="muted" style="font-size:8pt;">*Estimated at ~7% average annual return, for illustrative purposes. Not a guarantee of investment returns.</p>
+
+  <h3>Retirement Accounts — Even a Little Counts</h3>
+  <div class="two-col" style="margin-bottom:14px;">
+    <div class="info-card">
+      <div class="card-label">Roth IRA</div>
+      <div class="card-heading">Tax-Free Growth</div>
+      <p>You contribute money you've already paid taxes on. It grows tax-free, and you don't pay taxes when you take it out in retirement. Contribution limit: $7,000/year (2024).</p>
+    </div>
+    <div class="info-card">
+      <div class="card-label">CalSavers</div>
+      <div class="card-heading">California State Program</div>
+      <p>If your employer doesn't offer a 401(k), CalSavers lets you save for retirement automatically from your paycheck. Automatic enrollment, easy to start. calsavers.com</p>
+    </div>
+  </div>
+
+  <div class="activity">
+    <div class="act-label">Activity 6.1</div>
+    <div class="act-title">Your Savings Plan</div>
+    <p>Using the budget you built in Section 4, answer:</p>
+    <p><strong>1.</strong> How much did you allocate to savings? $_______ per month.</p>
+    <p style="margin-top:8px;"><strong>2.</strong> At that amount, how many months would it take to save your first $500 emergency fund?</p>
+    <p>$500 ÷ $_______ = _______ months.</p>
+    <p style="margin-top:8px;"><strong>3.</strong> What is one "want" expense from your budget that you could reduce by $20/month and redirect to savings?</p>
+    <span class="wl"></span>
+    <p><strong>4.</strong> If you saved that extra $20/month starting now, how much more would you have saved in one year?</p>
+    <p>$20 × 12 = $_______ extra per year.</p>
+  </div>
+
+  <div class="page-footer">
+    <span class="page-footer-doc">Caphé University · CU-RES-003-v1 · Free Student Edition · 2026–27</span>
+    <span class="page-num">7</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE 7 — SECTION 7: FINANCIAL LIFE CHECKLIST
+══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · Student Financial Life Workbook</span>
+    <span class="page-header-section">Section 7</span>
+  </div>
+
+  <div class="section-band">
+    <span class="s-num">Section 7</span>
+    <h2>Your Financial Life Checklist</h2>
+  </div>
+
+  <p>
+    These are the milestones that build a financial foundation. You don't have to
+    do them all at once — but each one you complete makes the next one easier.
+    Check off what you've already done.
+  </p>
+
+  <h3>Banking &amp; Income</h3>
+  <ul class="checklist">
+    <li><div class="check-box"></div><span>Open a no-fee or Bank On-certified checking account.</span></li>
+    <li><div class="check-box"></div><span>Set up direct deposit for your paycheck.</span></li>
+    <li><div class="check-box"></div><span>Open a separate savings account for your emergency fund.</span></li>
+    <li><div class="check-box"></div><span>Turn off overdraft "protection" to avoid overdraft fees.</span></li>
+    <li><div class="check-box"></div><span>Read your first pay stub and confirm the deductions listed are correct.</span></li>
+    <li><div class="check-box"></div><span>Confirm your W-4 withholding is set up correctly with your employer.</span></li>
+  </ul>
+
+  <h3>Budgeting</h3>
+  <ul class="checklist">
+    <li><div class="check-box"></div><span>Write down your monthly take-home income (from net pay, not gross).</span></li>
+    <li><div class="check-box"></div><span>List all fixed expenses — the bills that come every month.</span></li>
+    <li><div class="check-box"></div><span>Track your variable spending for one full month.</span></li>
+    <li><div class="check-box"></div><span>Build a first monthly budget and compare it to what you actually spent.</span></li>
+  </ul>
+
+  <h3>Saving</h3>
+  <ul class="checklist">
+    <li><div class="check-box"></div><span>Save your first $100 emergency fund.</span></li>
+    <li><div class="check-box"></div><span>Reach a $500 emergency cushion.</span></li>
+    <li><div class="check-box"></div><span>Set up automatic savings transfer on payday (even $10/month counts).</span></li>
+    <li><div class="check-box"></div><span>Open or enroll in a CalSavers or Roth IRA if eligible.</span></li>
+  </ul>
+
+  <h3>Credit</h3>
+  <ul class="checklist">
+    <li><div class="check-box"></div><span>Check your free credit report at AnnualCreditReport.com (free once per year per bureau).</span></li>
+    <li><div class="check-box"></div><span>If you have a credit card, pay the full balance before the due date every month.</span></li>
+    <li><div class="check-box"></div><span>Keep credit card spending below 30% of your credit limit.</span></li>
+  </ul>
+
+  <h3>Taxes</h3>
+  <ul class="checklist">
+    <li><div class="check-box"></div><span>File your first tax return before the April deadline (free for most students via CalFile or VITA).</span></li>
+    <li><div class="check-box"></div><span>Confirm whether you qualify for the CalEITC (California Earned Income Tax Credit).</span></li>
+  </ul>
+
+  <div class="activity" style="margin-top:16px;">
+    <div class="act-label">Reflection</div>
+    <div class="act-title">Where You Are Right Now</div>
+    <p>Look back at the checklist. How many items have you already completed? _______ out of 19.</p>
+    <p style="margin-top:8px;"><strong>The one item I will complete in the next 30 days:</strong></p>
+    <span class="wl"></span>
+    <p><strong>What's the biggest financial challenge I'm facing right now?</strong></p>
+    <span class="wl-lg"></span>
+    <p><strong>After completing this workbook, what do I understand better than I did before?</strong></p>
+    <span class="wl-lg"></span>
+  </div>
+
+  <div class="disclaimer">
+    <strong>DISCLAIMER:</strong> All scenarios in this workbook (Jordan, Green Valley Community Center, illustrative numbers) are fictional examples for educational purposes only. This is financial education, not financial advice. For decisions specific to your situation, consult a qualified financial professional. California program details are correct as of 2026 — verify current information directly with the relevant agencies.
+  </div>
+
+  <div class="page-footer">
+    <span class="page-footer-doc">Caphé University · CU-RES-003-v1 · Free Student Edition · 2026–27</span>
+    <span class="page-num">8</span>
+  </div>
+</div>
+
+</body>
+</html>

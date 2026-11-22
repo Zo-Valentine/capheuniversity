@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>California Personal Finance Course Blueprint — Caphé University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest:      #173f35;
+  --forest-deep: #102f29;
+  --forest-soft: #285c4d;
+  --forest-lt:   #3a7363;
+  --ivory:       #f7f5ee;
+  --paper:       #fffefa;
+  --sage:        #dce5d9;
+  --sage-dark:   #aebfae;
+  --gold:        #c9a86a;
+  --gold-lt:     #e3c68e;
+  --ink:         #202b27;
+  --muted:       #68736d;
+  --rule:        #e0e3d8;
+  --serif:       "Playfair Display", Georgia, serif;
+  --sans:        "DM Sans", Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--sans); color: var(--ink); background: #c8c8c0; font-size: 10.5pt; line-height: 1.6; }
+
+/* Page shell */
+.page { width: 8.5in; min-height: 11in; margin: 0.4in auto; background: var(--paper); padding: 0.7in 0.8in 0.65in; position: relative; box-shadow: 0 4px 32px rgba(0,0,0,0.18); page-break-after: always; }
+.page-inner { max-width: 100%; }
+
+/* Cover */
+.cover { background: var(--forest-deep); min-height: 11in; margin: 0.4in auto; width: 8.5in; padding: 0; display: flex; flex-direction: column; position: relative; overflow: hidden; box-shadow: 0 4px 32px rgba(0,0,0,0.22); page-break-after: always; }
+.cover-gold-spine { position: absolute; top: 0; left: 0; width: 10px; height: 100%; background: var(--gold); }
+.cover-body { flex: 1; padding: 1in 0.9in 0.6in 1.05in; display: flex; flex-direction: column; }
+.cover-series { font-family: var(--sans); font-size: 8pt; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.1in; }
+.cover-label { font-family: var(--sans); font-size: 8.5pt; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 14px; }
+.cover-title { font-family: var(--serif); font-size: 36pt; font-weight: 700; color: #fff; line-height: 1.08; margin-bottom: 20px; max-width: 5.5in; }
+.cover-rule { width: 60px; height: 4px; background: var(--gold); margin-bottom: 20px; }
+.cover-subtitle { font-size: 11pt; color: rgba(255,255,255,0.72); line-height: 1.55; max-width: 5in; margin-bottom: 0.25in; }
+.cover-byline { font-size: 8pt; color: rgba(255,255,255,0.5); letter-spacing: 0.03em; margin-bottom: 0.3in; }
+.cover-byline em { font-style: italic; }
+.cover-toc { margin-top: auto; }
+.cover-toc-label { font-family: var(--sans); font-size: 7.5pt; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+.cover-toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 32px; }
+.cover-toc-item { display: flex; align-items: baseline; gap: 8px; font-size: 9pt; color: rgba(255,255,255,0.6); }
+.cover-toc-num { font-family: var(--serif); font-size: 11pt; color: var(--gold-lt); flex-shrink: 0; min-width: 16px; }
+.cover-footer-strip { background: rgba(0,0,0,0.25); padding: 14px 1.05in; display: flex; justify-content: space-between; align-items: center; font-family: var(--sans); font-size: 7.5pt; color: rgba(255,255,255,0.4); }
+
+/* Page furniture */
+.page-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; margin-bottom: 24px; border-bottom: 1px solid var(--rule); }
+.page-header-brand { font-family: var(--sans); font-size: 7.5pt; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--forest-soft); }
+.page-header-section { font-family: var(--sans); font-size: 7.5pt; color: var(--muted); letter-spacing: 0.05em; }
+.page-footer { position: absolute; bottom: 0.45in; left: 0.8in; right: 0.8in; display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 7pt; color: var(--muted); }
+.page-footer-doc { letter-spacing: 0.03em; }
+.page-num { color: var(--forest-soft); font-weight: 700; }
+
+/* Typography */
+.section-eyebrow { font-family: var(--sans); font-size: 7.5pt; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--forest-soft); margin-bottom: 8px; }
+.section-title { font-family: var(--serif); font-size: 20pt; font-weight: 600; color: var(--forest); line-height: 1.15; margin-bottom: 14px; }
+.section-lead { font-size: 11pt; color: var(--muted); line-height: 1.65; margin-bottom: 20px; max-width: 6.5in; }
+h3 { font-family: var(--serif); font-size: 13pt; font-weight: 600; color: var(--forest); margin-bottom: 8px; margin-top: 20px; }
+p { color: var(--ink); font-size: 10pt; line-height: 1.65; margin-bottom: 10px; }
+p.muted { color: var(--muted); }
+
+/* Components */
+.gold-rule { height: 3px; background: linear-gradient(90deg, var(--gold), transparent); border: none; margin: 20px 0; width: 72px; }
+.section-divider { height: 1px; background: var(--rule); border: none; margin: 24px 0; }
+
+.callout { background: var(--ivory); border-left: 4px solid var(--gold); padding: 13px 16px; border-radius: 0 6px 6px 0; margin: 16px 0; font-size: 9.5pt; line-height: 1.55; }
+.callout strong { display: block; color: var(--forest); margin-bottom: 4px; font-size: 10pt; }
+.callout p { color: var(--muted); margin-bottom: 0; font-size: 9.5pt; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0; }
+.info-card { border: 1.5px solid var(--rule); border-radius: 8px; padding: 16px 18px; }
+.info-card.card-green { border-color: var(--forest-soft); background: rgba(23,63,53,0.04); }
+.info-card .card-label { font-family: var(--sans); font-size: 7.5pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.info-card .card-heading { font-family: var(--serif); font-size: 11.5pt; font-weight: 600; color: var(--forest); margin-bottom: 7px; }
+.info-card p { font-size: 9.5pt; color: var(--muted); margin-bottom: 0; }
+
+.stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; margin: 16px 0; }
+.stat-cell { background: var(--paper); padding: 12px 14px; text-align: center; }
+.stat-num { font-family: var(--serif); font-size: 22pt; color: var(--forest); line-height: 1; display: block; }
+.stat-label { font-family: var(--sans); font-size: 7.5pt; color: var(--muted); margin-top: 4px; display: block; }
+
+/* Module table */
+.module-table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 10px 0 16px; }
+.module-table thead th { background: var(--forest); color: #fff; font-family: var(--sans); font-size: 8pt; font-weight: 600; letter-spacing: 0.05em; padding: 7px 10px; text-align: left; }
+.module-table tbody tr:nth-child(even) td { background: var(--ivory); }
+.module-table tbody td { padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.module-table .mod-id { font-family: var(--sans); font-size: 8pt; font-weight: 700; color: var(--forest-soft); white-space: nowrap; }
+.module-table .mod-pf { font-family: var(--sans); font-size: 7.5pt; color: var(--gold); font-weight: 600; white-space: nowrap; }
+
+/* Checklist */
+.checklist { list-style: none; padding: 0; margin: 10px 0; }
+.checklist li { display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--rule); font-size: 9.5pt; color: var(--ink); line-height: 1.5; }
+.checklist li:last-child { border-bottom: none; }
+.check-box { width: 15px; height: 15px; min-width: 15px; border: 1.5px solid var(--sage-dark); border-radius: 3px; margin-top: 1px; background: #fff; }
+
+/* Week grid */
+.week-grid { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 12px 0; }
+.week-grid th { background: var(--forest-soft); color: #fff; font-family: var(--sans); font-size: 8pt; font-weight: 600; padding: 7px 10px; text-align: center; }
+.week-grid td { padding: 8px 10px; border: 1px solid var(--rule); vertical-align: top; font-size: 9pt; }
+.week-grid .time-label { font-family: var(--sans); font-size: 7.5pt; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 2px; }
+.week-grid .row-label { background: var(--ivory); font-family: var(--sans); font-size: 8pt; font-weight: 700; color: var(--forest); text-align: right; padding-right: 12px; white-space: nowrap; }
+.week-grid .time-col { background: var(--ivory); font-family: var(--sans); font-size: 8pt; color: var(--muted); text-align: center; white-space: nowrap; }
+
+/* Unit template */
+.unit-template { border: 1.5px solid var(--forest-soft); border-radius: 8px; overflow: hidden; margin: 14px 0; }
+.unit-template-header { background: var(--forest); color: #fff; padding: 10px 16px; }
+.unit-template-header .ut-label { font-family: var(--sans); font-size: 7.5pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-lt); margin-bottom: 3px; }
+.unit-template-header .ut-title { font-family: var(--serif); font-size: 13pt; color: #fff; }
+.unit-template-body { display: grid; grid-template-columns: 1fr 1fr; }
+.ut-cell { padding: 12px 14px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.ut-cell:nth-child(even) { border-right: none; }
+.ut-cell:nth-last-child(-n+2) { border-bottom: none; }
+.ut-cell .ut-field { font-family: var(--sans); font-size: 7.5pt; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
+.ut-cell .ut-value { font-size: 9pt; color: var(--muted); line-height: 1.5; font-style: italic; }
+
+/* Assessment matrix */
+.assess-table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 10px 0; }
+.assess-table th { background: var(--forest); color: #fff; font-family: var(--sans); font-size: 8pt; font-weight: 600; padding: 7px 10px; text-align: left; }
+.assess-table td { padding: 7px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.assess-table tr:nth-child(even) td { background: var(--ivory); }
+.assess-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--forest-soft); margin: 0 2px; }
+
+/* Services table */
+.services-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 14px 0; }
+.services-table th { background: var(--forest); color: #fff; font-family: var(--sans); font-size: 8.5pt; font-weight: 600; padding: 7px 12px; text-align: left; }
+.services-table td { padding: 8px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.services-table tr:nth-child(even) td { background: var(--ivory); }
+.price-tag { font-family: var(--sans); font-size: 8.5pt; font-weight: 700; color: var(--forest-soft); white-space: nowrap; }
+
+.disclaimer { background: var(--ivory); border: 1px solid var(--rule); border-radius: 6px; padding: 11px 14px; font-family: var(--sans); font-size: 7.5pt; color: var(--muted); line-height: 1.55; margin-top: 20px; }
+
+/* Print */
+@media print {
+  body { background: #fff; }
+  .cover, .page { width: 8.5in; min-height: 11in; margin: 0; box-shadow: none; page-break-after: always; }
+  .cover { background: var(--forest-deep) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cover-gold-spine { background: var(--gold) !important; }
+  .cover-footer-strip { background: rgba(0,0,0,0.25) !important; }
+  .module-table thead th, .assess-table th, .services-table th, .week-grid th { background: var(--forest) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .week-grid th.time-col-head { background: var(--forest-soft) !important; }
+  .unit-template-header { background: var(--forest) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .no-break { page-break-inside: avoid; }
+}
+@media screen {
+  .print-btn { position: fixed; top: 16px; right: 16px; z-index: 100; padding: 10px 18px; background: var(--forest); color: #fff; font-family: var(--sans); font-size: 11px; font-weight: 700; border: none; border-radius: 6px; cursor: pointer; letter-spacing: 0.05em; }
+  .print-btn:hover { background: var(--forest-soft); }
+}
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">Save as PDF ↓</button>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-gold-spine"></div>
+  <div class="cover-body">
+    <div class="cover-series">Caphé University · California Financial Literacy Educator Series</div>
+    <div class="cover-label">Resource 02 · Free Educator Edition</div>
+    <div class="cover-title">California<br>Personal Finance<br>Course<br>Blueprint</div>
+    <div class="cover-rule"></div>
+    <div class="cover-subtitle">
+      A practical planning framework for structuring a California-compliant
+      personal finance course — 12-module course map, unit planning templates,
+      weekly schedule grid, and an assessment framework.
+    </div>
+    <div class="cover-byline">Lead Curriculum Architect: Zo Valentine &nbsp;·&nbsp; <em>Caphé University</em></div>
+    <div class="cover-toc">
+      <div class="cover-toc-label">Contents</div>
+      <div class="cover-toc-grid">
+        <div class="cover-toc-item"><span class="cover-toc-num">1</span><span>What This Blueprint Is For</span></div>
+        <div class="cover-toc-item"><span class="cover-toc-num">2</span><span>California Requirements Summary</span></div>
+        <div class="cover-toc-item"><span class="cover-toc-num">3</span><span>Course Architecture</span></div>
+        <div class="cover-toc-item"><span class="cover-toc-num">4</span><span>The 12-Module Course Map</span></div>
+        <div class="cover-toc-item"><span class="cover-toc-num">5</span><span>Unit Planning Framework</span></div>
+        <div class="cover-toc-item"><span class="cover-toc-num">6</span><span>Weekly Schedule Template</span></div>
+        <div class="cover-toc-item"><span class="cover-toc-num">7</span><span>Assessment Framework</span></div>
+        <div class="cover-toc-item"><span class="cover-toc-num">8</span><span>Course Blueprint Checklist</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="cover-footer-strip">
+    <span>CU-RES-002-v1 · 2026–2027</span>
+    <span>caphe.university</span>
+    <span>Free Educator Edition · Not for resale</span>
+  </div>
+</div>
+
+<!-- PAGE 1 — §1 & §2 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · California Financial Literacy Educator Series</span>
+    <span class="page-header-section">Sections 1 &amp; 2</span>
+  </div>
+  <div class="page-inner">
+
+    <div class="section-eyebrow">Section 1</div>
+    <div class="section-title">What This Blueprint Is For</div>
+    <p class="section-lead">
+      This blueprint is a planning tool for educators and curriculum coordinators
+      designing or reviewing a California personal finance course. It gives you
+      a structure — not Caphé's proprietary implementation — that you can adapt
+      to your school's instructional context.
+    </p>
+    <p>
+      A course blueprint answers four questions before instruction begins:
+      <strong>What will be taught?</strong> <strong>In what sequence?</strong>
+      <strong>How will learning be assessed?</strong> And <strong>does the course
+      cover all statutory requirements?</strong> This document helps you answer
+      all four.
+    </p>
+    <p>
+      Use this alongside the <em>California Personal Finance Educator Starter Kit</em>
+      (CU-RES-001) for context on California's requirements, and the
+      <em>13-Topic Alignment Matrix</em> (CU-RES-004) to document statutory
+      coverage once your course is designed.
+    </p>
+
+    <div class="callout">
+      <strong>What a blueprint is not</strong>
+      <p>A course blueprint is a planning framework, not a finished course. It maps the architecture — modules, sequence, objectives, assessment types. The actual lesson plans, instructional materials, student activities, and assessments are the course itself. Those are built separately, using the blueprint as the guide.</p>
+    </div>
+
+    <hr class="section-divider">
+
+    <div class="section-eyebrow">Section 2</div>
+    <div class="section-title">California Requirements Summary</div>
+    <p class="section-lead">
+      California Education Code §51284.5 (AB 2927) requires a one-semester
+      personal finance course for all public high school students. The course
+      must address 13 statutory topic areas.
+    </p>
+
+    <div class="stat-strip">
+      <div class="stat-cell"><span class="stat-num">13</span><span class="stat-label">Required topic areas</span></div>
+      <div class="stat-cell"><span class="stat-num">1</span><span class="stat-label">Semester, standalone course</span></div>
+      <div class="stat-cell"><span class="stat-num">2027–28</span><span class="stat-label">Schools must offer course</span></div>
+      <div class="stat-cell"><span class="stat-num">2030–31</span><span class="stat-label">Required for graduation</span></div>
+    </div>
+
+    <p>
+      The 13 statutory topic areas — PF-01 Banking through PF-13 Other Relevant
+      Topics — must each be addressed in the course. A course blueprint should
+      map each topic to at least one module, with documentation that shows
+      coverage. See the <em>13-Topic Alignment Matrix</em> (CU-RES-004) for
+      a coverage documentation template.
+    </p>
+    <p>
+      For a detailed breakdown of all 13 topic areas, the implementation
+      timeline, and institutional readiness considerations, see the
+      <em>California Personal Finance Educator Starter Kit</em> (CU-RES-001).
+    </p>
+
+  </div>
+  <div class="page-footer">
+    <span class="page-footer-doc">Caphé University · CU-RES-002-v1 · Free Educator Edition · 2026–27</span>
+    <span class="page-num">2</span>
+  </div>
+</div>
+
+<!-- PAGE 2 — §3 Course Architecture -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · California Financial Literacy Educator Series</span>
+    <span class="page-header-section">Section 3</span>
+  </div>
+  <div class="page-inner">
+
+    <div class="section-eyebrow">Section 3</div>
+    <div class="section-title">Course Architecture</div>
+    <p class="section-lead">
+      A California personal finance course is a one-semester standalone course.
+      Here is how the architecture maps across a typical semester.
+    </p>
+
+    <div class="two-col" style="margin-bottom:20px;">
+      <div class="info-card card-green">
+        <div class="card-label">Structure</div>
+        <div class="card-heading">One-Semester Course</div>
+        <p>18 instructional weeks · 90 contact hours minimum · 5 credits (semester) · Grades 9–12 · Standalone (not blended with another course)</p>
+      </div>
+      <div class="info-card">
+        <div class="card-label">Modules</div>
+        <div class="card-heading">12-Module Sequence</div>
+        <p>Each module = 1–2 weeks of instruction. The 12-module structure groups the 13 statutory topic areas into coherent instructional units.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-label">Weekly Contact Time</div>
+        <div class="card-heading">~250 Minutes Per Week</div>
+        <p>Five 50-minute periods, or three 80-minute block periods. All activities and assessments are designed for either schedule.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-label">Assessment Structure</div>
+        <div class="card-heading">Diagnostic + Formative + Summative</div>
+        <p>Pre-assessment at course start. Formative checks within each module. Summative module assessment. Capstone project at course end.</p>
+      </div>
+    </div>
+
+    <h3>Semester Week Distribution</h3>
+    <table class="module-table">
+      <thead>
+        <tr>
+          <th style="width:80px">Weeks</th>
+          <th style="width:38%">Phase</th>
+          <th>Content</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Week 1</td><td>Course Launch + Pre-Assessment</td><td>Orientation, diagnostic pre-assessment, course overview, California context introduction</td></tr>
+        <tr><td>Weeks 2–3</td><td>Module 1 — Foundation</td><td>Money systems, banking, accounts</td></tr>
+        <tr><td>Weeks 4–5</td><td>Module 2 — Budgeting</td><td>Budgeting methods, independent living, California cost of living</td></tr>
+        <tr><td>Weeks 6–7</td><td>Module 3 — Income + Taxes</td><td>Employment, net income, tax basics, pay stubs</td></tr>
+        <tr><td>Weeks 8–9</td><td>Modules 4–5 — Credit + Insurance</td><td>Credit and debt; insurance and risk management</td></tr>
+        <tr><td>Weeks 10–11</td><td>Modules 6–7 — Investing + Consumer Protection</td><td>Long-term wealth; fraud, scams, digital finance</td></tr>
+        <tr><td>Weeks 12–13</td><td>Modules 8–9 — Education + Psychology</td><td>Education financing, career pathways; behavioral finance</td></tr>
+        <tr><td>Weeks 14–15</td><td>Modules 10–11 — Giving + Housing</td><td>Charitable giving; housing and vehicle decisions</td></tr>
+        <tr><td>Weeks 16–17</td><td>Module 12 — Capstone</td><td>Integration, personal financial plan, final project</td></tr>
+        <tr><td>Week 18</td><td>Summative Assessment + Close</td><td>Final assessment, course reflection, next steps</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Block scheduling adaptation</strong>
+      <p>On a block schedule (80–90 minute periods), each module maps to 3–4 periods rather than a full week. The instructional sequence within each module stays the same; pacing within periods is adjusted to match the longer block.</p>
+    </div>
+
+  </div>
+  <div class="page-footer">
+    <span class="page-footer-doc">Caphé University · CU-RES-002-v1 · Free Educator Edition · 2026–27</span>
+    <span class="page-num">3</span>
+  </div>
+</div>
+
+<!-- PAGE 3 — §4 Module Map -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · California Financial Literacy Educator Series</span>
+    <span class="page-header-section">Section 4</span>
+  </div>
+  <div class="page-inner">
+
+    <div class="section-eyebrow">Section 4</div>
+    <div class="section-title">The 12-Module Course Map</div>
+    <p class="section-lead">
+      This sequence groups all 13 statutory topic areas into 12 instructional
+      modules. Each module covers one to two topic areas in a coherent
+      instructional unit.
+    </p>
+
+    <table class="module-table">
+      <thead>
+        <tr>
+          <th style="width:38px">Mod</th>
+          <th style="width:36%">Title</th>
+          <th style="width:72px">PF Topics</th>
+          <th style="width:60px">Weeks</th>
+          <th>Learning Focus</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mod-id">M01</td>
+          <td><strong>Money Systems &amp; Banking</strong></td>
+          <td class="mod-pf">PF-01</td>
+          <td>1–2</td>
+          <td>Checking and savings accounts, Bank On-certified accounts, fees, direct deposit, California banking access programs</td>
+        </tr>
+        <tr>
+          <td class="mod-id">M02</td>
+          <td><strong>Budgeting &amp; Independent Living</strong></td>
+          <td class="mod-pf">PF-02</td>
+          <td>1–2</td>
+          <td>50/30/20 and envelope methods, California cost of living, needs vs. wants, budgeting for first independent housing</td>
+        </tr>
+        <tr>
+          <td class="mod-id">M03</td>
+          <td><strong>Employment, Income &amp; Taxes</strong></td>
+          <td class="mod-pf">PF-03, PF-07</td>
+          <td>1–2</td>
+          <td>Reading a pay stub, gross vs. net pay, payroll deductions, W-2, 1040, CalFile, Franchise Tax Board, CA minimum wage</td>
+        </tr>
+        <tr>
+          <td class="mod-id">M04</td>
+          <td><strong>Credit, Debt &amp; Borrowing</strong></td>
+          <td class="mod-pf">PF-04, PF-05</td>
+          <td>1–2</td>
+          <td>Credit scores, interest rates, responsible use; student loans, federal vs. private, Cal Grant, CA Dream Act, IDR, PSLF</td>
+        </tr>
+        <tr>
+          <td class="mod-id">M05</td>
+          <td><strong>Insurance &amp; Risk Management</strong></td>
+          <td class="mod-pf">PF-06</td>
+          <td>1</td>
+          <td>Home, auto, health and life insurance basics; Covered California; CA minimum auto liability requirements</td>
+        </tr>
+        <tr>
+          <td class="mod-id">M06</td>
+          <td><strong>Investing &amp; Long-Term Wealth</strong></td>
+          <td class="mod-pf">PF-08</td>
+          <td>1</td>
+          <td>Roth IRA, 401(k), index funds, compound growth timeline, California CalSavers program, early vs. late investment comparison</td>
+        </tr>
+        <tr>
+          <td class="mod-id">M07</td>
+          <td><strong>Consumer Protection &amp; Digital Finance</strong></td>
+          <td class="mod-pf">PF-09, PF-13</td>
+          <td>1</td>
+          <td>Scam patterns, identity theft, CA DFPI Scam Tracker, digital payment tools, predatory lending, AI-assisted fraud</td>
+        </tr>
+        <tr>
+          <td class="mod-id">M08</td>
+          <td><strong>Education &amp; Career Financing</strong></td>
+          <td class="mod-pf">PF-10</td>
+          <td>1</td>
+          <td>Community college, apprenticeships, CalKIDS, FAFSA, CalGrant, true cost of educational pathways, return on credential</td>
+        </tr>
+        <tr>
+          <td class="mod-id">M09</td>
+          <td><strong>Financial Psychology &amp; Well-Being</strong></td>
+          <td class="mod-pf">PF-11</td>
+          <td>1</td>
+          <td>Behavioral finance, loss aversion, payment decoupling, anchoring, financial goal-setting, habits and decision patterns</td>
+        </tr>
+        <tr>
+          <td class="mod-id">M10</td>
+          <td><strong>Giving &amp; Community Finance</strong></td>
+          <td class="mod-pf">PF-12</td>
+          <td>1</td>
+          <td>Philanthropy, tithing, donor-advised funds, incorporating giving into a personal budget, community financial resources</td>
+        </tr>
+        <tr>
+          <td class="mod-id">M11</td>
+          <td><strong>Housing &amp; Vehicle Decisions</strong></td>
+          <td class="mod-pf">PF-13</td>
+          <td>1</td>
+          <td>Renting vs. buying, lease terms, vehicle total cost of ownership, CalFresh, Medi-Cal, CalEITC, state benefit programs</td>
+        </tr>
+        <tr>
+          <td class="mod-id">M12</td>
+          <td><strong>Capstone — Personal Financial Plan</strong></td>
+          <td class="mod-pf">PF-01–13</td>
+          <td>2</td>
+          <td>Integration of all 13 topic areas; students build a personal financial plan for a 2-year post-graduation scenario; summative assessment</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="muted" style="font-size:8.5pt;">All 13 statutory topic areas (PF-01 through PF-13) are addressed. PF-13 (Other Relevant Topics) appears in M07 (digital finance) and M11 (housing, vehicles, state programs). See the 13-Topic Alignment Matrix (CU-RES-004) to document full coverage against your specific materials.</p>
+
+  </div>
+  <div class="page-footer">
+    <span class="page-footer-doc">Caphé University · CU-RES-002-v1 · Free Educator Edition · 2026–27</span>
+    <span class="page-num">4</span>
+  </div>
+</div>
+
+<!-- PAGE 4 — §5 Unit Planning Framework -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · California Financial Literacy Educator Series</span>
+    <span class="page-header-section">Section 5</span>
+  </div>
+  <div class="page-inner">
+
+    <div class="section-eyebrow">Section 5</div>
+    <div class="section-title">Unit Planning Framework</div>
+    <p class="section-lead">
+      Use this template to plan each of the 12 modules. Complete one template
+      per module before you begin building instructional materials. The fields
+      below represent the minimum planning decisions a module requires.
+    </p>
+
+    <div class="unit-template">
+      <div class="unit-template-header">
+        <div class="ut-label">Unit Planning Template — Complete one per module</div>
+        <div class="ut-title">Module _____ — [Module Title]</div>
+      </div>
+      <div class="unit-template-body">
+        <div class="ut-cell">
+          <div class="ut-field">PF Topic Areas Covered</div>
+          <div class="ut-value">List the PF-01 through PF-13 topic areas this module addresses. Each must have documented instructional materials and at least one assessment.</div>
+        </div>
+        <div class="ut-cell">
+          <div class="ut-field">Instructional Duration</div>
+          <div class="ut-value">Total weeks and total instructional minutes. Confirm this matches the master schedule allocation for this module.</div>
+        </div>
+        <div class="ut-cell">
+          <div class="ut-field">Learning Objectives</div>
+          <div class="ut-value">2–5 measurable learning objectives. Use action verbs (identify, calculate, compare, evaluate, construct). Each objective should be assessable.</div>
+        </div>
+        <div class="ut-cell">
+          <div class="ut-field">Key Concepts</div>
+          <div class="ut-value">List the 4–8 core vocabulary terms and concepts students must understand by the end of this module.</div>
+        </div>
+        <div class="ut-cell">
+          <div class="ut-field">California Grounding</div>
+          <div class="ut-value">Identify at least one California-specific example, program, law, or data point that makes this module relevant to California students.</div>
+        </div>
+        <div class="ut-cell">
+          <div class="ut-field">Instructional Activities</div>
+          <div class="ut-value">List the planned activities: direct instruction, scenario-based exercises, simulations, group work, discussion prompts. Note which day or period each occurs.</div>
+        </div>
+        <div class="ut-cell">
+          <div class="ut-field">Assessment Types</div>
+          <div class="ut-value">List each assessment: pre-module diagnostic (if any), daily exit tickets (formative), module summative assessment, rubric reference if applicable.</div>
+        </div>
+        <div class="ut-cell">
+          <div class="ut-field">Differentiation &amp; Accessibility</div>
+          <div class="ut-value">Note paper-based alternatives, reading level adaptations, translation availability, and accommodation notes for students with IEPs or 504 plans.</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Example: Module 02 — Budgeting &amp; Independent Living</h3>
+
+    <div class="unit-template">
+      <div class="unit-template-header">
+        <div class="ut-label">Completed Example</div>
+        <div class="ut-title">Module 02 — Budgeting &amp; Independent Living (PF-02)</div>
+      </div>
+      <div class="unit-template-body">
+        <div class="ut-cell">
+          <div class="ut-field">PF Topics</div>
+          <div class="ut-value">PF-02 (Budgeting for Independent Living)</div>
+        </div>
+        <div class="ut-cell">
+          <div class="ut-field">Duration</div>
+          <div class="ut-value">2 weeks · 5 instructional days · ~250 minutes</div>
+        </div>
+        <div class="ut-cell">
+          <div class="ut-field">Learning Objectives</div>
+          <div class="ut-value">Classify fixed/variable/discretionary expenses; apply the 50/30/20 rule to a CA minimum-wage scenario; evaluate three budgeting methods; build a 1-year independent living budget</div>
+        </div>
+        <div class="ut-cell">
+          <div class="ut-field">Key Concepts</div>
+          <div class="ut-value">Gross vs. net pay; fixed/variable/discretionary; 50/30/20 rule; pay yourself first; emergency fund; needs vs. wants; opportunity cost</div>
+        </div>
+        <div class="ut-cell">
+          <div class="ut-field">California Grounding</div>
+          <div class="ut-value">CA minimum wage ($17/hr); LA County median 1-BR rent ($1,800/mo); CalFresh eligibility as safety-net context</div>
+        </div>
+        <div class="ut-cell">
+          <div class="ut-field">Activities</div>
+          <div class="ut-value">Day 1: Spending warm-up discussion. Day 2: Income/expense audit. Day 3: 2×2 expense matrix. Day 4: Budget build workshop. Day 5: Budget stress-test + 30-day tracker</div>
+        </div>
+        <div class="ut-cell">
+          <div class="ut-field">Assessments</div>
+          <div class="ut-value">Daily exit tickets (formative). Budget Builder worksheet (rubric-scored). Module 2 Student Self-Assessment. Capstone: 1-year budget + 200-word reflection</div>
+        </div>
+        <div class="ut-cell">
+          <div class="ut-field">Differentiation</div>
+          <div class="ut-value">Paper-based budget template available. BudgetScene game has paper fallback. Hypothetical scenarios (not students' real data). 211 referrals available for students in financial hardship</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="page-footer">
+    <span class="page-footer-doc">Caphé University · CU-RES-002-v1 · Free Educator Edition · 2026–27</span>
+    <span class="page-num">5</span>
+  </div>
+</div>
+
+<!-- PAGE 5 — §6 Weekly Schedule Template -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · California Financial Literacy Educator Series</span>
+    <span class="page-header-section">Section 6</span>
+  </div>
+  <div class="page-inner">
+
+    <div class="section-eyebrow">Section 6</div>
+    <div class="section-title">Weekly Schedule Template</div>
+    <p class="section-lead">
+      This five-day grid shows how a typical instructional week is structured.
+      Each day follows the same pattern: an opener that activates prior knowledge,
+      direct instruction, a practice activity, a formative check, and a closing
+      reflection. Use this as a planning scaffold for each week of a module.
+    </p>
+
+    <table class="week-grid">
+      <thead>
+        <tr>
+          <th style="width:90px; text-align:left; background:var(--forest); padding:7px 10px;">Phase</th>
+          <th style="width:52px; background:var(--forest-soft);">Day 1</th>
+          <th style="width:52px; background:var(--forest-soft);">Day 2</th>
+          <th style="width:52px; background:var(--forest-soft);">Day 3</th>
+          <th style="width:52px; background:var(--forest-soft);">Day 4</th>
+          <th style="width:52px; background:var(--forest-soft);">Day 5</th>
+          <th style="background:var(--forest-soft);">Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="row-label"><span class="time-label">Opener</span>5–10 min</td>
+          <td style="text-align:center; font-size:8.5pt;">Discussion prompt or prior-knowledge question</td>
+          <td style="text-align:center; font-size:8.5pt;">Exit ticket review from Day 1</td>
+          <td style="text-align:center; font-size:8.5pt;">Quick review or scenario warm-up</td>
+          <td style="text-align:center; font-size:8.5pt;">Vocabulary review or concept check</td>
+          <td style="text-align:center; font-size:8.5pt;">Week-so-far reflection prompt</td>
+          <td style="font-size:8.5pt; color:var(--muted);">Activate prior knowledge; set today's purpose</td>
+        </tr>
+        <tr>
+          <td class="row-label"><span class="time-label">Instruction</span>15–20 min</td>
+          <td style="text-align:center; font-size:8.5pt;">Introduce module topic + key concepts</td>
+          <td style="text-align:center; font-size:8.5pt;">Deepen with California examples</td>
+          <td style="text-align:center; font-size:8.5pt;">Introduce framework or decision model</td>
+          <td style="text-align:center; font-size:8.5pt;">Application of framework to new scenario</td>
+          <td style="text-align:center; font-size:8.5pt;">Connection to next module or future topic</td>
+          <td style="font-size:8.5pt; color:var(--muted);">Direct instruction, model, demonstrate</td>
+        </tr>
+        <tr>
+          <td class="row-label"><span class="time-label">Practice</span>20–30 min</td>
+          <td style="text-align:center; font-size:8.5pt;">Partner or individual scenario exercise</td>
+          <td style="text-align:center; font-size:8.5pt;">Small group analysis activity</td>
+          <td style="text-align:center; font-size:8.5pt;">Categorization or classification exercise</td>
+          <td style="text-align:center; font-size:8.5pt;">Worksheet or simulation activity</td>
+          <td style="text-align:center; font-size:8.5pt;">Module assessment or stress-test activity</td>
+          <td style="font-size:8.5pt; color:var(--muted);">Apply learning; guided practice</td>
+        </tr>
+        <tr>
+          <td class="row-label"><span class="time-label">Check</span>5 min</td>
+          <td style="text-align:center; font-size:8.5pt;">Exit ticket: define or explain a concept</td>
+          <td style="text-align:center; font-size:8.5pt;">Exit ticket: apply concept to scenario</td>
+          <td style="text-align:center; font-size:8.5pt;">Exit ticket: classification or calculation</td>
+          <td style="text-align:center; font-size:8.5pt;">Exit ticket: show your math or reasoning</td>
+          <td style="text-align:center; font-size:8.5pt;">Self-assessment reflection question</td>
+          <td style="font-size:8.5pt; color:var(--muted);">Formative check; inform next day</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout" style="margin-top:16px;">
+      <strong>Using exit tickets effectively</strong>
+      <p>Read exit tickets before the next class. If more than 30% of students miss the core concept, begin Day 2 with a brief reteach rather than moving forward. Exit tickets are only useful if they inform instruction — not just as a closing activity.</p>
+    </div>
+
+    <h3>Block Period Adaptation (80–90 min)</h3>
+    <p>On a block schedule, combine the Day 1 and Day 2 structure into a single period. Run the opener and instruction from Day 1, then transition directly into the deeper activity from Day 2. Exit tickets still anchor the close of every period.</p>
+
+    <div class="two-col" style="margin-top:14px;">
+      <div class="info-card">
+        <div class="card-label">Day 1 + Day 2 combined</div>
+        <div class="card-heading">80-Minute Block: Block A</div>
+        <p>Opener (10 min) → Day 1 instruction (15 min) → Day 1 activity (15 min) → bridge to Day 2 instruction (10 min) → Day 2 activity (20 min) → Exit ticket (10 min)</p>
+      </div>
+      <div class="info-card">
+        <div class="card-label">Day 3 + Day 4 combined</div>
+        <div class="card-heading">80-Minute Block: Block B</div>
+        <p>Review opener (10 min) → Day 3 framework instruction (15 min) → Day 3 exercise (15 min) → Day 4 application activity (30 min) → Exit ticket + reflection (10 min)</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="page-footer">
+    <span class="page-footer-doc">Caphé University · CU-RES-002-v1 · Free Educator Edition · 2026–27</span>
+    <span class="page-num">6</span>
+  </div>
+</div>
+
+<!-- PAGE 6 — §7 Assessment Framework -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · California Financial Literacy Educator Series</span>
+    <span class="page-header-section">Section 7</span>
+  </div>
+  <div class="page-inner">
+
+    <div class="section-eyebrow">Section 7</div>
+    <div class="section-title">Assessment Framework</div>
+    <p class="section-lead">
+      A strong assessment framework uses three types of assessment across the
+      course: diagnostic (pre-assessment), formative (ongoing), and summative
+      (module and capstone). Each type serves a different purpose.
+    </p>
+
+    <div class="two-col" style="margin-bottom:18px;">
+      <div class="info-card card-green">
+        <div class="card-label">Diagnostic</div>
+        <div class="card-heading">Pre-Assessment</div>
+        <p>Administered at the start of the course. Identifies prior knowledge and misconceptions. Ungraded (completion only). Results inform pacing and reteach decisions. Revisit at course end to show growth.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-label">Formative</div>
+        <div class="card-heading">Daily + Module Checks</div>
+        <p>Exit tickets (5 min, every day), mid-module discussion checks, and practice worksheet reviews. These are low-stakes and inform instruction. Use them to decide when to move forward and when to reteach.</p>
+      </div>
+    </div>
+    <div class="info-card" style="margin-bottom:18px;">
+      <div class="card-label">Summative</div>
+      <div class="card-heading">Module Assessments + Capstone</div>
+      <p>Each module has one summative assessment — typically a scenario-based test or applied project. The capstone is the final summative: students build a personal financial plan covering all 13 topic areas. The capstone is graded with a rubric.</p>
+    </div>
+
+    <h3>Module Assessment Map</h3>
+    <table class="assess-table">
+      <thead>
+        <tr>
+          <th style="width:40px">Mod</th>
+          <th style="width:36%">Module</th>
+          <th>Summative Assessment Type</th>
+          <th style="width:80px; text-align:center;">Approx. Points</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="mod-id">M01</td><td>Money Systems &amp; Banking</td><td>Bank account comparison analysis + written recommendation</td><td style="text-align:center;">20 pts</td></tr>
+        <tr><td class="mod-id">M02</td><td>Budgeting &amp; Independent Living</td><td>California minimum-wage budget construction + 200-word reflection</td><td style="text-align:center;">25 pts</td></tr>
+        <tr><td class="mod-id">M03</td><td>Employment, Income &amp; Taxes</td><td>Pay stub analysis + tax filing scenario</td><td style="text-align:center;">20 pts</td></tr>
+        <tr><td class="mod-id">M04</td><td>Credit, Debt &amp; Borrowing</td><td>Credit decision scenario + student loan comparison worksheet</td><td style="text-align:center;">25 pts</td></tr>
+        <tr><td class="mod-id">M05</td><td>Insurance &amp; Risk</td><td>Insurance needs assessment for a given life scenario</td><td style="text-align:center;">15 pts</td></tr>
+        <tr><td class="mod-id">M06</td><td>Investing &amp; Long-Term Wealth</td><td>Investment timeline calculation + retirement account comparison</td><td style="text-align:center;">20 pts</td></tr>
+        <tr><td class="mod-id">M07</td><td>Consumer Protection &amp; Digital Finance</td><td>Scam identification analysis + fraud response plan</td><td style="text-align:center;">15 pts</td></tr>
+        <tr><td class="mod-id">M08</td><td>Education &amp; Career Financing</td><td>Pathway cost comparison: 2-year vs. 4-year vs. trade credential</td><td style="text-align:center;">20 pts</td></tr>
+        <tr><td class="mod-id">M09</td><td>Financial Psychology</td><td>Behavioral finance self-reflection + goal-setting plan</td><td style="text-align:center;">15 pts</td></tr>
+        <tr><td class="mod-id">M10</td><td>Giving &amp; Community Finance</td><td>Personal giving plan integrated with M02 budget</td><td style="text-align:center;">10 pts</td></tr>
+        <tr><td class="mod-id">M11</td><td>Housing &amp; Vehicle Decisions</td><td>Renting vs. buying scenario analysis; total cost of vehicle ownership</td><td style="text-align:center;">20 pts</td></tr>
+        <tr><td class="mod-id" style="background:rgba(23,63,53,0.06);">M12</td><td style="background:rgba(23,63,53,0.06);"><strong>Capstone — Personal Financial Plan</strong></td><td style="background:rgba(23,63,53,0.06);">2-year post-graduation financial plan across all 13 topic areas</td><td style="text-align:center; background:rgba(23,63,53,0.06);"><strong>50 pts</strong></td></tr>
+      </tbody>
+    </table>
+
+    <p class="muted" style="font-size:8.5pt; margin-top:6px;">Point allocations are illustrative. Adjust to match your grading policy and course structure. The capstone should be weighted to reflect its integrative scope.</p>
+
+  </div>
+  <div class="page-footer">
+    <span class="page-footer-doc">Caphé University · CU-RES-002-v1 · Free Educator Edition · 2026–27</span>
+    <span class="page-num">7</span>
+  </div>
+</div>
+
+<!-- PAGE 7 — §8 Checklist + Appendix -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · California Financial Literacy Educator Series</span>
+    <span class="page-header-section">Sections 8 &amp; Appendix</span>
+  </div>
+  <div class="page-inner">
+
+    <div class="section-eyebrow">Section 8</div>
+    <div class="section-title">Course Blueprint Checklist</div>
+    <p class="section-lead">
+      Before finalizing your course blueprint, confirm each of these items.
+      A complete blueprint should answer yes to every question below.
+    </p>
+
+    <h3>Coverage</h3>
+    <ul class="checklist">
+      <li><div class="check-box"></div><span>All 13 statutory topic areas (PF-01 through PF-13) are assigned to at least one module.</span></li>
+      <li><div class="check-box"></div><span>Each module has at least one learning objective that maps to its PF topic area(s).</span></li>
+      <li><div class="check-box"></div><span>Coverage is documented in a topic-to-module matrix (see the 13-Topic Alignment Matrix, CU-RES-004).</span></li>
+    </ul>
+
+    <h3>Structure</h3>
+    <ul class="checklist">
+      <li><div class="check-box"></div><span>Course is planned as a standalone one-semester course (not merged with another course).</span></li>
+      <li><div class="check-box"></div><span>Total contact time meets the statutory minimum (90 hours for a 5-credit semester course).</span></li>
+      <li><div class="check-box"></div><span>Module sequence is documented with week-by-week pacing.</span></li>
+      <li><div class="check-box"></div><span>Block scheduling and 50-minute schedule variants are both planned for.</span></li>
+    </ul>
+
+    <h3>Assessment</h3>
+    <ul class="checklist">
+      <li><div class="check-box"></div><span>A diagnostic pre-assessment is planned for the first week of the course.</span></li>
+      <li><div class="check-box"></div><span>Each module has at least one formative assessment (exit ticket or activity check).</span></li>
+      <li><div class="check-box"></div><span>Each module has a summative assessment with a rubric or scoring guide.</span></li>
+      <li><div class="check-box"></div><span>A capstone project is designed that integrates learning across all 13 topic areas.</span></li>
+    </ul>
+
+    <h3>Instructor and Materials</h3>
+    <ul class="checklist">
+      <li><div class="check-box"></div><span>Instructional materials are identified for each module.</span></li>
+      <li><div class="check-box"></div><span>Materials have undergone local curriculum review (LEA review) or are scheduled for review.</span></li>
+      <li><div class="check-box"></div><span>Instructor orientation is planned before the course begins.</span></li>
+      <li><div class="check-box"></div><span>Accessibility alternatives are available for all digital activities.</span></li>
+    </ul>
+
+    <hr class="section-divider">
+
+    <div class="section-eyebrow">Appendix</div>
+    <div class="section-title" style="font-size:17pt;">From Blueprint to Finished Course</div>
+    <p>Need help turning this blueprint into a fully designed course? Caphé's instructional design services take your blueprint through curriculum development, instructor preparation, and local review support.</p>
+
+    <table class="services-table">
+      <thead><tr><th>Service</th><th>What it covers</th><th style="text-align:right;">Starting at</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Course Blueprint Development</strong></td><td>Custom course architecture, unit plans, and lesson design</td><td class="price-tag" style="text-align:right;">$2,000</td></tr>
+        <tr><td><strong>Curriculum Alignment Audit</strong></td><td>Systematic coverage review mapping lessons to all 13 topic areas</td><td class="price-tag" style="text-align:right;">$2,500</td></tr>
+        <tr><td><strong>Instructor Workshop</strong></td><td>Facilitated instructor development session</td><td class="price-tag" style="text-align:right;">$1,500</td></tr>
+        <tr><td><strong>Institutional Readiness Audit</strong></td><td>Comprehensive school readiness review: curriculum, instructor, schedule, compliance</td><td class="price-tag" style="text-align:right;">$2,000</td></tr>
+        <tr><td><strong>Professor Readiness Audit</strong></td><td>Instructor subject matter assessment and preparation recommendations</td><td class="price-tag" style="text-align:right;">$750</td></tr>
+        <tr><td><strong>Education Intelligence Brief</strong></td><td>California landscape analysis and implementation intelligence</td><td class="price-tag" style="text-align:right;">$750</td></tr>
+      </tbody>
+    </table>
+
+    <div class="disclaimer">
+      <strong>DISCLAIMER:</strong> This resource is an independently developed educational publication by Caphé University. It is intended to support course planning for California personal finance education. It is not an official California Department of Education publication, state approval, or legal advice. Requirements are defined in California Education Code §51284.5 and the Personal Finance Curriculum Guide (SBE, March 2026). Always verify against current official CDE guidance.
+    </div>
+
+  </div>
+  <div class="page-footer">
+    <span class="page-footer-doc">Caphé University · CU-RES-002-v1 · Free Educator Edition · 2026–27</span>
+    <span class="page-num">8</span>
+  </div>
+</div>
+
+</body>
+</html>

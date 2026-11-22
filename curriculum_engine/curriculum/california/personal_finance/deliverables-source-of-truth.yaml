@@ -1,0 +1,580 @@
+# ============================================================
+# Caphè University — Digital Deliverables Source of Truth
+# Scope: California Financial Literacy Initiative (CAPHE-CA-PF-001)
+# Audiences: Student, Teacher, Educator, Institution, Parent/Public,
+#            Sponsor, Internal
+# Access tiers: free | freemium | paid | internal
+# Status: exists | draft | pending | not-started
+# ============================================================
+
+meta:
+  version: "1.0"
+  authored: "2026-11-07"
+  last_verified: "2026-11-07"
+  statutory_anchor: "California Education Code §51284.5 (AB 2927)"
+  pfcg_adopted: "2026-03-11"
+  course_code: CAPHE-CA-PF-001
+
+# ── AUDIENCE REGISTRY ──────────────────────────────────────────────────────────
+audiences:
+  - id: AUD-01
+    label: Student
+    need: "Why financial literacy matters and how it applies to my life"
+    access_tier: free
+    delivery: pdf_download | game | web_resource
+
+  - id: AUD-02
+    label: Teacher
+    need: "What I am expected to teach and how to approach it"
+    access_tier: free  # foundational; full course packages gated
+    delivery: pdf_download | course_package
+
+  - id: AUD-03
+    label: Educator / Instructional Leader
+    need: "How to translate requirements into instruction"
+    access_tier: freemium  # planning tools free; Curriculum Studio paid
+    delivery: pdf_download | curriculum_studio
+
+  - id: AUD-04
+    label: Institution / Administrator
+    need: "What must be implemented, when, and what evidence is needed"
+    access_tier: freemium  # readiness checklist free; adoption dossier paid
+    delivery: pdf_download | institution_workspace
+
+  - id: AUD-05
+    label: Parent / Public
+    need: "What the new requirement means for students and families"
+    access_tier: free
+    delivery: pdf_download | web_resource
+
+  - id: AUD-06
+    label: Sponsor / Community Partner
+    need: "What the policy creates an opportunity to support"
+    access_tier: free  # program overview free; partner intelligence paid
+    delivery: pdf_download | sponsor_dashboard
+
+  - id: AUD-07
+    label: Internal
+    need: "Source data, rights management, operational workflows"
+    access_tier: internal
+    delivery: yaml | json | sql | md
+
+
+# ── COLLECTION A — California Policy Explained ─────────────────────────────────
+collection_a:
+  id: COL-A
+  label: "California Policy Explained"
+  purpose: "Establish Caphè as a trusted public interpreter of AB 2927"
+  primary_audiences: [AUD-01, AUD-02, AUD-03, AUD-04, AUD-05]
+  access_tier: free
+
+  documents:
+
+    - doc_id: COL-A-01
+      title: "California Personal Finance Requirement: A Practical Guide"
+      priority: 1
+      audiences: [AUD-01, AUD-02, AUD-03, AUD-04, AUD-05]
+      description: "Plain-language guide to AB 2927, its timeline, and what it means for each audience"
+      format: html_to_pdf
+      pages: "4–6"
+      source_yaml: statutory-topics.yaml | course-blueprint.yaml
+      generates_from: CA-ALIGN-001 (Section 1)
+      status: exists
+      file: deliverables/collection-a/ca-pf-practical-guide.html
+      notes: "Priority 1 public launch document — most broadly applicable"
+
+    - doc_id: COL-A-02
+      title: "AB 2927: What Schools and Families Need to Know"
+      priority: 2
+      audiences: [AUD-04, AUD-05]
+      description: "School-specific overview of the graduation requirement, 2027–28 course-offering deadline, and class of 2030–31 graduation requirement"
+      format: html_to_pdf
+      pages: "2"
+      source_yaml: statutory-topics.yaml
+      generates_from: statutory-topics.yaml
+      status: pending
+      file: deliverables/collection-a/ab2927-schools-families.html
+
+    - doc_id: COL-A-03
+      title: "The 13 Personal Finance Topic Areas Explained"
+      priority: 3
+      audiences: [AUD-02, AUD-01]
+      description: "Plain-language breakdown of each statutory topic (PF-01 through PF-13) with classroom relevance and example activities"
+      format: html_to_pdf
+      pages: "4–6"
+      source_yaml: statutory-topics.yaml | budgeting-framework.yaml
+      generates_from: CA-ALIGN-001 (Sections 1 + 3)
+      status: exists
+      file: deliverables/collection-a/13-topics-explained.html
+      notes: "Priority 2 — builds directly on alignment guide content"
+
+    - doc_id: COL-A-04
+      title: "2027–28 Implementation Timeline"
+      priority: 4
+      audiences: [AUD-04, AUD-03]
+      description: "Visual timeline: SBE adoption → 2027–28 offering requirement → 2030–31 graduation requirement"
+      format: html_to_pdf
+      pages: "1"
+      source_yaml: statutory-topics.yaml
+      status: pending
+      file: deliverables/collection-a/implementation-timeline.html
+
+    - doc_id: COL-A-05
+      title: "Frequently Asked Questions: California Personal Finance"
+      priority: 5
+      audiences: [AUD-01, AUD-02, AUD-04, AUD-05]
+      description: "10–15 FAQs drawn from the most common misunderstandings about AB 2927 and PFCG"
+      format: html_to_pdf
+      pages: "2–3"
+      source_yaml: statutory-topics.yaml
+      status: pending
+      file: deliverables/collection-a/faq.html
+
+
+# ── COLLECTION B — Teacher Resources ───────────────────────────────────────────
+collection_b:
+  id: COL-B
+  label: "Teacher Resources"
+  purpose: "Build educator engagement with standards-aligned, classroom-ready materials"
+  primary_audiences: [AUD-02, AUD-03]
+  access_tier: free  # foundational; full packages gated
+
+  documents:
+
+    - doc_id: COL-B-01
+      title: "Personal Finance Topic Planning Workbook"
+      priority: 1
+      audiences: [AUD-02, AUD-03]
+      description: "Module-by-module teacher planning tool aligned to all 13 PF topics"
+      format: html_to_pdf
+      pages: "8–10"
+      source_yaml: course-blueprint.yaml | budgeting-framework.yaml
+      status: pending
+      file: deliverables/collection-b/teacher-planning-workbook.html
+      notes: "Priority 4 public launch document"
+
+    - doc_id: COL-B-02
+      title: "Classroom Financial Literacy Discussion Guide"
+      priority: 2
+      audiences: [AUD-02]
+      description: "Discussion prompts, Socratic questions, and facilitation strategies by topic area"
+      format: html_to_pdf
+      pages: "4–6"
+      source_yaml: budgeting-framework.yaml
+      status: pending
+      file: deliverables/collection-b/classroom-discussion-guide.html
+
+    - doc_id: COL-B-03
+      title: "Sample One-Week Lesson Planner"
+      priority: 3
+      audiences: [AUD-02]
+      description: "Five-day lesson sequence for one PF topic module (M02 budgeting prototype)"
+      format: html_to_pdf
+      pages: "2"
+      source_yaml: budgeting-framework.yaml
+      status: exists
+      file: deliverables/collection-b/sample-lesson-planner.html
+
+    - doc_id: COL-B-04
+      title: "Financial Vocabulary and Concepts Guide"
+      priority: 4
+      audiences: [AUD-02, AUD-01]
+      description: "Glossary of 60+ financial literacy terms aligned to CDE PF topic areas"
+      format: html_to_pdf
+      pages: "4"
+      source_yaml: statutory-topics.yaml | budgeting-framework.yaml
+      status: pending
+      file: deliverables/collection-b/vocabulary-concepts-guide.html
+
+    - doc_id: COL-B-05
+      title: "M02 Student Self-Assessment"
+      priority: 5
+      audiences: [AUD-02, AUD-01]
+      description: "Student self-assessment with 6-MCQ, applied scenario (50/30/20), and reflection rubric — M02 budgeting"
+      format: html_to_pdf
+      pages: "3"
+      source_yaml: budgeting-framework.yaml
+      status: exists
+      file: deliverables/collection-b/m02-student-assessment.html
+
+
+# ── COLLECTION C — Student Resources ───────────────────────────────────────────
+collection_c:
+  id: COL-C
+  label: "Student Resources"
+  purpose: "Connect directly to student financial capability; seed game audience"
+  primary_audiences: [AUD-01]
+  access_tier: free
+
+  documents:
+
+    - doc_id: COL-C-01
+      title: "Understanding Your First Paycheck"
+      priority: 1
+      audiences: [AUD-01]
+      description: "Plain-language walkthrough of gross pay, deductions, net pay — with CA pay stub example"
+      format: html_to_pdf
+      pages: "2"
+      source_yaml: budgeting-framework.yaml (C02)
+      status: exists
+      file: deliverables/collection-c/first-paycheck-explainer.html
+      notes: "Directly connects to The First Paycheck game MVP"
+
+    - doc_id: COL-C-02
+      title: "Build Your First Monthly Budget"
+      priority: 2
+      audiences: [AUD-01]
+      description: "Student workbook for M02 — delivered HTML version (OUT-M02-01)"
+      format: html_to_pdf
+      pages: "8–12"
+      source_yaml: budgeting-framework.yaml
+      status: exists
+      file: deliverables/student-workbook-m02-budgeting.html
+      doc_id_cross_ref: OUT-M02-01
+
+    - doc_id: COL-C-03
+      title: "Banking Fees: What to Look For"
+      priority: 3
+      audiences: [AUD-01]
+      description: "Student guide to common banking fees, how to compare accounts, and CA Bank On accounts"
+      format: html_to_pdf
+      pages: "2"
+      source_yaml: course-blueprint.yaml (M01)
+      status: pending
+      file: deliverables/collection-c/banking-fees-guide.html
+
+    - doc_id: COL-C-04
+      title: "Credit and Interest: A Student Guide"
+      priority: 4
+      audiences: [AUD-01]
+      description: "Plain-language intro to credit scores, APR, and the cost of borrowing — California context"
+      format: html_to_pdf
+      pages: "2–3"
+      source_yaml: course-blueprint.yaml (M04)
+      status: pending
+      file: deliverables/collection-c/credit-interest-guide.html
+
+    - doc_id: COL-C-05
+      title: "Recognizing Financial Scams"
+      priority: 5
+      audiences: [AUD-01]
+      description: "Student checklist for identifying fraud, phishing, and predatory offers"
+      format: html_to_pdf
+      pages: "1–2"
+      source_yaml: course-blueprint.yaml (M07)
+      status: pending
+      file: deliverables/collection-c/recognizing-scams.html
+
+    - doc_id: COL-C-06
+      title: "Financial Decisions Scenario Workbook"
+      priority: 6
+      audiences: [AUD-01]
+      description: "Multi-scenario decision workbook — Dani character through 5 financial choices"
+      format: html_to_pdf
+      pages: "4–6"
+      source_yaml: budgeting-framework.yaml
+      status: pending
+      file: deliverables/collection-c/financial-decisions-workbook.html
+
+
+# ── COLLECTION D — Institutional Readiness ─────────────────────────────────────
+collection_d:
+  id: COL-D
+  label: "Institutional Readiness"
+  purpose: "Create institutional demand; support LEA curriculum review"
+  primary_audiences: [AUD-04, AUD-03]
+  access_tier: freemium  # checklist free; full adoption dossier paid
+
+  documents:
+
+    - doc_id: COL-D-01
+      title: "2027–28 School Readiness Checklist"
+      priority: 1
+      audiences: [AUD-04]
+      description: "Self-assessment checklist for schools preparing to offer the personal finance course"
+      format: html_to_pdf
+      pages: "2"
+      source_yaml: statutory-topics.yaml | course-blueprint.yaml
+      generates_from: CA-ALIGN-001 (Section 4)
+      status: exists
+      file: deliverables/collection-d/school-readiness-checklist.html
+      notes: "Priority 3 public launch document"
+
+    - doc_id: COL-D-02
+      title: "Questions School Leaders Should Ask"
+      priority: 2
+      audiences: [AUD-04]
+      description: "15 questions for administrators evaluating curriculum vendors, delivery platforms, and staffing"
+      format: html_to_pdf
+      pages: "2"
+      source_yaml: statutory-topics.yaml
+      status: pending
+      file: deliverables/collection-d/school-leader-questions.html
+
+    - doc_id: COL-D-03
+      title: "Local Curriculum Review Preparation Guide"
+      priority: 3
+      audiences: [AUD-04, AUD-03]
+      description: "Public overview of the LEA local review process under AB 2927"
+      format: html_to_pdf
+      pages: "2–3"
+      source_yaml: governance/los-angeles-local-review.md
+      status: pending
+      file: deliverables/collection-d/local-review-prep-guide.html
+
+    - doc_id: COL-D-04
+      title: "Implementation Responsibility Worksheet"
+      priority: 4
+      audiences: [AUD-04]
+      description: "RACI-style worksheet for assigning internal responsibilities for course readiness"
+      format: html_to_pdf
+      pages: "1–2"
+      source_yaml: statutory-topics.yaml
+      status: pending
+      file: deliverables/collection-d/implementation-responsibility-worksheet.html
+
+    - doc_id: COL-D-05
+      title: "California Standards Alignment and Unit Guide"
+      priority: 5
+      audiences: [AUD-04, AUD-03, AUD-02]
+      description: "Complete 8-page sovereign alignment document — all 13 PF topics × 12-module course"
+      format: html_to_pdf
+      pages: "8"
+      source_yaml: statutory-topics.yaml | course-blueprint.yaml | budgeting-framework.yaml
+      status: exists
+      file: deliverables/caphe-university-california-alignment-guide.html
+      doc_id_cross_ref: CA-ALIGN-001
+
+
+# ── COLLECTION E — Community and Sponsor Resources ─────────────────────────────
+collection_e:
+  id: COL-E
+  label: "Community and Sponsor Resources"
+  purpose: "Open the partnership funnel; demonstrate public benefit framework"
+  primary_audiences: [AUD-06]
+  access_tier: free  # overview free; sponsor intelligence paid
+
+  documents:
+
+    - doc_id: COL-E-01
+      title: "Financial Literacy Partnership Brief"
+      priority: 1
+      audiences: [AUD-06]
+      description: "Overview of Caphè's program for potential sponsors and community partners"
+      format: html_to_pdf
+      pages: "2–4"
+      source_yaml: statutory-topics.yaml | course-blueprint.yaml
+      status: pending
+      file: deliverables/collection-e/partnership-brief.html
+      notes: "Priority 7 public launch document"
+
+    - doc_id: COL-E-02
+      title: "Why Financial Literacy Matters in California"
+      priority: 2
+      audiences: [AUD-06, AUD-05]
+      description: "Public impact case — California data on financial capability gaps and education outcomes"
+      format: html_to_pdf
+      pages: "2"
+      source_yaml: sources/california/cde-personal-finance/manifest.json
+      status: pending
+      file: deliverables/collection-e/why-financial-literacy-matters.html
+
+    - doc_id: COL-E-03
+      title: "Sample Financial Literacy Program Logic Model"
+      priority: 3
+      audiences: [AUD-06]
+      description: "Theory of change and outcome framework for community and institutional partners"
+      format: html_to_pdf
+      pages: "1–2"
+      source_yaml: course-blueprint.yaml
+      status: pending
+      file: deliverables/collection-e/program-logic-model.html
+
+
+# ── COLLECTION F — California Education Intelligence ───────────────────────────
+collection_f:
+  id: COL-F
+  label: "California Education Intelligence"
+  purpose: "Demonstrate research depth and provenance; demonstrate intelligence moat"
+  primary_audiences: [AUD-03, AUD-04]
+  access_tier: freemium  # selected data free; maintained intelligence paid
+
+  documents:
+
+    - doc_id: COL-F-01
+      title: "California Personal Finance Source Register"
+      priority: 1
+      audiences: [AUD-03, AUD-04]
+      description: "Public register of authoritative sources: statutes, state guidance, curriculum guides, district examples"
+      format: html_to_pdf
+      pages: "3–4"
+      source_yaml: curriculum/california/personal-finance/source-register.yaml
+      status: pending
+      file: deliverables/collection-f/ca-pf-source-register.html
+      notes: "Priority 6 public launch document; source-register.yaml must be populated first"
+
+    - doc_id: COL-F-02
+      title: "Policy Change Summary"
+      priority: 2
+      audiences: [AUD-03, AUD-04]
+      description: "Summary of AB 2927 key provisions, effective dates, and open implementation questions"
+      format: html_to_pdf
+      pages: "2"
+      source_yaml: statutory-topics.yaml
+      status: pending
+      file: deliverables/collection-f/policy-change-summary.html
+
+    - doc_id: COL-F-03
+      title: "California Financial Literacy Research Brief"
+      priority: 3
+      audiences: [AUD-03, AUD-06]
+      description: "Overview of research on PF education outcomes, relevant to CA context — links to public studies"
+      format: html_to_pdf
+      pages: "2–3"
+      source_yaml: docs/md/reference-register.md
+      status: pending
+      file: deliverables/collection-f/research-brief.html
+
+
+# ── DIGITAL LEARNING DELIVERABLES (Moodle / LMS) ──────────────────────────────
+digital_learning:
+
+  - doc_id: DL-01
+    title: "Moodle Course Structure — CAPHE-CA-PF-001"
+    audiences: [AUD-07]
+    description: "Full 12-module Moodle course with sections, resources, activities, and completion conditions"
+    format: moodle_xml_backup
+    source_yaml: course-blueprint.yaml
+    status: pending
+    file: deliverables/digital/caphe-ca-pf-001-moodle-course.mbz
+
+  - doc_id: DL-02
+    title: "The First Paycheck — Phaser Game (MVP 0.1)"
+    audiences: [AUD-01]
+    description: "Browser-based 2D financial life simulation — first playable prototype"
+    format: browser_app
+    source: games/the-first-paycheck/
+    game_design_doc: docs/games/mvp-design.md
+    status: in_progress
+    file: games/the-first-paycheck/dist/
+    notes: "MVP scaffold built; see games/ directory"
+
+
+# ── INTERNAL DELIVERABLES ──────────────────────────────────────────────────────
+internal_deliverables:
+
+  - doc_id: INT-01
+    title: "Budgeting Content Framework (M02 Ontology)"
+    audiences: [AUD-07]
+    description: "YAML concept ontology, standards map, dissonance analysis — prototype for all modules"
+    format: yaml
+    status: exists
+    file: curriculum/california/personal-finance/budgeting-framework.yaml
+
+  - doc_id: INT-02
+    title: "Course Blueprint — CAPHE-CA-PF-001"
+    audiences: [AUD-07]
+    description: "12-module sequence with topic assignments and output targets"
+    format: yaml
+    status: exists
+    file: curriculum/california/personal-finance/course-blueprint.yaml
+
+  - doc_id: INT-03
+    title: "Statutory Topics Registry"
+    audiences: [AUD-07]
+    description: "All 13 PF topic IDs with statutory language and scope"
+    format: yaml
+    status: exists
+    file: curriculum/california/personal-finance/statutory-topics.yaml
+
+  - doc_id: INT-04
+    title: "Source Register — California PF"
+    audiences: [AUD-07]
+    description: "Registry of authoritative sources used to generate deliverables"
+    format: yaml
+    status: exists
+    file: curriculum/california/personal-finance/source-register.yaml
+
+  - doc_id: INT-05
+    title: "Deliverables Source of Truth"
+    audiences: [AUD-07]
+    description: "This file — master map of all deliverables by audience, collection, status, and generation source"
+    format: yaml
+    status: exists
+    file: curriculum/california/personal-finance/deliverables-source-of-truth.yaml
+
+  - doc_id: INT-06
+    title: "Licensing and Provenance"
+    audiences: [AUD-07]
+    description: "Rights review and attribution governance"
+    format: md
+    status: exists
+    file: governance/licensing-and-provenance.md
+
+  - doc_id: INT-07
+    title: "Curriculum Integration Map"
+    audiences: [AUD-07]
+    description: "Full CAPHE-FIN-001 / CAPHE-CA-PF-001 mapping to all 13 PF topics"
+    format: md
+    status: exists
+    file: docs/md/curriculum-integration-map.md
+
+
+# ── PRIORITY LAUNCH SEQUENCE ──────────────────────────────────────────────────
+# Seven documents needed to establish credibility and demonstrate the system
+# (per information-model.md §8)
+launch_sequence:
+  - priority: 1
+    doc_id: COL-A-01
+    title: "California Personal Finance Requirement: A Practical Guide"
+    audience: "All audiences"
+    business_purpose: "Establish Caphè as a trusted interpreter"
+
+  - priority: 2
+    doc_id: COL-A-03
+    title: "The 13 Topics Explained"
+    audience: "Teachers / Students"
+    business_purpose: "Make state requirements understandable"
+
+  - priority: 3
+    doc_id: COL-D-01
+    title: "2027–28 School Readiness Checklist"
+    audience: "Institutions"
+    business_purpose: "Create institutional demand"
+
+  - priority: 4
+    doc_id: COL-B-01
+    title: "Teacher Planning Workbook"
+    audience: "Teachers"
+    business_purpose: "Build educator engagement"
+
+  - priority: 5
+    doc_id: COL-C-01
+    title: "Understanding Your First Paycheck"
+    audience: "Students"
+    business_purpose: "Connect directly to game prototype"
+
+  - priority: 6
+    doc_id: COL-F-01
+    title: "California Source Register"
+    audience: "Educators / Institutions"
+    business_purpose: "Demonstrate research depth and provenance"
+
+  - priority: 7
+    doc_id: COL-E-01
+    title: "Financial Literacy Partnership Brief"
+    audience: "Sponsors"
+    business_purpose: "Open the partnership funnel"
+
+
+# ── STATUS SUMMARY ─────────────────────────────────────────────────────────────
+status_summary:
+  total_planned: 29
+  exists: 4            # COL-C-02, COL-D-05, INT-01 through INT-07
+  in_progress: 1       # DL-02 (game)
+  pending: 24
+  next_to_build:
+    - COL-A-01   # Practical Guide (all audiences, highest impact)
+    - COL-A-03   # 13 Topics Explained
+    - COL-D-01   # School Readiness Checklist
+    - COL-C-01   # First Paycheck Explainer (connects to game)

@@ -1,0 +1,484 @@
+================================================================================
+CAPHÉ UNIVERSITY — RESOURCE FILE REFERENCE MAP
+================================================================================
+Version: 01 | 2026-11-17
+Series: California Financial Literacy Educator Series — Free Educator Edition
+Author: Zo Valentine
+================================================================================
+
+PURPOSE OF THIS DOCUMENT
+--------------------------
+This file is the reference map between:
+  (1) The five planned free educator resources listed in resources/README.md
+  (2) The design and commercial architecture from resource_templates.txt
+  (3) The actual deliverables already authored in the curriculum engine system
+  (4) The website resource cards on teachers.html
+
+The Budget & First Paycheck course (CAPHE-FIN-001) is the first full course
+in the system. It serves as the primary preview context and proof of
+instructional quality for all five resources. Where a resource card shows
+sample content, that sample is drawn from The First Paycheck units.
+
+IP LAYER DEFINITIONS (from resource_templates.txt §3)
+------------------------------------------------------
+  Layer 1 — Public educational resources (free, distribute)
+  Layer 2 — Caphé professional methodology (proprietary, do not distribute)
+  Layer 3 — Platform intelligence (platform/contract only)
+
+Statutory language, public CDE guidance, and third-party materials are not
+Caphé IP. Protect original analysis, instructional materials, software,
+workflows, and proprietary compilations.
+
+================================================================================
+RESOURCE 01 — California Personal Finance Educator Starter Kit
+================================================================================
+
+Output file:   caphe-california-personal-finance-educator-starter-kit-v1.pdf
+Website card:  data-resource="starter-kit"  (teachers.html)
+IP layer:      Layer 1 (public entry resource)
+Priority:      1 — Lead-generation and credibility anchor
+Conversion:    Institutional Readiness Audit ($2,000 starting)
+Length:        12–18 pages
+Audience:      Teachers, department chairs, curriculum coordinators, admins
+
+SECTION MAP
+-----------
+  §1  Welcome — Caphé instructional philosophy and purpose
+  §2  California context — AB 2927, 2027-28 / 2030-31 timeline, official refs
+  §3  The 13 topic areas — accessible overview of statutory coverage
+  §4  Course preparation — questions educators should ask
+  §5  Educator readiness — subject knowledge and preparation
+  §6  Institutional readiness — scheduling, staffing, materials
+  §7  First steps — practical school preparation checklist
+  §8  Next steps — how Caphé supports educators and institutions
+
+SYSTEM DELIVERABLES THAT FEED THIS RESOURCE
+--------------------------------------------
+  Path: docs/financial-literacy/caphe-deliverables/deliverables/
+  - collection-a/13-topics-explained.html          → §3 topic overview
+  - collection-a/ca-pf-practical-guide.html        → §2 California context
+  - collection-b/sample-lesson-planner.html        → §7 preparation checklist
+  - governance/m02-privacy-review.html             → §6 institutional readiness
+  - caphe-university-california-alignment-guide.html → §3 / §6 alignment context
+
+  Path: drvalentine/caphe_university/curriculum_engine/
+  - games/the_first_paycheck/ (BudgetScene)        → §1 instructional philosophy example
+
+PREVIEW CONTEXT (The First Paycheck)
+-------------------------------------
+  The welcome section and "first steps" checklist use Unit 1 of CAPHE-FIN-001
+  (Understanding Your First Paycheck) as the concrete example showing how the
+  13 statutory topics translate into a teachable classroom unit.
+
+KEEP PROPRIETARY (Layer 2 — do not include)
+--------------------------------------------
+  - Full Caphé institutional readiness assessment
+  - Diagnostic scoring system
+  - Curriculum intake methodology
+  - Source normalization workflow
+  - Instructional quality rubric
+  - Full implementation workflow
+
+PUBLICATION STATUS
+------------------
+  Website: description + preview live (data.js — starter-kit)
+  PDF: not yet authored | source materials: READY
+  Next action: author PDF from section map above using existing deliverables
+
+================================================================================
+RESOURCE 02 — California Personal Finance Course Blueprint
+================================================================================
+
+Output file:   caphe-california-personal-finance-course-blueprint-v1.pdf
+Website card:  data-resource="course-blueprint"  (teachers.html)
+IP layer:      Layer 1 (framework only) + Layer 2 (complete architecture kept)
+Priority:      5 — Last (closest to paid professional deliverable)
+Conversion:    Course Blueprint Development ($2,000 starting)
+Length:        15–22 pages
+Audience:      Teachers, department chairs, instructional designers, curriculum leaders
+
+SECTION MAP
+-----------
+  §1   Course description and instructional purpose
+  §2   Intended audience and prerequisites
+  §3   Sample semester scope and sequence
+  §4   Unit descriptions (sample only — not complete architecture)
+  §5   Example learning objectives
+  §6   Sample lesson structure
+  §7   Example classroom activities
+  §8   Assessment examples
+  §9   Suggested instructional materials
+  §10  Course review checklist
+  Appendix: Sample Unit — Understanding Your First Paycheck (full sample unit)
+
+SAMPLE UNIT CONTENT (The First Paycheck — public portion)
+----------------------------------------------------------
+  Topic: Understanding Your First Paycheck
+  - Gross pay versus net pay
+  - Payroll deductions
+  - Reading a pay statement
+  - Understanding employment income
+  - Student scenario: comparing two job offers
+  - Sample formative assessment
+
+SYSTEM DELIVERABLES THAT FEED THIS RESOURCE
+--------------------------------------------
+  Path: docs/financial-literacy/caphe-deliverables/deliverables/
+  - fin001-syllabus.html                          → §3 scope and sequence
+  - lesson-plans/m02-unit1-lesson-plan.html       → §6 sample lesson structure
+  - lesson-plans/m02-unit2-lesson-plan.html       → §7 classroom activity examples
+  - assessments/m02-formative-assessments.html    → §8 assessment examples (sample)
+  - assessments/m02-pre-assessment.html           → §8 assessment design example
+  - collection-a/ca-pf-practical-guide.html       → §1 course purpose context
+  - collection-b/sample-lesson-planner.html       → §6 lesson structure reference
+
+  Path: docs/financial-literacy/caphe-deliverables/deliverables/
+  - digital-deliverables-catalog.md               → framework for §3 / §4
+
+  Path: moodle/CAPHE-FIN-001/
+  - Full course (20 sections, 18 pages, 7 quizzes, Course ID=7)
+    → structural reference for scope and sequence
+    → NOT published in this resource — serves as architecture proof
+
+KEEP PROPRIETARY (Layer 2 — do not include)
+--------------------------------------------
+  - Complete unit architecture (all 20 sections)
+  - Comprehensive lesson library
+  - Instructional sequencing rules
+  - Differentiated teaching plans
+  - Full proprietary assessment bank
+  - Answer keys for full course package
+  - Curriculum mapping methodology
+  - Course production templates
+
+PUBLICATION STATUS
+------------------
+  Website: description + preview live (data.js — course-blueprint)
+  PDF: not yet authored | source materials: READY (use Unit 1 as sample)
+  Next action: author §1–§10 + full Appendix unit from lesson plan deliverables
+
+================================================================================
+RESOURCE 03 — Student Financial Life Workbook
+================================================================================
+
+Output file:   caphe-student-financial-life-workbook-v1.pdf
+Website card:  data-resource="student-workbook"  (teachers.html)
+IP layer:      Layer 1 (public activities) + Layer 3 (interactive engine kept)
+Priority:      3 — Demonstrates instructional quality
+Conversion:    Professor-led Workshop ($1,500 starting)
+Length:        20–30 pages
+Audience:      High school students and their educators
+
+MODULE MAP
+----------
+  Module 1  First paycheck       — understand gross and net income
+  Module 2  Banking              — compare account fees and features
+  Module 3  Budgeting            — allocate a monthly income
+  Module 4  Credit               — explore borrowing and interest
+  Module 5  Consumer protection  — identify common financial scams
+  Module 6  Financial planning   — establish a savings goal
+  Module 7  Reflection           — explain the reasoning behind a decision
+
+Each module includes:
+  - Short scenario
+  - Fill-in worksheet
+  - Budget table (where applicable)
+  - Reflection questions
+  - Vocabulary terms
+  - Knowledge check question
+  - Teacher discussion prompt
+
+SYSTEM DELIVERABLES THAT FEED THIS RESOURCE
+--------------------------------------------
+  Path: docs/financial-literacy/caphe-deliverables/deliverables/
+  - student-workbook-m02-budgeting.html           → Module 3 budgeting content
+  - activities/m02-budget-builder.html            → Module 3 budget worksheet
+  - activities/m02-capstone-project.html          → Module 7 reflection / capstone
+  - activities/m02-group-activity.html            → Module 1-3 classroom activity
+  - assessments/m02-student-assessment.html       → knowledge check content
+  - collection-c/first-paycheck-explainer.html    → Module 1 first paycheck content
+  - accessibility/                                → accessibility formatting requirements
+
+  Path: moodle/CAPHE-FIN-001/modules/m06-budgeting/index.html
+  → Module 3 budgeting — Moodle version for reference
+
+  Path: games/the_first_paycheck/
+  → index.html + public/companion.html
+    BudgetScene: The First Paycheck interactive game
+    → Module 1 is the static print/PDF version of this interactive experience
+    → Companion guide = teacher facilitation notes for Module 1
+
+PREVIEW CONTEXT (The First Paycheck)
+-------------------------------------
+  Module 1 of this workbook IS the print/PDF version of the BudgetScene game.
+  The game provides the branching scenario engine (Layer 3 — platform).
+  The workbook provides the same learning content in a static, classroom-
+  distributable format (Layer 1 — public).
+
+KEEP PROPRIETARY (Layer 2/3 — do not include)
+----------------------------------------------
+  - Complete interactive simulator (BudgetScene engine)
+  - Branching scenario logic
+  - Adaptive feedback system
+  - Assessment analytics
+  - Student performance intelligence
+  - Moodle-linked learning records (xAPI / gradebook)
+
+DISCLAIMER REQUIRED ON ALL STUDENT-FACING PAGES
+-------------------------------------------------
+  "Activities use illustrative scenarios. They are educational exercises,
+  not individualized financial advice."
+
+PUBLICATION STATUS
+------------------
+  Website: description + preview live (data.js — student-workbook)
+  PDF: not yet authored | source materials: PARTIAL (Modules 1 and 3 ready)
+  Next action: author Modules 1 and 3 from existing deliverables; author
+               Modules 2, 4, 5, 6, 7 (new content to write)
+
+================================================================================
+RESOURCE 04 — California 13-Topic Alignment Matrix
+================================================================================
+
+Output file:   caphe-california-13-topic-alignment-matrix-v1.pdf
+Website card:  data-resource="alignment-matrix"  (teachers.html)
+IP layer:      Layer 1 (blank documentation tool) + Layer 2 (scoring kept)
+Priority:      2 — Strong institutional buyer relevance
+Conversion:    Curriculum Alignment Audit ($2,500 starting)
+Length:        10–15 pages + printable worksheets
+Audience:      Curriculum directors, school admins, department chairs, educators
+
+SECTION MAP
+-----------
+  §1  How to use the matrix
+  §2  Official statutory topic references (all 13 — public CDE source)
+  §3  Blank coverage matrix (printable worksheet)
+  §4  Example of one completed topic (Budgeting — from CAPHE-FIN-001)
+  §5  Lesson and assessment evidence fields
+  §6  Course review questions
+  §7  Gap identification checklist
+  §8  Official source references and CDE links
+
+WORKSHEET FIELD STRUCTURE
+--------------------------
+  Statutory topic     | example: Budgeting
+  Course unit         | example: Managing monthly expenses
+  Learning objective  | example: Categorize income and expenses
+  Lesson evidence     | example: Budget builder activity
+  Assessment evidence | example: Student budget exercise
+  Review status       | example/draft only
+
+NOTE: The matrix is a basic documentation aid only. It is NOT a compliance
+certification tool. Document this limitation explicitly on the cover page.
+
+SYSTEM DELIVERABLES THAT FEED THIS RESOURCE
+--------------------------------------------
+  Path: docs/financial-literacy/caphe-deliverables/deliverables/
+  - caphe-university-california-alignment-guide.html → §2 and §4 topic mapping
+  - collection-a/13-topics-explained.html            → §2 statutory topic text
+  - governance/m02-instructional-review.html         → §4 completed example source
+  - governance/m02-rights-licensing-review.html      → §8 source rights reference
+
+  Path: docs/financial-literacy/caphe-deliverables/deliverables/
+  - digital-deliverables-catalog.md (Standards/approval section)
+    → coverage matrix, standards-to-objectives map, gap analysis structure
+
+PREVIEW CONTEXT (The First Paycheck)
+-------------------------------------
+  §4 Completed example uses the budgeting unit from CAPHE-FIN-001 (m06-budgeting)
+  to show what a filled-in matrix row looks like. The example demonstrates
+  how one statutory topic (Budgeting/Financial Planning) maps to a course
+  objective, lesson, activity, and assessment evidence.
+
+KEEP PROPRIETARY (Layer 2/3 — do not include)
+----------------------------------------------
+  - Automated standards mapping engine
+  - Evidence validation logic
+  - Cross-document comparison system
+  - Gap scoring methodology
+  - Jurisdictional intelligence (multi-state)
+  - Version monitoring
+  - Approval dossier generation
+
+PUBLICATION STATUS
+------------------
+  Website: description + preview live (data.js — alignment-matrix)
+  PDF: not yet authored | source materials: READY
+  Next action: author §1–§8 + printable worksheet from alignment guide +
+               13-topics-explained.html
+
+================================================================================
+RESOURCE 05 — Instructor & Facilitator Guide
+================================================================================
+
+Output file:   caphe-instructor-facilitator-guide-v1.pdf
+Website card:  data-resource="instructor-guide"  (teachers.html)
+IP layer:      Layer 1 (sample facilitation plan) + Layer 2 (full system kept)
+Priority:      4 — Establishes professor-led differentiation
+Conversion:    Professor Readiness Audit ($750 starting) / Faculty Workshop ($1,500)
+Length:        15–20 pages
+Audience:      Teachers, adjunct instructors, department chairs, PD coordinators
+
+SECTION MAP
+-----------
+  §1   Instructor role and course expectations
+  §2   Preparing to teach financial literacy
+  §3   Facilitating financial discussions
+  §4   Using real-world financial scenarios
+  §5   Addressing common student misconceptions
+  §6   Supporting diverse learners
+  §7   Managing classroom activities
+  §8   Evaluating student understanding
+  §9   Instructor self-reflection
+  §10  Professional development checklist
+  Appendix: Sample facilitation plan — Banking and Account Fees (full sample)
+
+SAMPLE FACILITATION PLAN STRUCTURE
+------------------------------------
+  Topic: Banking and Account Fees
+  - Learning objective
+  - Preparation requirements
+  - Materials
+  - 10 min introduction
+  - 20 min comparison activity
+  - 10 min class discussion
+  - 5 min assessment
+  - Reflection prompt
+
+SYSTEM DELIVERABLES THAT FEED THIS RESOURCE
+--------------------------------------------
+  Path: docs/financial-literacy/caphe-deliverables/deliverables/instructor/
+  - m02-facilitation-guide.html              → §3, §4, §7 facilitation sections
+  - m02-instructor-orientation.html          → §1, §2 instructor role and prep
+  - m02-instructor-readiness-signoff.html    → §10 professional development checklist
+  - m02-pilot-teaching-checklist.html        → §10 checklist reference
+  - m02-subject-matter-competency.html       → §2 subject matter preparation
+
+  Path: docs/financial-literacy/caphe-deliverables/deliverables/
+  - accessibility/                           → §6 supporting diverse learners
+
+  Path: docs/financial-literacy/caphe-deliverables/deliverables/governance/
+  - m02-instructional-review.html            → §8 evaluation standards reference
+
+  Path: drvalentine/caphe_university/ (COL-D-02)
+  - Professor Readiness Scorecard (100/100)  → §10 PD framework / conversion hook
+
+PREVIEW CONTEXT (The First Paycheck)
+-------------------------------------
+  The sample facilitation plan in the Appendix is adjacent to the game topic:
+  Banking and Account Fees follows directly from the First Paycheck scenario
+  in CAPHE-FIN-001. When a teacher works through the BudgetScene game with
+  students, the natural "what do I do with my paycheck?" question leads to
+  the banking comparison activity in this guide.
+
+KEEP PROPRIETARY (Layer 2 — do not include)
+--------------------------------------------
+  - Complete Caphé professor-led teaching system
+  - Instructor evaluation instruments
+  - Observation rubrics
+  - Full professional development sequence
+  - Complete facilitator scripts for all units
+  - Custom course delivery methods
+
+PUBLICATION STATUS
+------------------
+  Website: description + preview live (data.js — instructor-guide)
+  PDF: not yet authored | source materials: READY
+  Next action: compile from m02 instructor series; author §6 accessibility
+               section; include COL-D-02 scorecard reference as conversion hook
+
+================================================================================
+PUBLICATION PRIORITY ORDER
+================================================================================
+
+  1  Educator Starter Kit     — lead-gen anchor; source materials: READY
+  2  13-Topic Alignment Matrix — institutional buyer; source materials: READY
+  3  Student Workbook         — instructional quality proof; Modules 1+3 READY
+  4  Instructor Guide         — professor-led identity; source materials: READY
+  5  Course Blueprint         — framework only (not complete arch); READY after
+                                Unit 1 sample is extracted from CAPHE-FIN-001
+
+Publishing rule from resources/README.md:
+  Before any PDF is released, complete all 9 steps:
+  1. Confirm document owner and author
+  2. Record source references and applicable California topic areas
+  3. Review copyright and redistribution permissions
+  4. Check factual accuracy against current official sources
+  5. Review accessibility, reading order, headings, document metadata
+  6. Add version number and publication date
+  7. Add permitted-use and attribution information
+  8. Confirm the public download path (resources/<filename>.pdf)
+  9. Record the document in this resources.txt file (update status above)
+
+================================================================================
+THE FIRST PAYCHECK — PREVIEW CONTEXT REFERENCE
+================================================================================
+
+BudgetScene: The First Paycheck is the first fully authored course in the
+Caphé curriculum engine. It is the system's proof of instructional quality
+and the primary content source for all five free resource PDFs.
+
+WHAT EXISTS
+-----------
+  Game (interactive):
+    moodle/CAPHE-FIN-001/games/the_first_paycheck/index.html
+    moodle/CAPHE-FIN-001/games/the_first_paycheck/public/companion.html
+    moodle/CAPHE-FIN-001/modules/m06-budgeting/index.html
+
+  Static explainer:
+    docs/.../deliverables/collection-c/first-paycheck-explainer.html
+
+  Student workbook module:
+    docs/.../deliverables/student-workbook-m02-budgeting.html
+    docs/.../deliverables/activities/m02-budget-builder.html
+
+  LMS course (Moodle localhost:8890, Course ID=7):
+    20 sections · 18 module pages · 7 quiz shells · 22-question bank
+    E2E test: 40/40 PASS (Emiryu Shinra, student ID=3, 2026-11-13)
+
+  Lesson plans (4):
+    docs/.../deliverables/lesson-plans/m02-unit1-lesson-plan.html   → Unit 1: First Paycheck
+    docs/.../deliverables/lesson-plans/m02-unit2-lesson-plan.html   → Unit 2: Banking
+    docs/.../deliverables/lesson-plans/m02-unit3-lesson-plan.html   → Unit 3: Budgeting
+    docs/.../deliverables/lesson-plans/m02-unit4-lesson-plan.html   → Unit 4: Credit
+
+HOW IT MAPS TO EACH RESOURCE
+------------------------------
+  Resource 01  Starter Kit        §1 instructional philosophy example
+  Resource 02  Course Blueprint   Full sample unit in Appendix
+  Resource 03  Student Workbook   Module 1 (print version of the game)
+  Resource 04  Alignment Matrix   §4 completed example (budgeting unit)
+  Resource 05  Instructor Guide   Appendix facilitation plan (adjacent topic)
+
+================================================================================
+STANDARD DOCUMENT DISCLAIMER (required on every PDF)
+================================================================================
+
+  "This resource is an independently developed educational publication by
+  Caphé University. It is intended to support financial literacy instruction
+  and educator preparation. It is not an official California Department of
+  Education publication, state approval, legal advice or individualized
+  financial advice. Refer to current official state sources for authoritative
+  requirements."
+
+STANDARD DOCUMENT LABEL
+------------------------
+  Caphé University | California Financial Literacy Educator Series
+  Free Educator Edition
+
+DESIGN SYSTEM
+--------------
+  Colors:     forest green (#173f35), ivory (#f7f5ee), sage (#dce5d9),
+              muted gold (#c9a86a)
+  Typography: Playfair Display (headings) + DM Sans (body)
+  Page size:  US Letter
+  Cover:      editorial academic publication style
+  Interior:   clean grids, callout notes, worksheets
+  Footer:     Caphé University · <Resource ID> · Version · Page
+  Accessibility: tagged PDF, proper heading order, readable contrast
+
+================================================================================
+END OF DOCUMENT
+Maintained by: Zo Valentine · Caphé University
+Next review: when any resource PDF is authored or published
+================================================================================

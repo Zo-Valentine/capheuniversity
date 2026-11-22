@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "course_id",
+    "title",
+    "jurisdiction",
+    "grade_band",
+    "source_ids"
+  ],
+  "properties": {
+    "course_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "jurisdiction": {
+      "type": "string"
+    },
+    "grade_band": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rights_status": {
+      "enum": [
+        "pending",
+        "approved",
+        "restricted",
+        "rejected"
+      ]
+    },
+    "local_adoption_status": {
+      "enum": [
+        "not_submitted",
+        "in_review",
+        "approved_by_lea",
+        "rejected_by_lea",
+        "not_applicable"
+      ]
+    }
+  }
+}

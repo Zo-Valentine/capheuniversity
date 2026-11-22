@@ -1,0 +1,38 @@
+{
+  "package_id": "CAPHE-CA-PF-001-v0.1.0",
+  "course_code": "CAPHE-CA-PF-001",
+  "course_version": "0.1.0",
+  "jurisdiction": "US-CA",
+  "grade_band": [
+    "9-12"
+  ],
+  "status": "draft",
+  "frameworks": [
+    "CA-EC-51284-5-PERSONAL-FINANCE"
+  ],
+  "required_topics": [
+    "PF-01",
+    "PF-02",
+    "PF-03",
+    "PF-04",
+    "PF-05",
+    "PF-06",
+    "PF-07",
+    "PF-08",
+    "PF-09",
+    "PF-10",
+    "PF-11",
+    "PF-12",
+    "PF-13"
+  ],
+  "coverage_status": "not_reviewed",
+  "rights_status": "pending",
+  "instructional_status": "pending",
+  "accessibility_status": "pending",
+  "local_adoption_status": "not_submitted",
+  "moodle": {
+    "target": "staging",
+    "course_id": null,
+    "publish_status": "not_requested"
+  }
+}

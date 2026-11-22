@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M02 Administrator Guide — Budgeting and Independent Living</title>
+<style>
+  :root {
+    --navy: #0D1F2D; --teal: #2E8A9E; --gold: #E8A020;
+    --slate: #6B8291; --light: #f8fafc; --border: #dde6ed;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; color: var(--navy); background: white; max-width: 820px; margin: 0 auto; padding: 32px 28px; line-height: 1.65; font-size: 13px; }
+
+  .cover { text-align: center; border-bottom: 3px solid var(--gold); padding-bottom: 24px; margin-bottom: 32px; }
+  .cover .label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--slate); font-weight: 700; }
+  .cover h1 { font-size: 26px; color: var(--navy); margin: 8px 0 4px; }
+  .cover h2 { font-size: 16px; color: var(--teal); font-weight: 600; margin-bottom: 12px; }
+  .meta-row { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  .meta-item { font-size: 11px; color: var(--slate); }
+  .meta-item strong { color: var(--navy); }
+
+  h2 { font-size: 16px; color: var(--navy); border-left: 4px solid var(--teal); padding-left: 10px; margin: 28px 0 12px; }
+  h3 { font-size: 13px; font-weight: 700; color: var(--teal); margin: 16px 0 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+  p { margin-bottom: 10px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 12px; }
+  th { background: var(--navy); color: white; padding: 7px 10px; text-align: left; }
+  td { padding: 7px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--light); }
+
+  .obj-box { background: var(--light); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; margin: 10px 0; }
+  .obj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .obj-item { background: white; border: 1px solid var(--border); border-left: 3px solid var(--teal); border-radius: 0 6px 6px 0; padding: 8px 12px; font-size: 12px; }
+  .obj-item strong { display: block; color: var(--navy); margin-bottom: 2px; }
+
+  .alert { background: #fff8e1; border: 1px solid var(--gold); border-radius: 6px; padding: 10px 14px; margin: 10px 0; font-size: 12px; }
+  .alert strong { color: var(--navy); }
+
+  .rubric-cell-4 { background: #d4edda; }
+  .rubric-cell-3 { background: #d1ecf1; }
+  .rubric-cell-2 { background: #fff3cd; }
+  .rubric-cell-1 { background: #f8d7da; }
+
+  .gap-row { display: grid; grid-template-columns: 100px 1fr 1fr 1fr; gap: 0; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 8px; font-size: 11px; }
+  .gap-id { background: var(--navy); color: white; padding: 10px 8px; font-weight: 700; text-align: center; display: flex; align-items: center; justify-content: center; }
+  .gap-cell { padding: 8px 10px; border-left: 1px solid var(--border); }
+  .gap-head { font-size: 10px; font-weight: 700; color: var(--slate); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; }
+
+  .timeline { display: flex; gap: 0; margin: 12px 0; }
+  .tl-item { flex: 1; text-align: center; padding: 10px 8px; font-size: 11px; position: relative; }
+  .tl-item::after { content: '→'; position: absolute; right: -4px; top: 50%; transform: translateY(-50%); color: var(--slate); font-size: 14px; }
+  .tl-item:last-child::after { display: none; }
+  .tl-time { font-size: 10px; color: var(--gold); font-weight: 700; margin-bottom: 4px; }
+  .tl-label { font-weight: 600; color: var(--navy); }
+
+  .std-code { font-family: monospace; font-size: 10px; background: rgba(46,138,158,0.1); color: var(--teal); padding: 1px 5px; border-radius: 3px; font-weight: 700; }
+
+  .footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 11px; color: var(--slate); display: flex; justify-content: space-between; }
+  @media print { body { padding: 20px; } }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="label">Caphè University · CAPHE-CA-PF-001 · Out-M02-02</div>
+  <h1>M02 Administrator Guide</h1>
+  <h2>Budgeting and Independent Living</h2>
+  <div class="meta-row">
+    <span class="meta-item"><strong>CDE Topic:</strong> PF-02</span>
+    <span class="meta-item"><strong>Grade Band:</strong> 9–12</span>
+    <span class="meta-item"><strong>Duration:</strong> 90 minutes (2 class periods)</span>
+    <span class="meta-item"><strong>Audience:</strong> Instructors · Instructional Leaders</span>
+    <span class="meta-item"><strong>Version:</strong> 1.0 · November 2026</span>
+  </div>
+</div>
+
+<!-- SECTION 1 — UNIT OVERVIEW -->
+<h2>1 · Unit Overview and Learning Objectives</h2>
+<p>Module 02 covers California Education Code §51284.5 topic PF-02 — <em>Budgeting for independent living</em>. It is the second module in the CAPHE-CA-PF-001 twelve-module course sequence and directly follows M01 (Banking Basics). The module is designed around four instructional phases: concept grounding, data collection and classification, method selection and application, and ongoing tracking.</p>
+
+<h3>Learning Objectives</h3>
+<div class="obj-grid">
+  <div class="obj-item"><strong>LO-M02-01 · Foundational</strong>Explain at least three reasons why a written budget matters for someone living independently in California.</div>
+  <div class="obj-item"><strong>LO-M02-02 · Analytical</strong>Classify a given set of expenses using the 2×2 framework (need/want × fixed/variable).</div>
+  <div class="obj-item"><strong>LO-M02-03 · Applied</strong>Compare at least three budgeting methods and select one appropriate to a given income scenario.</div>
+  <div class="obj-item"><strong>LO-M02-04 · Applied</strong>Build a complete monthly budget from a California net income scenario, assigning all dollars to categories and achieving a non-negative balance.</div>
+  <div class="obj-item"><strong>LO-M02-05 · Evaluative</strong>Evaluate the trade-offs among three budget tracking tools and recommend one for a described learner scenario.</div>
+  <div class="obj-item"><strong>LO-M02-06 · Foundational</strong>Define emergency reserve and state the standard target range (3–6 months of essential expenses).</div>
+</div>
+
+<h3>Suggested Session Structure</h3>
+<div class="timeline">
+  <div class="tl-item" style="background:#f0f7ff; border:1px solid var(--border); border-radius:4px;">
+    <div class="tl-time">0–10 min</div>
+    <div class="tl-label">Discussion opener</div>
+    <div>Slide 4 prompt</div>
+  </div>
+  <div class="tl-item" style="background:#f0f7ff; border:1px solid var(--border); border-radius:4px;">
+    <div class="tl-time">10–45 min</div>
+    <div class="tl-label">Concept instruction</div>
+    <div>Slides 5–13</div>
+  </div>
+  <div class="tl-item" style="background:#fff8e1; border:1px solid var(--border); border-radius:4px;">
+    <div class="tl-time">45–65 min</div>
+    <div class="tl-label">Budget build activity</div>
+    <div>Slide 14 · COL-C-02</div>
+  </div>
+  <div class="tl-item" style="background:#f0f7ff; border:1px solid var(--border); border-radius:4px;">
+    <div class="tl-time">65–80 min</div>
+    <div class="tl-label">Game: First Paycheck</div>
+    <div>DL-02 Scenes 3–4</div>
+  </div>
+  <div class="tl-item" style="background:#f0f7ff; border:1px solid var(--border); border-radius:4px;">
+    <div class="tl-time">80–90 min</div>
+    <div class="tl-label">Assessment</div>
+    <div>COL-B-05</div>
+  </div>
+</div>
+
+<!-- SECTION 2 — STANDARDS ALIGNMENT -->
+<h2>2 · Standards Alignment Table</h2>
+<table>
+  <tr><th>Standard ID</th><th>Standard Text</th><th>M02 Coverage</th><th>LO(s)</th></tr>
+  <tr>
+    <td><span class="std-code">CDE PF-02</span></td>
+    <td>Budgeting for independent living</td>
+    <td>Full module. Living expense scenarios (rent, utilities, groceries, transportation) are primary instructional context throughout.</td>
+    <td>LO-M02-01 through LO-M02-06</td>
+  </tr>
+  <tr>
+    <td><span class="std-code">J12-1b</span></td>
+    <td>Develop a budget allocating income to necessary and desired spending, including fixed and variable expenses</td>
+    <td>Concept C04 (2×2 matrix), C05 (methods), budget build activity on Slide 14 and COL-C-02</td>
+    <td>LO-M02-02, LO-M02-04</td>
+  </tr>
+  <tr>
+    <td><span class="std-code">J12-1c</span></td>
+    <td>Explain methods for adjusting a budget for unexpected expenses or emergencies</td>
+    <td>Concept C06 (emergency fund), game Scene 4 (Unexpected Expense: $380 tire blowout)</td>
+    <td>LO-M02-04, LO-M02-06</td>
+  </tr>
+  <tr>
+    <td><span class="std-code">J12-1d</span></td>
+    <td>Evaluate the advantage of using budgeting tools such as spreadsheets or apps</td>
+    <td>Concept C07, Slide 13, discussion prompt on digital tool trade-offs</td>
+    <td>LO-M02-05</td>
+  </tr>
+  <tr>
+    <td><span class="std-code">J12-9a</span></td>
+    <td>Explain how financial record-keeping makes financial decisions easier</td>
+    <td>Concept C03 (data collection), C07 (tracking tools), 30-day spending tracker in COL-C-02</td>
+    <td>LO-M02-05</td>
+  </tr>
+  <tr>
+    <td><span class="std-code">J12-9b</span></td>
+    <td>Develop a system for keeping track of spending, saving, and investing</td>
+    <td>COL-C-02 budget template + spending tracker; game Review Scene score report</td>
+    <td>LO-M02-04, LO-M02-05</td>
+  </tr>
+</table>
+
+<!-- SECTION 3 — FACILITATION NOTES -->
+<h2>3 · Facilitation Notes by Section</h2>
+
+<h3>Discussion Prompts</h3>
+<div class="obj-box">
+  <p><strong>Opener (Slide 4):</strong> "If you got your first full-time paycheck tomorrow — $2,400 net — what would happen to that money by the end of the month?"<br>
+  <em>Purpose:</em> Surfaces student mental models about spending before instruction. Capture responses and revisit at Slide 20 to show how the budget changes the answer.</p>
+  <p style="margin-bottom:0;"><strong>Goal taxonomy (Slide 6):</strong> "Which of these financial goals is on your list right now? What would it cost and how long would it take at your current income?"<br>
+  <em>Purpose:</em> Anchors the abstract concepts in students' actual plans. Leads naturally into Proportional Rent Budgeting (C05-e).</p>
+</div>
+
+<h3>Differentiation Strategies</h3>
+<table>
+  <tr><th>Learner Need</th><th>Strategy</th></tr>
+  <tr><td>Needs scaffolding</td><td>Pre-fill income and rent in the COL-C-02 budget template. Provide the 2×2 matrix as a printed reference card during classification activity.</td></tr>
+  <tr><td>English learners</td><td>Distribute glossary cards (net pay, fixed, variable, allocation, emergency fund, reserve) before Slide 5. Use a physical pay stub as a realia prop during C03.</td></tr>
+  <tr><td>Advanced / extension</td><td>Research county median rent via CHFA data and recalculate the Proportional Rent scenario for a city of their choosing. Compare two budgeting apps' privacy policies and fees.</td></tr>
+  <tr><td>Low digital access</td><td>Paper-based budget template from COL-C-02 covers all learning objectives. The game (DL-02) is supplemental; a written scenario worksheet is a full substitute.</td></tr>
+</table>
+
+<h3>Common Misconceptions to Address</h3>
+<ul>
+  <li><strong>Gross vs. net pay:</strong> Students commonly budget from their gross hourly rate. Explicitly reinforce that only net pay (after-tax take-home) enters the budget. Connect to game Scene 1 (PaycheckScene).</li>
+  <li><strong>Savings as "leftover" money:</strong> Many students treat savings as what remains after spending. The Pay Yourself First method (C05-c) directly corrects this. Address it explicitly when covering C05.</li>
+  <li><strong>50/30/20 as a universal rule:</strong> The 50/30/20 method is a starting framework, not a rigid law. High-cost California markets often push needs above 50%. Use Proportional Rent Budgeting (C05-e) to contextualize this.</li>
+  <li><strong>Budget = restriction:</strong> Reframe budgeting as direction-setting, not punishment. Concept C01 covers this but it may need reinforcement throughout.</li>
+</ul>
+
+<!-- SECTION 4 — ASSESSMENT RUBRIC -->
+<h2>4 · Assessment Rubric</h2>
+<p>The following rubric applies to the M02 Student Self-Assessment (COL-B-05). Part 1 (6 MCQ) is auto-scored at 1 point each. Parts 2 and 3 use the rubric below.</p>
+
+<h3>Part 2 — Applied Scenario Rubric (Budget Calculation)</h3>
+<table>
+  <tr><th>Score</th><th>Descriptor</th><th>Evidence</th></tr>
+  <tr><td class="rubric-cell-4"><strong>4 — Exceeds</strong></td><td>All allocations correct; savings ≥ 10%; balance ≥ $0; correct method identified; CA context referenced.</td><td>Bloom's: Apply + Evaluate</td></tr>
+  <tr><td class="rubric-cell-3"><strong>3 — Meets</strong></td><td>Allocations sum correctly; savings present; balance ≥ $0; minor method labeling gap.</td><td>Bloom's: Apply</td></tr>
+  <tr><td class="rubric-cell-2"><strong>2 — Approaching</strong></td><td>Allocations attempted; balance may be negative; savings absent or below 10%; method not stated.</td><td>Bloom's: Comprehension</td></tr>
+  <tr><td class="rubric-cell-1"><strong>1 — Beginning</strong></td><td>Expenses listed but not allocated proportionally; no calculation logic shown.</td><td>Bloom's: Recall</td></tr>
+</table>
+
+<h3>Part 3 — Reflection Rubric (Open-Ended)</h3>
+<table>
+  <tr><th>Score</th><th>Descriptor</th></tr>
+  <tr><td class="rubric-cell-4"><strong>4 — Exceeds</strong></td><td>Specific budget change identified; trade-off explained (what increases vs. what decreases); linked to a named personal goal or CA living scenario.</td></tr>
+  <tr><td class="rubric-cell-3"><strong>3 — Meets</strong></td><td>Specific change named and reason provided; trade-off implicit or partially stated.</td></tr>
+  <tr><td class="rubric-cell-2"><strong>2 — Approaching</strong></td><td>Change mentioned but reasoning is general ("I'd save more") without specifics or connection to their situation.</td></tr>
+  <tr><td class="rubric-cell-1"><strong>1 — Beginning</strong></td><td>Response describes the budget rather than proposing a change. No reasoning present.</td></tr>
+</table>
+
+<div class="alert"><strong>Note on the game score report:</strong> The First Paycheck game (DL-02) generates a four-dimension learning evidence record (concept/reasoning/planning/reflection). This is supplemental diagnostic data, not a formal grade. It is most useful for identifying students who need additional support in specific dimensions before M03.</div>
+
+<!-- SECTION 5 — DISSONANCE SUMMARY -->
+<h2>5 · Dissonance Summary: EVERFI vs. CDE Scope</h2>
+<p>This table documents the specific gaps between EVERFI's commercial budgeting content and California's statutory expectations. These gaps define where Caphè University's original content adds institutional value and where instructor attention is most needed to ensure PF-02 compliance.</p>
+
+<div class="gap-row">
+  <div class="gap-id">D01</div>
+  <div class="gap-cell"><div class="gap-head">Life-stage framing</div>EVERFI: consumer spending habits (last 10 purchases)</div>
+  <div class="gap-cell"><div class="gap-head">CDE expects</div>Independent living — housing, utilities, groceries, transportation</div>
+  <div class="gap-cell"><div class="gap-head">Caphè resolution</div>All examples use first-apartment / post-secondary transition scenarios in California</div>
+</div>
+<div class="gap-row">
+  <div class="gap-id">D02</div>
+  <div class="gap-cell"><div class="gap-head">Income realism</div>EVERFI: generic income references, no CA floor</div>
+  <div class="gap-cell"><div class="gap-head">CDE expects</div>CA-specific programs and contexts in scope (PF-13 anchor)</div>
+  <div class="gap-cell"><div class="gap-head">Caphè resolution</div>CA minimum wage ($16/hr), 3 regional tiers (rural, inland, coastal metro) using county-level cost data</div>
+</div>
+<div class="gap-row">
+  <div class="gap-id">D03</div>
+  <div class="gap-cell"><div class="gap-head">Needs/wants depth</div>EVERFI: binary classification (need OR want)</div>
+  <div class="gap-cell"><div class="gap-head">CDE expects</div>Trade-off reasoning implied by independent living context</div>
+  <div class="gap-cell"><div class="gap-head">Caphè resolution</div>2×2 matrix (need/want × fixed/variable) + contextual needs concept (C04)</div>
+</div>
+<div class="gap-row">
+  <div class="gap-id">D04</div>
+  <div class="gap-cell"><div class="gap-head">Method selection</div>EVERFI: 4 methods presented neutrally</div>
+  <div class="gap-cell"><div class="gap-head">CDE expects</div>Functional budgeting — selecting the method appropriate to a situation</div>
+  <div class="gap-cell"><div class="gap-head">Caphè resolution</div>5th method added: Proportional Rent Budgeting (C05-e). Decision flowchart on Slide 11.</div>
+</div>
+<div class="gap-row">
+  <div class="gap-id">D05</div>
+  <div class="gap-cell"><div class="gap-head">Assessment portability</div>EVERFI: LMS-locked 6-question MCQ</div>
+  <div class="gap-cell"><div class="gap-head">CDE expects</div>Classroom-portable, instructor-teachable assessments</div>
+  <div class="gap-cell"><div class="gap-head">Caphè resolution</div>COL-B-05: printable 3-part self-assessment (MCQ + calculation + reflection) with full scoring rubric</div>
+</div>
+<div class="gap-row">
+  <div class="gap-id">D06</div>
+  <div class="gap-cell"><div class="gap-head">Digital tools framing</div>EVERFI: envelope, notebook, apps listed as equivalents</div>
+  <div class="gap-cell"><div class="gap-head">CDE expects</div>Tools discussed with trade-offs (PF-13 digital finance scope)</div>
+  <div class="gap-cell"><div class="gap-head">Caphè resolution</div>Paper → spreadsheet → app progression framework (C07, Slide 13) with privacy trade-off note</div>
+</div>
+<div class="gap-row">
+  <div class="gap-id">D07</div>
+  <div class="gap-cell"><div class="gap-head">Debt integration</div>EVERFI: debt mentioned once in guided notes, not in budget template</div>
+  <div class="gap-cell"><div class="gap-head">CDE expects</div>Debt payments implied as independent living budget line item (PF-02 / PF-04 crossover)</div>
+  <div class="gap-cell"><div class="gap-head">Caphè resolution</div>Debt included as explicit line item in COL-C-02 budget template; minimum payment floor noted</div>
+</div>
+
+<div class="footer">
+  <span>Caphè University · CAPHE-CA-PF-001 · M02 Administrator Guide · OUT-M02-02</span>
+  <span>November 2026 · v1.0 · For instructor and instructional leader use</span>
+</div>
+
+</body>
+</html>

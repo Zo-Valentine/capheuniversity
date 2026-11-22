@@ -1,0 +1,3 @@
+# Grant and sponsor evidence
+For each opportunity capture: funder, program, official URL/version, eligible applicant types, geography/population, allowable/unallowable costs, award amount, match, deadline, performance period, outcomes, evaluation, reporting cadence, data-sharing/publicity, IP ownership, subcontracting, sustainability, and decision status.
+Do not assume Caphé is eligible as direct applicant; schools, districts, nonprofits, or fiscal sponsors may be the eligible applicant. Distinguish grant, sponsorship, contract, and donation. Never claim grant-funded before written award. Do not promise CRA credit; bank compliance determines regulatory treatment.

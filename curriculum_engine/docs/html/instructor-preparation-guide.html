@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instructor Preparation — Caphé University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
+<style>
+:root{
+  --bg:#faf9f7;--surface:#f2ede6;--header-bg:#1a1917;
+  --accent:#b07d4f;--accent-light:#f0e6d8;--accent-dark:#8a5f38;
+  --text:#1a1917;--muted:#6b6460;--border:#e0d8ce;
+  --green:#2d6a4f;--green-bg:#edf5f1;--green-border:#b7d9c8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.7}
+/* HEADER */
+.site-header{background:var(--header-bg);color:#fff;padding:28px 48px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.brand-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:500;letter-spacing:.04em;color:#fff}
+.brand-name span{color:var(--accent)}
+.brand-sub{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.55);margin-top:4px}
+.instructor-badge{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:10px 16px;text-align:right}
+.instructor-badge .label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.5);margin-bottom:3px}
+.instructor-badge .name{font-family:'Cormorant Garamond',Georgia,serif;font-size:16px;font-weight:500;color:#fff}
+.instructor-badge .title{font-size:11px;color:rgba(255,255,255,.65);margin-top:2px}
+/* HERO */
+.hero{background:linear-gradient(135deg,#2a1a0a 0%,#1a1917 100%);color:#fff;padding:48px}
+.hero-label{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.55);margin-bottom:12px}
+.hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:38px;font-weight:600;line-height:1.2;margin-bottom:10px}
+.hero .hero-sub{font-size:16px;color:rgba(255,255,255,.7);max-width:540px;line-height:1.6;margin-bottom:28px}
+.hero-cert{display:inline-flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:14px 20px}
+.hero-cert .cert-label{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:rgba(255,255,255,.55);margin-bottom:3px}
+.hero-cert .cert-name{font-size:15px;font-weight:600;color:#fff}
+.hero-cert .cert-icon{font-size:32px}
+/* CONTENT */
+.content{max-width:900px;margin:0 auto;padding:48px 32px}
+h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:600;color:var(--text);margin:44px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--accent-light)}
+h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-dark);margin:24px 0 10px}
+p{margin-bottom:14px}
+/* STAGE TRACK */
+.stage-track{position:relative;padding-left:48px;margin:24px 0}
+.stage-track::before{content:'';position:absolute;left:17px;top:24px;bottom:24px;width:2px;background:var(--border)}
+.stage{position:relative;margin-bottom:28px}
+.stage:last-child{margin-bottom:0}
+.stage-dot{position:absolute;left:-48px;top:16px;width:36px;height:36px;border-radius:50%;background:var(--header-bg);border:3px solid var(--accent);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',Georgia,serif;font-size:16px;font-weight:600;color:var(--accent);z-index:1}
+.stage-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:20px 24px}
+.stage-card .stage-title{font-size:15px;font-weight:600;color:var(--text);margin-bottom:4px}
+.stage-card .stage-sub{font-size:12px;color:var(--muted);margin-bottom:12px}
+.stage-card p{font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:0}
+/* KNOWLEDGE TABLE */
+.knowledge-table{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:16px 0 28px;font-size:13px}
+.knowledge-table th{background:var(--header-bg);color:#fff;padding:10px 14px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+.knowledge-table td{padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.45}
+.knowledge-table tr:last-child td{border-bottom:none}
+.knowledge-table td:first-child{font-weight:600;color:var(--text)}
+.min-badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:3px}
+.min-4{background:#e8f0eb;color:#2d6a4f}
+.min-3{background:#e8ebf4;color:#2d4a8a}
+.min-5{background:var(--accent-light);color:var(--accent-dark)}
+/* GAME TABLE */
+.game-flow{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:16px 0 28px}
+.game-row{display:grid;grid-template-columns:120px 1fr 120px;border-bottom:1px solid var(--border)}
+.game-row:last-child{border-bottom:none}
+.game-row.header{background:var(--header-bg)}
+.game-row.header .gc{color:#fff;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em}
+.gc{padding:12px 14px;font-size:13px;line-height:1.45;vertical-align:top}
+.gc:not(:last-child){border-right:1px solid var(--border)}
+.gc.phase{font-weight:600;color:var(--text);background:var(--surface)}
+.gc.time{color:var(--accent);font-family:'Cormorant Garamond',Georgia,serif;font-size:16px;font-weight:500;text-align:center;background:var(--surface)}
+/* TIMELINE */
+.timeline{display:grid;grid-template-columns:120px 1fr;gap:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:16px 0 28px}
+.tl-row{display:contents}
+.tl-date{padding:12px 14px;font-size:13px;font-weight:600;color:var(--accent);background:var(--surface);border-bottom:1px solid var(--border);border-right:1px solid var(--border)}
+.tl-task{padding:12px 14px;font-size:13px;color:var(--text);background:#fff;border-bottom:1px solid var(--border);line-height:1.45}
+.tl-row:last-child .tl-date,.tl-row:last-child .tl-task{border-bottom:none}
+/* CERT BLOCK */
+.cert-block{border:2px solid var(--accent);border-radius:12px;padding:28px 32px;margin:32px 0;background:#fff}
+.cert-block-header{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.cert-block-header .cert-icon{font-size:40px}
+.cert-block-header h3{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;color:var(--text)}
+.cert-block-header .cert-sub{font-size:12px;color:var(--muted);margin-top:3px}
+.cert-reqs{display:grid;gap:10px;margin:16px 0}
+.cert-req{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:var(--surface);border-radius:8px}
+.cert-req-num{font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;font-weight:600;color:var(--accent);flex-shrink:0;line-height:1;padding-top:2px}
+.cert-req p{font-size:13px;color:var(--text);margin:0;line-height:1.5}
+.cert-note{font-size:12px;color:var(--muted);border-top:1px solid var(--border);margin-top:16px;padding-top:12px;font-style:italic}
+/* FOOTER */
+.site-footer{background:var(--surface);padding:20px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-top:1px solid var(--border)}
+.site-footer p{font-size:11px;color:var(--muted)}
+@media(max-width:600px){
+  .site-header,.hero,.content,.site-footer{padding-left:20px;padding-right:20px}
+  .hero h1{font-size:28px}
+  .stage-track{padding-left:36px}
+  .stage-dot{left:-36px;width:28px;height:28px;font-size:13px}
+  .stage-track::before{left:13px}
+  .game-row,.timeline{grid-template-columns:1fr}
+  .tl-date{border-right:none;border-bottom:1px solid var(--border)}
+  .gc.time,.gc.phase{background:var(--surface)}
+  .gc:not(:last-child){border-right:none;border-bottom:1px solid var(--border)}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div>
+    <div class="brand-name">Caphé <span>University</span></div>
+    <div class="brand-sub">Financial Literacy · Los Angeles, CA</div>
+  </div>
+  <div class="instructor-badge">
+    <div class="label">Instructor</div>
+    <div class="name">Zo Valentine</div>
+    <div class="title">Professor of Information Systems</div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-label">Instructor Resource · Financial Systems Foundations</div>
+  <h1>Instructor Preparation<br>&amp; Certification Guide</h1>
+  <div class="hero-sub">Everything a Caphé University instructor needs — before teaching the first class. Work through each stage, complete the sign-off, and earn your Caphé Certificate of Instructor Preparation.</div>
+  <div class="hero-cert">
+    <div class="cert-icon">📋</div>
+    <div>
+      <div class="cert-label">Issued upon completion</div>
+      <div class="cert-name">Caphé Certificate of Instructor Preparation</div>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <h2>How This Works</h2>
+  <p>No external credential is required to teach this course. Instead, Caphé University runs every instructor through eight preparation stages that cover everything from course content to classroom management to the capstone simulation. At the end, you sign a readiness record and receive a Caphé Certificate of Instructor Preparation.</p>
+  <p>That certificate is not a formality. It is the proof that the Caphé standard was actually applied — which is why it becomes a document you can share with partner institutions and school administrators when they ask "how do you train your instructors?"</p>
+
+  <h2>The Eight Stages</h2>
+
+  <div class="stage-track">
+
+    <div class="stage">
+      <div class="stage-dot">1</div>
+      <div class="stage-card">
+        <div class="stage-title">Course Overview</div>
+        <div class="stage-sub">Know the course before you teach it</div>
+        <p>Read through every module's learning objectives, understand which California personal finance standards each one addresses, and get clear on what students are expected to produce at each stage. This is not memorization — it is orientation so that nothing surprises you on day one.</p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-dot">2</div>
+      <div class="stage-card">
+        <div class="stage-title">Module-by-Module Walkthrough</div>
+        <div class="stage-sub">Know the sequence and the connections</div>
+        <p>Each module is designed so that what you teach in Week 3 is the vocabulary students use in Week 6. The walkthrough maps those connections — so you can call back to earlier material in real time and show students how the pieces fit together.</p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-dot">3</div>
+      <div class="stage-card">
+        <div class="stage-title">Subject-Matter Self-Assessment</div>
+        <div class="stage-sub">Know where you're strong and where to prepare</div>
+        <p>Rate your confidence in ten financial content areas: banking, budgeting, taxes, credit, loans, investing, insurance, California-specific financial aid, consumer protection, and the capstone simulation mechanics. Any area you rate below the minimum threshold gets a targeted preparation resource and a resolution date. No instructor is expected to arrive as an expert in every area — but every instructor arrives prepared.</p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-dot">4</div>
+      <div class="stage-card">
+        <div class="stage-title">Platform Orientation</div>
+        <div class="stage-sub">Know the tools before students log in</div>
+        <p>Walk through the course platform as both an instructor and a student. Confirm that every lesson is accessible, every quiz is set up correctly, and the gradebook reflects the actual assessment weights. If something is broken, you find it now — not in front of a class.</p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-dot">5</div>
+      <div class="stage-card">
+        <div class="stage-title">Assessment Training</div>
+        <div class="stage-sub">Know how to grade and what good looks like</div>
+        <p>Review all quizzes, the final assessment, and the capstone rubric before the semester begins. Understand how to give specific, actionable feedback using the feedback templates. Practice applying the capstone rubric to a sample student response so your grading is consistent from student one to student thirty.</p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-dot">6</div>
+      <div class="stage-card">
+        <div class="stage-title">Capstone Facilitation Preparation</div>
+        <div class="stage-sub">Know the simulation before you run it</div>
+        <p>Play through The First Paycheck simulation yourself — at least once, from the student's perspective. Know which unexpected event each student might receive, what a strong response looks like in each case, and what the most common mistakes are. The capstone is worth 25% of the final grade; it deserves a prepared facilitator.</p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-dot">7</div>
+      <div class="stage-card">
+        <div class="stage-title">Pilot Lesson Rehearsal</div>
+        <div class="stage-sub">Teach it once before you teach it for real</div>
+        <p>Deliver Module 6 (Budgeting &amp; Cash Flow) as a full rehearsal before the January start date. This is the most content-heavy core module and the one most directly connected to the capstone. The rehearsal can be to a small group, a colleague, or recorded as a solo practice run. What matters is that you've stood in front of the material, watched the timing, and identified what to adjust.</p>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-dot">8</div>
+      <div class="stage-card">
+        <div class="stage-title">Readiness Sign-Off &amp; Certificate</div>
+        <div class="stage-sub">Complete the record; earn the credential</div>
+        <p>Once all seven stages are complete, sign your readiness record. The record names the course, the date, your self-assessed content areas, your lowest-rated area and how you resolved it, your rehearsal date, and your sign-off. This is the document Caphé University issues the certificate from — and the document an institution partner receives when they ask how instructors are trained.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <h2>What You Need to Know Cold</h2>
+  <p>These ten content areas are covered in the course. Every instructor must meet the minimum competency rating before teaching.</p>
+  <table class="knowledge-table">
+    <thead><tr><th>Content Area</th><th>What "Ready" Looks Like</th><th>Minimum</th></tr></thead>
+    <tbody>
+      <tr><td>Reading a pay stub</td><td>Can explain gross vs. net pay and name every line item on a standard pay stub without looking it up</td><td><span class="min-badge min-4">Strong</span></td></tr>
+      <tr><td>Building a budget</td><td>Can construct a monthly budget from scratch using the 50/30/20 framework and explain a deficit response</td><td><span class="min-badge min-4">Strong</span></td></tr>
+      <tr><td>Banking &amp; digital finance</td><td>Can compare checking, savings, and HYSA accounts; explain overdraft fees; describe a digital wallet token</td><td><span class="min-badge min-4">Strong</span></td></tr>
+      <tr><td>Credit scores</td><td>Can explain the five FICO factors, calculate utilization, and describe one predatory lending product</td><td><span class="min-badge min-4">Strong</span></td></tr>
+      <tr><td>Loans &amp; student loans</td><td>Can compare two loan offers by total repayment cost and explain PSLF and income-based repayment</td><td><span class="min-badge min-3">Solid</span></td></tr>
+      <tr><td>Taxes &amp; filing</td><td>Can explain a W-4, W-2, and marginal vs. effective tax rate; walk through a simple 1040</td><td><span class="min-badge min-4">Strong</span></td></tr>
+      <tr><td>Investing</td><td>Can explain 401(k), Roth IRA, index funds, and compounding; run a 10-year vs. 30-year comparison</td><td><span class="min-badge min-3">Solid</span></td></tr>
+      <tr><td>California financial aid</td><td>Can explain Cal Grant, the CA Dream Act, and CalKIDS; can describe state SDI/PFL</td><td><span class="min-badge min-3">Solid</span></td></tr>
+      <tr><td>AB 2927 &amp; CA PF standards</td><td>Can name all 13 required personal finance topics and explain what the law requires schools to teach</td><td><span class="min-badge min-4">Strong</span></td></tr>
+      <tr><td>The First Paycheck mechanics</td><td>Has completed the simulation from the student perspective; can explain all four evaluation modules and the unexpected event scenarios</td><td><span class="min-badge min-5">Expert</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Running The First Paycheck</h2>
+  <p>The capstone simulation is the most important event in the semester. Here is what the facilitation looks like:</p>
+  <div class="game-flow">
+    <div class="game-row header">
+      <div class="gc">Phase</div>
+      <div class="gc">What happens</div>
+      <div class="gc time">Time</div>
+    </div>
+    <div class="game-row">
+      <div class="gc phase">Paycheck reading</div>
+      <div class="gc">Students receive a paycheck and work individually to identify gross pay, net pay, and all deductions</div>
+      <div class="gc time">10 min</div>
+    </div>
+    <div class="game-row">
+      <div class="gc phase">Budget construction</div>
+      <div class="gc">Students receive an expense list and build a complete monthly budget; must categorize needs vs. wants and calculate cash flow</div>
+      <div class="gc time">25 min</div>
+    </div>
+    <div class="game-row">
+      <div class="gc phase">Banking decisions</div>
+      <div class="gc">Students select account types, explain one fee they will avoid, and name one safety practice</div>
+      <div class="gc time">10 min</div>
+    </div>
+    <div class="game-row">
+      <div class="gc phase">Unexpected event</div>
+      <div class="gc">Each student receives one of four scenarios (medical bill, car repair, lost shift, roommate loss). They calculate the financial impact, propose a response without high-cost debt, revise their budget, and reflect in writing.</div>
+      <div class="gc time">30 min</div>
+    </div>
+    <div class="game-row">
+      <div class="gc phase">Reflection</div>
+      <div class="gc">Written response: what does this event reveal about their plan, and what one change would prevent the same gap in future?</div>
+      <div class="gc time">10 min</div>
+    </div>
+  </div>
+
+  <h2>Preparation Timeline</h2>
+  <div class="timeline">
+    <div class="tl-row">
+      <div class="tl-date">Nov 12–30</div>
+      <div class="tl-task">Complete Stages 1–3: course overview, module walkthrough, subject-matter self-assessment. Identify any content areas below minimum and begin targeted preparation.</div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-date">Dec 1–10</div>
+      <div class="tl-task">Complete Stages 4–5: platform orientation and assessment training. Play through The First Paycheck simulation.</div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-date">Dec 15–19</div>
+      <div class="tl-task">Complete Stage 7: deliver the Module 6 pilot lesson. Write post-rehearsal reflection.</div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-date">Dec 20</div>
+      <div class="tl-task">Complete Stage 8: sign the readiness record. Certificate issued.</div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-date">Jan 1</div>
+      <div class="tl-task">Enrollment opens.</div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-date">Jan 6</div>
+      <div class="tl-task">First day of class.</div>
+    </div>
+  </div>
+
+  <div class="cert-block">
+    <div class="cert-block-header">
+      <div class="cert-icon">🎓</div>
+      <div>
+        <h3>Caphé Certificate of Instructor Preparation</h3>
+        <div class="cert-sub">Issued by Caphé University · Financial Systems Foundations</div>
+      </div>
+    </div>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:16px">To earn this certificate, an instructor must complete all eight stages and sign their readiness record confirming:</p>
+    <div class="cert-reqs">
+      <div class="cert-req">
+        <div class="cert-req-num">1</div>
+        <p>Course overview and all 18 module summaries reviewed</p>
+      </div>
+      <div class="cert-req">
+        <div class="cert-req-num">2</div>
+        <p>Subject-matter self-assessment completed; no content area below minimum (or gap documented and resolved)</p>
+      </div>
+      <div class="cert-req">
+        <div class="cert-req-num">3</div>
+        <p>Platform orientation completed and all technical systems verified</p>
+      </div>
+      <div class="cert-req">
+        <div class="cert-req-num">4</div>
+        <p>Full assessment bank reviewed; capstone rubric applied to a practice response</p>
+      </div>
+      <div class="cert-req">
+        <div class="cert-req-num">5</div>
+        <p>The First Paycheck simulation completed from the student perspective</p>
+      </div>
+      <div class="cert-req">
+        <div class="cert-req-num">6</div>
+        <p>Module 6 pilot lesson delivered and post-rehearsal reflection completed</p>
+      </div>
+    </div>
+    <p class="cert-note">This certificate is a Caphé University internal credential. It does not constitute a California state teaching credential. It certifies completion of the Caphé Professor Readiness Standard and is the foundational document for institutions asking how Caphé trains its instructors.</p>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  <p>Caphé University · Instructor Preparation Guide · Spring 2027</p>
+  <p>Instructor: Zo Valentine · Professor of Information Systems</p>
+</footer>
+
+</body>
+</html>

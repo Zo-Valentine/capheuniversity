@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <radialGradient id="skinGrad" cx="45%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#E8C898"/>
+      <stop offset="100%" stop-color="#C09060"/>
+    </radialGradient>
+    <radialGradient id="hoodieGrad" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#2A7070"/>
+      <stop offset="100%" stop-color="#0A3A3A"/>
+    </radialGradient>
+    <radialGradient id="cheekGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E07040" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#E07040" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="162" cy="582" rx="34" ry="12" fill="#1A1A1A"/>
+  <ellipse cx="238" cy="582" rx="34" ry="12" fill="#1A1A1A"/>
+  <path d="M148,460 L152,580 L172,580 L200,490 L228,580 L248,580 L252,460 Z" fill="#1C2A3A"/>
+  <path d="M150,275 Q148,320 148,420 Q148,460 150,462 L250,462 Q252,460 252,420 Q252,320 250,275 L150,275 Z" fill="url(#hoodieGrad)"/>
+  <line x1="192" y1="278" x2="188" y2="340" stroke="#0A3A3A" stroke-width="2" stroke-linecap="round"/>
+  <line x1="208" y1="278" x2="212" y2="340" stroke="#0A3A3A" stroke-width="2" stroke-linecap="round"/>
+  <path d="M166,360 Q166,400 168,406 L232,406 Q234,400 234,360 Q224,356 200,355 Q176,356 166,360 Z" fill="#0A3A3A" opacity="0.6"/>
+  <ellipse cx="150" cy="278" rx="14" ry="14" fill="url(#hoodieGrad)"/>
+  <ellipse cx="250" cy="278" rx="14" ry="14" fill="url(#hoodieGrad)"/>
+  <!-- ARMS open happy -->
+  <path d="M118,278 Q88,300 72,336 Q62,364 70,386 Q76,404 88,408 Q100,412 110,402 Q120,390 118,370 Q116,344 120,316 Q122,296 118,278 Z" fill="url(#hoodieGrad)"/>
+  <path d="M70,386 Q62,406 64,424 Q66,440 76,446 Q86,450 94,442 Q102,434 100,418 Q98,404 88,408 Z" fill="#C09060"/>
+  <ellipse cx="76" cy="452" rx="17" ry="13" fill="#C09060"/>
+  <path d="M282,278 Q312,300 328,336 Q338,364 330,386 Q324,404 312,408 Q300,412 290,402 Q280,390 282,370 Q284,344 280,316 Q278,296 282,278 Z" fill="url(#hoodieGrad)"/>
+  <path d="M330,386 Q338,406 336,424 Q334,440 324,446 Q314,450 306,442 Q298,434 300,418 Q302,404 312,408 Z" fill="#C09060"/>
+  <ellipse cx="324" cy="452" rx="17" ry="13" fill="#C09060"/>
+  <!-- NECK -->
+  <path d="M182,232 Q180,268 182,275 L218,275 Q220,268 218,232 Z" fill="#C09060"/>
+  <!-- EARS -->
+  <ellipse cx="134" cy="172" rx="12" ry="16" fill="#C09060"/>
+  <ellipse cx="266" cy="172" rx="12" ry="16" fill="#C09060"/>
+  <ellipse cx="134" cy="172" rx="6" ry="9" fill="#A07040" opacity="0.5"/>
+  <ellipse cx="266" cy="172" rx="6" ry="9" fill="#A07040" opacity="0.5"/>
+  <!-- HEAD -->
+  <ellipse cx="200" cy="162" rx="66" ry="70" fill="url(#skinGrad)"/>
+  <!-- HAIR casual wavy -->
+  <path d="M134,174 Q132,118 162,90 Q180,72 200,70 Q220,72 238,90 Q268,118 266,174 Q256,148 234,138 Q218,132 200,132 Q182,132 166,138 Q144,148 134,174 Z" fill="#3A2010"/>
+  <path d="M134,162 Q128,146 130,130 Q134,114 140,106" stroke="#3A2010" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <path d="M266,162 Q272,146 270,130 Q266,114 260,106" stroke="#3A2010" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <path d="M148,112 Q158,90 176,80 Q200,70 224,80 Q242,90 252,112" stroke="#3A2010" stroke-width="22" fill="none" stroke-linecap="round"/>
+  <path d="M160,92 Q176,82 200,80 Q224,82 240,92" stroke="#2A1408" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M148,114 Q166,100 200,96 Q234,100 252,114" stroke="#2A1408" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.6"/>
+  <ellipse cx="186" cy="84" rx="22" ry="12" fill="#5A3418" opacity="0.4"/>
+  <!-- Cheek blush -->
+  <ellipse cx="156" cy="184" rx="20" ry="13" fill="url(#cheekGrad)"/>
+  <ellipse cx="244" cy="184" rx="20" ry="13" fill="url(#cheekGrad)"/>
+  <ellipse cx="200" cy="174" rx="48" ry="48" fill="#C09060" opacity="0.05"/>
+  <!-- EYEBROWS raised happy -->
+  <path d="M165,138 Q177,131 190,135" stroke="#2A1408" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M210,135 Q223,131 235,138" stroke="#2A1408" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <!-- EYES bright squinting happy -->
+  <ellipse cx="177" cy="152" rx="14" ry="12" fill="#F0ECE0"/>
+  <ellipse cx="177" cy="152" rx="9" ry="9" fill="#2A1800"/>
+  <ellipse cx="177" cy="152" rx="5.5" ry="5.5" fill="#0A0500"/>
+  <ellipse cx="174" cy="148" rx="2.5" ry="2.5" fill="white" opacity="0.9"/>
+  <path d="M163,152 Q177,142 191,152" stroke="#3A2010" stroke-width="1.5" fill="none"/>
+  <path d="M163,158 Q177,163 191,158" stroke="#8B6040" stroke-width="1.5" fill="none" opacity="0.4"/>
+  <ellipse cx="223" cy="152" rx="14" ry="12" fill="#F0ECE0"/>
+  <ellipse cx="223" cy="152" rx="9" ry="9" fill="#2A1800"/>
+  <ellipse cx="223" cy="152" rx="5.5" ry="5.5" fill="#0A0500"/>
+  <ellipse cx="220" cy="148" rx="2.5" ry="2.5" fill="white" opacity="0.9"/>
+  <path d="M209,152 Q223,142 237,152" stroke="#3A2010" stroke-width="1.5" fill="none"/>
+  <path d="M209,158 Q223,163 237,158" stroke="#8B6040" stroke-width="1.5" fill="none" opacity="0.4"/>
+  <!-- NOSE -->
+  <path d="M194,172 Q192,190 189,194 Q196,197 200,196 Q204,197 211,194 Q208,190 206,172" fill="none" stroke="#8B6040" stroke-width="1.5" stroke-linecap="round"/>
+  <ellipse cx="191" cy="194" rx="5" ry="3.5" fill="#8B6040" opacity="0.25"/>
+  <ellipse cx="209" cy="194" rx="5" ry="3.5" fill="#8B6040" opacity="0.25"/>
+  <!-- MOUTH big casual grin -->
+  <path d="M179,208 Q200,228 221,208 Q219,200 200,196 Q181,200 179,208 Z" fill="#7A3010"/>
+  <path d="M181,209 Q200,205 219,209 L217,216 Q200,213 183,216 Z" fill="#E8D8B8"/>
+  <circle cx="179" cy="208" r="3" fill="#B05828" opacity="0.4"/>
+  <circle cx="221" cy="208" r="3" fill="#B05828" opacity="0.4"/>
+  <path d="M179,208 Q200,202 221,208" stroke="#8A3818" stroke-width="1" fill="none"/>
+</svg>

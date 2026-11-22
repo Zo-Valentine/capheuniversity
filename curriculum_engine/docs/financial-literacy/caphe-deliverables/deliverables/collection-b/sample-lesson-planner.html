@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M02 Budgeting — Five-Day Lesson Sequence — Caphè University</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cu-dark: #0D1F2D;
+    --cu-teal: #1A5C6B;
+    --cu-gold: #E8A020;
+    --cu-sand: #F5EFE0;
+    --cu-muted: #6B8291;
+    --cu-rule: #CBD8E0;
+    --cu-activity: #EAF4F7;
+    --body-font: 'Georgia', serif;
+    --ui-font: 'Arial', sans-serif;
+  }
+  @media print {
+    body { margin: 0; }
+    .cover { background: var(--cu-dark) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .day-card { page-break-inside: avoid; }
+  }
+  body { font-family: var(--body-font); color: var(--cu-dark); background: #fff; font-size: 10.5pt; line-height: 1.55; }
+  .cover { background: var(--cu-dark); color: var(--cu-sand); padding: 28px 48px 24px; }
+  .cover-eyebrow { font-family: var(--ui-font); font-size: 9pt; color: var(--cu-gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 7px; }
+  .cover-title { font-size: 18pt; font-weight: bold; color: #fff; margin-bottom: 5px; }
+  .cover-subtitle { font-size: 10.5pt; color: var(--cu-sand); opacity: 0.85; margin-bottom: 12px; }
+  .cover-meta { font-family: var(--ui-font); font-size: 8pt; color: var(--cu-muted); border-top: 1px solid rgba(255,255,255,0.15); padding-top: 8px; }
+  .page { padding: 20px 48px; max-width: 780px; margin: 0 auto; }
+  /* Module header info */
+  .module-info { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; border: 1.5px solid var(--cu-teal); border-radius: 6px; overflow: hidden; }
+  .info-cell { padding: 10px 12px; border-right: 1px solid var(--cu-rule); }
+  .info-cell:last-child { border-right: none; }
+  .info-cell .info-label { font-family: var(--ui-font); font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.5px; color: var(--cu-muted); margin-bottom: 3px; }
+  .info-cell .info-value { font-family: var(--ui-font); font-size: 10pt; font-weight: bold; color: var(--cu-dark); }
+  /* Materials */
+  .materials-box { background: var(--cu-sand); border-radius: 4px; padding: 10px 14px; margin: 10px 0 16px; font-size: 9.5pt; }
+  .materials-box strong { font-family: var(--ui-font); color: var(--cu-teal); }
+  /* Day cards */
+  .day-card { border: 1.5px solid var(--cu-rule); border-radius: 6px; margin-bottom: 14px; overflow: hidden; }
+  .day-header { background: var(--cu-teal); color: #fff; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; }
+  .day-header .day-num { font-family: var(--ui-font); font-size: 10pt; font-weight: bold; }
+  .day-header .day-topic { font-family: var(--body-font); font-size: 10.5pt; font-style: italic; }
+  .day-header .day-time { font-family: var(--ui-font); font-size: 9pt; opacity: 0.9; }
+  .day-body { padding: 0; }
+  .activity-row { display: grid; grid-template-columns: 100px 1fr; border-bottom: 1px solid var(--cu-rule); }
+  .activity-row:last-child { border-bottom: none; }
+  .time-cell { padding: 8px 12px; background: #f8f9fa; border-right: 1px solid var(--cu-rule); }
+  .time-label { font-family: var(--ui-font); font-size: 8pt; font-weight: bold; text-transform: uppercase; color: var(--cu-teal); }
+  .time-dur { font-family: var(--ui-font); font-size: 8pt; color: var(--cu-muted); }
+  .activity-cell { padding: 8px 14px; }
+  .activity-type { font-family: var(--ui-font); font-size: 8pt; font-weight: bold; text-transform: uppercase; color: var(--cu-gold); margin-bottom: 2px; }
+  .activity-text { font-size: 10pt; }
+  .concept-tag { font-family: var(--ui-font); font-size: 7.5pt; background: var(--cu-activity); color: var(--cu-teal); padding: 1px 6px; border-radius: 2px; display: inline-block; margin-left: 5px; }
+  .standards-row { background: var(--cu-activity); padding: 5px 14px; font-family: var(--ui-font); font-size: 8.5pt; color: var(--cu-teal); border-top: 1px solid var(--cu-rule); }
+  .doc-footer { font-family: var(--ui-font); font-size: 8pt; color: var(--cu-muted); border-top: 1px solid var(--cu-rule); padding-top: 8px; margin-top: 16px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-eyebrow">Caphè University · Teacher Resource</div>
+  <div class="cover-title">M02 Budgeting and Independent Living<br>Five-Day Lesson Sequence</div>
+  <div class="cover-subtitle">A complete week of instruction aligned to CDE PF-02 and Jump$tart 2021 standards</div>
+  <div class="cover-meta">Document COL-B-03 · CAPHE-CA-PF-001 · Module M02 · Teacher Resource · 2026–2027</div>
+</div>
+
+<div class="page">
+
+  <div class="module-info">
+    <div class="info-cell">
+      <div class="info-label">Module</div>
+      <div class="info-value">M02 — Budgeting</div>
+    </div>
+    <div class="info-cell">
+      <div class="info-label">Grade Level</div>
+      <div class="info-value">9–12</div>
+    </div>
+    <div class="info-cell">
+      <div class="info-label">Duration</div>
+      <div class="info-value">5 days / ~250 min</div>
+    </div>
+    <div class="info-cell">
+      <div class="info-label">CDE Topic</div>
+      <div class="info-value">PF-02 (+ PF-03 Day 2)</div>
+    </div>
+  </div>
+
+  <div class="materials-box">
+    <strong>Materials Needed:</strong> Student Workbook M02 (COL-C-02, free download) · First Paycheck Explainer (COL-C-01) · OUT-M02-04 Budget Template (fillable PDF) · 30-Day Spending Tracker (OUT-M02-05) · M02 Student Self-Assessment (COL-B-05) · Whiteboard/projector · Optional: printed receipt examples
+  </div>
+
+  <!-- DAY 1 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-num">Day 1</div>
+      <div class="day-topic">Why Budgets Matter</div>
+      <div class="day-time">50 min</div>
+    </div>
+    <div class="day-body">
+      <div class="activity-row">
+        <div class="time-cell"><div class="time-label">Warm-Up</div><div class="time-dur">10 min</div></div>
+        <div class="activity-cell">
+          <div class="activity-type">Discussion</div>
+          <div class="activity-text">"Think of the last 5 things you spent money on. Were they planned or unplanned?" Have students share in pairs, then discuss as a class. <span class="concept-tag">C01</span></div>
+        </div>
+      </div>
+      <div class="activity-row">
+        <div class="time-cell"><div class="time-label">Direct Instruction</div><div class="time-dur">15 min</div></div>
+        <div class="activity-cell">
+          <div class="activity-type">Lecture + Notes</div>
+          <div class="activity-text">What is a budget? The 4 reasons budgeting matters: (1) overspending prevention, (2) financial direction, (3) better decision-making, (4) stress reduction. Use the Student Workbook M02, Section 1 (C01 concept nodes). Ground in California context: statewide minimum wage gap vs. cost of living in metro areas. <span class="concept-tag">C01-a</span> <span class="concept-tag">C01-b</span> <span class="concept-tag">C01-c</span> <span class="concept-tag">C01-d</span></div>
+        </div>
+      </div>
+      <div class="activity-row">
+        <div class="time-cell"><div class="time-label">Activity</div><div class="time-dur">20 min</div></div>
+        <div class="activity-cell">
+          <div class="activity-type">Scenario Calculation</div>
+          <div class="activity-text">California minimum wage scenario: $16/hr × 80 hr = $1,280 gross. Using the First Paycheck Explainer (COL-C-01), show what the deductions look like. Ask: "What would you budget if this were your bi-weekly paycheck?" Students estimate and share. Lead into tomorrow's income documentation lesson. <span class="concept-tag">C03</span></div>
+        </div>
+      </div>
+      <div class="activity-row">
+        <div class="time-cell"><div class="time-label">Exit Ticket</div><div class="time-dur">5 min</div></div>
+        <div class="activity-cell">
+          <div class="activity-type">Written Response</div>
+          <div class="activity-text">"Name 2 specific reasons someone your age should have a budget." Collect and review before Day 2 to inform the warm-up.</div>
+        </div>
+      </div>
+    </div>
+    <div class="standards-row">Standards: CDE PF-02 · Jump$tart Spending-12-1b</div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-num">Day 2</div>
+      <div class="day-topic">Know Your Money — Income and Expense Audit</div>
+      <div class="day-time">50 min</div>
+    </div>
+    <div class="day-body">
+      <div class="activity-row">
+        <div class="time-cell"><div class="time-label">Warm-Up</div><div class="time-dur">5 min</div></div>
+        <div class="activity-cell">
+          <div class="activity-type">Review</div>
+          <div class="activity-text">Review 2–3 exit ticket responses from Day 1. Affirm correct reasoning; correct misconceptions about budgets as "restriction" vs. "plan."</div>
+        </div>
+      </div>
+      <div class="activity-row">
+        <div class="time-cell"><div class="time-label">Direct Instruction</div><div class="time-dur">15 min</div></div>
+        <div class="activity-cell">
+          <div class="activity-type">Lecture + Notes</div>
+          <div class="activity-text">Financial data collection: (C03-a) income documentation — pay stubs, 1099s, Venmo/CashApp history; (C03-b) expense documentation — bank statements, Apple Pay receipts, subscription emails; (C03-c) gap analysis — income minus documented expenses = surplus or deficit. Tie to real artifacts students already have. <span class="concept-tag">C03-a</span> <span class="concept-tag">C03-b</span> <span class="concept-tag">C03-c</span></div>
+        </div>
+      </div>
+      <div class="activity-row">
+        <div class="time-cell"><div class="time-label">Activity</div><div class="time-dur">25 min</div></div>
+        <div class="activity-cell">
+          <div class="activity-type">Cost Recall Exercise</div>
+          <div class="activity-text">Students list 10 recent purchases and estimate what they paid. Then (if possible) look up the actual cost from receipts, apps, or memory. Compare estimate vs. actual. Class discussion: "How accurate was your recall? What does this tell you about budgeting from memory vs. from records?"</div>
+        </div>
+      </div>
+      <div class="activity-row">
+        <div class="time-cell"><div class="time-label">Exit Ticket</div><div class="time-dur">5 min</div></div>
+        <div class="activity-cell">
+          <div class="activity-type">Written Response</div>
+          <div class="activity-text">"What is the difference between gross pay and net pay? Why does this matter for a budget?" (Previews Day 3 content; connects to First Paycheck Explainer.)</div>
+        </div>
+      </div>
+    </div>
+    <div class="standards-row">Standards: CDE PF-02 · CDE PF-03 · Jump$tart Spending-12-9a</div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-num">Day 3</div>
+      <div class="day-topic">Needs vs. Wants — The 2×2 Framework</div>
+      <div class="day-time">50 min</div>
+    </div>
+    <div class="day-body">
+      <div class="activity-row">
+        <div class="time-cell"><div class="time-label">Warm-Up</div><div class="time-dur">5 min</div></div>
+        <div class="activity-cell">
+          <div class="activity-type">Discussion</div>
+          <div class="activity-text">"Is a smartphone a need or a want? Give 3 arguments for each side." Allow 2 min to write, then discuss. Reveal that the right answer depends on context (rural vs. urban, job requirements, etc.) — leads into "contextual need." <span class="concept-tag">C04</span></div>
+        </div>
+      </div>
+      <div class="activity-row">
+        <div class="time-cell"><div class="time-label">Direct Instruction</div><div class="time-dur">20 min</div></div>
+        <div class="activity-cell">
+          <div class="activity-type">Lecture + Framework</div>
+          <div class="activity-text">C04 — the 2×2 expense matrix (need/want × fixed/variable). Draw on board: 4 quadrants — Fixed Need (rent), Variable Need (groceries), Fixed Want (streaming subscription), Variable Want (dining out). Introduce "contextual need": a car is a need in rural CA, a want in San Francisco with transit access. This is a Caphè-original expansion beyond the simple need/want binary. <span class="concept-tag">C04-a</span> <span class="concept-tag">C04-b</span> <span class="concept-tag">C04-c</span> <span class="concept-tag">C04-d</span> <span class="concept-tag">C04-e</span></div>
+        </div>
+      </div>
+      <div class="activity-row">
+        <div class="time-cell"><div class="time-label">Activity</div><div class="time-dur">20 min</div></div>
+        <div class="activity-cell">
+          <div class="activity-type">Categorization Exercise</div>
+          <div class="activity-text">Provide 20 items (mix of fixed/variable, need/want, contextual). Students individually place each in the 2×2 matrix. Then compare with a partner — discuss disagreements. Class debrief: Which items were debatable? Why? Highlight how life situation affects classification.</div>
+        </div>
+      </div>
+      <div class="activity-row">
+        <div class="time-cell"><div class="time-label">Exit Ticket</div><div class="time-dur">5 min</div></div>
+        <div class="activity-cell">
+          <div class="activity-type">Written Response</div>
+          <div class="activity-text">"Give one example of a fixed need, and one example of a variable want from your own life."</div>
+        </div>
+      </div>
+    </div>
+    <div class="standards-row">Standards: CDE PF-02 · Jump$tart Spending-12-1b</div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-num">Day 4</div>
+      <div class="day-topic">Build Your First Budget</div>
+      <div class="day-time">50 min</div>
+    </div>
+    <div class="day-body">
+      <div class="activity-row">
+        <div class="time-cell"><div class="time-label">Warm-Up</div><div class="time-dur">5 min</div></div>
+        <div class="activity-cell">
+          <div class="activity-type">Quick Review</div>
+          <div class="activity-text">Brief review of the 5 budgeting methods from C05 (50/30/20, Envelope, Pay Yourself First, Zero-Based, Proportional Rent). Ask: "Which method would you choose if your income varied month to month?" Connect to Day 2 income discussion. <span class="concept-tag">C05-a</span> <span class="concept-tag">C05-b</span> <span class="concept-tag">C05-c</span> <span class="concept-tag">C05-d</span> <span class="concept-tag">C05-e</span></div>
+        </div>
+      </div>
+      <div class="activity-row">
+        <div class="time-cell"><div class="time-label">Main Activity</div><div class="time-dur">40 min</div></div>
+        <div class="activity-cell">
+          <div class="activity-type">Budget Build Workshop</div>
+          <div class="activity-text">Students complete the OUT-M02-04 Budget Template (or Student Workbook M02 Section 5). Scenario: monthly take-home pay using CA minimum wage at 160 hrs ($16/hr net ≈ $2,000/month). Students must include: all fixed costs (rent, utilities, phone), variable costs (groceries, transportation), savings line (goal: ≥10%), emergency fund allocation, and optional discretionary. Circulate to check: Is their budget valid? Are they allocating savings before wants? Provide C06 reserves guidance if needed. <span class="concept-tag">C05</span> <span class="concept-tag">C06-a</span> <span class="concept-tag">C06-b</span></div>
+        </div>
+      </div>
+      <div class="activity-row">
+        <div class="time-cell"><div class="time-label">Exit Ticket</div><div class="time-dur">5 min</div></div>
+        <div class="activity-cell">
+          <div class="activity-type">Calculation + Reflection</div>
+          <div class="activity-text">"What percentage of your income did you allocate to savings? Is that enough to build a 3-month emergency fund within 1 year? Show your math."</div>
+        </div>
+      </div>
+    </div>
+    <div class="standards-row">Standards: CDE PF-02 · Jump$tart Spending-12-1b, Spending-12-1c</div>
+  </div>
+
+  <!-- DAY 5 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-num">Day 5</div>
+      <div class="day-topic">Tracking, Unexpected Expenses, and Assessment</div>
+      <div class="day-time">50 min</div>
+    </div>
+    <div class="day-body">
+      <div class="activity-row">
+        <div class="time-cell"><div class="time-label">Warm-Up</div><div class="time-dur">5 min</div></div>
+        <div class="activity-cell">
+          <div class="activity-type">Scenario</div>
+          <div class="activity-text">"Your car needs a $400 repair this month. It is not in your budget. What do you do?" Have students write a quick response. This sets up the unexpected expense discussion from C06-b (emergency fund) and connects to The First Paycheck game. <span class="concept-tag">C06-b</span></div>
+        </div>
+      </div>
+      <div class="activity-row">
+        <div class="time-cell"><div class="time-label">Activity</div><div class="time-dur">25 min</div></div>
+        <div class="activity-cell">
+          <div class="activity-type">Budget Stress-Test</div>
+          <div class="activity-text">Students revisit their Day 4 budget and: (a) add the $400 unexpected expense — how do they adjust? Which category gets reduced? (b) plan a 30-day spending tracker using OUT-M02-05. Discuss: how does tracking help prevent overspending? Reference C07 tools (paper → spreadsheet → app progression). <span class="concept-tag">C07</span></div>
+        </div>
+      </div>
+      <div class="activity-row">
+        <div class="time-cell"><div class="time-label">Assessment</div><div class="time-dur">15 min</div></div>
+        <div class="activity-cell">
+          <div class="activity-type">Student Self-Assessment (COL-B-05)</div>
+          <div class="activity-text">Distribute M02 Student Self-Assessment. Students complete Section A (6 MCQ) and Section B (applied scenario: 50/30/20 with Jordan's $2,400 net income). Section C (reflection) can be completed for homework.</div>
+        </div>
+      </div>
+      <div class="activity-row">
+        <div class="time-cell"><div class="time-label">Reflection</div><div class="time-dur">5 min</div></div>
+        <div class="activity-cell">
+          <div class="activity-type">Written Reflection</div>
+          <div class="activity-text">"What is one thing you would do differently with your first real paycheck, based on what you learned this week?" Collect as a module close.</div>
+        </div>
+      </div>
+    </div>
+    <div class="standards-row">Standards: CDE PF-02 · Jump$tart Spending-12-1c, Spending-12-1d, Spending-12-9b</div>
+  </div>
+
+  <div class="doc-footer">
+    Caphè University · COL-B-03 · CAPHE-CA-PF-001 · Module M02 · 2026–2027 · Teacher Resource<br>
+    Original instructional design. No EVERFI content reproduced. Concept nodes (C01–C07) from budgeting-framework.yaml. Not financial advice.
+  </div>
+
+</div>
+</body>
+</html>

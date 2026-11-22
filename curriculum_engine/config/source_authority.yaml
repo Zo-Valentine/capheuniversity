@@ -1,0 +1,13 @@
+levels:
+  statutory_primary: statute_or_regulation
+  state_adopted: SBE_adopted_guide_or_framework
+  state_agency_official: CDE_guidance_or_data
+  local_agency_official: district_charter_or_county_policy
+  public_institutional: university_government_or_nonprofit_resource
+  third_party_curriculum: vendor_or_publisher_content
+  user_submitted: partner_or_educator_upload
+rules:
+  - Publicly accessible does not mean redistributable.
+  - A district syllabus is not a statewide standard.
+  - A third-party course is not state-approved because it is linked by CDE.
+  - Record exact version, date, page/section citation, and license.

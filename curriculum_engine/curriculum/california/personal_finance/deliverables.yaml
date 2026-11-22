@@ -1,0 +1,8 @@
+families:
+  source_and_provenance: [source_register.csv, source_hash_manifest.json, rights_matrix.xlsx, extraction_quality_report.pdf]
+  standards_and_approval: [statutory_topic_coverage.xlsx, standards_map.json, gap_analysis.pdf, alignment_narrative.pdf, review_records.json]
+  educator: [semester_scope_sequence.pdf, instructor_guide.pdf, lesson_plans/, slide_decks/, worksheets/, answer_keys/, assessment_bank/, rubrics/, professional_learning_guide.pdf]
+  learner: [accessible_course_reader.pdf, lesson_pages/, simulation_workbooks/, glossary.pdf, capstone_template.pdf]
+  institutional: [course_adoption_dossier.pdf, local_review_checklist.pdf, implementation_plan.pdf, privacy_summary.pdf, Moodle_course_package/]
+  sponsor: [program_logic_model.pdf, delivery_plan.pdf, aggregate_metric_dictionary.pdf, impact_report_template.pdf, data_sharing_summary.pdf]
+  machine_readable: [course_manifest.json, standards_map.json, objectives.json, assessment_manifest.json, moodle_publish_manifest.json]

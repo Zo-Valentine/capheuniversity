@@ -1,0 +1,37 @@
+{
+  "scenario_id": "credit-card-001",
+  "title": "Choose a Credit Card",
+  "options": [
+    {
+      "id": "secured",
+      "label": "Secured Credit Card",
+      "attributes": {
+        "APR":               "19.99%",
+        "Annual Fee":        "$25",
+        "Credit Limit":      "$500",
+        "Deposit Required":  "$500",
+        "Best For":          "Building credit from zero"
+      },
+      "is_preferred": true,
+      "feedback": "Excellent choice. A secured card is the low-risk way to start a credit history. Your deposit is returned when you upgrade. Keep utilization under 30% and pay in full every month.",
+      "monthly_cost_cents": 0,
+      "hint": "The $25 annual fee is worth paying — it reports to all three bureaus and builds a real score."
+    },
+    {
+      "id": "rewards",
+      "label": "Rewards Credit Card",
+      "attributes": {
+        "APR":               "24.99%",
+        "Annual Fee":        "$95",
+        "Credit Limit":      "$3,000",
+        "Deposit Required":  "None",
+        "Best For":          "Earning cashback on spending"
+      },
+      "is_preferred": false,
+      "feedback": "With no credit history, approval is unlikely — and if you do get approved, the high APR can trap you fast. Carrying even a $500 balance at 24.99% costs $125/year in interest alone.",
+      "monthly_cost_cents": 792,
+      "hint": "Rewards cards are great — once you have a 2-year credit history."
+    }
+  ],
+  "reflection_question": "If you charged $3,000 on the rewards card and paid only the $30 minimum each month, how long would it take to pay off — and how much would you pay in interest?"
+}

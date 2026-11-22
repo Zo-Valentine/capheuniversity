@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Understanding Your First Paycheck — Caphè University</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cu-dark: #0D1F2D;
+    --cu-teal: #1A5C6B;
+    --cu-teal-lt: #2E8A9E;
+    --cu-gold: #E8A020;
+    --cu-sand: #F5EFE0;
+    --cu-muted: #6B8291;
+    --cu-rule: #CBD8E0;
+    --cu-activity: #EAF4F7;
+    --body-font: 'Georgia', serif;
+    --ui-font: 'Arial', sans-serif;
+  }
+  @media print {
+    body { margin: 0; }
+    .cover { background: var(--cu-dark) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .paystub { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  body { font-family: var(--body-font); color: var(--cu-dark); background: #fff; font-size: 11pt; line-height: 1.6; }
+  .cover { background: var(--cu-dark); color: var(--cu-sand); padding: 32px 56px 28px; }
+  .cover-eyebrow { font-family: var(--ui-font); font-size: 9pt; color: var(--cu-gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+  .cover-title { font-size: 22pt; font-weight: bold; color: #fff; margin-bottom: 6px; }
+  .cover-subtitle { font-size: 11pt; color: var(--cu-sand); opacity: 0.85; margin-bottom: 14px; }
+  .cover-meta { font-family: var(--ui-font); font-size: 8.5pt; color: var(--cu-muted); border-top: 1px solid rgba(255,255,255,0.15); padding-top: 10px; }
+  .page { padding: 28px 56px; max-width: 780px; margin: 0 auto; }
+  .section-header { background: var(--cu-teal); color: #fff; font-family: var(--ui-font); font-size: 10pt; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; padding: 7px 14px; margin: 20px 0 12px; border-radius: 3px; }
+  h2 { font-size: 14pt; color: var(--cu-teal); margin-bottom: 7px; }
+  p { margin-bottom: 9px; }
+  /* Big concept */
+  .concept-box { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 2px solid var(--cu-teal); border-radius: 6px; overflow: hidden; margin: 14px 0; }
+  .concept-cell { padding: 16px 20px; }
+  .concept-cell.gross { background: #f0f4f8; }
+  .concept-cell.net { background: var(--cu-activity); }
+  .concept-cell .concept-label { font-family: var(--ui-font); font-size: 9pt; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; color: var(--cu-muted); margin-bottom: 4px; }
+  .concept-cell .concept-amount { font-size: 22pt; font-weight: bold; color: var(--cu-teal); font-family: var(--ui-font); }
+  .concept-cell .concept-def { font-size: 10pt; color: #333; margin-top: 5px; }
+  .concept-arrow { background: var(--cu-dark); color: var(--cu-gold); display: flex; align-items: center; justify-content: center; font-size: 20pt; font-weight: bold; padding: 0 10px; }
+  /* Pay stub */
+  .paystub { border: 2px solid var(--cu-teal); border-radius: 8px; overflow: hidden; margin: 14px 0; }
+  .paystub-header { background: var(--cu-teal); color: #fff; padding: 10px 18px; font-family: var(--ui-font); font-size: 10pt; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+  .paystub-employer { font-size: 9pt; opacity: 0.9; }
+  .paystub-body { padding: 0; }
+  .stub-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 18px; border-bottom: 1px solid var(--cu-rule); font-size: 10.5pt; }
+  .stub-row:last-child { border-bottom: none; }
+  .stub-row.gross-row { background: #f8f9fa; font-weight: bold; }
+  .stub-row.deduction { background: #fff; }
+  .stub-row.deduction .stub-label { color: var(--cu-muted); }
+  .stub-row.deduction .stub-amount { color: #c0392b; }
+  .stub-row.net-row { background: var(--cu-activity); border-top: 2px solid var(--cu-teal); }
+  .stub-row.net-row .stub-label { font-family: var(--ui-font); font-weight: bold; color: var(--cu-teal); font-size: 11pt; }
+  .stub-row.net-row .stub-amount { font-family: var(--ui-font); font-weight: bold; color: var(--cu-teal); font-size: 13pt; }
+  .stub-label { font-family: var(--ui-font); }
+  .stub-amount { font-family: var(--ui-font); font-weight: bold; }
+  .stub-tag { font-family: var(--ui-font); font-size: 7.5pt; background: var(--cu-muted); color: #fff; padding: 1px 6px; border-radius: 2px; margin-left: 6px; }
+  /* Callout */
+  .callout { background: var(--cu-sand); border-left: 4px solid var(--cu-gold); padding: 12px 16px; border-radius: 0 4px 4px 0; margin: 14px 0; font-size: 10.5pt; }
+  .callout strong { color: var(--cu-teal); }
+  /* Game CTA */
+  .game-cta { background: var(--cu-dark); color: var(--cu-sand); padding: 16px 20px; border-radius: 6px; margin: 16px 0; }
+  .game-cta .game-label { font-family: var(--ui-font); font-size: 9pt; color: var(--cu-gold); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .game-cta .game-title { font-size: 14pt; font-weight: bold; color: #fff; margin-bottom: 6px; }
+  .game-cta p { font-size: 10pt; color: var(--cu-sand); opacity: 0.9; margin-bottom: 4px; }
+  .game-cta .game-url { font-family: var(--ui-font); font-size: 9.5pt; color: var(--cu-gold); margin-top: 6px; }
+  .disclaimer { font-family: var(--ui-font); font-size: 8pt; color: var(--cu-muted); background: #f8f8f8; border: 1px solid var(--cu-rule); padding: 8px 12px; border-radius: 3px; margin-top: 16px; }
+  .doc-footer { font-family: var(--ui-font); font-size: 8pt; color: var(--cu-muted); border-top: 1px solid var(--cu-rule); padding-top: 10px; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-eyebrow">Caphè University · Student Resource</div>
+  <div class="cover-title">Understanding Your First Paycheck</div>
+  <div class="cover-subtitle">What gross pay, net pay, and those deduction lines actually mean — with a real California example</div>
+  <div class="cover-meta">Document COL-C-01 · CAPHE-CA-PF-001 · Module M02–M03 · Student Resource · Free Public Resource</div>
+</div>
+
+<div class="page">
+
+  <div class="section-header">1. Gross Pay vs. Net Pay — The Core Concept</div>
+
+  <p>When you get a job, your offer letter will show an hourly rate. When you receive your first paycheck, the amount in your bank account will be <strong>lower than you expected</strong>. This is normal — and understanding why is the first step in managing your money.</p>
+
+  <div class="concept-box">
+    <div class="concept-cell gross">
+      <div class="concept-label">Gross Pay</div>
+      <div class="concept-amount">$1,000</div>
+      <div class="concept-def">What your employer <strong>agrees to pay you</strong>. This is your hours × hourly rate before anything is taken out.</div>
+    </div>
+    <div class="concept-cell net">
+      <div class="concept-label">Net Pay (Take-Home)</div>
+      <div class="concept-amount">$762.50</div>
+      <div class="concept-def">What you <strong>actually receive</strong>. This is gross pay minus all mandatory deductions.</div>
+    </div>
+  </div>
+
+  <p>The difference — <strong>$237.50 in this example</strong> — goes to taxes and mandatory withholding. You are still earning it, but it is routed to government programs on your behalf. Your <strong>budget must be built on net pay, not gross pay.</strong></p>
+
+  <div class="section-header">2. Anatomy of a California Pay Stub</div>
+
+  <p>Here is a real example. Jordan works at Green Valley Community Center, earns $12.50/hr, and worked 80 hours in this pay period.</p>
+
+  <div class="paystub">
+    <div class="paystub-header">
+      <div>
+        <div>EARNINGS STATEMENT</div>
+        <div class="paystub-employer">Green Valley Community Center · Pay Period: 2 weeks · 80.0 hours</div>
+      </div>
+      <div>$12.50 / hr</div>
+    </div>
+    <div class="paystub-body">
+      <div class="stub-row gross-row">
+        <span class="stub-label">Gross Pay</span>
+        <span class="stub-amount">$1,000.00</span>
+      </div>
+      <div class="stub-row deduction">
+        <span class="stub-label">Federal Income Tax <span class="stub-tag">~11%</span></span>
+        <span class="stub-amount">− $110.00</span>
+      </div>
+      <div class="stub-row deduction">
+        <span class="stub-label">California State Income Tax <span class="stub-tag">~4%</span></span>
+        <span class="stub-amount">− $40.00</span>
+      </div>
+      <div class="stub-row deduction">
+        <span class="stub-label">Social Security <span class="stub-tag">6.2%</span></span>
+        <span class="stub-amount">− $62.00</span>
+      </div>
+      <div class="stub-row deduction">
+        <span class="stub-label">Medicare <span class="stub-tag">1.45%</span></span>
+        <span class="stub-amount">− $14.50</span>
+      </div>
+      <div class="stub-row deduction">
+        <span class="stub-label">California SDI <span class="stub-tag">1.1%</span></span>
+        <span class="stub-amount">− $11.00</span>
+      </div>
+      <div class="stub-row net-row">
+        <span class="stub-label">NET PAY</span>
+        <span class="stub-amount">$762.50</span>
+      </div>
+    </div>
+  </div>
+
+  <p style="font-size:9.5pt; color: var(--cu-muted);">* Federal and CA state tax rates are estimates based on standard withholding for this income level. Actual withholding varies by W-4 filing status.</p>
+
+  <div class="section-header">3. What Is CA SDI?</div>
+
+  <p><strong>California State Disability Insurance (SDI)</strong> is a mandatory payroll deduction for all California employees. It funds two programs: <strong>State Disability Insurance</strong> (short-term income replacement if you are unable to work due to illness or injury) and <strong>Paid Family Leave</strong> (income replacement when caring for a new child or seriously ill family member).</p>
+
+  <p>SDI is not optional — it is withheld automatically from every CA paycheck. The rate changes annually; for 2024, it is approximately 1.1% with no wage cap.</p>
+
+  <div class="section-header">4. Why This Matters for Your Budget</div>
+
+  <div class="callout">
+    <strong>Your budget is built on net pay — not the number on your offer letter.</strong>
+  </div>
+
+  <p>Here is what that means in practice:</p>
+
+  <table style="width:100%; border-collapse:collapse; font-size:10.5pt; margin: 10px 0;">
+    <thead>
+      <tr style="background: var(--cu-teal); color:#fff; font-family: var(--ui-font); font-size:9.5pt;">
+        <th style="padding:7px 12px; text-align:left;">Hourly Rate</th>
+        <th style="padding:7px 12px; text-align:left;">Hours/Month</th>
+        <th style="padding:7px 12px; text-align:left;">Gross/Month</th>
+        <th style="padding:7px 12px; text-align:left;">Est. Net/Month</th>
+        <th style="padding:7px 12px; text-align:left;">Difference</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="background:#f8f9fa;"><td style="padding:6px 12px; font-family:var(--ui-font);">$12.50</td><td style="padding:6px 12px; font-family:var(--ui-font);">160</td><td style="padding:6px 12px; font-family:var(--ui-font);">$2,000</td><td style="padding:6px 12px; font-family:var(--ui-font);">$1,620–$1,700</td><td style="padding:6px 12px; color:#c0392b; font-family:var(--ui-font);">~$300–380 less</td></tr>
+      <tr><td style="padding:6px 12px; font-family:var(--ui-font);">$15.00</td><td style="padding:6px 12px; font-family:var(--ui-font);">160</td><td style="padding:6px 12px; font-family:var(--ui-font);">$2,400</td><td style="padding:6px 12px; font-family:var(--ui-font);">$1,920–$2,050</td><td style="padding:6px 12px; color:#c0392b; font-family:var(--ui-font);">~$350–480 less</td></tr>
+      <tr style="background:#f8f9fa;"><td style="padding:6px 12px; font-family:var(--ui-font);">$18.00</td><td style="padding:6px 12px; font-family:var(--ui-font);">160</td><td style="padding:6px 12px; font-family:var(--ui-font);">$2,880</td><td style="padding:6px 12px; font-family:var(--ui-font);">$2,280–$2,420</td><td style="padding:6px 12px; color:#c0392b; font-family:var(--ui-font);">~$460–600 less</td></tr>
+    </tbody>
+  </table>
+
+  <p>When you go to rent an apartment or set up your budget, <strong>use your estimated net pay, not gross pay</strong>. If your offer letter says $15/hr and you work full-time, plan on roughly $1,920–$2,050/month actually hitting your account — not $2,400.</p>
+
+  <div class="game-cta">
+    <div class="game-label">🎮 Try the Game</div>
+    <div class="game-title">The First Paycheck</div>
+    <p>In Caphè University's browser-based educational game, you play as Jordan — navigating your first real paycheck, choosing a bank account, building a monthly budget, and handling an unexpected expense. It is free, runs in any browser, and takes about 15 minutes.</p>
+    <div class="game-url">▶ caphe.university/games — coming soon</div>
+  </div>
+
+  <div class="disclaimer">
+    <strong>DISCLAIMER:</strong> Pay stub values shown are for illustration only. Actual tax withholding varies by income level, filing status, employer, and the information you provide on your W-4 form. CA SDI rates change annually. Consult a tax professional or use the IRS withholding calculator (irs.gov/W4app) for personalized estimates. Illustrative values only — not financial advice.
+  </div>
+
+  <div class="doc-footer">
+    Caphè University · COL-C-01 · CAPHE-CA-PF-001 · Module M02–M03 · 2026–2027<br>
+    Free student resource · caphe.university · Connects to The First Paycheck game
+  </div>
+
+</div>
+</body>
+</html>

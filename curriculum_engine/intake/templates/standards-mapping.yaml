@@ -1,0 +1,15 @@
+course_version_id: ""
+framework_id: ""
+mappings:
+  - standard_code: ""
+    source_version_id: ""
+    module_id: ""
+    objective_id: ""
+    assessment_id: ""
+    relationship: proposed
+    page_reference: ""
+    rationale: ""
+    reviewer: ""
+    status: pending
+gap_summary: ""
+decision: pending

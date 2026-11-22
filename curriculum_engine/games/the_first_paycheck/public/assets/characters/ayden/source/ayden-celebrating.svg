@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <radialGradient id="skinGrad" cx="45%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#C09870"/>
+      <stop offset="100%" stop-color="#8B6240"/>
+    </radialGradient>
+    <radialGradient id="shirtGrad" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#2E6CC0"/>
+      <stop offset="100%" stop-color="#1A4280"/>
+    </radialGradient>
+    <radialGradient id="cheekGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D4785A" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#D4785A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- SHOES -->
+  <ellipse cx="162" cy="582" rx="34" ry="12" fill="#0D1A25"/>
+  <ellipse cx="238" cy="582" rx="34" ry="12" fill="#0D1A25"/>
+  <!-- PANTS -->
+  <path d="M148,460 L152,580 L172,580 L200,490 L228,580 L248,580 L252,460 Z" fill="#1A2D45"/>
+  <!-- BODY -->
+  <path d="M150,275 Q148,320 148,420 Q148,460 150,462 L250,462 Q252,460 252,420 Q252,320 250,275 L150,275 Z" fill="url(#shirtGrad)"/>
+  <path d="M183,275 L200,310 L217,275 Z" fill="#A07855"/>
+  <ellipse cx="150" cy="278" rx="14" ry="14" fill="url(#shirtGrad)"/>
+  <ellipse cx="250" cy="278" rx="14" ry="14" fill="url(#shirtGrad)"/>
+
+  <!-- LEFT ARM raised in V (celebrating!) -->
+  <path d="M118,278 Q96,258 80,232 Q66,208 70,185 Q74,162 90,155 Q106,148 118,160 Q130,172 128,196 Q126,220 128,248 Q128,264 118,278 Z" fill="url(#shirtGrad)"/>
+  <!-- Left forearm up -->
+  <path d="M70,185 Q52,170 44,152 Q36,132 44,118 Q52,104 66,106 Q80,108 86,124 Q92,140 90,155 Z" fill="#A07855"/>
+  <ellipse cx="44" cy="110" rx="17" ry="14" fill="#A07855" transform="rotate(-15 44 110)"/>
+  <!-- Fist raised -->
+  <path d="M38,100 Q32,90 36,82 Q40,74 48,76 Q56,78 54,88 Q52,96 44,96" fill="#A07855"/>
+  <path d="M54,88 Q62,82 66,74 Q70,66 64,62 Q58,58 52,66 Q46,74 48,80" fill="#A07855"/>
+
+  <!-- RIGHT ARM raised in V (celebrating!) -->
+  <path d="M282,278 Q304,258 320,232 Q334,208 330,185 Q326,162 310,155 Q294,148 282,160 Q270,172 272,196 Q274,220 272,248 Q272,264 282,278 Z" fill="url(#shirtGrad)"/>
+  <!-- Right forearm up -->
+  <path d="M330,185 Q348,170 356,152 Q364,132 356,118 Q348,104 334,106 Q320,108 314,124 Q308,140 310,155 Z" fill="#A07855"/>
+  <ellipse cx="356" cy="110" rx="17" ry="14" fill="#A07855" transform="rotate(15 356 110)"/>
+  <!-- Fist raised right -->
+  <path d="M362,100 Q368,90 364,82 Q360,74 352,76 Q344,78 346,88 Q348,96 356,96" fill="#A07855"/>
+  <path d="M346,88 Q338,82 334,74 Q330,66 336,62 Q342,58 348,66 Q354,74 352,80" fill="#A07855"/>
+
+  <!-- NECK -->
+  <path d="M180,232 Q178,268 180,275 L220,275 Q222,268 220,232 Z" fill="#A07855"/>
+  <path d="M193,232 Q190,268 191,275 L205,275 Q206,268 205,232 Z" fill="#8B6240" opacity="0.3"/>
+
+  <!-- EARS -->
+  <ellipse cx="130" cy="170" rx="13" ry="17" fill="#A07855"/>
+  <ellipse cx="270" cy="170" rx="13" ry="17" fill="#A07855"/>
+  <ellipse cx="130" cy="170" rx="7" ry="10" fill="#8B6240" opacity="0.5"/>
+  <ellipse cx="270" cy="170" rx="7" ry="10" fill="#8B6240" opacity="0.5"/>
+
+  <!-- HEAD -->
+  <ellipse cx="200" cy="162" rx="72" ry="76" fill="url(#skinGrad)"/>
+
+  <!-- HAIR -->
+  <path d="M128,140 Q124,84 162,64 Q182,52 200,50 Q218,52 238,64 Q276,84 272,140 Q261,113 234,106 Q218,102 200,102 Q182,102 166,106 Q139,113 128,140 Z" fill="#1A0A00"/>
+  <ellipse cx="200" cy="82" rx="54" ry="32" fill="#1A0A00"/>
+  <path d="M128,140 Q150,130 172,127 Q200,125 228,127 Q250,130 272,140" stroke="#1A0A00" stroke-width="8" fill="none" stroke-linecap="round"/>
+
+  <!-- CHEEK BLUSH -->
+  <ellipse cx="156" cy="190" rx="24" ry="16" fill="url(#cheekGrad)"/>
+  <ellipse cx="244" cy="190" rx="24" ry="16" fill="url(#cheekGrad)"/>
+
+  <!-- HAT — navy fitted cap with right-side brim (head at cy=162) -->
+  <path d="M250,110 Q260,108 268,111 Q272,114 268,119 Q262,121 250,116 Z" fill="#152030"/>
+  <path d="M148,110 Q146,68 200,58 Q254,68 252,110 Q244,106 200,104 Q156,106 148,110 Z" fill="#1A2D45"/>
+  <path d="M146,111 Q200,116 254,111 L254,117 Q200,122 146,117 Z" fill="#0D1A25"/>
+  <circle cx="200" cy="60" r="4" fill="#0D1A25"/>
+
+  <ellipse cx="200" cy="174" rx="52" ry="52" fill="#8B6240" opacity="0.06"/>
+
+  <!-- EYEBROWS (high raised, excited) -->
+  <path d="M158,132 Q172,122 188,127" stroke="#1A0A00" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M212,127 Q228,122 242,132" stroke="#1A0A00" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+  <!-- EYES (wide open, bright with joy) -->
+  <ellipse cx="175" cy="150" rx="17" ry="14" fill="#F0ECE0"/>
+  <ellipse cx="175" cy="150" rx="11" ry="11" fill="#3D2B1A"/>
+  <ellipse cx="175" cy="150" rx="7" ry="7" fill="#1A0A00"/>
+  <ellipse cx="170" cy="146" rx="3" ry="3" fill="white" opacity="0.95"/>
+  <path d="M158,150 Q175,138 192,150" stroke="#6B4428" stroke-width="1.5" fill="none"/>
+  <!-- Joy crinkle -->
+  <path d="M160,156 Q175,162 190,156" stroke="#8B6240" stroke-width="1.5" fill="none" opacity="0.5"/>
+
+  <ellipse cx="225" cy="150" rx="17" ry="14" fill="#F0ECE0"/>
+  <ellipse cx="225" cy="150" rx="11" ry="11" fill="#3D2B1A"/>
+  <ellipse cx="225" cy="150" rx="7" ry="7" fill="#1A0A00"/>
+  <ellipse cx="220" cy="146" rx="3" ry="3" fill="white" opacity="0.95"/>
+  <path d="M208,150 Q225,138 242,150" stroke="#6B4428" stroke-width="1.5" fill="none"/>
+  <path d="M210,156 Q225,162 240,156" stroke="#8B6240" stroke-width="1.5" fill="none" opacity="0.5"/>
+
+  <!-- NOSE -->
+  <path d="M194,170 Q192,190 188,195 Q196,199 200,198 Q204,199 212,195 Q208,190 206,170" fill="none" stroke="#8B6240" stroke-width="1.5" stroke-linecap="round"/>
+  <ellipse cx="192" cy="195" rx="6" ry="4" fill="#8B6240" opacity="0.3"/>
+  <ellipse cx="208" cy="195" rx="6" ry="4" fill="#8B6240" opacity="0.3"/>
+
+  <!-- MOUTH (huge celebratory grin) -->
+  <path d="M174,212 Q200,238 226,212 Q224,202 200,198 Q176,202 174,212 Z" fill="#6B3A25"/>
+  <!-- Teeth — wide smile -->
+  <path d="M176,214 Q200,208 224,214 L222,222 Q200,218 178,222 Z" fill="#F0EDE0"/>
+  <!-- Big grin creases -->
+  <circle cx="174" cy="212" r="3.5" fill="#C06840" opacity="0.5"/>
+  <circle cx="226" cy="212" r="3.5" fill="#C06840" opacity="0.5"/>
+  <!-- Upper lip arch -->
+  <path d="M174,212 Q200,206 226,212" stroke="#8B4428" stroke-width="1" fill="none"/>
+  <!-- Lower lip -->
+  <path d="M174,212 Q200,238 226,212" stroke="#6B3A25" stroke-width="2" fill="none"/>
+
+  <!-- CONFETTI / SPARKLE DOTS around character (celebrating!) -->
+  <circle cx="58" cy="140" r="5" fill="#E8A020" opacity="0.8"/>
+  <circle cx="82" cy="96" r="4" fill="#2E6CC0" opacity="0.7"/>
+  <circle cx="40" cy="200" r="3" fill="#28a745" opacity="0.7"/>
+  <circle cx="345" cy="130" r="5" fill="#E8A020" opacity="0.8"/>
+  <circle cx="318" cy="88" r="4" fill="#2E6CC0" opacity="0.7"/>
+  <circle cx="362" cy="195" r="3" fill="#C06840" opacity="0.7"/>
+  <rect x="68" y="168" width="6" height="6" fill="#E8A020" opacity="0.6" transform="rotate(30 68 168)"/>
+  <rect x="332" y="162" width="6" height="6" fill="#2E6CC0" opacity="0.6" transform="rotate(-25 332 162)"/>
+</svg>

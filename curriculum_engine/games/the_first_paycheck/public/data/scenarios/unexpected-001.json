@@ -1,0 +1,46 @@
+{
+  "scenario_id": "unexpected_001",
+  "title": "Tire Blowout",
+  "concept": "C07",
+  "cde_topic": "PF-02",
+  "jumpstart_standard": "Spending 12-9a",
+  "objective": "Decide how to handle an unexpected expense and explain the trade-offs",
+  "context": "On the way to work, Ayden gets a flat tire. The repair costs $380. This was not in the monthly budget. Ayden needs to decide how to cover it.",
+  "options": [
+    {
+      "id": "use_savings",
+      "label": "Use Savings",
+      "attributes": {
+        "description": "Pull $380 from your savings buffer. Your savings balance drops but no debt is added."
+      },
+      "feedback": "Using your savings is exactly what an emergency fund is for. This avoids debt and interest charges. After this month, make a plan to replenish what you used.",
+      "isPreferred": true,
+      "monthlyCostCents": 0,
+      "expense_amount": 380
+    },
+    {
+      "id": "use_credit",
+      "label": "Put It on a Credit Card",
+      "attributes": {
+        "description": "Charge $380 to a credit card. If you don't pay it off this month, you'll owe interest."
+      },
+      "feedback": "Using credit is sometimes necessary, but if you don't pay the balance in full, you'll owe more than $380. At a 24% APR, leaving this balance unpaid for 6 months adds ~$46 in interest.",
+      "isPreferred": false,
+      "monthlyCostCents": -3833,
+      "expense_amount": 380
+    },
+    {
+      "id": "skip_savings",
+      "label": "Skip Savings This Month",
+      "attributes": {
+        "description": "Don't put anything in savings and use that $250 buffer to partially cover the repair. You're still $130 short."
+      },
+      "feedback": "Skipping savings helps but only covers $250 of the $380 cost. You'll still need a plan for the remaining $130 — and your emergency buffer disappears for future surprises.",
+      "isPreferred": false,
+      "monthlyCostCents": 0,
+      "expense_amount": 380
+    }
+  ],
+  "reflection_question": "What is one thing you would do differently next month to build a larger emergency buffer?",
+  "hint": "Financial experts recommend 1–3 months of fixed expenses in an emergency fund. What does that number look like in dollars for Ayden's situation?"
+}

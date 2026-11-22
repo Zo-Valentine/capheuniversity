@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "source_id",
+    "title",
+    "publisher",
+    "exact_source_url",
+    "jurisdiction",
+    "authority_level",
+    "status"
+  ],
+  "properties": {
+    "source_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "exact_source_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "jurisdiction": {
+      "type": "string"
+    },
+    "authority_level": {
+      "enum": [
+        "statutory_primary",
+        "state_adopted",
+        "state_agency_official",
+        "local_agency_official",
+        "public_institutional",
+        "third_party_curriculum",
+        "user_submitted"
+      ]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "status": {
+      "enum": [
+        "registered",
+        "rights_review",
+        "approved_for_extraction",
+        "quarantined",
+        "rejected",
+        "superseded"
+      ]
+    }
+  }
+}

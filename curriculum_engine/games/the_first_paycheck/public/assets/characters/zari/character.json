@@ -1,0 +1,26 @@
+{
+  "id": "zari",
+  "name": "Zari",
+  "version": "0.1.0",
+  "style": "modern-2d-animation",
+  "detail": "high",
+  "role": "banking-representative",
+  "scenes": ["BankingScene"],
+  "canvas": { "width": 400, "height": 600, "scale": 2 },
+  "defaultPose": "idle",
+  "anchor": { "x": 0.5, "y": 1.0 },
+  "colorToken": "#2a6496",
+  "poses": {
+    "idle":       "source/zari-idle.svg",
+    "explaining": "source/zari-explaining.svg",
+    "happy":      "source/zari-happy.svg",
+    "concerned":  "source/zari-concerned.svg"
+  },
+  "figmaFrameNaming": "zari/idle, zari/explaining, zari/happy, zari/concerned (4 frames)",
+  "status": {
+    "source": "complete",
+    "export": "pending",
+    "figmaFile": null,
+    "notes": "Hand-authored SVGs v0.1 — 4 poses, feminine update applied 2026-11-10"
+  }
+}

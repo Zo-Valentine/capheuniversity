@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learner Support — Caphé University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
+<style>
+:root {
+  --bg: #faf9f7;
+  --surface: #f2ede6;
+  --header-bg: #1a1917;
+  --accent: #b07d4f;
+  --accent-light: #f0e6d8;
+  --text: #1a1917;
+  --muted: #6b6460;
+  --border: #e0d8ce;
+  --green: #2d6a4f;
+  --green-bg: #edf5f1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.7}
+/* HEADER */
+.site-header{background:var(--header-bg);color:#fff;padding:28px 48px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;gap:4px}
+.brand-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:500;letter-spacing:.04em;color:#fff}
+.brand-name span{color:var(--accent)}
+.brand-sub{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.55)}
+.instructor-badge{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:10px 16px;text-align:right}
+.instructor-badge .label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.5);margin-bottom:3px}
+.instructor-badge .name{font-family:'Cormorant Garamond',Georgia,serif;font-size:16px;font-weight:500;color:#fff}
+.instructor-badge .title{font-size:11px;color:rgba(255,255,255,.65);margin-top:2px}
+/* HERO */
+.hero{background:var(--accent);color:#fff;padding:48px}
+.hero-label{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.7);margin-bottom:12px}
+.hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:36px;font-weight:600;line-height:1.2;margin-bottom:12px}
+.hero p{font-size:16px;color:rgba(255,255,255,.85);max-width:560px;line-height:1.65}
+/* BODY */
+.content{max-width:860px;margin:0 auto;padding:48px 32px}
+h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:600;color:var(--text);margin:40px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--accent-light)}
+h3{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);margin:28px 0 10px}
+p{margin-bottom:14px;color:var(--text)}
+.intro-block{background:var(--accent-light);border-left:4px solid var(--accent);padding:20px 24px;border-radius:0 8px 8px 0;margin-bottom:32px}
+.intro-block p{margin:0;font-size:15px;line-height:1.7}
+/* PRINCIPLE CARDS */
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0 32px}
+.principle-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:20px}
+.principle-card .num{font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;font-weight:600;color:var(--accent);line-height:1;margin-bottom:8px}
+.principle-card .title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px}
+.principle-card p{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+/* SUPPORT TABLE */
+.support-grid{display:grid;gap:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:16px 0 28px}
+.support-row{display:grid;grid-template-columns:1fr 2fr;gap:0}
+.support-row:not(:last-child){border-bottom:1px solid var(--border)}
+.support-row.header{background:var(--header-bg)}
+.support-row.header .cell{color:#fff;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:12px 16px}
+.cell{padding:14px 16px;font-size:13px;line-height:1.5}
+.cell:first-child{background:var(--surface);font-weight:500;border-right:1px solid var(--border)}
+/* STEPS */
+.steps{counter-reset:step;display:flex;flex-direction:column;gap:0;margin:16px 0 28px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.step{display:flex;align-items:flex-start;gap:0;border-bottom:1px solid var(--border)}
+.step:last-child{border-bottom:none}
+.step-num{background:var(--accent);color:#fff;font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;font-weight:600;min-width:52px;padding:16px;text-align:center;flex-shrink:0;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.step-content{padding:16px 20px;background:#fff}
+.step-content strong{font-size:13px;font-weight:600;color:var(--text);display:block;margin-bottom:4px}
+.step-content p{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+/* COMMITMENT BOX */
+.commitment{background:var(--green-bg);border:1px solid #b7d9c8;border-radius:10px;padding:24px 28px;margin:32px 0}
+.commitment h3{color:var(--green);margin-top:0}
+.commitment p{color:#1a3d2b;font-size:14px;margin-bottom:0}
+/* CONTACT */
+.contact-band{background:var(--header-bg);color:#fff;padding:32px 48px;display:flex;gap:48px;flex-wrap:wrap}
+.contact-item .label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.5);margin-bottom:4px}
+.contact-item .value{font-size:14px;color:#fff}
+/* FOOTER */
+.site-footer{background:var(--surface);padding:20px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-top:1px solid var(--border)}
+.site-footer p{font-size:11px;color:var(--muted)}
+/* RESPONSIVE */
+@media(max-width:600px){
+  .site-header{padding:20px}
+  .hero{padding:32px 20px}
+  .content{padding:32px 20px}
+  .contact-band{padding:24px 20px}
+  .site-footer{padding:16px 20px}
+  .hero h1{font-size:28px}
+  .support-row{grid-template-columns:1fr}
+  .cell:first-child{border-right:none;border-bottom:1px solid var(--border)}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <div class="brand-name">Caphé <span>University</span></div>
+    <div class="brand-sub">Financial Literacy · Los Angeles, CA</div>
+  </div>
+  <div class="instructor-badge">
+    <div class="label">Instructor</div>
+    <div class="name">Zo Valentine</div>
+    <div class="title">Professor of Information Systems</div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-label">Financial Systems Foundations · Spring 2027</div>
+  <h1>How This Course<br>Supports Every Learner</h1>
+  <p>Caphé University designs every course to work for every student. This page explains what support looks like, how to ask for it, and what you can expect.</p>
+</div>
+
+<div class="content">
+
+  <div class="intro-block">
+    <p>Financial literacy matters most to the students who face the most financial pressure. This course is built on the belief that every student — regardless of learning style, language, disability, or life circumstance — deserves access to the skills that come with understanding money.</p>
+  </div>
+
+  <h2>Our Four Commitments</h2>
+  <div class="principles">
+    <div class="principle-card">
+      <div class="num">01</div>
+      <div class="title">Clear Language</div>
+      <p>Every lesson is written in plain English. Financial vocabulary is taught — not assumed.</p>
+    </div>
+    <div class="principle-card">
+      <div class="num">02</div>
+      <div class="title">Flexible Formats</div>
+      <p>Course materials work on a phone, a laptop, or printed on paper. No student is left out because of a device.</p>
+    </div>
+    <div class="principle-card">
+      <div class="num">03</div>
+      <div class="title">Reasonable Adjustments</div>
+      <p>If you need more time, a different format, or any other adjustment — just ask. We act first and document after.</p>
+    </div>
+    <div class="principle-card">
+      <div class="num">04</div>
+      <div class="title">No Penalty for Asking</div>
+      <p>Requesting support is not a sign of weakness. It is a sign that you understand yourself as a learner.</p>
+    </div>
+  </div>
+
+  <h2>Support Available for Every Student</h2>
+  <p>You don't need a formal plan or a diagnosed condition to ask for support. If something about how the course is delivered isn't working for you, tell your instructor.</p>
+
+  <div class="support-grid">
+    <div class="support-row header">
+      <div class="cell">If you need…</div>
+      <div class="cell">Here's what we offer</div>
+    </div>
+    <div class="support-row">
+      <div class="cell">More time on quizzes or the final</div>
+      <div class="cell">Extended time is available. Notify your instructor before the assessment and time will be adjusted — no paperwork required for a first request.</div>
+    </div>
+    <div class="support-row">
+      <div class="cell">Help with financial vocabulary</div>
+      <div class="cell">Every quiz allows use of your notes and the course glossary. The goal is understanding, not memorization.</div>
+    </div>
+    <div class="support-row">
+      <div class="cell">Support in English as a second language</div>
+      <div class="cell">Key financial terms are defined in class and in writing. Bilingual vocabulary support can be arranged — ask your instructor.</div>
+    </div>
+    <div class="support-row">
+      <div class="cell">Breaking big assignments into steps</div>
+      <div class="cell">Every major project (including the capstone simulation) has a step-by-step breakdown. Your instructor can walk through each step individually on request.</div>
+    </div>
+    <div class="support-row">
+      <div class="cell">Accessible reading materials</div>
+      <div class="cell">All written materials are formatted for readability. Screen-reader compatible versions are available. Font size, contrast, and format can be adjusted.</div>
+    </div>
+    <div class="support-row">
+      <div class="cell">IEP / 504 plan accommodations</div>
+      <div class="cell">Share your plan with your instructor at the start of the semester. All documented accommodations will be in place before your first graded activity.</div>
+    </div>
+    <div class="support-row">
+      <div class="cell">No personal device at home</div>
+      <div class="cell">All course activities can be completed during class time. No assignment requires a home device or internet connection to complete.</div>
+    </div>
+    <div class="support-row">
+      <div class="cell">Something not on this list</div>
+      <div class="cell">Ask. If it is reasonable, the answer will almost always be yes.</div>
+    </div>
+  </div>
+
+  <h2>How to Request Support</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <strong>Reach out early</strong>
+        <p>The earlier you ask, the more options are available. Week 1 is ideal; mid-semester is fine; the week before the final is harder. Any time is better than never.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <strong>Tell your instructor what you need</strong>
+        <p>You don't need to explain why or provide documentation for a first request. "I need more time on quizzes" is enough to start the conversation.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <strong>Your instructor acts within 5 days</strong>
+        <p>Adjustments are made before your next graded activity. If documentation is needed for ongoing accommodations, your instructor will walk you through what's required.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <strong>Your support stays private</strong>
+        <p>Accommodations are between you and your instructor. Other students are not informed.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>About the Capstone Simulation</h2>
+  <p>The final project in this course — <em>The First Paycheck</em> — puts every student in a real financial scenario. Because it is an individual, applied simulation, it is designed to be flexible. Students who need a different format, more time, or one-on-one walkthroughs can request those adjustments in advance.</p>
+  <p>The goal of the capstone is not to see how fast you can answer questions. It is to see how well you can think through a financial decision — with everything you've learned this semester in front of you.</p>
+
+  <div class="commitment">
+    <h3>Caphé University's Commitment</h3>
+    <p>This course meets California's AB 2927 personal finance instruction standards. Part of that standard is ensuring the course is accessible to all California students — including English learners, students with disabilities, and students from under-resourced schools. Accessibility is not an add-on. It is part of how this course was built.</p>
+  </div>
+
+</div>
+
+<div class="contact-band">
+  <div class="contact-item">
+    <div class="label">Instructor</div>
+    <div class="value">Zo Valentine</div>
+  </div>
+  <div class="contact-item">
+    <div class="label">Title</div>
+    <div class="value">Professor of Information Systems · Caphé University</div>
+  </div>
+  <div class="contact-item">
+    <div class="label">Response time</div>
+    <div class="value">Within 48 hours during the semester</div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <p>Caphé University · Financial Systems Foundations · Spring 2027</p>
+  <p>Instructor: Zo Valentine · Professor of Information Systems</p>
+</footer>
+
+</body>
+</html>

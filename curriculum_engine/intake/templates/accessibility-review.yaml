@@ -1,0 +1,18 @@
+course_version_id: ""
+reviewer: ""
+review_date: ""
+checks:
+  keyboard_access: pending
+  screen_reader: pending
+  headings_reading_order: pending
+  contrast: pending
+  captions_transcripts: pending
+  alt_text: pending
+  accessible_documents: pending
+  accessible_assessments: pending
+  language_clarity: pending
+  accommodations: pending
+target: WCAG 2.2 AA product target; confirm applicable legal requirements with institution
+defects: []
+remediation: []
+decision: pending

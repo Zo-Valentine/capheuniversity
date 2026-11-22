@@ -1,0 +1,23 @@
+{
+  "name": "the-first-paycheck",
+  "version": "0.1.0",
+  "description": "The First Paycheck — Caphè University financial literacy game (MVP 0.1)",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "phaser": "3.80.1"
+  },
+  "devDependencies": {
+    "typescript": "5.4.5",
+    "vite": "5.4.6",
+    "@types/node": "20.14.11",
+    "vitest": "2.1.3"
+  }
+}

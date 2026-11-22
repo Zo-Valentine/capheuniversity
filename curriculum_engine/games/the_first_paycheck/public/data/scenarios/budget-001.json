@@ -1,0 +1,19 @@
+{
+  "scenario_id": "budget_001",
+  "title": "Build Your Monthly Budget",
+  "concept": "C05",
+  "cde_topic": "PF-02",
+  "jumpstart_standard": "Spending 12-1b, 12-1c, 12-9a",
+  "objective": "Allocate net income across categories; keep total at or below net pay; include savings",
+  "context": "Ayden's monthly net pay is $2,400. Fixed expenses are locked — rent, phone, and utilities can't be changed. Use the +/− controls to adjust variable and discretionary spending.",
+  "initial_budget": {
+    "net_income_cents": 240000,
+    "note": "Illustrative values based on CA minimum wage at 30 hrs/week. Not financial advice."
+  },
+  "guidance": {
+    "savings_target_pct": 10,
+    "emergency_reserve_months": 1,
+    "proportional_rent_rule": "Rent should not exceed 30% of gross income. At $16/hr x 30hrs, $900 is at the limit — real CA inland valley market rate."
+  },
+  "reflection_question": "If your savings goal is 10% of net income, what dollar amount does that mean you should save each month on a $2,400 net income?"
+}

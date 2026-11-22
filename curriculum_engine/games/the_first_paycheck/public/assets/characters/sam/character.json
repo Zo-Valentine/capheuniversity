@@ -1,0 +1,25 @@
+{
+  "id": "sam",
+  "name": "Sam",
+  "version": "0.1.0",
+  "style": "modern-2d-animation",
+  "detail": "high",
+  "role": "peer-character",
+  "scenes": ["Course3Scenes"],
+  "canvas": { "width": 400, "height": 600, "scale": 2 },
+  "defaultPose": "idle",
+  "anchor": { "x": 0.5, "y": 1.0 },
+  "colorToken": "#3a7d44",
+  "poses": {
+    "idle":       "source/sam-idle.svg",
+    "explaining": "source/sam-explaining.svg",
+    "happy":      "source/sam-happy.svg",
+    "concerned":  "source/sam-concerned.svg"
+  },
+  "figmaFrameNaming": "sam/idle, sam/explaining, sam/happy, sam/concerned (4 frames)",
+  "status": {
+    "source": "pending",
+    "export": "pending",
+    "figmaFile": null
+  }
+}

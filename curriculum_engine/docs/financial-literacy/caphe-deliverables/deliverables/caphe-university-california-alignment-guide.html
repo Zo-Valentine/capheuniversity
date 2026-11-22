@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>California Standards Alignment and Unit Guide — Caphè University</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cu-dark:    #0D1F2D;
+    --cu-teal:    #1A5C6B;
+    --cu-teal-lt: #2E8A9E;
+    --cu-gold:    #E8A020;
+    --cu-sand:    #F5EFE0;
+    --cu-muted:   #6B8291;
+    --cu-rule:    #CBD8E0;
+    --cu-bg:      #F0F4F7;
+    --ui:         'Arial', sans-serif;
+    --body:       'Georgia', serif;
+  }
+
+  @media print {
+    body { margin: 0; background: white; }
+    .page { page-break-after: always; box-shadow: none; margin: 0; }
+    .cover { background: var(--cu-dark) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .band, .unit-num, thead th, .stat-cover, .compliance-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .no-break { page-break-inside: avoid; }
+  }
+
+  body {
+    font-family: var(--body);
+    font-size: 10.5pt;
+    line-height: 1.6;
+    color: var(--cu-dark);
+    background: #d8d8d8;
+  }
+
+  .page {
+    width: 8.5in;
+    min-height: 11in;
+    margin: 0.4in auto;
+    background: #fff;
+    padding: 0.7in 0.75in 0.6in;
+    position: relative;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.13);
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: var(--cu-dark);
+    color: #fff;
+    padding: 0.75in 0.75in 0.75in 0.9in;
+    min-height: 11in;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .cover-accent { position:absolute; top:0; left:0; width:10px; height:100%; background:var(--cu-gold); }
+  .cover-eyebrow {
+    font-family: var(--ui);
+    font-size: 9pt;
+    font-weight: 900;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: var(--cu-gold);
+    margin-bottom: 0.6in;
+  }
+  .cover-label {
+    font-family: var(--ui);
+    font-size: 10pt;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 0.12in;
+  }
+  .cover-title {
+    font-family: var(--ui);
+    font-size: 36pt;
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -2px;
+    margin-bottom: 0.08in;
+  }
+  .cover-subtitle {
+    font-family: var(--ui);
+    font-size: 15pt;
+    font-weight: 400;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 0.4in;
+    line-height: 1.4;
+  }
+  .cover-rule { width: 0.5in; height: 4px; background: var(--cu-gold); margin-bottom: 0.3in; }
+  .cover-desc {
+    font-size: 11pt;
+    color: rgba(255,255,255,0.72);
+    max-width: 5.5in;
+    line-height: 1.65;
+    margin-bottom: auto;
+  }
+  .cover-footer {
+    margin-top: 0.5in;
+    padding-top: 0.18in;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-family: var(--ui);
+  }
+  .cover-footer .inst { font-size: 11pt; font-weight: 900; letter-spacing: 1px; }
+  .cover-footer .meta { font-size: 8.5pt; color: rgba(255,255,255,0.4); text-align:right; line-height:1.5; }
+
+  /* ── Band header ── */
+  .band {
+    background: var(--cu-teal);
+    color: #fff;
+    margin: 0 -0.75in 0.25in -0.75in;
+    padding: 12px 24px;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    font-family: var(--ui);
+  }
+  .band .b-num { font-size: 8pt; font-weight:900; letter-spacing:2px; color: var(--cu-gold); text-transform:uppercase; }
+  .band h2 { font-size: 14pt; font-weight: 900; letter-spacing:-0.3px; }
+  .band .b-ref { font-size: 8pt; color: rgba(255,255,255,0.45); margin-left: auto; }
+
+  /* ── Page footer ── */
+  .pf {
+    position: absolute;
+    bottom: 0.3in;
+    left: 0.75in;
+    right: 0.75in;
+    border-top: 1px solid var(--cu-rule);
+    padding-top: 5px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--ui);
+    font-size: 7.5pt;
+    color: var(--cu-muted);
+  }
+
+  /* ── Tables ── */
+  table { width:100%; border-collapse:collapse; font-size:9.5pt; margin: 0.1in 0; }
+  thead th {
+    background: var(--cu-teal);
+    color: #fff;
+    font-family: var(--ui);
+    font-size: 8.5pt;
+    font-weight: 700;
+    padding: 7px 10px;
+    text-align: left;
+    letter-spacing: 0.5px;
+  }
+  tbody td { border-bottom: 1px solid var(--cu-rule); padding: 8px 10px; vertical-align: top; }
+  tbody tr:nth-child(even) { background: #f4f8fa; }
+  .check { text-align: center; font-size: 12pt; }
+  .tag {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-family: var(--ui);
+    font-size: 7.5pt;
+    font-weight: 700;
+  }
+  .tag-pf { background: #d4edda; color: #155724; }
+  .tag-js { background: #cce5ff; color: #004085; }
+  .tag-ab { background: #fff3cd; color: #856404; }
+
+  /* ── Callout ── */
+  .callout {
+    border-left: 4px solid var(--cu-gold);
+    background: #FFF8EC;
+    padding: 11px 15px;
+    margin: 0.12in 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 9.5pt;
+  }
+  .callout .cl { font-family:var(--ui); font-size:7.5pt; font-weight:900; letter-spacing:2px; text-transform:uppercase; color:var(--cu-gold); margin-bottom:4px; }
+
+  /* ── Concept card ── */
+  .cc {
+    border-left: 4px solid var(--cu-teal);
+    background: var(--cu-sand);
+    padding: 11px 15px;
+    margin: 0.1in 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 9.5pt;
+  }
+  .cc .cl { font-family:var(--ui); font-size:7.5pt; font-weight:900; letter-spacing:2px; text-transform:uppercase; color:var(--cu-teal); margin-bottom:4px; }
+
+  /* ── Unit card ── */
+  .unit-card {
+    border: 1.5px solid var(--cu-rule);
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 0.15in 0;
+    page-break-inside: avoid;
+  }
+  .unit-head {
+    background: var(--cu-teal);
+    color: #fff;
+    padding: 10px 16px;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-family: var(--ui);
+  }
+  .unit-num { font-size: 9pt; font-weight:900; letter-spacing:1px; color: var(--cu-gold); flex-shrink:0; }
+  .unit-title { font-size: 12pt; font-weight:900; }
+  .unit-cde { font-size:8pt; color:rgba(255,255,255,0.5); margin-left:auto; flex-shrink:0; }
+  .unit-body { padding: 12px 16px; }
+  .unit-body .u-sec { font-family:var(--ui); font-size:7.5pt; font-weight:900; letter-spacing:1.5px; text-transform:uppercase; color:var(--cu-muted); margin: 10px 0 4px; }
+  .unit-body .u-sec:first-child { margin-top: 0; }
+  .unit-body ul { padding-left: 1.1em; font-size:9.5pt; }
+  .unit-body ul li { margin-bottom: 2px; }
+  .unit-body p { font-size:9.5pt; }
+  .unit-tags { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
+
+  /* ── 2-col ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.2in; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.15in; }
+
+  /* ── Compliance matrix ── */
+  .compliance-head {
+    background: var(--cu-dark);
+    color: #fff;
+    font-family: var(--ui);
+    font-size:9pt;
+    font-weight:900;
+    padding:8px 12px;
+  }
+
+  /* ── Misc ── */
+  h3 { font-family:var(--ui); font-size:11pt; font-weight:900; color:var(--cu-teal); margin: 0.15in 0 0.07in; letter-spacing:-0.3px; }
+  h4 { font-family:var(--ui); font-size:9.5pt; font-weight:700; color:var(--cu-dark); margin: 0.1in 0 0.04in; }
+  p { margin-bottom: 0.07in; }
+  ul, ol { padding-left:1.3em; margin-bottom:0.07in; }
+  li { margin-bottom:2px; }
+  .small { font-size:8.5pt; color:var(--cu-muted); font-family:var(--ui); }
+  .spacer { height:0.12in; }
+  .gold { color:var(--cu-gold); }
+  .teal { color:var(--cu-teal); }
+  strong { color:var(--cu-dark); }
+
+  /* stat-cover used for the coverage matrix page header */
+  .stat-cover {
+    background: var(--cu-dark);
+    color: #fff;
+    margin: 0 -0.75in 0.2in -0.75in;
+    padding: 16px 24px;
+    font-family: var(--ui);
+  }
+  .stat-cover h2 { font-size:16pt; font-weight:900; letter-spacing:-0.5px; }
+  .stat-cover p { font-size:9.5pt; color:rgba(255,255,255,0.6); margin:4px 0 0; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     COVER
+     ══════════════════════════════════════ -->
+<div class="page cover">
+  <div class="cover-accent"></div>
+  <div class="cover-eyebrow">Caphè University · California Financial Literacy Initiative</div>
+  <div class="cover-label">California Standards Alignment and Unit Guide</div>
+  <div class="cover-title">California Standards<br>Alignment and<br>Unit Guide</div>
+  <div class="cover-subtitle">Financial Literacy for Independent Living Collection</div>
+  <div class="cover-rule"></div>
+  <div class="cover-desc">
+    This document establishes Caphè University's sovereign alignment to California Education Code §51284.5 (AB 2927) and the 2026 Personal Finance Curriculum Guide (PFCG) adopted by the State Board of Education on March 11, 2026. It maps all 13 required statutory topic areas across the Caphè University 12-module course sequence and provides a detailed unit guide for each module, including learning objectives, instructional deliverables, California-specific grounding, and standards cross-references.
+    <br><br>
+    This guide is designed for three audiences: <strong style="color:#fff;">district curriculum administrators</strong> evaluating the course for local adoption, <strong style="color:#fff;">school-site instructors</strong> planning instruction, and <strong style="color:#fff;">institutional compliance officers</strong> verifying statutory coverage.
+    <br><br>
+    All content in the Caphè University Financial Literacy collection is <strong style="color:#fff;">original, independently authored</strong>, and grounded in the CDE Personal Finance Curriculum Guide and Jump$tart Coalition 2021 National Standards for Personal Finance Education. No third-party proprietary curriculum is reproduced or required.
+  </div>
+
+  <div style="margin-top:0.35in; display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px;">
+    <div style="border:1px solid rgba(255,255,255,0.12); border-radius:5px; padding:12px 14px;">
+      <div style="font-family:var(--ui); font-size:7.5pt; font-weight:900; letter-spacing:2px; text-transform:uppercase; color:var(--cu-gold); margin-bottom:4px;">Statutory Anchor</div>
+      <div style="font-size:9.5pt; color:rgba(255,255,255,0.75);">California Education Code §51284.5 · AB 2927</div>
+    </div>
+    <div style="border:1px solid rgba(255,255,255,0.12); border-radius:5px; padding:12px 14px;">
+      <div style="font-family:var(--ui); font-size:7.5pt; font-weight:900; letter-spacing:2px; text-transform:uppercase; color:var(--cu-gold); margin-bottom:4px;">Course Code</div>
+      <div style="font-size:9.5pt; color:rgba(255,255,255,0.75);">CAPHE-CA-PF-001 · Grades 9–12</div>
+    </div>
+    <div style="border:1px solid rgba(255,255,255,0.12); border-radius:5px; padding:12px 14px;">
+      <div style="font-family:var(--ui); font-size:7.5pt; font-weight:900; letter-spacing:2px; text-transform:uppercase; color:var(--cu-gold); margin-bottom:4px;">Academic Year</div>
+      <div style="font-size:9.5pt; color:rgba(255,255,255,0.75);">2026–27 · First Edition</div>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <div class="inst">CAPHÈ UNIVERSITY</div>
+    <div class="meta">
+      Prepared by Caphè University Curriculum Office<br>
+      California Financial Literacy Initiative · 2026–27
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 2 — REGULATORY FOUNDATION
+     ══════════════════════════════════════ -->
+<div class="page">
+  <div class="band">
+    <span class="b-num">Section 1</span>
+    <h2>Regulatory Foundation</h2>
+    <span class="b-ref">AB 2927 · EC §51284.5 · PFCG 2026</span>
+  </div>
+
+  <div class="callout">
+    <div class="cl">AB 2927 — The California Financial Literacy Mandate</div>
+    <p><strong>California Education Code §51284.5</strong>, enacted as Assembly Bill 2927, requires all California public high schools to offer a standalone personal finance course as a graduation requirement for the class of 2030–31, effective 2027–28. The State Board of Education adopted the Personal Finance Curriculum Guide (PFCG) on <strong>March 11, 2026</strong>, establishing 13 required topic areas that all compliant courses must address. Caphè University's course sequence is designed to satisfy all 13 statutory areas.</p>
+  </div>
+
+  <h3>The 13 Statutory Topic Areas (EC §51284.5)</h3>
+  <p>All courses claiming alignment to EC §51284.5 must address each of the following topic areas. The table below shows how Caphè University's module sequence covers each area.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:8%">PF ID</th>
+        <th style="width:34%">Required Topic (Statutory Language)</th>
+        <th style="width:35%">Scope (PFCG)</th>
+        <th style="width:23%">Caphè Module</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>PF-01</strong></td><td>Banking for personal use</td><td>Checking, savings, minimizing fees, digital banking</td><td>M01 · Money Systems &amp; Banking</td></tr>
+      <tr><td><strong>PF-02</strong></td><td>Budgeting for independent living</td><td>Budget methods, tracking income &amp; expenses, emergency planning</td><td>M02 · Budgeting for Independent Living</td></tr>
+      <tr><td><strong>PF-03</strong></td><td>Employment and net income</td><td>Pay stubs, net vs. gross, benefits, gig economy</td><td>M03 · Employment, Income &amp; Taxes</td></tr>
+      <tr><td><strong>PF-04</strong></td><td>Credit and debt</td><td>Credit scores, debt management, interest</td><td>M04 · Credit, Debt &amp; Borrowing</td></tr>
+      <tr><td><strong>PF-05</strong></td><td>Loans and student loans</td><td>Costs, types, forgiveness policies</td><td>M04 · Credit, Debt &amp; Borrowing</td></tr>
+      <tr><td><strong>PF-06</strong></td><td>Insurance</td><td>Home, auto, health, and life insurance</td><td>M05 · Insurance &amp; Risk</td></tr>
+      <tr><td><strong>PF-07</strong></td><td>Taxes</td><td>Personal income tax, filing, tax forms, pay stubs</td><td>M03 · Employment, Income &amp; Taxes</td></tr>
+      <tr><td><strong>PF-08</strong></td><td>Investing and wealth building</td><td>Retirement accounts, stocks, bonds, mutual funds, index funds</td><td>M06 · Investing &amp; Long-Term Wealth</td></tr>
+      <tr><td><strong>PF-09</strong></td><td>Consumer protection</td><td>Scams, fraud, identity theft</td><td>M07 · Consumer Protection &amp; Digital Finance</td></tr>
+      <tr><td><strong>PF-10</strong></td><td>Financing education and career pathways</td><td>College costs, FAFSA, CalKIDS, CTE, apprenticeships, aid</td><td>M08 · Education &amp; Career Financing</td></tr>
+      <tr><td><strong>PF-11</strong></td><td>Psychology and financial well-being</td><td>Behavioral biases, stress, goal-setting, coercive financial behaviors</td><td>M09 · Financial Psychology &amp; Well-Being</td></tr>
+      <tr><td><strong>PF-12</strong></td><td>Charitable giving</td><td>Types of giving, nonprofit evaluation, tax implications</td><td>M10 · Giving &amp; Community Finance</td></tr>
+      <tr><td><strong>PF-13</strong></td><td>Other directly relevant personal finance topics</td><td>Renting, buying a home, vehicles, digital finance, predatory lending, California-specific programs</td><td>M07 · M11 · Housing, Vehicle &amp; Digital Finance</td></tr>
+    </tbody>
+  </table>
+
+  <div class="spacer"></div>
+  <div class="two-col">
+    <div class="cc">
+      <div class="cl">Jump$tart 2021 National Standards</div>
+      <p>Caphè University also cross-references the <strong>Jump$tart Coalition 2021 National Standards for Personal Finance Education</strong> as a secondary alignment framework. Jump$tart standards are organized under six spending/saving domains and provide granular benchmarks (e.g., Spending 12-1b, Saving 12-1a) that map to each Caphè module's learning objectives. Full Jump$tart mapping appears in each unit's standard references.</p>
+    </div>
+    <div class="cc">
+      <div class="cl">California-Specific Grounding</div>
+      <p>Unlike nationally generalized curricula, Caphè University's content is explicitly grounded in California context: California minimum wage, regional cost-of-living tiers (coastal metro, inland, rural), CalKIDS, CalFresh, California Student Aid Commission, CA SDI, and local employment data sourced from the Bureau of Labor Statistics by county. This grounding is built into every module's instructional materials.</p>
+    </div>
+  </div>
+
+  <div class="pf">
+    <span>Caphè University · California Standards Alignment and Unit Guide · CAPHE-CA-PF-001</span>
+    <span>Section 1 · Page 2</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 3 — COURSE OVERVIEW
+     ══════════════════════════════════════ -->
+<div class="page">
+  <div class="band">
+    <span class="b-num">Section 2</span>
+    <h2>Course Overview</h2>
+    <span class="b-ref">CAPHE-CA-PF-001</span>
+  </div>
+
+  <table style="margin-bottom:0.2in;">
+    <tbody>
+      <tr><td style="width:30%; font-family:var(--ui); font-weight:700; background:#f4f8fa;">Course Title</td><td><strong>Financial Literacy for Independent Living</strong></td></tr>
+      <tr><td style="font-family:var(--ui); font-weight:700; background:#f4f8fa;">Course Code</td><td>CAPHE-CA-PF-001</td></tr>
+      <tr><td style="font-family:var(--ui); font-weight:700; background:#f4f8fa;">Course Type</td><td>Semester Course · Grades 9–12</td></tr>
+      <tr><td style="font-family:var(--ui); font-weight:700; background:#f4f8fa;">Prerequisite</td><td>None</td></tr>
+      <tr><td style="font-family:var(--ui); font-weight:700; background:#f4f8fa;">Statutory Alignment</td><td>California Education Code §51284.5 (AB 2927) · All 13 Topic Areas</td></tr>
+      <tr><td style="font-family:var(--ui); font-weight:700; background:#f4f8fa;">Delivery Format</td><td>Instructor-led (in-person or hybrid) · Self-directed (Moodle LMS) · PDF workbooks for every module</td></tr>
+      <tr><td style="font-family:var(--ui); font-weight:700; background:#f4f8fa;">Deliverable Types</td><td>Student Workbook · Administrator Guide · Institutional Overview — per module</td></tr>
+      <tr><td style="font-family:var(--ui); font-weight:700; background:#f4f8fa;">Content Authorship</td><td>Original · Caphè University Curriculum Office · 2026–27</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Course Description</h3>
+  <p>Financial Literacy for Independent Living is a semester-long course designed to equip high school students with the practical financial knowledge and skills they will need to manage money, make informed decisions, and build financial stability as they transition to independent adulthood. The course is structured around the realities of California's economy — its cost of living, labor market, education pathways, and consumer protection landscape — rather than generic national averages.</p>
+  <p>Students progress through 12 modules covering all 13 statutory topic areas required by California Education Code §51284.5. Each module delivers content through three parallel formats: a <strong>Student Workbook</strong> for direct instruction and activities, an <strong>Administrator Guide</strong> with facilitation notes and rubrics, and an <strong>Institutional Overview</strong> for district compliance review.</p>
+
+  <h3>Course Purpose</h3>
+  <p>The purpose of this course is to close the gap between financial literacy as an academic subject and financial capability as a lived practice. By the end of the semester, students will be able to open and manage a bank account, build and maintain a personal budget, understand their paycheck and tax obligations, evaluate credit decisions, navigate insurance, make informed investment and education financing choices, and protect themselves from fraud — using real California data, real California institutions, and real California law.</p>
+
+  <h3>Course Syllabus — Module Sequence</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:10%">Module</th>
+        <th style="width:34%">Title</th>
+        <th style="width:20%">CA Topics</th>
+        <th style="width:36%">At a Glance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>M01</strong></td><td>Money Systems &amp; Banking</td><td><span class="tag tag-pf">PF-01</span></td><td>Financial institutions, checking vs. savings, fees, digital banking</td></tr>
+      <tr><td><strong>M02</strong></td><td>Budgeting for Independent Living</td><td><span class="tag tag-pf">PF-02</span></td><td>Budget methods, needs/wants, goal setting, 30-day tracking</td></tr>
+      <tr><td><strong>M03</strong></td><td>Employment, Income &amp; Taxes</td><td><span class="tag tag-pf">PF-03</span> <span class="tag tag-pf">PF-07</span></td><td>Pay stubs, net income, W-2/W-4, CA SDI, tax filing basics</td></tr>
+      <tr><td><strong>M04</strong></td><td>Credit, Debt &amp; Borrowing</td><td><span class="tag tag-pf">PF-04</span> <span class="tag tag-pf">PF-05</span></td><td>Credit scores, debt types, student loans, loan forgiveness</td></tr>
+      <tr><td><strong>M05</strong></td><td>Insurance &amp; Risk Management</td><td><span class="tag tag-pf">PF-06</span></td><td>Auto, renter's, health, life — coverage decisions &amp; CA requirements</td></tr>
+      <tr><td><strong>M06</strong></td><td>Investing &amp; Long-Term Wealth</td><td><span class="tag tag-pf">PF-08</span></td><td>Compound interest, retirement accounts, index funds, CA context</td></tr>
+      <tr><td><strong>M07</strong></td><td>Consumer Protection &amp; Digital Finance</td><td><span class="tag tag-pf">PF-09</span> <span class="tag tag-pf">PF-13</span></td><td>Fraud, scams, identity theft, P2P apps, AI-driven deception</td></tr>
+      <tr><td><strong>M08</strong></td><td>Education &amp; Career Financing</td><td><span class="tag tag-pf">PF-10</span></td><td>FAFSA, CalKIDS, Cal Grant, CCC, CSU, UC, CTE pathways, ROI</td></tr>
+      <tr><td><strong>M09</strong></td><td>Financial Psychology &amp; Well-Being</td><td><span class="tag tag-pf">PF-11</span></td><td>Behavioral biases, financial stress, coercive behaviors, money mindset</td></tr>
+      <tr><td><strong>M10</strong></td><td>Giving &amp; Community Finance</td><td><span class="tag tag-pf">PF-12</span></td><td>Charitable giving types, nonprofit evaluation, tax deductibility</td></tr>
+      <tr><td><strong>M11</strong></td><td>Housing, Vehicles &amp; Major Decisions</td><td><span class="tag tag-pf">PF-13</span></td><td>Rent vs. buy, lease vs. own, total cost of ownership, CA housing</td></tr>
+      <tr><td><strong>M12</strong></td><td>Integrated Financial Decision Capstone</td><td><span class="tag tag-pf">PF-01</span>–<span class="tag tag-pf">PF-13</span></td><td>Portfolio project: build a complete personal financial plan</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pf">
+    <span>Caphè University · California Standards Alignment and Unit Guide · CAPHE-CA-PF-001</span>
+    <span>Section 2 · Page 3</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 4 — UNIT GUIDE M01–M03
+     ══════════════════════════════════════ -->
+<div class="page">
+  <div class="band">
+    <span class="b-num">Section 3</span>
+    <h2>Detailed Unit Guide — Modules 1–3</h2>
+    <span class="b-ref">Required Topics: PF-01 · PF-02 · PF-03 · PF-07</span>
+  </div>
+
+  <!-- M01 -->
+  <div class="unit-card no-break">
+    <div class="unit-head">
+      <span class="unit-num">M01</span>
+      <span class="unit-title">Money Systems &amp; Banking</span>
+      <span class="unit-cde">PF-01 · 2 class periods</span>
+    </div>
+    <div class="unit-body">
+      <div class="u-sec">Required CA Topics Covered</div>
+      <p>Fundamentals of banking for personal use, including savings and checking accounts and strategies for minimizing fees; digital banking and mobile payment alternatives.</p>
+      <div class="u-sec">Learning Objectives — Students will be able to:</div>
+      <ul>
+        <li>Distinguish between types of financial institutions and the products they offer</li>
+        <li>Compare checking and savings account features across California banks and credit unions</li>
+        <li>Identify common banking fees and strategies to avoid them</li>
+        <li>Demonstrate how to open an account, read a statement, and reconcile a balance</li>
+        <li>Evaluate mobile payment apps and digital-only banking alternatives</li>
+      </ul>
+      <div class="u-sec">Caphè Deliverables</div>
+      <div class="unit-tags">
+        <span class="tag tag-pf">Student Workbook: Account Comparison Lab</span>
+        <span class="tag tag-js">Admin Guide: Facilitation Notes + Rubric</span>
+        <span class="tag tag-ab">Institutional Overview: PF-01 Compliance</span>
+      </div>
+      <div class="u-sec">Jump$tart Standards</div>
+      <p>Saving 12-1a · Saving 12-1b · Saving 12-3a · Saving 12-3b · Spending 12-9b · Spending 12-9c</p>
+      <div class="u-sec">California-Specific Grounding</div>
+      <p>Fee comparison using California-chartered credit unions and major CA banks; Cal OFR (Office of Financial Regulation) consumer protections; Bank On CA certified accounts for unbanked students.</p>
+    </div>
+  </div>
+
+  <!-- M02 -->
+  <div class="unit-card no-break">
+    <div class="unit-head">
+      <span class="unit-num">M02</span>
+      <span class="unit-title">Budgeting for Independent Living</span>
+      <span class="unit-cde">PF-02 · 2 class periods</span>
+    </div>
+    <div class="unit-body">
+      <div class="u-sec">Required CA Topics Covered</div>
+      <p>Principles of budgeting for independent living; developing a system for tracking income, spending, and savings; planning for unexpected expenses and emergencies.</p>
+      <div class="u-sec">Learning Objectives — Students will be able to:</div>
+      <ul>
+        <li>Explain four reasons budgets support financial independence</li>
+        <li>Classify expenses using the needs/wants × fixed/variable 2×2 framework</li>
+        <li>Set short-, mid-, and long-term financial goals with California-specific targets</li>
+        <li>Apply at least one budget method (50/30/20, Envelope, Pay Yourself First, Zero-Based, or Proportional Rent)</li>
+        <li>Build a complete monthly budget from net income through savings and debt reserves</li>
+        <li>Maintain a 30-day spending log and conduct a gap analysis</li>
+      </ul>
+      <div class="u-sec">Caphè Deliverables</div>
+      <div class="unit-tags">
+        <span class="tag tag-pf">Student Workbook: Budgeting for Independent Living (OUT-M02-01)</span>
+        <span class="tag tag-js">Admin Guide: Facilitation + Rubric (OUT-M02-02)</span>
+        <span class="tag tag-ab">Institutional Overview: PF-02 Compliance (OUT-M02-03)</span>
+        <span class="tag tag-pf">Budget Builder Fillable Template (OUT-M02-04)</span>
+        <span class="tag tag-pf">30-Day Spending Tracker (OUT-M02-05)</span>
+      </div>
+      <div class="u-sec">Jump$tart Standards</div>
+      <p>Spending 12-1b · Spending 12-1c · Spending 12-1d · Spending 12-9a · Spending 12-9b</p>
+      <div class="u-sec">California-Specific Grounding</div>
+      <p>CA minimum wage ($16/hr, 2024); cost-of-living tiers by region (coastal metro, inland valley, rural); Proportional Rent Budgeting method using county-level median rents; CalFresh income thresholds as a reference floor for student budgeting scenarios.</p>
+    </div>
+  </div>
+
+  <!-- M03 -->
+  <div class="unit-card no-break">
+    <div class="unit-head">
+      <span class="unit-num">M03</span>
+      <span class="unit-title">Employment, Income &amp; Taxes</span>
+      <span class="unit-cde">PF-03 · PF-07 · 2–3 class periods</span>
+    </div>
+    <div class="unit-body">
+      <div class="u-sec">Required CA Topics Covered</div>
+      <p>Employment and net income including factors that affect pay; impacts of the tax system on personal income; reading and understanding tax forms and pay stubs.</p>
+      <div class="u-sec">Learning Objectives — Students will be able to:</div>
+      <ul>
+        <li>Read a California pay stub including CA SDI, state income tax, and FICA deductions</li>
+        <li>Distinguish gross pay, net pay, and taxable income</li>
+        <li>Identify and complete a W-4 form; explain the W-2 and 1099 distinctions</li>
+        <li>Analyze how education, training, and career path affect lifetime earning potential</li>
+        <li>Evaluate contributory vs. non-contributory employee benefits</li>
+        <li>Understand gig economy income obligations (self-employment tax, quarterly estimated payments)</li>
+      </ul>
+      <div class="u-sec">Caphè Deliverables</div>
+      <div class="unit-tags">
+        <span class="tag tag-pf">Student Workbook: Pay Stub Lab + Net Income Calculator</span>
+        <span class="tag tag-js">Admin Guide: Tax Simulation Activity Guide</span>
+        <span class="tag tag-ab">Institutional Overview: PF-03 + PF-07 Compliance</span>
+      </div>
+      <div class="u-sec">Jump$tart Standards</div>
+      <p>Earning Income 12-1b · 12-1c · 12-1d · 12-2a · 12-2b · 12-7a · 12-7c · 12-9a · 12-11a</p>
+      <div class="u-sec">California-Specific Grounding</div>
+      <p>California State Disability Insurance (CA SDI); CA state income tax brackets; FTB filing requirements for CA residents; EITC (Earned Income Tax Credit) availability for CA working students; FTB CalFile as a free filing tool.</p>
+    </div>
+  </div>
+
+  <div class="pf">
+    <span>Caphè University · California Standards Alignment and Unit Guide · CAPHE-CA-PF-001</span>
+    <span>Section 3 · Page 4</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 5 — UNIT GUIDE M04–M06
+     ══════════════════════════════════════ -->
+<div class="page">
+  <div class="band">
+    <span class="b-num">Section 3 (cont.)</span>
+    <h2>Detailed Unit Guide — Modules 4–6</h2>
+    <span class="b-ref">Required Topics: PF-04 · PF-05 · PF-06 · PF-08</span>
+  </div>
+
+  <!-- M04 -->
+  <div class="unit-card no-break">
+    <div class="unit-head">
+      <span class="unit-num">M04</span>
+      <span class="unit-title">Credit, Debt &amp; Borrowing</span>
+      <span class="unit-cde">PF-04 · PF-05 · 2 class periods</span>
+    </div>
+    <div class="unit-body">
+      <div class="u-sec">Required CA Topics Covered</div>
+      <p>Uses and effects of credit including managing credit scores and the relationship between debt and interest; uses and costs of loans including student loans and policies that provide student loan forgiveness.</p>
+      <div class="u-sec">Learning Objectives — Students will be able to:</div>
+      <ul>
+        <li>Explain how a credit score is calculated and what affects it over time</li>
+        <li>Compare secured vs. unsecured debt; fixed vs. variable interest rates</li>
+        <li>Calculate total loan cost using APR and amortization concepts</li>
+        <li>Distinguish federal vs. private student loans and income-driven repayment options</li>
+        <li>Identify predatory lending practices and California consumer protections against them</li>
+        <li>Evaluate the trade-off between credit card rewards and revolving debt risk</li>
+      </ul>
+      <div class="u-sec">Caphè Deliverables</div>
+      <div class="unit-tags">
+        <span class="tag tag-pf">Student Workbook: Credit Scenario Lab + Loan Cost Comparison</span>
+        <span class="tag tag-js">Admin Guide: Facilitation Notes + Credit Score Rubric</span>
+        <span class="tag tag-ab">Institutional Overview: PF-04 + PF-05 Compliance</span>
+      </div>
+      <div class="u-sec">Jump$tart Standards</div>
+      <p>Borrowing 12-1a · 12-1b · 12-2a · 12-2b · 12-4a · 12-5a · 12-5b · 12-6a · 12-6b</p>
+      <div class="u-sec">California-Specific Grounding</div>
+      <p>California Consumer Financial Protection Law (CCFPL); CA cap on payday loan APR (AB 539); DFPI (Dept. of Financial Protection and Innovation) as CA consumer watchdog; CalHEERS FAFSA connections for undocumented students (AB 540, Dream Act).</p>
+    </div>
+  </div>
+
+  <!-- M05 -->
+  <div class="unit-card no-break">
+    <div class="unit-head">
+      <span class="unit-num">M05</span>
+      <span class="unit-title">Insurance &amp; Risk Management</span>
+      <span class="unit-cde">PF-06 · 2 class periods</span>
+    </div>
+    <div class="unit-body">
+      <div class="u-sec">Required CA Topics Covered</div>
+      <p>Types and costs of insurance including home, auto, health, and life insurance; risk management as a financial strategy.</p>
+      <div class="u-sec">Learning Objectives — Students will be able to:</div>
+      <ul>
+        <li>Define premium, deductible, copay, and coverage limit across insurance types</li>
+        <li>Explain when renter's vs. homeowner's insurance applies and what each covers</li>
+        <li>Identify California minimum auto insurance requirements and consequences of non-compliance</li>
+        <li>Navigate Covered California and Medi-Cal for health insurance options</li>
+        <li>Apply risk matrix analysis to decide when insurance is worth the cost</li>
+      </ul>
+      <div class="u-sec">Caphè Deliverables</div>
+      <div class="unit-tags">
+        <span class="tag tag-pf">Student Workbook: Insurance Decision Case + Risk Matrix</span>
+        <span class="tag tag-js">Admin Guide: Facilitation Notes</span>
+        <span class="tag tag-ab">Institutional Overview: PF-06 Compliance</span>
+      </div>
+      <div class="u-sec">Jump$tart Standards</div>
+      <p>Protecting 12-1a · 12-1b · 12-1c · 12-2a · 12-3a · 12-3b · 12-4a</p>
+      <div class="u-sec">California-Specific Grounding</div>
+      <p>Covered California open enrollment; Medi-Cal income thresholds; CA minimum auto liability ($15k/$30k/$5k); CA renter's insurance average costs by region; CA FAIR Plan for high-risk/fire-zone properties.</p>
+    </div>
+  </div>
+
+  <!-- M06 -->
+  <div class="unit-card no-break">
+    <div class="unit-head">
+      <span class="unit-num">M06</span>
+      <span class="unit-title">Investing &amp; Long-Term Wealth</span>
+      <span class="unit-cde">PF-08 · 2 class periods</span>
+    </div>
+    <div class="unit-body">
+      <div class="u-sec">Required CA Topics Covered</div>
+      <p>Principles of investing and building wealth including tax-advantaged investments such as pensions, 401(k) plans, IRAs, and stocks, bonds, mutual funds, and index funds.</p>
+      <div class="u-sec">Learning Objectives — Students will be able to:</div>
+      <ul>
+        <li>Explain compound interest and demonstrate its long-term effect with a growth simulation</li>
+        <li>Distinguish stocks, bonds, mutual funds, ETFs, and index funds by risk and return profile</li>
+        <li>Compare 401(k), Roth IRA, and traditional IRA — contribution limits, tax treatment, and employer match</li>
+        <li>Apply diversification as a risk management strategy</li>
+        <li>Evaluate the investment implications of starting at age 16 vs. age 25</li>
+      </ul>
+      <div class="u-sec">Caphè Deliverables</div>
+      <div class="unit-tags">
+        <span class="tag tag-pf">Student Workbook: Compound Growth Simulation + Diversification Activity</span>
+        <span class="tag tag-js">Admin Guide: Facilitation Notes + Rubric</span>
+        <span class="tag tag-ab">Institutional Overview: PF-08 Compliance</span>
+      </div>
+      <div class="u-sec">Jump$tart Standards</div>
+      <p>Saving 12-4a · 12-4b · 12-5a · 12-5b · 12-6a · 12-7a · 12-7b · 12-7c</p>
+      <div class="u-sec">California-Specific Grounding</div>
+      <p>CalSavers program (CA state-sponsored retirement savings for workers without employer plans); CA capital gains tax treatment; Franchise Tax Board investment income reporting.</p>
+    </div>
+  </div>
+
+  <div class="pf">
+    <span>Caphè University · California Standards Alignment and Unit Guide · CAPHE-CA-PF-001</span>
+    <span>Section 3 · Page 5</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 6 — UNIT GUIDE M07–M12
+     ══════════════════════════════════════ -->
+<div class="page">
+  <div class="band">
+    <span class="b-num">Section 3 (cont.)</span>
+    <h2>Detailed Unit Guide — Modules 7–12</h2>
+    <span class="b-ref">Required Topics: PF-09 · PF-10 · PF-11 · PF-12 · PF-13</span>
+  </div>
+
+  <div class="unit-card no-break">
+    <div class="unit-head"><span class="unit-num">M07</span><span class="unit-title">Consumer Protection &amp; Digital Finance</span><span class="unit-cde">PF-09 · PF-13 · 1–2 periods</span></div>
+    <div class="unit-body">
+      <div class="u-sec">Required CA Topics Covered</div>
+      <p>Enhancing consumer protection skills including awareness of common scams, fraud, and identity theft prevention; digital finance tools and their risks.</p>
+      <div class="u-sec">Learning Objectives</div>
+      <ul>
+        <li>Identify five common fraud and scam categories targeting young adults in California</li>
+        <li>Demonstrate identity theft protection practices including credit freeze and monitoring</li>
+        <li>Evaluate P2P payment apps (Zelle, Venmo, CashApp) for safety and reversibility risks</li>
+        <li>Recognize AI-generated scam content and social engineering tactics</li>
+        <li>Navigate California's DFPI consumer complaint and protection resources</li>
+      </ul>
+      <div class="u-sec">Caphè Deliverables</div>
+      <div class="unit-tags"><span class="tag tag-pf">Student Workbook: Scam Detection Lab + Digital Finance Case</span><span class="tag tag-js">Admin Guide</span><span class="tag tag-ab">Institutional Overview: PF-09 + PF-13</span></div>
+      <div class="u-sec">Jump$tart / CA</div>
+      <p>Protecting 12-5a · 12-5b · 12-6a · CA DFPI · Identity Theft Resource Center · FTC IdentityTheft.gov</p>
+    </div>
+  </div>
+
+  <div class="unit-card no-break">
+    <div class="unit-head"><span class="unit-num">M08</span><span class="unit-title">Education &amp; Career Financing</span><span class="unit-cde">PF-10 · 2 periods</span></div>
+    <div class="unit-body">
+      <div class="u-sec">Required CA Topics Covered</div>
+      <p>Identifying means to finance college, workforce education, low-cost community college options, CTE pathways, and apprenticeships; financial aid including scholarships, merit aid, and student loans; CalKIDS.</p>
+      <div class="u-sec">Learning Objectives</div>
+      <ul>
+        <li>Calculate the net cost (not sticker price) of CCC, CSU, UC, and private institutions</li>
+        <li>Complete a FAFSA / CA Dream Act Application walkthrough</li>
+        <li>Compare Cal Grant, Pell Grant, institutional aid, and loan structures</li>
+        <li>Evaluate CTE, apprenticeship, and community college pathways using ROI analysis</li>
+        <li>Access and understand a CalKIDS account (available to all CA students born 2009+)</li>
+      </ul>
+      <div class="u-sec">Caphè Deliverables</div>
+      <div class="unit-tags"><span class="tag tag-pf">Student Workbook: College Cost Comparison + Aid Pathway Map</span><span class="tag tag-js">Admin Guide</span><span class="tag tag-ab">Institutional Overview: PF-10</span></div>
+      <div class="u-sec">Jump$tart / CA</div>
+      <p>Earning Income 12-3a · 12-3b · Borrowing 12-4a · 12-5a · CA Student Aid Commission · CalKIDS · FAFSA.gov</p>
+    </div>
+  </div>
+
+  <div class="unit-card no-break">
+    <div class="unit-head"><span class="unit-num">M09</span><span class="unit-title">Financial Psychology &amp; Well-Being</span><span class="unit-cde">PF-11 · 1–2 periods</span></div>
+    <div class="unit-body">
+      <div class="u-sec">Required CA Topics Covered</div>
+      <p>Understanding how psychology can impact financial well-being; recognizing behavioral biases; managing financial stress; identifying coercive financial behaviors.</p>
+      <div class="u-sec">Learning Objectives</div>
+      <ul>
+        <li>Identify five behavioral biases (loss aversion, present bias, anchoring, overconfidence, herd behavior) and how they affect money decisions</li>
+        <li>Analyze the relationship between financial stress and decision-making quality</li>
+        <li>Recognize warning signs of coercive financial control in relationships</li>
+        <li>Apply goal-setting and mindset strategies to support financial behavior change</li>
+      </ul>
+      <div class="u-sec">Caphè Deliverables</div>
+      <div class="unit-tags"><span class="tag tag-pf">Student Workbook: Decision Bias Reflection + Goal-Setting Activity</span><span class="tag tag-js">Admin Guide</span><span class="tag tag-ab">Institutional Overview: PF-11</span></div>
+    </div>
+  </div>
+
+  <div class="unit-card no-break">
+    <div class="unit-head"><span class="unit-num">M10</span><span class="unit-title">Giving &amp; Community Finance</span><span class="unit-cde">PF-12 · 1 period</span></div>
+    <div class="unit-body">
+      <div class="u-sec">Required CA Topics Covered</div>
+      <p>Charitable giving including types (one-time, recurring, legacy), nonprofit evaluation, and tax implications of donations.</p>
+      <div class="u-sec">Learning Objectives</div>
+      <ul>
+        <li>Distinguish types of charitable giving and community investment vehicles</li>
+        <li>Evaluate nonprofit organizations using GuideStar/Candid transparency criteria</li>
+        <li>Explain federal and CA tax deductibility rules for charitable contributions</li>
+        <li>Identify community development financial institutions (CDFIs) in California</li>
+      </ul>
+      <div class="u-sec">Caphè Deliverables</div>
+      <div class="unit-tags"><span class="tag tag-pf">Student Workbook: Charitable Giving Case</span><span class="tag tag-js">Admin Guide</span><span class="tag tag-ab">Institutional Overview: PF-12</span></div>
+    </div>
+  </div>
+
+  <div class="unit-card no-break">
+    <div class="unit-head"><span class="unit-num">M11</span><span class="unit-title">Housing, Vehicles &amp; Major Decisions</span><span class="unit-cde">PF-13 · 1–2 periods</span></div>
+    <div class="unit-body">
+      <div class="u-sec">Required CA Topics Covered</div>
+      <p>Other directly relevant personal finance topics: renting a home, buying a home, vehicle decisions, digital finance, predatory lending, and California-specific programs.</p>
+      <div class="u-sec">Learning Objectives</div>
+      <ul>
+        <li>Apply the Proportional Rent method to determine housing affordability in three CA regions</li>
+        <li>Compare renting vs. buying a home using total cost of ownership analysis</li>
+        <li>Calculate the total cost of vehicle ownership (purchase price, insurance, gas, maintenance, depreciation)</li>
+        <li>Identify predatory lending red flags in rental and vehicle contracts</li>
+        <li>Navigate CA tenant rights including AB 1482 (rent cap), security deposit rules, and eviction protections</li>
+      </ul>
+      <div class="u-sec">Caphè Deliverables</div>
+      <div class="unit-tags"><span class="tag tag-pf">Student Workbook: Rent vs. Buy Case + Vehicle Total Cost Case</span><span class="tag tag-js">Admin Guide</span><span class="tag tag-ab">Institutional Overview: PF-13</span></div>
+      <div class="u-sec">Jump$tart / CA</div>
+      <p>Spending 12-5a · 12-5b · CA AB 1482 · HCD (Housing and Community Development) · DFPI Predatory Lending</p>
+    </div>
+  </div>
+
+  <div class="unit-card no-break">
+    <div class="unit-head"><span class="unit-num">M12</span><span class="unit-title">Integrated Financial Decision Capstone</span><span class="unit-cde">PF-01–PF-13 · 2–3 periods</span></div>
+    <div class="unit-body">
+      <div class="u-sec">Required CA Topics Covered</div>
+      <p>All 13 statutory topic areas integrated through a scenario-based portfolio project.</p>
+      <div class="u-sec">Learning Objectives</div>
+      <ul>
+        <li>Synthesize learning across all 12 modules into a coherent personal financial plan</li>
+        <li>Demonstrate alignment between financial goals, budget, credit management, and investment strategy</li>
+        <li>Present decisions with supporting rationale that references CA-specific data and resources</li>
+      </ul>
+      <div class="u-sec">Caphè Deliverables</div>
+      <div class="unit-tags"><span class="tag tag-pf">Capstone Portfolio: Personal Financial Plan</span><span class="tag tag-js">Admin Guide: 4-Point Rubric (all 13 topic areas)</span><span class="tag tag-ab">Institutional Overview: Full PF-01–PF-13 Compliance</span></div>
+    </div>
+  </div>
+
+  <div class="pf">
+    <span>Caphè University · California Standards Alignment and Unit Guide · CAPHE-CA-PF-001</span>
+    <span>Section 3 · Page 6</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 7 — COMPLIANCE COVERAGE MATRIX
+     ══════════════════════════════════════ -->
+<div class="page">
+  <div class="stat-cover">
+    <h2>Section 4 — Statutory Compliance Coverage Matrix</h2>
+    <p>All 13 required topic areas of California Education Code §51284.5 × Caphè University module coverage</p>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:8%">Topic</th>
+        <th style="width:28%">Statutory Requirement</th>
+        <th style="width:14%">Module(s)</th>
+        <th style="width:35%">How Caphè Addresses It</th>
+        <th style="width:15%">Deliverable(s)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="tag tag-pf">PF-01</span></td>
+        <td>Banking for personal use: savings, checking, minimizing fees</td>
+        <td><strong>M01</strong></td>
+        <td>Account comparison lab (CA banks, credit unions, digital-only); fee minimization strategies; Bank On CA certified accounts</td>
+        <td>OUT-M01-01 through OUT-M01-03</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-pf">PF-02</span></td>
+        <td>Budgeting for independent living</td>
+        <td><strong>M02</strong></td>
+        <td>5 budget methods including CA-specific Proportional Rent method; 2×2 needs/wants framework; 30-day tracking; CA minimum wage scenarios across 3 regional tiers</td>
+        <td>OUT-M02-01 through OUT-M02-05</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-pf">PF-03</span></td>
+        <td>Employment and net income</td>
+        <td><strong>M03</strong></td>
+        <td>CA pay stub lab with SDI; net vs. gross income; W-4, W-2, 1099; gig economy income obligations; benefit evaluation</td>
+        <td>OUT-M03-01 through OUT-M03-03</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-pf">PF-04</span></td>
+        <td>Credit and debt: scores, management, interest</td>
+        <td><strong>M04</strong></td>
+        <td>Credit score calculation and factors; APR and total loan cost; predatory lending under CA CCFPL; DFPI resources</td>
+        <td>OUT-M04-01 through OUT-M04-03</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-pf">PF-05</span></td>
+        <td>Loans and student loans: costs and forgiveness</td>
+        <td><strong>M04</strong></td>
+        <td>Federal vs. private student loans; income-driven repayment; PSLF; CA Dream Act for AB 540 students</td>
+        <td>OUT-M04-01 through OUT-M04-03</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-pf">PF-06</span></td>
+        <td>Insurance: home, auto, health, life</td>
+        <td><strong>M05</strong></td>
+        <td>Covered California and Medi-Cal navigation; CA minimum auto requirements; FAIR Plan; risk matrix decision framework</td>
+        <td>OUT-M05-01 through OUT-M05-03</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-pf">PF-07</span></td>
+        <td>Taxes: personal income, filing, forms, pay stubs</td>
+        <td><strong>M03</strong></td>
+        <td>CA FTB filing requirements; CA SDI; FTB CalFile; EITC availability; W-4 completion exercise</td>
+        <td>OUT-M03-01 through OUT-M03-03</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-pf">PF-08</span></td>
+        <td>Investing and wealth building: retirement, stocks, bonds, funds</td>
+        <td><strong>M06</strong></td>
+        <td>Compound growth simulation; 401(k), Roth IRA, traditional IRA comparison; CalSavers program; diversification activity</td>
+        <td>OUT-M06-01 through OUT-M06-03</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-pf">PF-09</span></td>
+        <td>Consumer protection: scams, fraud, identity theft</td>
+        <td><strong>M07</strong></td>
+        <td>Scam detection lab (AI-generated fraud, P2P risks, phishing); credit freeze; DFPI complaint process; identity theft recovery steps</td>
+        <td>OUT-M07-01 through OUT-M07-03</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-pf">PF-10</span></td>
+        <td>Financing education and career pathways: college, CTE, CalKIDS</td>
+        <td><strong>M08</strong></td>
+        <td>FAFSA/CA Dream Act walkthrough; Cal Grant/Pell Grant/institutional aid; CCC free tuition; CTE/apprenticeship ROI; CalKIDS account access</td>
+        <td>OUT-M08-01 through OUT-M08-03</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-pf">PF-11</span></td>
+        <td>Psychology and financial well-being</td>
+        <td><strong>M09</strong></td>
+        <td>5 behavioral biases; financial stress and decision quality; coercive financial control identification; goal-setting and habit formation</td>
+        <td>OUT-M09-01 through OUT-M09-03</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-pf">PF-12</span></td>
+        <td>Charitable giving</td>
+        <td><strong>M10</strong></td>
+        <td>Types of giving; nonprofit evaluation via Candid/GuideStar; CA tax deductibility; CDFIs in California</td>
+        <td>OUT-M10-01 through OUT-M10-03</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-pf">PF-13</span></td>
+        <td>Other directly relevant PF topics: renting, housing, vehicles, digital finance, CA-specific programs</td>
+        <td><strong>M07 · M11</strong></td>
+        <td>Proportional Rent method; rent vs. buy analysis; vehicle total cost of ownership; AB 1482 tenant protections; P2P and digital finance risks; predatory lending red flags</td>
+        <td>OUT-M07, OUT-M11-01 through OUT-M11-03</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout" style="margin-top:0.15in;">
+    <div class="cl">Compliance Determination</div>
+    <p>Caphè University's CAPHE-CA-PF-001 course sequence covers <strong>all 13 required statutory topic areas</strong> of California Education Code §51284.5 (AB 2927). Coverage is documented in the deliverable set for each module (Student Workbook, Administrator Guide, Institutional Overview) and verified against the PFCG Provider Alignment Tool (Appendix 6). Local Education Agency (LEA) adoption requires separate local review per LEA policy in accordance with governance/los-angeles-local-review.md and applicable district curriculum approval processes.</p>
+  </div>
+
+  <div class="pf">
+    <span>Caphè University · California Standards Alignment and Unit Guide · CAPHE-CA-PF-001</span>
+    <span>Section 4 · Page 7</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PAGE 8 — ONTOLOGY + YAML REFERENCE
+     ══════════════════════════════════════ -->
+<div class="page">
+  <div class="band">
+    <span class="b-num">Section 5</span>
+    <h2>Caphè University Curriculum Ontology</h2>
+    <span class="b-ref">Framework Reference · Content Generation Architecture</span>
+  </div>
+
+  <p>Caphè University's curriculum is built on a machine-readable ontology that separates the instructional framework from the content delivery layer. This architecture allows the same framework to generate content at multiple levels of depth, for multiple audiences, and with regional parameters — without duplicating authoring effort across modules.</p>
+
+  <h3>Ontology Layer Structure</h3>
+
+  <div class="three-col" style="margin:0.1in 0;">
+    <div style="border:1.5px solid var(--cu-rule); border-radius:5px; padding:12px 14px;">
+      <div style="font-family:var(--ui); font-size:8pt; font-weight:900; letter-spacing:1.5px; text-transform:uppercase; color:var(--cu-gold); margin-bottom:6px;">Layer 1 · Statutory</div>
+      <div style="font-family:var(--ui); font-size:9pt; font-weight:700; color:var(--cu-teal); margin-bottom:4px;">statutory-topics.yaml</div>
+      <p style="font-size:9pt;">Defines all 13 PF topic IDs with statutory language and scope. The authoritative mapping from which all module assignments derive.</p>
+    </div>
+    <div style="border:1.5px solid var(--cu-rule); border-radius:5px; padding:12px 14px;">
+      <div style="font-family:var(--ui); font-size:8pt; font-weight:900; letter-spacing:1.5px; text-transform:uppercase; color:var(--cu-gold); margin-bottom:6px;">Layer 2 · Course</div>
+      <div style="font-family:var(--ui); font-size:9pt; font-weight:700; color:var(--cu-teal); margin-bottom:4px;">course-blueprint.yaml</div>
+      <p style="font-size:9pt;">Maps the 12-module course structure, assigning each module to statutory topics and specifying output deliverable types.</p>
+    </div>
+    <div style="border:1.5px solid var(--cu-rule); border-radius:5px; padding:12px 14px;">
+      <div style="font-family:var(--ui); font-size:8pt; font-weight:900; letter-spacing:1.5px; text-transform:uppercase; color:var(--cu-gold); margin-bottom:6px;">Layer 3 · Module</div>
+      <div style="font-family:var(--ui); font-size:9pt; font-weight:700; color:var(--cu-teal); margin-bottom:4px;">budgeting-framework.yaml (M02 prototype)</div>
+      <p style="font-size:9pt;">Per-module concept ontology: concept nodes, sub-concepts, definitions, standards mapping, instructional architecture, dissonance analysis, and content generation parameters.</p>
+    </div>
+  </div>
+
+  <h3>Content Generation Model</h3>
+  <p>Each module-level YAML defines concept nodes (C01–C0n) with definitions, California grounding hooks, and audience parameters. Content authors work from these nodes to produce original text — no external curriculum is reproduced. The same nodes drive three output formats per module:</p>
+
+  <table>
+    <thead>
+      <tr><th style="width:28%">Output Type</th><th style="width:20%">Audience</th><th style="width:17%">Format</th><th style="width:35%">Purpose</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Student Workbook</td><td>Student</td><td>Print/PDF, 8–12 pp</td><td>Direct instruction, guided activities, reflection, tracking tools</td></tr>
+      <tr><td>Administrator Guide</td><td>Instructor / Admin</td><td>Print/PDF, 4–6 pp</td><td>Facilitation notes, rubrics, standards alignment table, dissonance summary</td></tr>
+      <tr><td>Institutional Overview</td><td>District / Compliance</td><td>Print/PDF, 1–2 pp</td><td>Statutory coverage checklist, implementation pathways, compliance declaration</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Foundational Documents</h3>
+  <table>
+    <thead>
+      <tr><th>File</th><th>Role</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td style="font-family:var(--ui); font-size:9pt;">statutory-topics.yaml</td><td>All 13 statutory topic IDs with language and scope</td><td><span class="tag tag-pf">Active</span></td></tr>
+      <tr><td style="font-family:var(--ui); font-size:9pt;">course-blueprint.yaml</td><td>12-module sequence with topic assignments and output targets</td><td><span class="tag tag-pf">Active</span></td></tr>
+      <tr><td style="font-family:var(--ui); font-size:9pt;">budgeting-framework.yaml</td><td>M02 concept ontology, standards map, dissonance analysis (prototype for all modules)</td><td><span class="tag tag-pf">Active</span></td></tr>
+      <tr><td style="font-family:var(--ui); font-size:9pt;">caphe-university-california-alignment-guide.html</td><td>This document — public-facing sovereignty statement and compliance map</td><td><span class="tag tag-pf">Active</span></td></tr>
+      <tr><td style="font-family:var(--ui); font-size:9pt;">curriculum-integration-map.md</td><td>Source foundation map, pipeline states, P0/P1/P2 priorities</td><td><span class="tag tag-js">In Progress</span></td></tr>
+      <tr><td style="font-family:var(--ui); font-size:9pt;">source-of-truth.md</td><td>Authoritative source definitions and provenance declarations</td><td><span class="tag tag-js">In Progress</span></td></tr>
+      <tr><td style="font-family:var(--ui); font-size:9pt;">licensing-and-provenance.md</td><td>Rights review and attribution governance</td><td><span class="tag tag-js">In Progress</span></td></tr>
+      <tr><td style="font-family:var(--ui); font-size:9pt;">los-angeles-local-review.md</td><td>LEA adoption process and local review requirements</td><td><span class="tag tag-ab">Required before pilot</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <div class="cl">Sovereignty Statement</div>
+    <p>Caphè University's curriculum is independently authored from public California education law, the CDE Personal Finance Curriculum Guide (PFCG), and the Jump$tart 2021 National Standards — all of which are public documents. No third-party commercial curriculum (EVERFI, Intuit, Junior Achievement, or others) is reproduced, sublicensed, or required for delivery. Caphè University benchmarks these providers for alignment analysis only, as documented in curriculum-integration-map.md.</p>
+  </div>
+
+  <div style="margin-top:0.25in; padding:14px 18px; border:1px solid var(--cu-rule); border-radius:5px; display:flex; justify-content:space-between; align-items:flex-end; font-family:var(--ui); font-size:9pt;">
+    <div>
+      <div style="font-weight:900; font-size:11pt; color:var(--cu-dark);">CAPHÈ UNIVERSITY</div>
+      <div style="color:var(--cu-muted); font-size:8pt; margin-top:3px;">California Financial Literacy Initiative · CAPHE-CA-PF-001 · 2026–27</div>
+      <div style="color:var(--cu-muted); font-size:8pt;">Curriculum Office · First Edition · November 2026</div>
+    </div>
+    <div style="text-align:right; color:var(--cu-muted); font-size:8pt;">
+      California Standards Alignment and Unit Guide<br>
+      8 pages · Print or save as PDF
+    </div>
+  </div>
+
+  <div class="pf">
+    <span>Caphè University · California Standards Alignment and Unit Guide · CAPHE-CA-PF-001</span>
+    <span>Section 5 · Page 8</span>
+  </div>
+</div>
+
+</body>
+</html>

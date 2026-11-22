@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <radialGradient id="skinGrad" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#B8906A"/>
+      <stop offset="100%" stop-color="#8B6240"/>
+    </radialGradient>
+    <radialGradient id="shirtGrad" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#2E6CC0"/>
+      <stop offset="100%" stop-color="#1A4280"/>
+    </radialGradient>
+  </defs>
+
+  <!-- SHOES -->
+  <ellipse cx="162" cy="582" rx="34" ry="12" fill="#0D1A25"/>
+  <ellipse cx="238" cy="582" rx="34" ry="12" fill="#0D1A25"/>
+  <!-- PANTS -->
+  <path d="M148,460 L152,580 L172,580 L200,490 L228,580 L248,580 L252,460 Z" fill="#1A2D45"/>
+  <!-- BODY -->
+  <path d="M150,275 Q148,320 148,420 Q148,460 150,462 L250,462 Q252,460 252,420 Q252,320 250,275 L150,275 Z" fill="url(#shirtGrad)"/>
+  <path d="M183,275 L200,310 L217,275 Z" fill="#A07855"/>
+  <ellipse cx="150" cy="278" rx="14" ry="14" fill="url(#shirtGrad)"/>
+  <ellipse cx="250" cy="278" rx="14" ry="14" fill="url(#shirtGrad)"/>
+
+  <!-- ARMS CROSSED over chest (concerned) -->
+  <!-- Left arm crossing RIGHT across body -->
+  <path d="M118,278 Q110,295 112,318 Q114,340 125,355 Q145,368 175,364 Q205,360 230,355 Q255,350 268,340 Q278,330 274,315 Q270,300 258,295 Q244,290 225,294 Q205,298 185,308 Q165,318 148,322 Q136,318 128,305 Q120,292 118,278 Z" fill="url(#shirtGrad)"/>
+  <!-- Left hand peeking -->
+  <ellipse cx="272" cy="336" rx="16" ry="13" fill="#A07855"/>
+
+  <!-- Right arm crossing LEFT across body — underneath left -->
+  <path d="M282,278 Q292,295 288,318 Q284,340 272,354 Q252,368 222,366 Q192,364 165,356 Q142,348 132,335 Q124,322 128,308 Q132,294 146,290 Q162,286 180,292 Q200,298 220,310 Q240,322 258,326 Q272,322 280,308 Q286,294 282,278 Z" fill="url(#shirtGrad)"/>
+  <!-- Right hand peeking -->
+  <ellipse cx="130" cy="332" rx="16" ry="13" fill="#A07855"/>
+
+  <!-- NECK -->
+  <path d="M180,232 Q178,268 180,275 L220,275 Q222,268 220,232 Z" fill="#A07855"/>
+  <path d="M193,232 Q190,268 191,275 L205,275 Q206,268 205,232 Z" fill="#8B6240" opacity="0.3"/>
+
+  <!-- EARS -->
+  <ellipse cx="130" cy="175" rx="13" ry="17" fill="#A07855"/>
+  <ellipse cx="270" cy="175" rx="13" ry="17" fill="#A07855"/>
+  <ellipse cx="130" cy="175" rx="7" ry="10" fill="#8B6240" opacity="0.5"/>
+  <ellipse cx="270" cy="175" rx="7" ry="10" fill="#8B6240" opacity="0.5"/>
+
+  <!-- HEAD -->
+  <ellipse cx="200" cy="168" rx="70" ry="75" fill="url(#skinGrad)"/>
+
+  <!-- HAIR -->
+  <path d="M134,145 Q130,90 165,70 Q185,58 200,56 Q215,58 235,70 Q270,90 266,145 Q255,118 230,110 Q215,106 200,106 Q185,106 170,110 Q145,118 134,145 Z" fill="#1A0A00"/>
+  <ellipse cx="200" cy="88" rx="52" ry="30" fill="#1A0A00"/>
+  <path d="M134,145 Q155,135 175,132 Q200,130 225,132 Q245,135 266,145" stroke="#1A0A00" stroke-width="8" fill="none" stroke-linecap="round"/>
+
+  <!-- HAT — navy fitted cap with right-side brim -->
+  <path d="M250,116 Q260,114 268,117 Q272,120 268,125 Q262,127 250,122 Z" fill="#152030"/>
+  <path d="M148,116 Q146,74 200,64 Q254,74 252,116 Q244,112 200,110 Q156,112 148,116 Z" fill="#1A2D45"/>
+  <path d="M146,117 Q200,122 254,117 L254,123 Q200,128 146,123 Z" fill="#0D1A25"/>
+  <circle cx="200" cy="66" r="4" fill="#0D1A25"/>
+
+  <ellipse cx="200" cy="180" rx="52" ry="52" fill="#8B6240" opacity="0.08"/>
+
+  <!-- EYEBROWS (furrowed toward center — concerned/worried) -->
+  <path d="M163,146 Q175,138 188,143" stroke="#1A0A00" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- Furrow crease inner brow -->
+  <path d="M188,143 Q194,140 196,145" stroke="#1A0A00" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+  <path d="M212,143 Q218,140 204,145" stroke="#1A0A00" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+  <path d="M212,143 Q225,138 237,146" stroke="#1A0A00" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- Worry line between brows -->
+  <path d="M196,148 Q200,152 204,148" stroke="#8B6240" stroke-width="1.5" fill="none" opacity="0.4"/>
+
+  <!-- EYES (slightly narrowed, concerned) -->
+  <ellipse cx="175" cy="160" rx="15" ry="10" fill="#F0ECE0"/>
+  <ellipse cx="175" cy="160" rx="9" ry="9" fill="#3D2B1A"/>
+  <ellipse cx="175" cy="160" rx="5.5" ry="5.5" fill="#1A0A00"/>
+  <ellipse cx="172" cy="157" rx="2" ry="2" fill="white" opacity="0.8"/>
+  <path d="M160,160 Q175,151 190,160" stroke="#6B4428" stroke-width="1.5" fill="none"/>
+
+  <ellipse cx="225" cy="160" rx="15" ry="10" fill="#F0ECE0"/>
+  <ellipse cx="225" cy="160" rx="9" ry="9" fill="#3D2B1A"/>
+  <ellipse cx="225" cy="160" rx="5.5" ry="5.5" fill="#1A0A00"/>
+  <ellipse cx="222" cy="157" rx="2" ry="2" fill="white" opacity="0.8"/>
+  <path d="M210,160 Q225,151 240,160" stroke="#6B4428" stroke-width="1.5" fill="none"/>
+
+  <!-- NOSE -->
+  <path d="M194,178 Q192,197 188,202 Q196,206 200,205 Q204,206 212,202 Q208,197 206,178" fill="none" stroke="#8B6240" stroke-width="1.5" stroke-linecap="round"/>
+  <ellipse cx="192" cy="202" rx="6" ry="4" fill="#8B6240" opacity="0.3"/>
+  <ellipse cx="208" cy="202" rx="6" ry="4" fill="#8B6240" opacity="0.3"/>
+
+  <!-- MOUTH (slight downward, concerned — closed frown) -->
+  <path d="M183,222 Q200,218 217,222" stroke="#6B3A25" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- Frown curve pulling corners down -->
+  <path d="M183,222 Q180,226 183,230" stroke="#8B6240" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+  <path d="M217,222 Q220,226 217,230" stroke="#8B6240" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+</svg>

@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>California Personal Finance Educator Starter Kit — Caphé University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/* ── Design tokens ─────────────────────────────────────────── */
+:root {
+  --forest:      #173f35;
+  --forest-deep: #102f29;
+  --forest-soft: #285c4d;
+  --forest-lt:   #3a7363;
+  --ivory:       #f7f5ee;
+  --paper:       #fffefa;
+  --sage:        #dce5d9;
+  --sage-dark:   #aebfae;
+  --gold:        #c9a86a;
+  --gold-lt:     #e3c68e;
+  --ink:         #202b27;
+  --muted:       #68736d;
+  --rule:        #e0e3d8;
+  --serif:       "Playfair Display", Georgia, serif;
+  --sans:        "DM Sans", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Screen: show pages as cards */
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: #c8c8c0;
+  font-size: 10.5pt;
+  line-height: 1.6;
+}
+
+/* ── Page shell ─────────────────────────────────────────────── */
+.page {
+  width: 8.5in;
+  min-height: 11in;
+  margin: 0.4in auto;
+  background: var(--paper);
+  padding: 0.7in 0.8in 0.65in;
+  position: relative;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.18);
+  page-break-after: always;
+}
+
+.page-inner { max-width: 100%; }
+
+/* ── Cover page ─────────────────────────────────────────────── */
+.cover {
+  background: var(--forest-deep);
+  min-height: 11in;
+  margin: 0.4in auto;
+  width: 8.5in;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.22);
+}
+
+.cover-gold-spine {
+  position: absolute;
+  top: 0; left: 0;
+  width: 10px;
+  height: 100%;
+  background: var(--gold);
+}
+
+.cover-body {
+  flex: 1;
+  padding: 1in 0.9in 0.6in 1.05in;
+  display: flex;
+  flex-direction: column;
+}
+
+.cover-series {
+  font-family: var(--sans);
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.1in;
+}
+
+.cover-label {
+  font-family: var(--sans);
+  font-size: 8.5pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 14px;
+}
+
+.cover-title {
+  font-family: var(--serif);
+  font-size: 36pt;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.08;
+  margin-bottom: 20px;
+  max-width: 5.5in;
+}
+
+.cover-rule {
+  width: 60px;
+  height: 4px;
+  background: var(--gold);
+  margin-bottom: 20px;
+}
+
+.cover-subtitle {
+  font-size: 11pt;
+  color: rgba(255,255,255,0.72);
+  line-height: 1.55;
+  max-width: 5in;
+  margin-bottom: 0.25in;
+}
+.cover-byline {
+  font-size: 8pt;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.03em;
+  margin-bottom: 0.3in;
+}
+.cover-byline em { font-style: italic; }
+
+.cover-toc {
+  margin-top: auto;
+}
+
+.cover-toc-label {
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.cover-toc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 32px;
+}
+
+.cover-toc-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 9pt;
+  color: rgba(255,255,255,0.6);
+}
+
+.cover-toc-num {
+  font-family: var(--serif);
+  font-size: 11pt;
+  color: var(--gold-lt);
+  flex-shrink: 0;
+  min-width: 16px;
+}
+
+.cover-footer-strip {
+  background: rgba(0,0,0,0.25);
+  padding: 14px 1.05in;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  color: rgba(255,255,255,0.4);
+}
+
+/* ── Page furniture ─────────────────────────────────────────── */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.page-header-brand {
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--forest-soft);
+}
+
+.page-header-section {
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+.page-footer {
+  position: absolute;
+  bottom: 0.45in;
+  left: 0.8in;
+  right: 0.8in;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 7pt;
+  color: var(--muted);
+}
+
+.page-footer-doc { letter-spacing: 0.03em; }
+.page-num { color: var(--forest-soft); font-weight: 700; }
+
+/* ── Typography ─────────────────────────────────────────────── */
+.section-eyebrow {
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--forest-soft);
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: 20pt;
+  font-weight: 600;
+  color: var(--forest);
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+
+.section-lead {
+  font-size: 11pt;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 20px;
+  max-width: 6.5in;
+}
+
+h3 {
+  font-family: var(--serif);
+  font-size: 13pt;
+  font-weight: 600;
+  color: var(--forest);
+  margin-bottom: 8px;
+  margin-top: 20px;
+}
+
+p {
+  color: var(--ink);
+  font-size: 10pt;
+  line-height: 1.65;
+  margin-bottom: 10px;
+}
+
+p.muted { color: var(--muted); }
+
+strong { color: var(--ink); }
+
+/* ── Components ─────────────────────────────────────────────── */
+.gold-rule {
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  border: none;
+  margin: 20px 0;
+  width: 72px;
+}
+
+.section-divider {
+  height: 1px;
+  background: var(--rule);
+  border: none;
+  margin: 24px 0;
+}
+
+/* Timeline */
+.timeline { margin: 18px 0; }
+.timeline-item {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 14px;
+  align-items: flex-start;
+}
+.timeline-pill {
+  font-family: var(--sans);
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: #fff;
+  background: var(--forest);
+  padding: 5px 12px;
+  border-radius: 20px;
+  min-width: 90px;
+  text-align: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.timeline-pill.urgent { background: var(--forest-soft); }
+.timeline-text { font-size: 10pt; line-height: 1.5; }
+.timeline-text strong { display: block; margin-bottom: 2px; }
+
+/* Two-column grid */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 14px 0;
+}
+
+/* Info card */
+.info-card {
+  border: 1.5px solid var(--rule);
+  border-radius: 8px;
+  padding: 16px 18px;
+}
+
+.info-card.card-green {
+  border-color: var(--forest-soft);
+  background: rgba(23,63,53,0.04);
+}
+
+.info-card .card-label {
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.info-card .card-heading {
+  font-family: var(--serif);
+  font-size: 11.5pt;
+  font-weight: 600;
+  color: var(--forest);
+  margin-bottom: 7px;
+}
+
+.info-card p {
+  font-size: 9.5pt;
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+/* Topic table */
+.topic-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.5pt;
+  margin: 10px 0 16px;
+}
+
+.topic-table thead th {
+  background: var(--forest);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 8.5pt;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 7px 11px;
+  text-align: left;
+}
+
+.topic-table tbody tr:nth-child(even) td {
+  background: var(--ivory);
+}
+
+.topic-table tbody td {
+  padding: 6px 11px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  color: var(--ink);
+}
+
+.topic-id {
+  font-family: var(--sans);
+  font-size: 8pt;
+  font-weight: 700;
+  color: var(--forest-soft);
+  white-space: nowrap;
+}
+
+/* Checklist */
+.checklist { list-style: none; padding: 0; margin: 10px 0; }
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 9.5pt;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.checklist li:last-child { border-bottom: none; }
+.check-box {
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+  border: 1.5px solid var(--sage-dark);
+  border-radius: 3px;
+  margin-top: 1px;
+  background: #fff;
+}
+
+/* Question list */
+.question-list { margin: 12px 0; }
+.question-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: flex-start;
+}
+.question-item:last-child { border-bottom: none; }
+.q-num {
+  font-family: var(--serif);
+  font-size: 13pt;
+  color: var(--gold);
+  line-height: 1;
+  min-width: 20px;
+  margin-top: 1px;
+}
+.q-text { font-size: 9.5pt; line-height: 1.55; }
+.q-text strong { display: block; margin-bottom: 2px; font-size: 10pt; }
+.q-text span { color: var(--muted); font-size: 9pt; }
+
+/* Callout */
+.callout {
+  background: var(--ivory);
+  border-left: 4px solid var(--gold);
+  padding: 13px 16px;
+  border-radius: 0 6px 6px 0;
+  margin: 16px 0;
+  font-size: 9.5pt;
+  line-height: 1.55;
+}
+.callout strong { display: block; color: var(--forest); margin-bottom: 4px; font-size: 10pt; }
+.callout p { color: var(--muted); margin-bottom: 0; font-size: 9.5pt; }
+
+/* Stat strip */
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 16px 0;
+}
+.stat-cell {
+  background: var(--paper);
+  padding: 14px 16px;
+  text-align: center;
+}
+.stat-num {
+  font-family: var(--serif);
+  font-size: 24pt;
+  color: var(--forest);
+  line-height: 1;
+  display: block;
+}
+.stat-label {
+  font-family: var(--sans);
+  font-size: 8pt;
+  color: var(--muted);
+  margin-top: 4px;
+  display: block;
+}
+
+/* Subject grid */
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 14px 0;
+}
+.subject-pill {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--sage);
+  font-family: var(--sans);
+  font-size: 8.5pt;
+  font-weight: 600;
+  color: var(--forest);
+  text-align: center;
+}
+
+/* Services table */
+.services-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.5pt;
+  margin: 14px 0;
+}
+.services-table th {
+  background: var(--forest);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 8.5pt;
+  font-weight: 600;
+  padding: 7px 12px;
+  text-align: left;
+}
+.services-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+.services-table tr:nth-child(even) td { background: var(--ivory); }
+.price-tag {
+  font-family: var(--sans);
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: var(--forest-soft);
+  white-space: nowrap;
+}
+
+/* Disclaimer box */
+.disclaimer {
+  background: var(--ivory);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 11px 14px;
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  color: var(--muted);
+  line-height: 1.55;
+  margin-top: 20px;
+}
+
+/* ── Print styles ───────────────────────────────────────────── */
+@media print {
+  body { background: #fff; }
+
+  .cover, .page {
+    width: 8.5in;
+    min-height: 11in;
+    margin: 0;
+    box-shadow: none;
+    page-break-after: always;
+  }
+
+  .cover { background: var(--forest-deep) !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cover-gold-spine { background: var(--gold) !important; }
+  .cover-footer-strip { background: rgba(0,0,0,0.25) !important; }
+
+  .timeline-pill {
+    background: var(--forest) !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .timeline-pill.urgent {
+    background: var(--forest-soft) !important;
+  }
+  .topic-table thead th, .services-table th {
+    background: var(--forest) !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .stat-strip { background: var(--rule) !important; }
+  .callout { background: var(--ivory) !important; }
+  .disclaimer { background: var(--ivory) !important; }
+  .info-card.card-green { background: rgba(23,63,53,0.04) !important; }
+
+  .no-break { page-break-inside: avoid; }
+  h3 { page-break-after: avoid; }
+}
+
+@media screen {
+  /* print button */
+  .print-btn {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 100;
+    padding: 10px 18px;
+    background: var(--forest);
+    color: #fff;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 700;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+  }
+  .print-btn:hover { background: var(--forest-soft); }
+}
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">Save as PDF ↓</button>
+
+<!-- ════════════════════════════════════════════════════════════
+     COVER
+════════════════════════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-gold-spine"></div>
+  <div class="cover-body">
+
+    <div class="cover-series">Caphé University · California Financial Literacy Educator Series</div>
+
+    <div class="cover-label">Resource 01 · Free Educator Edition</div>
+    <div class="cover-title">California<br>Personal Finance<br>Educator<br>Starter Kit</div>
+    <div class="cover-rule"></div>
+    <div class="cover-subtitle">
+      A practical introduction to California's personal finance education
+      requirements — the 13 statutory topic areas, what they mean for
+      educators, and how to begin course planning and preparation.
+    </div>
+    <div class="cover-byline">Authored by Zo Valentine &nbsp;·&nbsp; <em>Systems Architect &amp; Founder, Caphé University</em></div>
+
+    <div class="cover-toc">
+      <div class="cover-toc-label">Contents</div>
+      <div class="cover-toc-grid">
+        <div class="cover-toc-item"><span class="cover-toc-num">1</span><span>Welcome to Caphé University</span></div>
+        <div class="cover-toc-item"><span class="cover-toc-num">2</span><span>The California Requirement</span></div>
+        <div class="cover-toc-item"><span class="cover-toc-num">3</span><span>The 13 Statutory Topic Areas</span></div>
+        <div class="cover-toc-item"><span class="cover-toc-num">4</span><span>Course Preparation Questions</span></div>
+        <div class="cover-toc-item"><span class="cover-toc-num">5</span><span>Educator Readiness</span></div>
+        <div class="cover-toc-item"><span class="cover-toc-num">6</span><span>Institutional Readiness</span></div>
+        <div class="cover-toc-item"><span class="cover-toc-num">7</span><span>First Steps Checklist</span></div>
+        <div class="cover-toc-item"><span class="cover-toc-num">8</span><span>How Caphé Can Help</span></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="cover-footer-strip">
+    <span>CU-RES-001-v1 · 2026–2027</span>
+    <span>caphe.university</span>
+    <span>Free Educator Edition · Not for resale</span>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     PAGE 1 — SECTION 1 & 2
+════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · California Financial Literacy Educator Series</span>
+    <span class="page-header-section">Sections 1 &amp; 2</span>
+  </div>
+
+  <div class="page-inner">
+
+    <div class="section-eyebrow">Section 1</div>
+    <div class="section-title">Welcome to Caphé University</div>
+    <p class="section-lead">
+      Caphé University is an instructional design and educational services
+      organization specializing in practical financial literacy education for
+      California high school students and institutions.
+    </p>
+
+    <p>
+      We build our work around a single premise: <strong>financial literacy should be
+      practiced, not just explained.</strong> Students need more than definitions.
+      They need opportunities to apply financial concepts to the real decisions
+      they will face — receiving a first paycheck, choosing a bank account,
+      understanding a credit agreement, building a budget for independent living.
+    </p>
+
+    <p>
+      Our instructional approach connects content, classroom experience and
+      institutional implementation through professor-led design and a scalable
+      learning platform. The resources in this series represent the public entry
+      point into that system.
+    </p>
+
+    <div class="callout">
+      <strong>What this resource is for</strong>
+      <p>
+        This Starter Kit is a planning guide for educators who are preparing to
+        teach — or reviewing an existing approach to — California personal finance
+        education. It is a starting point, not a substitute for professional
+        development or official state guidance. Refer to the California Department
+        of Education and State Board of Education for authoritative requirements.
+      </p>
+    </div>
+
+    <hr class="section-divider">
+
+    <div class="section-eyebrow">Section 2</div>
+    <div class="section-title">The California Requirement</div>
+    <p class="section-lead">
+      California Assembly Bill 2927, now codified as Education Code §51284.5,
+      creates a new graduation requirement for California high school students:
+      a one-semester course in personal finance.
+    </p>
+
+    <div class="stat-strip">
+      <div class="stat-cell">
+        <span class="stat-num">13</span>
+        <span class="stat-label">Statutory topic areas required</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num">2027–28</span>
+        <span class="stat-label">Schools must offer the course</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num">2030–31</span>
+        <span class="stat-label">Required for graduation</span>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-pill urgent">Now</div>
+        <div class="timeline-text">
+          <strong>Schools should begin readiness assessments.</strong>
+          Curriculum selection, local review, and instructor preparation take time. Schools that wait until 2027 risk missing the implementation window.
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-pill">2026–27</div>
+        <div class="timeline-text">
+          <strong>Complete local curriculum review (LEA review).</strong>
+          Finalize curriculum selection and begin instructor professional development.
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-pill">2027–28</div>
+        <div class="timeline-text">
+          <strong>Personal finance course must be available for enrollment.</strong>
+          Every California public high school must offer the course.
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-pill">2030–31</div>
+        <div class="timeline-text">
+          <strong>Personal finance course required for graduation.</strong>
+          Students in this graduating class must have completed the course.
+        </div>
+      </div>
+    </div>
+
+    <p class="muted" style="font-size:8.5pt; margin-top:6px;">
+      Source: California Education Code §51284.5 and the Personal Finance Curriculum Guide (SBE, March 2026).
+      Always consult current official CDE guidance for authoritative requirements and updates.
+    </p>
+
+  </div>
+
+  <div class="page-footer">
+    <span class="page-footer-doc">Caphé University · CU-RES-001-v1 · Free Educator Edition · 2026–27</span>
+    <span class="page-num">2</span>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     PAGE 2 — SECTION 3: THE 13 TOPIC AREAS
+════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · California Financial Literacy Educator Series</span>
+    <span class="page-header-section">Section 3</span>
+  </div>
+
+  <div class="page-inner">
+
+    <div class="section-eyebrow">Section 3</div>
+    <div class="section-title">The 13 Statutory Topic Areas</div>
+    <p class="section-lead">
+      Every California personal finance course must address all 13 topic areas
+      defined in Education Code §51284.5. Here is what each one covers and why
+      it matters for students entering independent financial life.
+    </p>
+
+    <table class="topic-table">
+      <thead>
+        <tr>
+          <th style="width:52px">Topic</th>
+          <th style="width:38%">Title</th>
+          <th>What students learn</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="topic-id">PF-01</td>
+          <td><strong>Banking for Personal Use</strong></td>
+          <td>Checking and savings accounts, minimizing fees, direct deposit, Bank On-certified accounts.</td>
+        </tr>
+        <tr>
+          <td class="topic-id">PF-02</td>
+          <td><strong>Budgeting for Independent Living</strong></td>
+          <td>Allocating income to expenses; planning for housing, utilities, food, and transportation in California's cost environment.</td>
+        </tr>
+        <tr>
+          <td class="topic-id">PF-03</td>
+          <td><strong>Employment and Net Income</strong></td>
+          <td>Reading a pay stub; understanding gross versus net pay, payroll deductions, federal and CA state tax withholding.</td>
+        </tr>
+        <tr>
+          <td class="topic-id">PF-04</td>
+          <td><strong>Credit and Debt</strong></td>
+          <td>Credit scores, interest rates, responsible borrowing, the cost of debt on apartment applications and financing.</td>
+        </tr>
+        <tr>
+          <td class="topic-id">PF-05</td>
+          <td><strong>Loans and Student Loans</strong></td>
+          <td>Federal versus private loans, income-driven repayment, Public Service Loan Forgiveness, Cal Grant, CA Dream Act.</td>
+        </tr>
+        <tr>
+          <td class="topic-id">PF-06</td>
+          <td><strong>Insurance</strong></td>
+          <td>Home, auto, health, and life insurance basics; Covered California; CA minimum auto liability requirements.</td>
+        </tr>
+        <tr>
+          <td class="topic-id">PF-07</td>
+          <td><strong>Taxes</strong></td>
+          <td>Personal income tax, W-2 and 1040 forms, filing requirements, CA Franchise Tax Board, CalFile and VITA sites.</td>
+        </tr>
+        <tr>
+          <td class="topic-id">PF-08</td>
+          <td><strong>Investing and Wealth Building</strong></td>
+          <td>Roth IRA, 401(k), index funds; compound growth; California CalSavers program.</td>
+        </tr>
+        <tr>
+          <td class="topic-id">PF-09</td>
+          <td><strong>Consumer Protection</strong></td>
+          <td>Scams, fraud, identity theft; CA DFPI Scam Tracker; recognizing predatory financial products.</td>
+        </tr>
+        <tr>
+          <td class="topic-id">PF-10</td>
+          <td><strong>Financing Education and Career Pathways</strong></td>
+          <td>Community college, apprenticeships, CalKIDS, financial aid; comparing the true cost of educational pathways.</td>
+        </tr>
+        <tr>
+          <td class="topic-id">PF-11</td>
+          <td><strong>Psychology and Financial Well-Being</strong></td>
+          <td>Behavioral finance; loss aversion, payment decoupling; goal-setting and financial decision-making habits.</td>
+        </tr>
+        <tr>
+          <td class="topic-id">PF-12</td>
+          <td><strong>Charitable Giving</strong></td>
+          <td>Philanthropy, tithing, donor-advised funds; incorporating giving into a personal budget.</td>
+        </tr>
+        <tr>
+          <td class="topic-id">PF-13</td>
+          <td><strong>Other Relevant Personal Finance Topics</strong></td>
+          <td>Renting, home purchase, vehicles, digital finance, predatory lending, CalFresh, Medi-Cal, CalEITC — California-specific programs relevant to young adults.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Coverage documentation</strong>
+      <p>
+        Before finalizing your course, map each lesson and assessment to the
+        applicable topic areas using a coverage matrix. This documentation is part
+        of a thorough local curriculum review (LEA review) and helps demonstrate
+        complete statutory coverage. See the Caphé 13-Topic Alignment Matrix
+        (CU-RES-004) for a template.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <span class="page-footer-doc">Caphé University · CU-RES-001-v1 · Free Educator Edition · 2026–27</span>
+    <span class="page-num">3</span>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     PAGE 3 — SECTION 4: COURSE PREPARATION QUESTIONS
+════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · California Financial Literacy Educator Series</span>
+    <span class="page-header-section">Section 4</span>
+  </div>
+
+  <div class="page-inner">
+
+    <div class="section-eyebrow">Section 4</div>
+    <div class="section-title">Course Preparation Questions</div>
+    <p class="section-lead">
+      Before teaching — or reviewing an existing course — ask these questions.
+      They are organized by what a thorough planning process covers. Gaps in any
+      area signal where preparation work is needed.
+    </p>
+
+    <h3>About the Course</h3>
+    <div class="question-list">
+      <div class="question-item no-break">
+        <span class="q-num">1</span>
+        <div class="q-text">
+          <strong>Does the course cover all 13 statutory topic areas?</strong>
+          <span>Identify which topics are addressed, in which units, and with what instructional materials and assessments. Undocumented coverage is not covered.</span>
+        </div>
+      </div>
+      <div class="question-item no-break">
+        <span class="q-num">2</span>
+        <div class="q-text">
+          <strong>Is the course designed as a one-semester course or equivalent?</strong>
+          <span>AB 2927 defines a minimum contact time and credit requirement. Confirm your course structure meets the statutory definition.</span>
+        </div>
+      </div>
+      <div class="question-item no-break">
+        <span class="q-num">3</span>
+        <div class="q-text">
+          <strong>Are the instructional materials current and California-specific?</strong>
+          <span>Some widely distributed financial literacy materials use national averages or outdated laws. California-specific content (cost of living, state programs, CA tax rules) makes the course more relevant.</span>
+        </div>
+      </div>
+      <div class="question-item no-break">
+        <span class="q-num">4</span>
+        <div class="q-text">
+          <strong>Is there a documented curriculum review on file?</strong>
+          <span>The local curriculum review (LEA review) is the institutional process for approving course materials. It should be complete before the course is offered to students.</span>
+        </div>
+      </div>
+    </div>
+
+    <h3>About Assessment</h3>
+    <div class="question-list">
+      <div class="question-item no-break">
+        <span class="q-num">5</span>
+        <div class="q-text">
+          <strong>How will student understanding be measured across the 13 topics?</strong>
+          <span>Each topic area should have at least one formative or summative assessment aligned to the learning objectives. Pure attendance-based courses do not demonstrate learning.</span>
+        </div>
+      </div>
+      <div class="question-item no-break">
+        <span class="q-num">6</span>
+        <div class="q-text">
+          <strong>Are activities practical and scenario-based?</strong>
+          <span>Applied activities — budgeting a real income, comparing bank account fees, analyzing a pay stub — produce stronger understanding than worksheet definitions alone.</span>
+        </div>
+      </div>
+    </div>
+
+    <h3>About the Instructor</h3>
+    <div class="question-list">
+      <div class="question-item no-break">
+        <span class="q-num">7</span>
+        <div class="q-text">
+          <strong>Does the assigned instructor have subject matter preparation in personal finance?</strong>
+          <span>Many excellent teachers assigned to this course are prepared in adjacent areas — economics, math, business — but have not formally studied personal finance. A subject matter competency review helps identify where preparation is needed.</span>
+        </div>
+      </div>
+      <div class="question-item no-break">
+        <span class="q-num">8</span>
+        <div class="q-text">
+          <strong>Has the instructor had an opportunity to review the full course before teaching it?</strong>
+          <span>An instructor orientation — covering learning objectives, the classroom activities, common student misconceptions, and the assessment approach — improves course quality.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:16px;">
+      <strong>Reviewing an existing course?</strong>
+      <p>
+        If your school already offers a personal finance-related course, run it
+        through these questions before the 2027–28 requirement takes effect.
+        Many existing economics or consumer education courses partially cover
+        the 13 topics but have documentation or curriculum gaps that need to be
+        addressed. A systematic review now is easier than a remediation later.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <span class="page-footer-doc">Caphé University · CU-RES-001-v1 · Free Educator Edition · 2026–27</span>
+    <span class="page-num">4</span>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     PAGE 4 — SECTION 5: EDUCATOR READINESS
+════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · California Financial Literacy Educator Series</span>
+    <span class="page-header-section">Section 5</span>
+  </div>
+
+  <div class="page-inner">
+
+    <div class="section-eyebrow">Section 5</div>
+    <div class="section-title">Educator Readiness</div>
+    <p class="section-lead">
+      A well-designed course delivered by an unprepared instructor will not
+      produce strong student learning. Subject matter preparation matters —
+      not just for content accuracy, but for the ability to answer student
+      questions confidently and facilitate realistic financial scenarios.
+    </p>
+
+    <h3>Subject Matter Preparation Areas</h3>
+    <p>An educator teaching California personal finance should be comfortable explaining and facilitating student learning in each of these areas:</p>
+
+    <div class="subject-grid" style="margin-bottom:18px;">
+      <div class="subject-pill">Banking &amp; accounts</div>
+      <div class="subject-pill">Pay stubs &amp; deductions</div>
+      <div class="subject-pill">Budgeting methods</div>
+      <div class="subject-pill">Credit scores &amp; debt</div>
+      <div class="subject-pill">Federal &amp; CA taxes</div>
+      <div class="subject-pill">Insurance types</div>
+      <div class="subject-pill">Retirement accounts</div>
+      <div class="subject-pill">Student loans &amp; Cal Grant</div>
+      <div class="subject-pill">Consumer fraud patterns</div>
+      <div class="subject-pill">Behavioral finance</div>
+      <div class="subject-pill">Housing &amp; rental costs</div>
+      <div class="subject-pill">CA-specific programs</div>
+    </div>
+
+    <h3>Educator Preparation Checklist</h3>
+    <ul class="checklist">
+      <li>
+        <div class="check-box"></div>
+        <span>Review the California Personal Finance Curriculum Guide (SBE, March 2026) and the 13 statutory topic areas.</span>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <span>Complete a self-assessment of subject matter confidence across all 13 topic areas. Identify any areas needing further preparation.</span>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <span>Review the assigned course curriculum from start to finish before teaching — including student activities, assessments, and answer keys.</span>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <span>Identify at least three common student misconceptions in the course topics and prepare responses.</span>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <span>Review California-specific programs relevant to students: Covered California, CalSavers, CalFresh, CalKIDS, CA Dream Act, CalEITC, CalFile.</span>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <span>Review the distinction between financial education (instructional) and financial advice (professional). Be clear with students about this boundary.</span>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <span>Review accessibility and differentiation needs for the student population. Plan instructional supports in advance.</span>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <span>Confirm you know where to refer students who have questions about their personal financial situations that go beyond the classroom.</span>
+      </li>
+    </ul>
+
+    <div class="two-col" style="margin-top:16px;">
+      <div class="info-card card-green">
+        <div class="card-label">Important boundary</div>
+        <div class="card-heading">Instruction vs. Advice</div>
+        <p>
+          Teaching financial literacy is not the same as providing financial
+          advice. All examples and scenarios in class are for educational
+          purposes only. Students with specific personal financial situations
+          should be referred to qualified professionals.
+        </p>
+      </div>
+      <div class="info-card">
+        <div class="card-label">Professional learning</div>
+        <div class="card-heading">Instructor Development</div>
+        <p>
+          Caphé offers an instructor orientation workshop and a Professor
+          Readiness Audit designed for educators preparing to teach personal
+          finance. See Section 8 for details.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <span class="page-footer-doc">Caphé University · CU-RES-001-v1 · Free Educator Edition · 2026–27</span>
+    <span class="page-num">5</span>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     PAGE 5 — SECTION 6: INSTITUTIONAL READINESS
+════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · California Financial Literacy Educator Series</span>
+    <span class="page-header-section">Section 6</span>
+  </div>
+
+  <div class="page-inner">
+
+    <div class="section-eyebrow">Section 6</div>
+    <div class="section-title">Institutional Readiness</div>
+    <p class="section-lead">
+      Offering a compliant, high-quality personal finance course requires
+      decisions at the institutional level — not just the classroom level.
+      Scheduling, staffing, materials selection, and local review are all
+      school-level responsibilities.
+    </p>
+
+    <div class="two-col">
+      <div>
+        <h3>Curriculum and Materials</h3>
+        <ul class="checklist">
+          <li><div class="check-box"></div><span>Select a curriculum that covers all 13 statutory topic areas.</span></li>
+          <li><div class="check-box"></div><span>Verify that instructional materials are current, accurate, and California-specific where relevant.</span></li>
+          <li><div class="check-box"></div><span>Confirm that student materials are accessible: readable contrast, screen-reader compatible, appropriate reading level.</span></li>
+          <li><div class="check-box"></div><span>Document source references and any third-party materials used in the course.</span></li>
+          <li><div class="check-box"></div><span>Complete the local curriculum review (LEA review) and file documentation before the course is offered.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Scheduling and Staffing</h3>
+        <ul class="checklist">
+          <li><div class="check-box"></div><span>Identify the course structure: will it be standalone, integrated, or blended with an existing course?</span></li>
+          <li><div class="check-box"></div><span>Assign an instructor and confirm their preparation. If additional professional development is needed, plan it now.</span></li>
+          <li><div class="check-box"></div><span>Determine how the course will be scheduled for the 2027–28 school year and reflected in the master schedule.</span></li>
+          <li><div class="check-box"></div><span>Confirm whether the course will count toward an existing graduation pathway or require a new course code.</span></li>
+          <li><div class="check-box"></div><span>Confirm student enrollment access — all students who need to take the course should be able to access it.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Privacy and Student Data</h3>
+    <ul class="checklist">
+      <li>
+        <div class="check-box"></div>
+        <span>Review any digital tools or platforms used in the course for FERPA compliance and California student privacy requirements (AB 1584, SOPIPA).</span>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <span>Do not ask students to submit real personal financial data — all scenarios should use illustrative examples. This is both a privacy protection and a pedagogical best practice.</span>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <span>Confirm any third-party vendor data agreements are reviewed and documented before tools are used with students.</span>
+      </li>
+    </ul>
+
+    <div class="callout" style="margin-top:18px;">
+      <strong>Local curriculum review (LEA review)</strong>
+      <p>
+        California requires that instructional materials used in public schools
+        undergo a local review and adoption process. This applies to personal
+        finance course materials. The review should address content accuracy,
+        standards alignment, accessibility, and suitability for the intended
+        grade level. Plan for this review well before the 2027–28 course
+        offering deadline.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <span class="page-footer-doc">Caphé University · CU-RES-001-v1 · Free Educator Edition · 2026–27</span>
+    <span class="page-num">6</span>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     PAGE 6 — SECTION 7: FIRST STEPS CHECKLIST
+════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · California Financial Literacy Educator Series</span>
+    <span class="page-header-section">Section 7</span>
+  </div>
+
+  <div class="page-inner">
+
+    <div class="section-eyebrow">Section 7</div>
+    <div class="section-title">First Steps — School Preparation Checklist</div>
+    <p class="section-lead">
+      Use this checklist to structure your school's initial readiness
+      assessment. It is organized roughly in the sequence most schools
+      will follow. Not every item applies to every situation — adapt it
+      to your school's context.
+    </p>
+
+    <h3>Step 1 — Understand the Requirement</h3>
+    <ul class="checklist">
+      <li><div class="check-box"></div><span>Read Education Code §51284.5 and the California Personal Finance Curriculum Guide (SBE, March 2026).</span></li>
+      <li><div class="check-box"></div><span>Confirm the 2027–28 course-offering deadline and the 2030–31 graduation requirement apply to your school.</span></li>
+      <li><div class="check-box"></div><span>Review the official CDE personal finance education resource page for current guidance: cde.ca.gov/ci/cr/cf/personalfinance.asp</span></li>
+    </ul>
+
+    <h3>Step 2 — Assess Current State</h3>
+    <ul class="checklist">
+      <li><div class="check-box"></div><span>Identify whether your school currently offers a personal finance, economics, or consumer education course.</span></li>
+      <li><div class="check-box"></div><span>If a course exists, map its current content to the 13 statutory topic areas and identify gaps.</span></li>
+      <li><div class="check-box"></div><span>Identify who would teach the course and assess their preparation needs.</span></li>
+      <li><div class="check-box"></div><span>Confirm whether existing materials have undergone a local curriculum review.</span></li>
+    </ul>
+
+    <h3>Step 3 — Plan the Course</h3>
+    <ul class="checklist">
+      <li><div class="check-box"></div><span>Select or develop curriculum that covers all 13 topic areas with documented evidence of coverage.</span></li>
+      <li><div class="check-box"></div><span>Plan instructor professional development before the course is offered.</span></li>
+      <li><div class="check-box"></div><span>Schedule the course in the master schedule for 2027–28.</span></li>
+      <li><div class="check-box"></div><span>Begin the local curriculum review process early — plan six months or more for review and revision cycles.</span></li>
+    </ul>
+
+    <h3>Step 4 — Prepare Instruction</h3>
+    <ul class="checklist">
+      <li><div class="check-box"></div><span>Provide the instructor with a complete course orientation before they begin teaching.</span></li>
+      <li><div class="check-box"></div><span>Confirm that student materials are accessible and that differentiation supports are in place.</span></li>
+      <li><div class="check-box"></div><span>Review the assessment plan to confirm each topic area is evaluated with at least one learning assessment.</span></li>
+      <li><div class="check-box"></div><span>Review data privacy for any digital tools, platforms, or simulations used in the course.</span></li>
+    </ul>
+
+    <h3>Step 5 — Document and Review</h3>
+    <ul class="checklist">
+      <li><div class="check-box"></div><span>File the completed local curriculum review documentation.</span></li>
+      <li><div class="check-box"></div><span>Record the course offering in your school's curriculum catalog with the appropriate course code.</span></li>
+      <li><div class="check-box"></div><span>Plan an end-of-year course review to assess instructional quality and identify improvements for the following year.</span></li>
+    </ul>
+
+  </div>
+
+  <div class="page-footer">
+    <span class="page-footer-doc">Caphé University · CU-RES-001-v1 · Free Educator Edition · 2026–27</span>
+    <span class="page-num">7</span>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     PAGE 7 — SECTION 8: HOW CAPHÉ CAN HELP
+════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · California Financial Literacy Educator Series</span>
+    <span class="page-header-section">Section 8</span>
+  </div>
+
+  <div class="page-inner">
+
+    <div class="section-eyebrow">Section 8</div>
+    <div class="section-title">How Caphé Can Help</div>
+    <p class="section-lead">
+      This Starter Kit is the entry point. The resources, instruction, and
+      services below represent the full scope of what Caphé University
+      provides for educators and institutions preparing to teach California
+      personal finance.
+    </p>
+
+    <h3>Free Educator Resource Series</h3>
+    <p>
+      The California Financial Literacy Educator Series is a collection of
+      free resources designed to give educators a practical starting point.
+      All five resources are available at caphe.university/teachers.
+    </p>
+
+    <div class="two-col" style="margin:14px 0 20px;">
+      <div class="info-card">
+        <div class="card-label">Resource 01 · This document</div>
+        <div class="card-heading">Educator Starter Kit</div>
+        <p>Introduction to the California requirement, 13 topic areas, course preparation, and readiness checklist.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-label">Resource 02</div>
+        <div class="card-heading">Course Blueprint</div>
+        <p>A structured planning framework for organizing a course into teachable units and measurable learning objectives.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-label">Resource 03</div>
+        <div class="card-heading">Student Financial Life Workbook</div>
+        <p>Practical student activities on paychecks, banking, budgeting, credit, borrowing, and everyday financial decisions.</p>
+      </div>
+      <div class="info-card">
+        <div class="card-label">Resource 04</div>
+        <div class="card-heading">13-Topic Alignment Matrix</div>
+        <p>A working matrix for documenting how lessons and assessments address the 13 statutory topic areas.</p>
+      </div>
+    </div>
+    <div class="info-card" style="margin-bottom:20px;">
+      <div class="card-label">Resource 05</div>
+      <div class="card-heading">Instructor &amp; Facilitator Guide</div>
+      <p>Teaching preparation, facilitation techniques, classroom discussion prompts, and a sample facilitation plan.</p>
+    </div>
+
+    <h3>Professional Instructional Services</h3>
+    <p style="margin-bottom:12px;">
+      These engagements are designed and delivered by an instructional designer
+      and professor of information systems. Starting prices are listed below —
+      confirm scope and final pricing before engaging.
+    </p>
+
+    <table class="services-table">
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>What it covers</th>
+          <th style="text-align:right;">Starting at</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Professor Readiness Audit</strong></td>
+          <td>Instructor subject matter assessment and preparation recommendations</td>
+          <td class="price-tag" style="text-align:right;">$750</td>
+        </tr>
+        <tr>
+          <td><strong>Education Intelligence Brief</strong></td>
+          <td>California personal finance landscape, alignment analysis, and implementation intelligence</td>
+          <td class="price-tag" style="text-align:right;">$750</td>
+        </tr>
+        <tr>
+          <td><strong>Instructor Workshop</strong></td>
+          <td>Facilitated instructor development session covering course content, pedagogy, and delivery</td>
+          <td class="price-tag" style="text-align:right;">$1,500</td>
+        </tr>
+        <tr>
+          <td><strong>Course Blueprint Development</strong></td>
+          <td>Custom course architecture, learning objectives, unit plan, and lesson design</td>
+          <td class="price-tag" style="text-align:right;">$2,000</td>
+        </tr>
+        <tr>
+          <td><strong>Institutional Readiness Audit</strong></td>
+          <td>Comprehensive school readiness review: curriculum, instructor, schedule, materials, compliance</td>
+          <td class="price-tag" style="text-align:right;">$2,000</td>
+        </tr>
+        <tr>
+          <td><strong>Curriculum Alignment Audit</strong></td>
+          <td>Systematic coverage review mapping lessons and assessments to all 13 statutory topic areas</td>
+          <td class="price-tag" style="text-align:right;">$2,500</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="muted" style="font-size:8.5pt; margin-top:6px;">
+      Custom engagements and institutional programs are quoted separately. Contact caphe.university for scope discussions.
+    </p>
+
+    <div class="disclaimer">
+      <strong>DISCLAIMER:</strong> This resource is an independently developed educational publication by Caphé University.
+      It is intended to support financial literacy instruction and educator preparation. It is not an official California
+      Department of Education publication, state approval, legal advice, or individualized financial advice. Topic
+      descriptions are independently authored from California Education Code §51284.5 and the Personal Finance
+      Curriculum Guide (SBE, March 2026). Refer to current official state sources for authoritative requirements.
+      All scenario examples are illustrative only.
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <span class="page-footer-doc">Caphé University · CU-RES-001-v1 · Free Educator Edition · 2026–27</span>
+    <span class="page-num">8</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     OFFICIAL SOURCE REGISTER — PAGE 8
+════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · California Financial Literacy Educator Series</span>
+    <span class="page-header-section">Official Source Register</span>
+  </div>
+
+  <div class="page-inner">
+
+    <div class="section-eyebrow">Appendix</div>
+    <div class="section-title">Official California Source Register</div>
+    <p class="section-lead">
+      These are the authoritative sources for California personal finance
+      education requirements. Always consult these sources directly for
+      current requirements. This Starter Kit summarizes; they govern.
+    </p>
+
+    <h3>Legislation and Code</h3>
+    <ul class="checklist">
+      <li><div class="check-box" style="visibility:hidden;"></div><span><strong>California Education Code §51284.5</strong> — The statutory requirement for personal finance education. Defines the 13 topic areas, course structure, and graduation requirement timeline.</span></li>
+      <li><div class="check-box" style="visibility:hidden;"></div><span><strong>Assembly Bill 2927 (AB 2927)</strong> — The enabling legislation establishing the personal finance graduation requirement.</span></li>
+    </ul>
+
+    <h3>State Department Guidance</h3>
+    <ul class="checklist">
+      <li><div class="check-box" style="visibility:hidden;"></div><span><strong>California Department of Education — Personal Finance Education</strong><br>cde.ca.gov/ci/cr/cf/personalfinance.asp — Official guidance, curriculum resources, and implementation information.</span></li>
+      <li><div class="check-box" style="visibility:hidden;"></div><span><strong>Personal Finance Curriculum Guide (PFCG)</strong> — Adopted by the State Board of Education, March 2026. The authoritative curriculum framework for the 13 statutory topic areas.</span></li>
+      <li><div class="check-box" style="visibility:hidden;"></div><span><strong>CDE Provider Curriculum Alignment Tool</strong><br>cde.ca.gov/ci/cr/documents/pfcgapdx6pfcurrtool.pdf — Use to document how instructional materials address each topic area.</span></li>
+    </ul>
+
+    <h3>California Program References</h3>
+    <ul class="checklist">
+      <li><div class="check-box" style="visibility:hidden;"></div><span><strong>Covered California</strong> — Health insurance marketplace. coveredca.gov</span></li>
+      <li><div class="check-box" style="visibility:hidden;"></div><span><strong>CalSavers</strong> — State retirement savings program. calsavers.com</span></li>
+      <li><div class="check-box" style="visibility:hidden;"></div><span><strong>CalKIDS</strong> — College savings account program for income-eligible K-5 students. CalKIDS.ScholarShare529.com</span></li>
+      <li><div class="check-box" style="visibility:hidden;"></div><span><strong>CA Dream Act / AB 540</strong> — Financial aid access for AB 540 students. csac.ca.gov</span></li>
+      <li><div class="check-box" style="visibility:hidden;"></div><span><strong>CA DFPI Scam Tracker</strong> — Consumer protection resource. dfpi.ca.gov/consumers/scam-tracker</span></li>
+      <li><div class="check-box" style="visibility:hidden;"></div><span><strong>Bank On California</strong> — Low- and no-fee bank account network. joinbankon.org</span></li>
+    </ul>
+
+    <h3>National Reference Standards</h3>
+    <ul class="checklist">
+      <li><div class="check-box" style="visibility:hidden;"></div><span><strong>Jump$tart Coalition National Standards in K–12 Personal Finance Education (2021)</strong> — National curriculum standards used as a reference framework alongside California's PFCG.</span></li>
+    </ul>
+
+    <div class="callout" style="margin-top:20px;">
+      <strong>Keep your sources current</strong>
+      <p>
+        State guidance, program eligibility, and statutory requirements change
+        over time. This Starter Kit was authored in 2026. Verify all references
+        against current official sources before making curriculum or compliance
+        decisions.
+      </p>
+    </div>
+
+    <div style="margin-top:28px; padding-top:16px; border-top:1px solid var(--rule);">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+        <div>
+          <div style="font-family:var(--serif); font-size:16pt; font-weight:600; color:var(--forest);">Caphé University</div>
+          <div style="font-family:var(--sans); font-size:8.5pt; color:var(--muted); margin-top:4px;">
+            California Financial Literacy Educator Series · Free Educator Edition<br>
+            CU-RES-001-v1 · 2026–2027 · caphe.university
+          </div>
+        </div>
+        <div style="font-family:var(--sans); font-size:7.5pt; color:var(--sage-dark); text-align:right; max-width:3in;">
+          Free for educator use. Not for resale.<br>
+          Not an official CDE publication.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <span class="page-footer-doc">Caphé University · CU-RES-001-v1 · Free Educator Edition · 2026–27</span>
+    <span class="page-num">9</span>
+  </div>
+</div>
+
+</body>
+</html>

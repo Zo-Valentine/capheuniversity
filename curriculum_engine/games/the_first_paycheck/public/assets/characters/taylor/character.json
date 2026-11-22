@@ -1,0 +1,24 @@
+{
+  "id": "taylor",
+  "name": "Taylor",
+  "version": "0.1.0",
+  "style": "modern-2d-animation",
+  "detail": "high",
+  "role": "credit-counselor",
+  "scenes": ["Course2Scenes"],
+  "canvas": { "width": 400, "height": 600, "scale": 2 },
+  "defaultPose": "idle",
+  "anchor": { "x": 0.5, "y": 1.0 },
+  "poses": {
+    "idle":       "source/taylor-idle.svg",
+    "explaining": "source/taylor-explaining.svg",
+    "happy":      "source/taylor-happy.svg",
+    "concerned":  "source/taylor-concerned.svg"
+  },
+  "figmaFrameNaming": "taylor/idle, taylor/explaining, taylor/happy, taylor/concerned (4 frames)",
+  "status": {
+    "source": "pending",
+    "export": "pending",
+    "figmaFile": null
+  }
+}

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M02 Budgeting — Student Self-Assessment — Caphè University</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cu-dark: #0D1F2D;
+    --cu-teal: #1A5C6B;
+    --cu-gold: #E8A020;
+    --cu-sand: #F5EFE0;
+    --cu-muted: #6B8291;
+    --cu-rule: #CBD8E0;
+    --cu-activity: #EAF4F7;
+    --body-font: 'Georgia', serif;
+    --ui-font: 'Arial', sans-serif;
+  }
+  @media print {
+    body { margin: 0; }
+    .cover { background: var(--cu-dark) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section-block { page-break-inside: avoid; }
+    .section-b-work { page-break-inside: avoid; }
+  }
+  body { font-family: var(--body-font); color: var(--cu-dark); background: #fff; font-size: 10.5pt; line-height: 1.6; }
+  .cover { background: var(--cu-dark); color: var(--cu-sand); padding: 26px 48px 22px; }
+  .cover-eyebrow { font-family: var(--ui-font); font-size: 9pt; color: var(--cu-gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 7px; }
+  .cover-title { font-size: 17pt; font-weight: bold; color: #fff; margin-bottom: 5px; }
+  .cover-subtitle { font-size: 10.5pt; color: var(--cu-sand); opacity: 0.85; margin-bottom: 10px; }
+  .cover-meta { font-family: var(--ui-font); font-size: 8pt; color: var(--cu-muted); border-top: 1px solid rgba(255,255,255,0.15); padding-top: 8px; }
+  .page { padding: 18px 48px; max-width: 780px; margin: 0 auto; }
+  /* Student info */
+  .student-info { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; margin: 12px 0 16px; border: 1.5px solid var(--cu-teal); border-radius: 4px; padding: 10px 14px; font-family: var(--ui-font); font-size: 10pt; }
+  .student-field { border-bottom: 1px solid var(--cu-muted); padding-bottom: 3px; }
+  .student-label { font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.5px; color: var(--cu-muted); margin-bottom: 2px; }
+  /* Section headers */
+  .section-header { background: var(--cu-teal); color: #fff; font-family: var(--ui-font); font-size: 9.5pt; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; padding: 6px 14px; border-radius: 3px; margin: 14px 0 10px; display: flex; justify-content: space-between; align-items: center; }
+  .section-points { font-size: 9pt; opacity: 0.9; font-weight: normal; }
+  /* MCQ */
+  .question-block { margin-bottom: 14px; }
+  .question-num { font-family: var(--ui-font); font-size: 9pt; color: var(--cu-teal); font-weight: bold; margin-bottom: 4px; }
+  .question-text { font-size: 10.5pt; margin-bottom: 7px; }
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding-left: 4px; }
+  .option { font-family: var(--ui-font); font-size: 10pt; display: flex; align-items: flex-start; gap: 7px; }
+  .option-bubble { width: 14px; height: 14px; border: 1.5px solid var(--cu-teal); border-radius: 50%; flex-shrink: 0; margin-top: 1px; }
+  /* Section B work area */
+  .section-b-work { border: 1.5px solid var(--cu-rule); border-radius: 4px; padding: 12px 16px; margin: 10px 0; }
+  .work-label { font-family: var(--ui-font); font-size: 9pt; color: var(--cu-teal); font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .budget-table { width: 100%; border-collapse: collapse; font-family: var(--ui-font); font-size: 10pt; margin: 8px 0; }
+  .budget-table th { background: var(--cu-teal); color: #fff; padding: 5px 10px; text-align: left; font-size: 9pt; }
+  .budget-table td { padding: 5px 10px; border-bottom: 1px solid var(--cu-rule); vertical-align: middle; }
+  .budget-table tr:nth-child(even) td { background: #fafafa; }
+  .budget-table .total-row td { background: var(--cu-activity); font-weight: bold; border-top: 2px solid var(--cu-teal); }
+  .write-line { border-bottom: 1px solid #aaa; min-height: 20px; margin: 4px 0 10px; }
+  .write-area { border: 1px solid var(--cu-rule); border-radius: 3px; min-height: 50px; padding: 6px; margin: 4px 0 10px; }
+  /* Section C rubric */
+  .rubric-table { width: 100%; border-collapse: collapse; font-family: var(--ui-font); font-size: 9pt; margin: 8px 0; }
+  .rubric-table th { background: var(--cu-teal); color: #fff; padding: 5px 8px; text-align: center; font-size: 8.5pt; }
+  .rubric-table th:first-child { text-align: left; }
+  .rubric-table td { padding: 5px 8px; border-bottom: 1px solid var(--cu-rule); vertical-align: top; }
+  .rubric-table tr:nth-child(even) td { background: #fafafa; }
+  /* Scoring summary */
+  .scoring-box { background: var(--cu-sand); border: 1px solid var(--cu-rule); border-radius: 4px; padding: 10px 14px; margin: 14px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; font-family: var(--ui-font); font-size: 9pt; }
+  .score-cell { text-align: center; border: 1px solid var(--cu-rule); border-radius: 3px; padding: 7px 4px; background: #fff; }
+  .score-label { font-size: 8pt; color: var(--cu-muted); text-transform: uppercase; margin-bottom: 3px; }
+  .score-pts { font-size: 15pt; font-weight: bold; color: var(--cu-teal); }
+  .score-denom { font-size: 9pt; color: var(--cu-muted); }
+  /* Answer key (teacher copy) */
+  .answer-key { border: 2px dashed var(--cu-gold); border-radius: 4px; padding: 12px 16px; margin-top: 20px; }
+  .answer-key-label { font-family: var(--ui-font); font-size: 9pt; font-weight: bold; color: var(--cu-gold); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .key-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; font-family: var(--ui-font); font-size: 10pt; text-align: center; margin-bottom: 10px; }
+  .key-cell { border: 1px solid var(--cu-rule); border-radius: 3px; padding: 5px; }
+  .key-q { font-size: 8pt; color: var(--cu-muted); }
+  .key-a { font-weight: bold; color: var(--cu-teal); font-size: 11pt; }
+  .key-note { font-family: var(--ui-font); font-size: 9pt; color: #333; margin-top: 6px; }
+  .doc-footer { font-family: var(--ui-font); font-size: 8pt; color: var(--cu-muted); border-top: 1px solid var(--cu-rule); padding-top: 8px; margin-top: 16px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-eyebrow">Caphè University · Student Assessment</div>
+  <div class="cover-title">M02 Budgeting and Independent Living<br>Student Self-Assessment</div>
+  <div class="cover-subtitle">Module M02 · Sections A, B, and C · 15 points total</div>
+  <div class="cover-meta">Document COL-B-05 · CAPHE-CA-PF-001 · Module M02 · Standards: CDE PF-02 · Jump$tart Spending-12</div>
+</div>
+
+<div class="page">
+
+  <div class="student-info">
+    <div class="student-field">
+      <div class="student-label">Student Name</div>
+      <div style="min-height:18px;">&nbsp;</div>
+    </div>
+    <div class="student-field">
+      <div class="student-label">Class / Period</div>
+      <div style="min-height:18px;">&nbsp;</div>
+    </div>
+    <div class="student-field">
+      <div class="student-label">Date</div>
+      <div style="min-height:18px;">&nbsp;</div>
+    </div>
+  </div>
+
+  <!-- SECTION A -->
+  <div class="section-header">
+    Section A — Multiple Choice
+    <span class="section-points">6 questions · 1 point each · 6 points</span>
+  </div>
+
+  <div class="question-block">
+    <div class="question-num">1.</div>
+    <div class="question-text">Jordan earns $15.00 per hour and works 80 hours in a two-week pay period. What is Jordan's <strong>gross pay</strong> for this period?</div>
+    <div class="options">
+      <div class="option"><div class="option-bubble"></div> A. $900.00</div>
+      <div class="option"><div class="option-bubble"></div> B. $1,100.00</div>
+      <div class="option"><div class="option-bubble"></div> C. $1,200.00</div>
+      <div class="option"><div class="option-bubble"></div> D. $1,440.00</div>
+    </div>
+  </div>
+
+  <div class="question-block">
+    <div class="question-num">2.</div>
+    <div class="question-text">A budget must always be built using which of the following?</div>
+    <div class="options">
+      <div class="option"><div class="option-bubble"></div> A. Your hourly wage</div>
+      <div class="option"><div class="option-bubble"></div> B. Your gross monthly income</div>
+      <div class="option"><div class="option-bubble"></div> C. Your net (take-home) income</div>
+      <div class="option"><div class="option-bubble"></div> D. Your annual salary before deductions</div>
+    </div>
+  </div>
+
+  <div class="question-block">
+    <div class="question-num">3.</div>
+    <div class="question-text">Which of the following is a <strong>fixed need</strong> in the 2×2 expense framework?</div>
+    <div class="options">
+      <div class="option"><div class="option-bubble"></div> A. Weekly groceries</div>
+      <div class="option"><div class="option-bubble"></div> B. Monthly rent payment</div>
+      <div class="option"><div class="option-bubble"></div> C. A streaming subscription</div>
+      <div class="option"><div class="option-bubble"></div> D. Dining out on the weekend</div>
+    </div>
+  </div>
+
+  <div class="question-block">
+    <div class="question-num">4.</div>
+    <div class="question-text">In the 50/30/20 budgeting method, what does the "20" represent?</div>
+    <div class="options">
+      <div class="option"><div class="option-bubble"></div> A. 20% for housing costs</div>
+      <div class="option"><div class="option-bubble"></div> B. 20% for food and transportation</div>
+      <div class="option"><div class="option-bubble"></div> C. 20% for savings and debt repayment</div>
+      <div class="option"><div class="option-bubble"></div> D. 20% for personal wants</div>
+    </div>
+  </div>
+
+  <div class="question-block">
+    <div class="question-num">5.</div>
+    <div class="question-text">An emergency fund is primarily designed to cover which type of expense?</div>
+    <div class="options">
+      <div class="option"><div class="option-bubble"></div> A. Monthly rent or mortgage</div>
+      <div class="option"><div class="option-bubble"></div> B. Planned vacation costs</div>
+      <div class="option"><div class="option-bubble"></div> C. Unexpected, unplanned costs like a car repair</div>
+      <div class="option"><div class="option-bubble"></div> D. Daily coffee and meals</div>
+    </div>
+  </div>
+
+  <div class="question-block">
+    <div class="question-num">6.</div>
+    <div class="question-text">Which statement best describes why tracking spending is important for a budget?</div>
+    <div class="options">
+      <div class="option"><div class="option-bubble"></div> A. Tracking replaces the need to have a budget plan</div>
+      <div class="option"><div class="option-bubble"></div> B. Tracking shows you where actual spending differs from your plan so you can adjust</div>
+      <div class="option"><div class="option-bubble"></div> C. Tracking is only useful for people with high incomes</div>
+      <div class="option"><div class="option-bubble"></div> D. Tracking means writing down every purchase the same day you make it</div>
+    </div>
+  </div>
+
+  <!-- SECTION B -->
+  <div class="section-header">
+    Section B — Applied Scenario
+    <span class="section-points">5 points</span>
+  </div>
+
+  <div class="section-b-work">
+    <p style="font-size:10.5pt; margin-bottom:10px;"><strong>Jordan's Situation:</strong> Jordan just started a full-time job in California and brings home <strong>$2,400 per month</strong> in net (take-home) pay. Jordan wants to follow the <strong>50/30/20 rule</strong>.</p>
+
+    <div class="work-label">Step 1 — Calculate Jordan's budget allocations (2 points)</div>
+    <div class="budget-table-wrap">
+      <table class="budget-table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Percentage</th>
+            <th>Monthly Net Pay</th>
+            <th>Your Calculation</th>
+            <th>Dollar Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Needs</strong> (rent, food, utilities, transport)</td>
+            <td>50%</td>
+            <td>$2,400</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td><strong>Wants</strong> (entertainment, dining, subscriptions)</td>
+            <td>30%</td>
+            <td>$2,400</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td><strong>Savings / Debt Repayment</strong></td>
+            <td>20%</td>
+            <td>$2,400</td>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+          </tr>
+          <tr class="total-row">
+            <td colspan="4">Total (should equal net pay)</td>
+            <td>$___________</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="work-label" style="margin-top:12px;">Step 2 — Apply to Jordan's real expenses (2 points)</div>
+    <p style="font-size:10pt; margin-bottom:8px;">Jordan has the following monthly expenses. Categorize each as a <em>need</em> or <em>want</em> and check whether Jordan's budget is on track.</p>
+    <table class="budget-table">
+      <thead>
+        <tr>
+          <th>Expense</th>
+          <th>Monthly Cost</th>
+          <th>Need or Want?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Rent (shared apartment)</td><td>$750</td><td>&nbsp;</td></tr>
+        <tr><td>Groceries</td><td>$280</td><td>&nbsp;</td></tr>
+        <tr><td>Bus pass</td><td>$90</td><td>&nbsp;</td></tr>
+        <tr><td>Phone bill</td><td>$55</td><td>&nbsp;</td></tr>
+        <tr><td>Streaming services (Netflix + Spotify)</td><td>$30</td><td>&nbsp;</td></tr>
+        <tr><td>Dining out / takeout</td><td>$160</td><td>&nbsp;</td></tr>
+        <tr><td>Clothes shopping</td><td>$75</td><td>&nbsp;</td></tr>
+        <tr class="total-row"><td colspan="2"><strong>Total Needs:</strong> $__________ &nbsp;&nbsp; <strong>Total Wants:</strong> $__________</td><td>&nbsp;</td></tr>
+      </tbody>
+    </table>
+
+    <div class="work-label" style="margin-top:12px;">Step 3 — Analyze (1 point)</div>
+    <p style="font-size:10pt; margin-bottom:5px;">Is Jordan's spending on needs within the 50% limit? Is Jordan spending more or less than 30% on wants? Show your comparison below:</p>
+    <div class="write-area"></div>
+  </div>
+
+  <!-- SECTION C -->
+  <div class="section-header">
+    Section C — Personal Reflection
+    <span class="section-points">4 points · Rubric scored</span>
+  </div>
+
+  <p style="font-size:10pt; margin-bottom:8px;"><strong>Prompt:</strong> Think about your own spending habits or those of someone you know. Describe <strong>one real financial goal</strong> you could set for the next 6 months. Then explain: (1) which budgeting method you would use and why, (2) how you would track your spending, and (3) what you would do if an unexpected expense came up.</p>
+  <div class="write-area" style="min-height:100px;"></div>
+
+  <!-- Rubric -->
+  <table class="rubric-table" style="margin-top:10px;">
+    <thead>
+      <tr>
+        <th>Dimension</th>
+        <th style="text-align:center;">4 — Exceeds</th>
+        <th style="text-align:center;">3 — Meets</th>
+        <th style="text-align:center;">2 — Approaching</th>
+        <th style="text-align:center;">1 — Beginning</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Financial Goal</strong></td>
+        <td>Specific, measurable goal with a timeline and dollar amount</td>
+        <td>Clear goal with partial specifics</td>
+        <td>Goal stated but vague or unrealistic</td>
+        <td>No clear goal stated</td>
+      </tr>
+      <tr>
+        <td><strong>Budgeting Method</strong></td>
+        <td>Method named, choice clearly justified with personal reasoning</td>
+        <td>Method named with some justification</td>
+        <td>Method named but little justification</td>
+        <td>No method named or no justification</td>
+      </tr>
+      <tr>
+        <td><strong>Tracking Plan</strong></td>
+        <td>Specific tool or strategy described; explains how it helps</td>
+        <td>Tracking approach mentioned with some detail</td>
+        <td>Tracking mentioned but not described</td>
+        <td>No tracking approach</td>
+      </tr>
+      <tr>
+        <td><strong>Emergency Response</strong></td>
+        <td>Describes emergency fund or specific trade-off strategy; shows systems thinking</td>
+        <td>Acknowledges unexpected expense with a reasonable response</td>
+        <td>Acknowledges the issue but response is unclear</td>
+        <td>No response to unexpected expense prompt</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-family: var(--ui-font); font-size: 8.5pt; color: var(--cu-muted); margin-top: 4px;">Section C scoring: 4 dimensions × up to 1 point each = 4 points. Use the rubric row that best describes the response.</p>
+
+  <!-- Scoring Summary -->
+  <div class="scoring-box">
+    <div class="score-cell">
+      <div class="score-label">Section A</div>
+      <div class="score-pts">___</div>
+      <div class="score-denom">/ 6</div>
+    </div>
+    <div class="score-cell">
+      <div class="score-label">Section B</div>
+      <div class="score-pts">___</div>
+      <div class="score-denom">/ 5</div>
+    </div>
+    <div class="score-cell">
+      <div class="score-label">Section C</div>
+      <div class="score-pts">___</div>
+      <div class="score-denom">/ 4</div>
+    </div>
+    <div class="score-cell" style="border: 2px solid var(--cu-teal);">
+      <div class="score-label">Total</div>
+      <div class="score-pts">___</div>
+      <div class="score-denom">/ 15</div>
+    </div>
+  </div>
+
+  <!-- Answer Key (dashed border = teacher copy) -->
+  <div class="answer-key">
+    <div class="answer-key-label">Answer Key — Teacher Copy</div>
+    <div class="key-grid">
+      <div class="key-cell"><div class="key-q">Q1</div><div class="key-a">C</div></div>
+      <div class="key-cell"><div class="key-q">Q2</div><div class="key-a">C</div></div>
+      <div class="key-cell"><div class="key-q">Q3</div><div class="key-a">B</div></div>
+      <div class="key-cell"><div class="key-q">Q4</div><div class="key-a">C</div></div>
+      <div class="key-cell"><div class="key-q">Q5</div><div class="key-a">C</div></div>
+      <div class="key-cell"><div class="key-q">Q6</div><div class="key-a">B</div></div>
+    </div>
+    <div class="key-note"><strong>Section B answers:</strong> Needs: 50% × $2,400 = $1,200 · Wants: 30% × $2,400 = $720 · Savings: 20% × $2,400 = $480 · Jordan's actual needs: $750+$280+$90+$55 = $1,175 (under $1,200 ✓) · Actual wants: $30+$160+$75 = $265 (under $720 ✓) · Phone ($55) can be classified as either need or want — accept either if student justifies. Total shown: $1,440 of tracked expenses, leaving ~$960 unallocated (savings opportunity).</div>
+  </div>
+
+  <div class="doc-footer">
+    Caphè University · COL-B-05 · CAPHE-CA-PF-001 · Module M02 · 2026–2027 · Student Assessment<br>
+    Standards: CDE PF-02 · Jump$tart Spending-12-1b, Spending-12-1c, Spending-12-9a. All scenarios illustrative only — not financial advice.
+  </div>
+
+</div>
+</body>
+</html>

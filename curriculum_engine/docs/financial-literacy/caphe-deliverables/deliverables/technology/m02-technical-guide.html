@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M02 Technical Guide — Instructor and Student Setup</title>
+<style>
+:root { --bg:#fff; --fg:#1a1a1a; --accent:#b07d4f; --muted:#666; --border:#ddd; }
+@media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) { --bg:#1c1c1e; --fg:#f0ede8; --accent:#d4a76a; --muted:#aaa; --border:#3a3a3c; } }
+body { font-family: Georgia, serif; background:var(--bg); color:var(--fg); max-width:780px; margin:0 auto; padding:2rem 1.5rem; line-height:1.7; }
+h1 { font-size:1.6rem; color:var(--accent); border-bottom:3px solid var(--accent); padding-bottom:.5rem; }
+h2 { font-size:1.1rem; color:var(--accent); margin-top:1.5rem; border-left:4px solid var(--accent); padding-left:.75rem; }
+.code-block { background:#1c1c1e; color:#f0ede8; border-radius:6px; padding:.75rem 1rem; font-family:monospace; font-size:.88rem; margin:.5rem 0; overflow-x:auto; }
+table { width:100%;border-collapse:collapse;font-size:.88rem;margin:1rem 0; }
+th { background:var(--accent);color:#fff;padding:.4rem .75rem;text-align:left; }
+td { padding:.4rem .75rem;border:1px solid var(--border);vertical-align:top; }
+.pass { color:#059669;font-weight:bold; }
+.fail { color:#dc2626;font-weight:bold; }
+.note { background:color-mix(in srgb, var(--accent) 10%, var(--bg)); border-left:4px solid var(--accent); padding:.5rem 1rem; font-size:.9rem; margin:.5rem 0; }
+footer { font-size:.8rem; color:var(--muted); margin-top:3rem; border-top:1px solid var(--border); padding-top:1rem; }
+</style>
+</head>
+<body>
+<h1>M02 Technical Guide</h1>
+<p style="font-size:.9rem;color:var(--muted)">D08-04 · Game Launch · Browser Compatibility · Paper Fallback · Moodle Submission · v0.1.0 · 2026-11-13</p>
+
+<h2>1. BudgetScene Game — The First Paycheck</h2>
+<p>The BudgetScene simulation runs entirely in the browser. No login required. No PII collected. Session data is local only and clears when the browser tab closes.</p>
+
+<h3 style="font-size:.95rem;color:var(--muted);margin-top:.8rem">Game Launch</h3>
+<p>Open the game by navigating to the index.html in the course's games directory, or access it through the Moodle Capstone section's External Resource link.</p>
+<div class="code-block">
+  # Local preview (instructor machine)
+  open curriculum_engine/games/the_first_paycheck/public/index.html
+
+  # Moodle iframe src (after deployment)
+  &lt;iframe src="https://[your-domain]/games/budgetscene/" width="100%" height="600"&gt;&lt;/iframe&gt;
+</div>
+
+<h3 style="font-size:.95rem;color:var(--muted);margin-top:.8rem">Browser Compatibility</h3>
+<table>
+  <thead><tr><th>Browser</th><th>Version</th><th>Desktop</th><th>Mobile/Tablet</th></tr></thead>
+  <tbody>
+    <tr><td>Chrome</td><td>120+</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+    <tr><td>Firefox</td><td>115+</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+    <tr><td>Safari</td><td>17+</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+    <tr><td>Edge (Chromium)</td><td>120+</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+    <tr><td>Internet Explorer 11</td><td>—</td><td><span class="fail">NOT SUPPORTED</span></td><td>—</td></tr>
+  </tbody>
+</table>
+
+<div class="note"><strong>Chromebook note:</strong> CAPHE-FIN-001 is fully compatible with Chromebook + ChromeOS (Chrome 120+). No app install required.</div>
+
+<h2>2. Moodle Course — CAPHE-FIN-001</h2>
+<table>
+  <thead><tr><th>Setting</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Moodle version</td><td>5.2.1+</td></tr>
+    <tr><td>Course ID</td><td>7</td></tr>
+    <tr><td>Shortname</td><td>CAPHE-FIN-001</td></tr>
+    <tr><td>Local URL (dev)</td><td>http://localhost:8890/course/view.php?id=7</td></tr>
+    <tr><td>Gradebook aggregation</td><td>Weighted mean of grades</td></tr>
+    <tr><td>Course visibility</td><td>Hidden → set Visible before student enrollment</td></tr>
+    <tr><td>Guest access</td><td>Disabled (enrollment required)</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Gradebook Setup (Manual Steps)</h2>
+<p>Navigate to: Course &gt; Grades &gt; Gradebook setup &gt; set Weighted mean aggregation</p>
+<table>
+  <thead><tr><th>Grade Item</th><th>Weight</th><th>Section</th></tr></thead>
+  <tbody>
+    <tr><td>M03 Quiz — Banking</td><td>5%</td><td>3</td></tr>
+    <tr><td>M04 Quiz — Income + Pay</td><td>5%</td><td>5</td></tr>
+    <tr><td>M06 Quiz — Budgeting ★</td><td>10%</td><td>6</td></tr>
+    <tr><td>M07 Quiz — Credit</td><td>5%</td><td>8 (via section 7 quiz)</td></tr>
+    <tr><td>Midterm Assessment</td><td>20%</td><td>11</td></tr>
+    <tr><td>M13 Quiz — Investing</td><td>5%</td><td>14</td></tr>
+    <tr><td>The First Paycheck (Capstone)</td><td>25%</td><td>19</td></tr>
+    <tr><td>Final Assessment</td><td>25%</td><td>19</td></tr>
+    <tr><td style="font-weight:bold">TOTAL</td><td style="font-weight:bold">100%</td><td></td></tr>
+  </tbody>
+</table>
+
+<h2>4. Student Enrollment</h2>
+<ol style="font-size:.9rem">
+  <li>Admin → Site administration → Courses → Manage courses → CAPHE-FIN-001</li>
+  <li>Enrolled users → Enroll users (manual enrollment) or use cohort sync</li>
+  <li>Test enrollment: Create a test student account; verify gradebook totals to 100%</li>
+  <li>Set course visibility to "Visible" after enrollment verified</li>
+</ol>
+
+<h2>5. Troubleshooting</h2>
+<table>
+  <thead><tr><th>Issue</th><th>Likely Cause</th><th>Fix</th></tr></thead>
+  <tbody>
+    <tr><td>Game won't load in Moodle iframe</td><td>Content Security Policy (X-Frame-Options)</td><td>Ensure game server sends X-Frame-Options: ALLOWALL or deploy to same origin as Moodle</td></tr>
+    <tr><td>Quiz shows 0 questions</td><td>Question bank not assigned to quiz</td><td>Quiz settings → Question bank → Add all questions from Foundations bank</td></tr>
+    <tr><td>Gradebook shows percentages not points</td><td>Aggregation mode mismatch</td><td>Gradebook setup → Change aggregation to "Weighted mean of grades"</td></tr>
+    <tr><td>Student can't see course</td><td>Course visibility set to Hidden</td><td>Course settings → Visibility → Show</td></tr>
+  </tbody>
+</table>
+
+<footer>CAPHE-FIN-001 · M02 Technical Guide · D08-04 · v0.1.0 · 2026-11-13</footer>
+</body>
+</html>

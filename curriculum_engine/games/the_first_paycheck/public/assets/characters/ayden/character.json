@@ -1,0 +1,28 @@
+{
+  "id": "ayden",
+  "name": "Ayden",
+  "version": "0.1.0",
+  "style": "modern-2d-animation",
+  "detail": "high",
+  "role": "learner-avatar",
+  "scenes": ["PaycheckScene", "BankingScene", "BudgetScene", "UnexpectedScene", "ReviewScene"],
+  "canvas": { "width": 400, "height": 600, "scale": 2 },
+  "defaultPose": "idle",
+  "anchor": { "x": 0.5, "y": 1.0 },
+  "colorToken": "#2E8A9E",
+  "poses": {
+    "idle":        "source/ayden-idle.svg",
+    "talking":     "source/ayden-talking.svg",
+    "thinking":    "source/ayden-thinking.svg",
+    "happy":       "source/ayden-happy.svg",
+    "concerned":   "source/ayden-concerned.svg",
+    "surprised":   "source/ayden-surprised.svg",
+    "explaining":  "source/ayden-explaining.svg",
+    "celebrating": "source/ayden-celebrating.svg"
+  },
+  "status": {
+    "source": "complete",
+    "export": "pending",
+    "figmaFile": null
+  }
+}

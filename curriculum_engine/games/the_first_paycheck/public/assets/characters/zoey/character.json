@@ -1,0 +1,30 @@
+{
+  "id": "zoey",
+  "name": "Zoey",
+  "version": "0.1.0",
+  "style": "modern-2d-animation",
+  "detail": "high",
+  "role": "financial-coach",
+  "scenes": ["PaycheckScene", "BankingScene", "BudgetScene", "UnexpectedScene", "ReviewScene"],
+  "canvas": { "width": 400, "height": 600, "scale": 2 },
+  "defaultPose": "explaining",
+  "anchor": { "x": 0.5, "y": 1.0 },
+  "colorToken": "#E8A020",
+  "poses": {
+    "idle":        "source/zoey-idle.svg",
+    "talking":     "source/zoey-talking.svg",
+    "thinking":    "source/zoey-thinking.svg",
+    "happy":       "source/zoey-happy.svg",
+    "concerned":   "source/zoey-concerned.svg",
+    "surprised":   "source/zoey-surprised.svg",
+    "explaining":  "source/zoey-explaining.svg",
+    "celebrating": "source/zoey-celebrating.svg"
+  },
+  "figmaFrameNaming": "zoey/idle, zoey/explaining, zoey/happy ... (8 frames total)",
+  "status": {
+    "source": "complete",
+    "export": "pending",
+    "figmaFile": null,
+    "notes": "Hand-authored SVGs v0.1 — 8 poses, feminine update applied 2026-11-10"
+  }
+}

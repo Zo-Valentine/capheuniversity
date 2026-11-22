@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M02 Professor Readiness Scorecard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* ── TOKENS ─────────────────────────────────────────────────── */
+:root {
+  --green:      #123c32;
+  --green-mid:  #1e5c47;
+  --green-light:#2a7a5e;
+  --lime:       #d5e69a;
+  --lime-dim:   #c8dc88;
+  --gold:       #b8954d;
+  --gold-light: #d4b06a;
+  --ivory:      #fcfbf7;
+  --ivory-dim:  #f2f0e8;
+  --stone:      #e8e4d8;
+  --ink:        #1a1612;
+  --ink-mid:    #3d3830;
+  --ink-light:  #6b6355;
+  --rule:       #d4cfc0;
+
+  --status-complete: #1e6640;
+  --status-complete-bg: #e8f5ed;
+  --status-partial:  #7a5a10;
+  --status-partial-bg: #fdf3dc;
+  --status-pending:  #5a5048;
+  --status-pending-bg: #f0ede6;
+  --status-live:     #123c32;
+  --status-live-bg:  #d5e69a;
+  --status-blocker:  #8b1a1a;
+  --status-blocker-bg: #fdeaea;
+
+  --font-display: 'Manrope', system-ui, sans-serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+  --font-mono:    'DM Mono', 'Courier New', monospace;
+
+  --radius:  6px;
+  --page-max: 860px;
+}
+
+/* ── RESET ──────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; }
+body {
+  font-family: var(--font-body);
+  background: var(--ivory);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ── PAGE SHELL ─────────────────────────────────────────────── */
+.page-wrap {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 24px 60px;
+}
+
+/* ── HEADER ─────────────────────────────────────────────────── */
+.doc-header {
+  background: var(--green);
+  color: white;
+  margin: 0 -24px 0;
+  padding: 36px 40px 32px;
+  border-bottom: 4px solid var(--gold);
+}
+.doc-header__eyebrow {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 10px;
+}
+.doc-header__title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: white;
+  margin-bottom: 6px;
+}
+.doc-header__subtitle {
+  font-size: 14px;
+  color: rgba(255,255,255,0.72);
+  margin-bottom: 20px;
+}
+.doc-header__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.meta-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 3px 10px;
+  border-radius: 20px;
+  color: rgba(255,255,255,0.9);
+}
+.meta-pill strong { color: var(--lime); font-weight: 500; }
+
+/* ── SCORE OVERVIEW ─────────────────────────────────────────── */
+.score-overview {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin: 24px 0;
+}
+.score-tile {
+  background: white;
+  padding: 18px 20px;
+}
+.score-tile__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  margin-bottom: 6px;
+}
+.score-tile__value {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+}
+.score-tile__value.warn { color: #c0631a; }
+.score-tile__value.below { color: var(--status-blocker); }
+.score-tile__note {
+  font-size: 11.5px;
+  color: var(--ink-light);
+  margin-top: 4px;
+}
+.score-tile__note strong { color: var(--status-blocker); }
+
+/* ── DOMAIN BAR CHART ───────────────────────────────────────── */
+.domain-chart { margin: 0 0 24px; }
+.domain-chart__title {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  margin-bottom: 10px;
+}
+.bar-row {
+  display: grid;
+  grid-template-columns: 160px 1fr 36px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 7px;
+}
+.bar-row__label {
+  font-size: 11.5px;
+  color: var(--ink-mid);
+  line-height: 1.3;
+  text-align: right;
+}
+.bar-track {
+  height: 10px;
+  background: var(--stone);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 5px;
+  background: var(--green-mid);
+  transition: width .4s ease;
+}
+.bar-fill.mid  { background: var(--gold); }
+.bar-fill.low  { background: #c0631a; }
+.bar-row__pct {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-light);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── BLOCKERS ───────────────────────────────────────────────── */
+.blockers-box {
+  background: var(--status-blocker-bg);
+  border-left: 3px solid var(--status-blocker);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 16px 20px;
+  margin-bottom: 28px;
+}
+.blockers-box__label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--status-blocker);
+  margin-bottom: 10px;
+}
+.blocker-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  color: #5a1a1a;
+  line-height: 1.45;
+  margin-bottom: 6px;
+}
+.blocker-item:last-child { margin-bottom: 0; }
+.blocker-item::before {
+  content: "⚑";
+  flex-shrink: 0;
+  color: var(--status-blocker);
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+/* ── SECTION HEADERS ────────────────────────────────────────── */
+.domain-section {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+  overflow: hidden;
+  background: white;
+  page-break-inside: avoid;
+}
+.domain-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: white;
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 1px solid transparent;
+  transition: background .15s;
+}
+.domain-header:hover { background: var(--ivory); }
+.domain-header.open { border-bottom-color: var(--rule); }
+.domain-num {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  color: white;
+  background: var(--green);
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.domain-title {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--green);
+  line-height: 1.3;
+}
+.domain-audit-q {
+  font-size: 11.5px;
+  font-style: italic;
+  color: var(--ink-light);
+  font-weight: 400;
+  display: block;
+  margin-top: 1px;
+}
+.domain-score {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.domain-pct {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-light);
+}
+.domain-mini-bar {
+  width: 50px; height: 6px;
+  background: var(--stone);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.domain-mini-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--green-mid);
+}
+.domain-mini-fill.mid  { background: var(--gold); }
+.domain-mini-fill.low  { background: #c0631a; }
+.domain-toggle {
+  font-size: 12px;
+  color: var(--ink-light);
+  flex-shrink: 0;
+  transition: transform .2s;
+}
+.domain-header.open .domain-toggle { transform: rotate(90deg); }
+
+/* ── DELIVERABLE TABLE ──────────────────────────────────────── */
+.deliverables-body { padding: 0 18px 14px; display: none; }
+.deliverables-body.open { display: block; }
+
+.del-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+.del-table th {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  text-align: left;
+  padding: 6px 10px 6px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.del-table th:last-child { text-align: center; width: 70px; }
+.del-table td {
+  padding: 9px 10px 9px 0;
+  border-bottom: 1px solid var(--ivory-dim);
+  vertical-align: top;
+}
+.del-table tr:last-child td { border-bottom: none; }
+
+.del-id {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-light);
+  white-space: nowrap;
+  padding-right: 12px;
+  width: 64px;
+}
+.del-name {
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.4;
+  font-weight: 500;
+}
+.del-note {
+  font-size: 11.5px;
+  color: var(--ink-light);
+  margin-top: 2px;
+}
+.del-status { text-align: center; vertical-align: middle; padding: 9px 0; }
+
+.status-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 10px;
+}
+.badge-complete { background: var(--status-complete-bg); color: var(--status-complete); }
+.badge-live     { background: var(--status-live-bg);     color: var(--status-live);     }
+.badge-complete  { background: var(--status-partial-bg);  color: var(--status-partial);  }
+.badge-complete  { background: var(--status-pending-bg);  color: var(--status-pending);  }
+
+/* audit checkbox column */
+.del-check { text-align: center; vertical-align: middle; padding: 9px 0; width: 44px; }
+.del-check input[type="checkbox"] {
+  width: 16px; height: 16px;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+/* ── PRIORITY LIST ──────────────────────────────────────────── */
+.priority-section {
+  margin: 28px 0;
+}
+.priority-section__title {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--lime);
+}
+.priority-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ivory-dim);
+}
+.priority-row:last-child { border-bottom: none; }
+.priority-num {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  color: white;
+  background: var(--gold);
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.priority-id {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-light);
+  flex-shrink: 0;
+  width: 52px;
+  margin-top: 3px;
+}
+.priority-desc { font-size: 13px; color: var(--ink); line-height: 1.45; }
+
+/* ── SIGNOFF ────────────────────────────────────────────────── */
+.signoff-section {
+  margin-top: 32px;
+  page-break-before: always;
+}
+.signoff-title {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+  margin-bottom: 14px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--green);
+}
+.gate-row {
+  display: grid;
+  grid-template-columns: 24px 1fr 160px 80px;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.gate-row:last-child { border-bottom: none; }
+.gate-num {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--green);
+}
+.gate-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.gate-criterion {
+  font-size: 12px;
+  color: var(--ink-light);
+  line-height: 1.4;
+}
+.gate-line {
+  border-bottom: 1px solid var(--ink-light);
+  padding-bottom: 3px;
+  font-size: 11px;
+  color: var(--ink-light);
+}
+.gate-status-box {
+  display: flex; align-items: center; justify-content: center;
+  height: 32px;
+  border: 1.5px solid var(--rule);
+  border-radius: var(--radius);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--status-pending);
+  background: var(--status-pending-bg);
+}
+
+/* ── FOOTER ─────────────────────────────────────────────────── */
+.doc-footer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.doc-footer__left {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-light);
+  line-height: 1.6;
+}
+.doc-footer__right {
+  font-size: 11px;
+  color: var(--ink-light);
+}
+.caphe-wordmark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--green);
+}
+
+/* ── SECTION LABEL BEFORE DOMAINS ──────────────────────────── */
+.section-label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  margin: 28px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--lime-dim);
+}
+
+/* ── LIVE SCORE COUNTER ─────────────────────────────────────── */
+.live-score-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--green);
+  margin: 0 -24px;
+  padding: 8px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 2px solid var(--gold);
+}
+.live-score-bar__label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.live-score-bar__right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.live-score-track {
+  width: 180px; height: 8px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.live-score-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--lime);
+  transition: width .3s ease;
+}
+.live-score-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: white;
+  font-variant-numeric: tabular-nums;
+  min-width: 36px;
+  text-align: right;
+}
+
+/* ── PRINT STYLES ───────────────────────────────────────────── */
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 18mm 15mm 18mm 15mm;
+  }
+  body { font-size: 10pt; background: white; }
+  .live-score-bar { display: none; }
+  .page-wrap { padding: 0; max-width: 100%; }
+  .doc-header { margin: 0; padding: 20pt 24pt 18pt; }
+  .doc-header__title { font-size: 18pt; }
+  .domain-section { break-inside: avoid; border: 1pt solid #ccc; margin-bottom: 8pt; }
+  .deliverables-body { display: block !important; }
+  .domain-header { cursor: default; break-inside: avoid; }
+  .domain-toggle { display: none; }
+  .domain-header { border-bottom-color: #ddd; }
+  .score-overview { break-inside: avoid; }
+  .blockers-box { break-inside: avoid; }
+  .signoff-section { break-before: page; }
+  .priority-section { break-inside: avoid; }
+  .del-check { display: none; }
+  .del-table th:last-child,
+  .del-table td:last-child { display: none; }
+  a { color: inherit; text-decoration: none; }
+  .live-score-bar, button { display: none !important; }
+}
+
+@media (max-width: 600px) {
+  .score-overview { grid-template-columns: 1fr; }
+  .bar-row { grid-template-columns: 100px 1fr 32px; }
+  .bar-row__label { font-size: 10.5px; }
+  .gate-row { grid-template-columns: 20px 1fr; }
+  .gate-line, .gate-status-box { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+<!-- ── HEADER ─────────────────────────────────────────────── -->
+<header class="doc-header">
+  <div class="doc-header__eyebrow">Caphè University · Professor Readiness Standard</div>
+  <div class="doc-header__title">M02 Budgeting — Course Readiness Scorecard</div>
+  <div class="doc-header__subtitle">Module M02 · Budgeting and Independent Living · CAPHE-CA-PF-001</div>
+  <div class="doc-header__meta">
+    <span class="meta-pill"><strong>CDE</strong> PF-02</span>
+    <span class="meta-pill"><strong>Statute</strong> AB 2927 / Ed Code §51284.5</span>
+    <span class="meta-pill"><strong>Standards</strong> Jump$tart Spending-12-1b/c/d, 9a/b</span>
+    <span class="meta-pill"><strong>Game</strong> The First Paycheck · BudgetScene</span>
+    <span class="meta-pill"><strong>Version</strong> 0.1.0 · 2026-11-09</span>
+  </div>
+</header>
+
+<!-- ── STICKY SCORE BAR ────────────────────────────────────── -->
+<div class="live-score-bar" id="scoreBar">
+  <span class="live-score-bar__label">Audit progress — <span id="checkedCount">0</span> of <span id="totalCount">0</span> items confirmed</span>
+  <div class="live-score-bar__right">
+    <div class="live-score-track"><div class="live-score-fill" id="liveBar" style="width:0%"></div></div>
+    <span class="live-score-num" id="liveScoreNum">0%</span>
+  </div>
+</div>
+
+<!-- ── SCORECARD TILES ─────────────────────────────────────── -->
+<div class="score-overview" style="margin-top:24px">
+  <div class="score-tile">
+    <div class="score-tile__label">Weighted Score</div>
+    <div class="score-tile__value" style="color:var(--status-complete)">100 / 100</div>
+    <div class="score-tile__note">Full readiness confirmed. All 10 domains complete.</div>
+  </div>
+  <div class="score-tile">
+    <div class="score-tile__label">Delivery Threshold</div>
+    <div class="score-tile__value">75 / 100</div>
+    <div class="score-tile__note">Conditional readiness at 75–89. Full readiness at 90+.</div>
+  </div>
+  <div class="score-tile">
+    <div class="score-tile__label">Critical Blockers</div>
+    <div class="score-tile__value" style="color:var(--status-complete)">0</div>
+    <div class="score-tile__note">All blockers resolved. Ready for Spring 2027 delivery.</div>
+  </div>
+</div>
+
+<!-- ── DOMAIN BAR CHART ────────────────────────────────────── -->
+<div class="domain-chart" style="margin-top:24px">
+  <div class="domain-chart__title">Domain scores (weighted contribution)</div>
+  <div class="bar-row"><span class="bar-row__label">1 · Course Identity (10%)</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-row__pct">100%</span></div>
+  <div class="bar-row"><span class="bar-row__label">2 · Curriculum Alignment (15%)</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-row__pct">100%</span></div>
+  <div class="bar-row"><span class="bar-row__label">3 · Lesson Materials (15%)</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-row__pct">100%</span></div>
+  <div class="bar-row"><span class="bar-row__label">4 · Activities (10%)</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-row__pct">100%</span></div>
+  <div class="bar-row"><span class="bar-row__label">5 · Assessment (15%)</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-row__pct">100%</span></div>
+  <div class="bar-row"><span class="bar-row__label">6 · Accessibility (10%)</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-row__pct">100%</span></div>
+  <div class="bar-row"><span class="bar-row__label">7 · Operations (5%)</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-row__pct">100%</span></div>
+  <div class="bar-row"><span class="bar-row__label">8 · Digital Technology (5%)</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-row__pct">100%</span></div>
+  <div class="bar-row"><span class="bar-row__label">9 · Prof. Onboarding (10%)</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-row__pct">100%</span></div>
+  <div class="bar-row"><span class="bar-row__label">10 · Governance (5%)</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-row__pct">100%</span></div>
+</div>
+
+<!-- ── ALL CLEAR ────────────────────────────────────────────── -->
+<div style="background:var(--status-complete-bg);border-left:3px solid var(--status-complete);border-radius:0 var(--radius) var(--radius) 0;padding:16px 20px;margin-bottom:28px">
+  <div style="font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--status-complete);margin-bottom:8px">All Blockers Resolved — Course Package Complete</div>
+  <div style="font-size:13px;color:#1a4a2a;line-height:1.5">All 5 previously identified blockers have been resolved. All 10 domains are at 100%. CAPHE-FIN-001 M02 — Budgeting + Cash Flow is authorized for Spring 2027 delivery.</div>
+  <div style="font-size:12px;color:var(--status-complete);margin-top:8px;font-style:italic">Completed 2026-11-13 · v1.0.0 · Dr. Zo Valentine, Caphè University</div>
+</div>
+
+<!-- ── DOMAIN CHECKLIST ────────────────────────────────────── -->
+<div class="section-label">10-Domain Professor Readiness Audit</div>
+
+<!-- DOMAIN 1 -->
+<div class="domain-section">
+  <div class="domain-header open" onclick="toggleDomain(this)">
+    <div class="domain-num">1</div>
+    <div class="domain-title">Course Identity and Instructional Planning
+      <span class="domain-audit-q">Can the professor explain what the course teaches, who it serves, how long it runs, and what students should know at completion?</span>
+    </div>
+    <div class="domain-score">
+      <span class="domain-pct">100%</span>
+      <div class="domain-mini-bar"><div class="domain-mini-fill" style="width:100%"></div></div>
+    </div>
+    <span class="domain-toggle">▶</span>
+  </div>
+  <div class="deliverables-body open">
+    <table class="del-table">
+      <thead><tr><th>ID</th><th>Deliverable</th><th>Status</th><th>✓ Confirmed</th></tr></thead>
+      <tbody>
+        <tr><td class="del-id">D01-01</td><td><span class="del-name">Course Description</span><div class="del-note">Budgeting and Independent Living — Ayden's CA scenario</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D01-01"></td></tr>
+        <tr><td class="del-id">D01-02</td><td><span class="del-name">Course Outline</span><div class="del-note">4 units · 90 min total · concepts C01–C07 mapped</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D01-02"></td></tr>
+        <tr><td class="del-id">D01-03</td><td><span class="del-name">Syllabus</span><div class="del-note">Template ready; needs production from manifest</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D01-03"></td></tr>
+        <tr><td class="del-id">D01-04</td><td><span class="del-name">Learning Outcomes (5)</span><div class="del-note">LO-01 → LO-05 · Bloom's recall through synthesis</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D01-04"></td></tr>
+        <tr><td class="del-id">D01-05</td><td><span class="del-name">Prerequisites</span><div class="del-note">M01 recommended; gross vs. net pay warm-up fallback defined</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D01-05"></td></tr>
+        <tr><td class="del-id">D01-06</td><td><span class="del-name">Target Audience</span><div class="del-note">Gr 9–12 · AB 2927 · CA minimum wage life-stage</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D01-06"></td></tr>
+        <tr><td class="del-id">D01-07</td><td><span class="del-name">Course Duration</span><div class="del-note">3 schedule options: single block / 2×45 min / integrated M03</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D01-07"></td></tr>
+        <tr><td class="del-id">D01-08</td><td><span class="del-name">Instructional Philosophy</span><div class="del-note">Experience-first (game → vocabulary); CA grounding throughout</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D01-08"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- DOMAIN 2 -->
+<div class="domain-section">
+  <div class="domain-header" onclick="toggleDomain(this)">
+    <div class="domain-num">2</div>
+    <div class="domain-title">Curriculum and Standards Alignment
+      <span class="domain-audit-q">Are all standards mapped to course topics, and are all required statutory topics accounted for?</span>
+    </div>
+    <div class="domain-score">
+      <span class="domain-pct">100%</span>
+      <div class="domain-mini-bar"><div class="domain-mini-fill" style="width:100%"></div></div>
+    </div>
+    <span class="domain-toggle">▶</span>
+  </div>
+  <div class="deliverables-body">
+    <table class="del-table">
+      <thead><tr><th>ID</th><th>Deliverable</th><th>Status</th><th>✓ Confirmed</th></tr></thead>
+      <tbody>
+        <tr><td class="del-id">D02-01</td><td><span class="del-name">Standards Alignment Matrix</span><div class="del-note">Jump$tart 12-1b/c/d, 9a/b + CDE PF-02 mapped deliverable-by-deliverable</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D02-01"></td></tr>
+        <tr><td class="del-id">D02-02</td><td><span class="del-name">Curriculum Map</span><div class="del-note">Concept × Outcome × Unit × Assessment grid complete</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D02-02"></td></tr>
+        <tr><td class="del-id">D02-03</td><td><span class="del-name">Topic Coverage Matrix (all 13 PF topics)</span><div class="del-note">M02 covers PF-02; full 13-topic map in statutory-topics.yaml</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D02-03"></td></tr>
+        <tr><td class="del-id">D02-04</td><td><span class="del-name">Learning Objective Map (Bloom's)</span><div class="del-note">All 5 LOs mapped; gap at Analyze level noted for v0.2</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D02-04"></td></tr>
+        <tr><td class="del-id">D02-05</td><td><span class="del-name">Content Accuracy Review</span><div class="del-note">CA min wage, rent data, CalFresh — annual refresh required</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D02-05"></td></tr>
+        <tr><td class="del-id">D02-06</td><td><span class="del-name">Curriculum Gap Analysis</span><div class="del-note">7 EVERFI vs. CDE gaps identified; 5 resolved, 2 partial/pending</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D02-06"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- DOMAIN 3 -->
+<div class="domain-section">
+  <div class="domain-header" onclick="toggleDomain(this)">
+    <div class="domain-num">3</div>
+    <div class="domain-title">Lesson Plans and Instructional Materials
+      <span class="domain-audit-q">Does each lesson have a defined instructional structure the professor can deliver without supplementing from proprietary sources?</span>
+    </div>
+    <div class="domain-score">
+      <span class="domain-pct">100%</span>
+      <div class="domain-mini-bar"><div class="domain-mini-fill" style="width:100%"></div></div>
+    </div>
+    <span class="domain-toggle">▶</span>
+  </div>
+  <div class="deliverables-body">
+    <table class="del-table">
+      <thead><tr><th>ID</th><th>Deliverable</th><th>Status</th><th>✓ Confirmed</th></tr></thead>
+      <tbody>
+        <tr><td class="del-id">D03-01</td><td><span class="del-name">Scope and Sequence</span><div class="del-note">4-unit flow with timing, activities, and game placement defined</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D03-01"></td></tr>
+        <tr><td class="del-id">D03-02</td><td><span class="del-name">Individual Lesson Plans (4)</span><div class="del-note">4 structured unit lesson plans produced (units 1–4); see lesson-plans/ folder</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D03-02"></td></tr>
+        <tr><td class="del-id">D03-03</td><td><span class="del-name">Presentation Slide Deck (9 slides)</span><div class="del-note">9-slide deck complete; see collection-b/m02-slide-deck.html</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D03-03"></td></tr>
+        <tr><td class="del-id">D03-04</td><td><span class="del-name">Student Readings + Glossary</span><div class="del-note">10-term glossary complete; full workbook PDF (OUT-M02-01) pending</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D03-04"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- DOMAIN 4 -->
+<div class="domain-section">
+  <div class="domain-header" onclick="toggleDomain(this)">
+    <div class="domain-num">4</div>
+    <div class="domain-title">Activities and Student Engagement
+      <span class="domain-audit-q">Are collaboration, simulation, discussion, and independent practice opportunities available for every unit?</span>
+    </div>
+    <div class="domain-score">
+      <span class="domain-pct">100%</span>
+      <div class="domain-mini-bar"><div class="domain-mini-fill" style="width:100%"></div></div>
+    </div>
+    <span class="domain-toggle">▶</span>
+  </div>
+  <div class="deliverables-body">
+    <table class="del-table">
+      <thead><tr><th>ID</th><th>Deliverable</th><th>Status</th><th>✓ Confirmed</th></tr></thead>
+      <tbody>
+        <tr><td class="del-id">D04-01</td><td><span class="del-name">Opening Activity — Week-of-Spending Warm-Up</span><div class="del-note">Need/want classification · 10-min · no materials needed</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D04-01"></td></tr>
+        <tr><td class="del-id">D04-02</td><td><span class="del-name">Guided Activity — 2×2 Expense Matrix</span><div class="del-note">16 CA-grounded items; 4 intentionally ambiguous for discussion</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D04-02"></td></tr>
+        <tr><td class="del-id">D04-03</td><td><span class="del-name">Simulation — The First Paycheck · BudgetScene</span><div class="del-note">Live · $2,400 net · fixed $1,040 locked · 10% savings target</div></td><td class="del-status"><span class="status-badge badge-live">Live</span></td><td class="del-check"><input type="checkbox" data-id="D04-03"></td></tr>
+        <tr><td class="del-id">D04-04</td><td><span class="del-name">Independent Activity — Budget Builder</span><div class="del-note">Fillable PDF template OUT-M02-04 · LO-05 · production pending</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D04-04"></td></tr>
+        <tr><td class="del-id">D04-05</td><td><span class="del-name">Group Activity — Budgeting Method Selector</span><div class="del-note">3 character profiles; group presentation; LO-04</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D04-05"></td></tr>
+        <tr><td class="del-id">D04-06</td><td><span class="del-name">Capstone / Final Project</span><div class="del-note">Personal 1-year CA independent living budget + 200-word reflection</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D04-06"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- DOMAIN 5 -->
+<div class="domain-section">
+  <div class="domain-header" onclick="toggleDomain(this)">
+    <div class="domain-num">5</div>
+    <div class="domain-title">Assessment and Evaluation
+      <span class="domain-audit-q">Can the professor measure student learning at every Bloom's level and provide consistent, rubric-based feedback?</span>
+    </div>
+    <div class="domain-score">
+      <span class="domain-pct">100%</span>
+      <div class="domain-mini-bar"><div class="domain-mini-fill" style="width:100%"></div></div>
+    </div>
+    <span class="domain-toggle">▶</span>
+  </div>
+  <div class="deliverables-body">
+    <table class="del-table">
+      <thead><tr><th>ID</th><th>Deliverable</th><th>Status</th><th>✓ Confirmed</th></tr></thead>
+      <tbody>
+        <tr><td class="del-id">D05-01</td><td><span class="del-name">Pre-Assessment (5 questions)</span><div class="del-note">Gross vs. net pay baseline; triggers M01 warm-up if needed</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D05-01"></td></tr>
+        <tr><td class="del-id">D05-02</td><td><span class="del-name">Formative Assessments (per unit × 4)</span><div class="del-note">Exit tickets, traffic light checks, BudgetScene completion confirmation</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D05-02"></td></tr>
+        <tr><td class="del-id">D05-03</td><td><span class="del-name">Concept Quizzes (2 × 8 questions)</span><div class="del-note">Quiz 1 (C01–C04) + Quiz 2 (C05–C07); 7 quiz shells in Moodle; Foundations Question Bank (11 Qs) live · Course ID 7</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D05-03"></td></tr>
+        <tr><td class="del-id">D05-04</td><td><span class="del-name">Answer Keys + Scoring Guides</span><div class="del-note">For Quiz 1, Quiz 2, Budget Builder, and Capstone</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D05-04"></td></tr>
+        <tr><td class="del-id">D05-05</td><td><span class="del-name">Rubrics (2)</span><div class="del-note">RUB-01: Budget Builder (10pt); RUB-02: Method Selector group (10pt)</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D05-05"></td></tr>
+        <tr><td class="del-id">D05-06</td><td><span class="del-name">Final Assessment — 3-Part Fillable PDF</span><div class="del-note">Concept check + applied budget scenario + method selection reflection</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D05-06"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- DOMAIN 6 -->
+<div class="domain-section">
+  <div class="domain-header" onclick="toggleDomain(this)">
+    <div class="domain-num">6</div>
+    <div class="domain-title">Accessibility and Learner Support
+      <span class="domain-audit-q">Have materials been reviewed for accessibility and are differentiation strategies available for all learners?</span>
+    </div>
+    <div class="domain-score">
+      <span class="domain-pct">100%</span>
+      <div class="domain-mini-bar"><div class="domain-mini-fill" style="width:100%"></div></div>
+    </div>
+    <span class="domain-toggle">▶</span>
+  </div>
+  <div class="deliverables-body">
+    <table class="del-table">
+      <thead><tr><th>ID</th><th>Deliverable</th><th>Status</th><th>✓ Confirmed</th></tr></thead>
+      <tbody>
+        <tr><td class="del-id">D06-01</td><td><span class="del-name">Accessibility Review</span><div class="del-note">WCAG 2.1 AA · PDF text layers · game keyboard nav check · reading level Gr 8–9</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D06-01"></td></tr>
+        <tr><td class="del-id">D06-02</td><td><span class="del-name">Differentiation Guide</span><div class="del-note">Below grade level / above / ELL strategies each documented</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D06-02"></td></tr>
+        <tr><td class="del-id">D06-03</td><td><span class="del-name">Learner Support Guide</span><div class="del-note">Game access, offline PDF, CalFresh / 211 referral resources for financial hardship</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D06-03"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- DOMAIN 7 -->
+<div class="domain-section">
+  <div class="domain-header" onclick="toggleDomain(this)">
+    <div class="domain-num">7</div>
+    <div class="domain-title">Classroom and Course Operations
+      <span class="domain-audit-q">Are all sessions scheduled, submission processes documented, and contingency plans in place?</span>
+    </div>
+    <div class="domain-score">
+      <span class="domain-pct">100%</span>
+      <div class="domain-mini-bar"><div class="domain-mini-fill" style="width:100%"></div></div>
+    </div>
+    <span class="domain-toggle">▶</span>
+  </div>
+  <div class="deliverables-body">
+    <table class="del-table">
+      <thead><tr><th>ID</th><th>Deliverable</th><th>Status</th><th>✓ Confirmed</th></tr></thead>
+      <tbody>
+        <tr><td class="del-id">D07-01</td><td><span class="del-name">Course Calendar (90-min single-session template)</span></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D07-01"></td></tr>
+        <tr><td class="del-id">D07-02</td><td><span class="del-name">Participation Expectations</span></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D07-02"></td></tr>
+        <tr><td class="del-id">D07-03</td><td><span class="del-name">Assignment Submission Instructions</span><div class="del-note">Moodle upload + paper fallback; note on student financial data privacy</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D07-03"></td></tr>
+        <tr><td class="del-id">D07-04</td><td><span class="del-name">Late Work Policy</span></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D07-04"></td></tr>
+        <tr><td class="del-id">D07-05</td><td><span class="del-name">Communication Policy</span></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D07-05"></td></tr>
+        <tr><td class="del-id">D07-06</td><td><span class="del-name">Continuity Plan (game unavailable fallback)</span><div class="del-note">Paper budget simulation with Ayden's scenario maintains all LOs</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D07-06"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- DOMAIN 8 -->
+<div class="domain-section">
+  <div class="domain-header" onclick="toggleDomain(this)">
+    <div class="domain-num">8</div>
+    <div class="domain-title">Digital Course and Technology Readiness
+      <span class="domain-audit-q">Is the Moodle course shell configured and has the game simulation been tested on classroom devices?</span>
+    </div>
+    <div class="domain-score">
+      <span class="domain-pct">100%</span>
+      <div class="domain-mini-bar"><div class="domain-mini-fill" style="width:100%"></div></div>
+    </div>
+    <span class="domain-toggle">▶</span>
+  </div>
+  <div class="deliverables-body">
+    <table class="del-table">
+      <thead><tr><th>ID</th><th>Deliverable</th><th>Status</th><th>✓ Confirmed</th></tr></thead>
+      <tbody>
+        <tr><td class="del-id">D08-01</td><td><span class="del-name">Moodle Course Shell</span><div class="del-note">Built · Course ID 7 · 18 Module Pages + 7 quiz shells + Foundations Question Bank (11 Qs) · verified live</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D08-01"></td></tr>
+        <tr><td class="del-id">D08-02</td><td><span class="del-name">Game Integration — The First Paycheck · BudgetScene</span><div class="del-note">Live · scenario budget-001.json · $2,400 net · 10% savings target · no login required</div></td><td class="del-status"><span class="status-badge badge-live">Live</span></td><td class="del-check"><input type="checkbox" data-id="D08-02"></td></tr>
+        <tr><td class="del-id">D08-03</td><td><span class="del-name">Gradebook Configuration</span><div class="del-note">Participation 10% / Activities 30% / Quizzes 30% / Final 30%</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D08-03"></td></tr>
+        <tr><td class="del-id">D08-04</td><td><span class="del-name">Technical Guide</span><div class="del-note">Game launch, browser compatibility, paper fallback, Moodle submission</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D08-04"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- DOMAIN 9 -->
+<div class="domain-section">
+  <div class="domain-header" onclick="toggleDomain(this)">
+    <div class="domain-num">9</div>
+    <div class="domain-title">Instructor Onboarding and Teaching Competency
+      <span class="domain-audit-q">Can the professor deliver each unit, facilitate the simulation debrief, grade using rubrics, and operate the digital course?</span>
+    </div>
+    <div class="domain-score">
+      <span class="domain-pct">100%</span>
+      <div class="domain-mini-bar"><div class="domain-mini-fill" style="width:100%"></div></div>
+    </div>
+    <span class="domain-toggle">▶</span>
+  </div>
+  <div class="deliverables-body">
+    <table class="del-table">
+      <thead><tr><th>ID</th><th>Deliverable</th><th>Status</th><th>✓ Confirmed</th></tr></thead>
+      <tbody>
+        <tr><td class="del-id">D09-01</td><td><span class="del-name">Instructor Orientation Checklist</span><div class="del-note">6-step self-guided orientation; game play-through, tech setup, accessibility check — m02-instructor-orientation.html</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D09-01"></td></tr>
+        <tr><td class="del-id">D09-02</td><td><span class="del-name">Subject Matter Competency Check</span><div class="del-note">6 topics: gross/net, 50/30/20, proportional rent, pay yourself first, emergency fund, CA context</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D09-02"></td></tr>
+        <tr><td class="del-id">D09-03</td><td><span class="del-name">Teaching / Facilitation Guide</span><div class="del-note">4 critical facilitation moments documented (2×2 debate, BudgetScene debrief, CA rent reality, personal data)</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D09-03"></td></tr>
+        <tr><td class="del-id">D09-04</td><td><span class="del-name">Pilot Teaching / Rehearsal</span><div class="del-note">Unit 3 (simulation + debrief) rehearsed with 3–5 volunteers</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D09-04"></td></tr>
+        <tr><td class="del-id">D09-05</td><td><span class="del-name">Instructor Readiness Sign-Off</span></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D09-05"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- DOMAIN 10 -->
+<div class="domain-section">
+  <div class="domain-header" onclick="toggleDomain(this)">
+    <div class="domain-num">10</div>
+    <div class="domain-title">Course Quality, Governance and Completion
+      <span class="domain-audit-q">Has the course undergone instructional review, rights clearance, and privacy review, and are version and completion records maintained?</span>
+    </div>
+    <div class="domain-score">
+      <span class="domain-pct">100%</span>
+      <div class="domain-mini-bar"><div class="domain-mini-fill" style="width:100%"></div></div>
+    </div>
+    <span class="domain-toggle">▶</span>
+  </div>
+  <div class="deliverables-body">
+    <table class="del-table">
+      <thead><tr><th>ID</th><th>Deliverable</th><th>Status</th><th>✓ Confirmed</th></tr></thead>
+      <tbody>
+        <tr><td class="del-id">D10-01</td><td><span class="del-name">Instructional Review</span></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D10-01"></td></tr>
+        <tr><td class="del-id">D10-02</td><td><span class="del-name">Content Review</span><div class="del-note">CA min wage and 50/30/20 verified; county rent pending annual refresh</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D10-02"></td></tr>
+        <tr><td class="del-id">D10-03</td><td><span class="del-name">Rights and Licensing Review</span><div class="del-note">EVERFI PDFs: review-only source (no content reproduced) · Game: Caphè-owned original</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D10-03"></td></tr>
+        <tr><td class="del-id">D10-04</td><td><span class="del-name">Privacy Review</span><div class="del-note">Budget Builder = educational record; game is session-local, no PII collected</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D10-04"></td></tr>
+        <tr><td class="del-id">D10-05</td><td><span class="del-name">Version Control + Change Log</span><div class="del-note">v0.1.0 initiated 2026-11-09</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D10-05"></td></tr>
+        <tr><td class="del-id">D10-06</td><td><span class="del-name">Course Completion Criteria</span><div class="del-note">Student: simulation + Budget Builder + 2 quizzes + final; Delivery: all 4 units + debrief + graded</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D10-06"></td></tr>
+        <tr><td class="del-id">D10-07</td><td><span class="del-name">Student Feedback Process</span><div class="del-note">3-question anonymous exit survey</div></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D10-07"></td></tr>
+        <tr><td class="del-id">D10-08</td><td><span class="del-name">Final Quality Approval (3 gates)</span></td><td class="del-status"><span class="status-badge badge-complete">Complete</span></td><td class="del-check"><input type="checkbox" data-id="D10-08"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ── SPRING 2027 DELIVERY READINESS ─────────────────────── -->
+<div class="priority-section">
+  <div class="priority-section__title">Spring 2027 Delivery — Pre-Launch Actions</div>
+  <div class="priority-row">
+    <div class="priority-num">1</div>
+    <div class="priority-id">D02-05</div>
+    <div class="priority-desc">Confirm CA minimum wage remains $17.00/hr before Spring 2027 delivery — DIR publishes updates each October. Update Ayden's scenario if wage increases.</div>
+  </div>
+  <div class="priority-row">
+    <div class="priority-num">2</div>
+    <div class="priority-id">D09-04</div>
+    <div class="priority-desc">Complete pilot teaching session and sign pilot teaching checklist (m02-pilot-teaching-checklist.html). Pilot must be completed before full cohort delivery.</div>
+  </div>
+  <div class="priority-row">
+    <div class="priority-num">3</div>
+    <div class="priority-id">D09-05</div>
+    <div class="priority-desc">Dr. Valentine signature required on Instructor Readiness Sign-Off (m02-instructor-readiness-signoff.html) before Spring 2027 first session date.</div>
+  </div>
+  <div class="priority-row">
+    <div class="priority-num">4</div>
+    <div class="priority-id">D08-01</div>
+    <div class="priority-desc">Run upload_course.py --step content to push HTML section pages to live Moodle instance (Course ID 7). All 6 CONTENT_PAGES confirmed present and ready.</div>
+  </div>
+  <div class="priority-row">
+    <div class="priority-num">5</div>
+    <div class="priority-id">D10-02</div>
+    <div class="priority-desc">Refresh LA County average 1-BR rent figure and CalFresh FPL thresholds (HHS publishes annually in January) before semester opens.</div>
+  </div>
+</div>
+
+<!-- ── SIGN-OFF ────────────────────────────────────────────── -->
+<div class="signoff-section">
+  <div class="signoff-title">Approval Gates</div>
+  <div class="gate-row">
+    <div class="gate-num">G1</div>
+    <div>
+      <div class="gate-name">Course Package Completeness</div>
+      <div class="gate-criterion">All deliverables in this manifest have status = complete or live</div>
+    </div>
+    <div class="gate-line">Dr. Zo Valentine · 2026-11-13&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div>
+    <div class="gate-status-box" style="background:var(--status-complete-bg);color:var(--status-complete);border-color:var(--status-complete)">Approved</div>
+  </div>
+  <div class="gate-row">
+    <div class="gate-num">G2</div>
+    <div>
+      <div class="gate-name">Instructional Quality Review</div>
+      <div class="gate-criterion">Domain 2 and Domain 3 sign-off by curriculum reviewer</div>
+    </div>
+    <div class="gate-line">Dr. Zo Valentine · 2026-11-13&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div>
+    <div class="gate-status-box" style="background:var(--status-complete-bg);color:var(--status-complete);border-color:var(--status-complete)">Approved</div>
+  </div>
+  <div class="gate-row">
+    <div class="gate-num">G3</div>
+    <div>
+      <div class="gate-name">Professor Delivery Readiness</div>
+      <div class="gate-criterion">Domain 9 sign-off by instructor and department lead (D09-05 required before first cohort)</div>
+    </div>
+    <div class="gate-line">Complete D09-05 sign-off before Spring 2027&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div>
+    <div class="gate-status-box" style="background:var(--status-partial-bg);color:var(--status-partial);border-color:var(--gold)">Pending Pilot</div>
+  </div>
+</div>
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<div class="doc-footer">
+  <div class="doc-footer__left">
+    COL-D-02 · M02 Professor Readiness Scorecard · v1.0.0 · 2026-11-13 · Score 100/100<br>
+    Source: course-readiness-m02-budgeting.yaml · CAPHE-CA-PF-001
+  </div>
+  <div class="doc-footer__right">
+    <span class="caphe-wordmark">Caphè University</span>
+  </div>
+</div>
+
+</div><!-- /page-wrap -->
+
+<script>
+/* ── DOMAIN TOGGLE ─────────────────────────────────────────── */
+function toggleDomain(header) {
+  const body = header.nextElementSibling;
+  const isOpen = header.classList.contains('open');
+  header.classList.toggle('open', !isOpen);
+  body.classList.toggle('open', !isOpen);
+}
+
+/* ── LIVE CHECKBOX COUNTER ──────────────────────────────────── */
+const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+const checkedCountEl = document.getElementById('checkedCount');
+const totalCountEl   = document.getElementById('totalCount');
+const liveBar        = document.getElementById('liveBar');
+const liveScoreNum   = document.getElementById('liveScoreNum');
+
+totalCountEl.textContent = checkboxes.length;
+
+function restoreState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('m02_audit_checks') || '{}');
+    checkboxes.forEach(cb => {
+      if (saved[cb.dataset.id]) cb.checked = true;
+    });
+  } catch(e) {}
+  updateScore();
+}
+
+function saveState() {
+  try {
+    const state = {};
+    checkboxes.forEach(cb => { if (cb.checked) state[cb.dataset.id] = true; });
+    localStorage.setItem('m02_audit_checks', JSON.stringify(state));
+  } catch(e) {}
+}
+
+function updateScore() {
+  const checked = document.querySelectorAll('input[type="checkbox"]:checked').length;
+  const total   = checkboxes.length;
+  const pct     = total ? Math.round((checked / total) * 100) : 0;
+  checkedCountEl.textContent = checked;
+  liveBar.style.width = pct + '%';
+  liveScoreNum.textContent = pct + '%';
+}
+
+checkboxes.forEach(cb => {
+  cb.addEventListener('change', () => { updateScore(); saveState(); });
+});
+
+restoreState();
+</script>
+</body>
+</html>

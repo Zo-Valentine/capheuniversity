@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M06 — Budgeting + Cash Flow</title>
+<!-- CAPHE-FIN-001 · Module 06 · Headless UI · v1.0 -->
+<!-- Moodle role: Course section page (Moodle "Page" activity or iFrame resource) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&display=swap">
+<style>
+:root{
+  --bg:#faf9f7;--surface:#f2ede6;--border:#e0d8ce;
+  --header:#1a1917;--accent:#b07d4f;--accent-light:#f0e6d8;--accent-dark:#8a5f38;
+  --text:#1a1917;--muted:#6b6460;
+  --teal:#2e8a9e;--teal-bg:#e8f4f7;
+  --green:#2d6a4f;--green-bg:#edf5f1;
+  --amber:#c8820a;--amber-bg:#fff8ed;
+  --red:#b03060;--red-bg:#fdf0f4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.6}
+
+/* BREADCRUMB */
+.breadcrumb{background:var(--header);padding:10px 32px;display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.45);flex-wrap:wrap}
+.breadcrumb a{color:rgba(255,255,255,.55);text-decoration:none}
+.breadcrumb a:hover{color:#fff}
+.breadcrumb span{color:var(--accent)}
+
+/* MODULE HERO */
+.mod-hero{background:linear-gradient(135deg,#1a1917 0%,#2a2010 100%);padding:32px}
+.mod-hero .mh-pill{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;background:var(--accent);color:#fff;padding:3px 9px;border-radius:4px;display:inline-block;margin-bottom:12px}
+.mod-hero h1{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:#fff;line-height:1.1;margin-bottom:8px}
+.mod-hero .mh-meta{font-size:13px;color:rgba(255,255,255,.5);margin-bottom:20px}
+.mod-hero .mh-meta strong{color:rgba(255,255,255,.8)}
+.mh-stats{display:flex;gap:24px;flex-wrap:wrap}
+.mh-stat{text-align:center}
+.mh-stat .ms-num{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--accent)}
+.mh-stat .ms-label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.4)}
+
+/* SESSION TABS */
+.session-tabs{background:var(--surface);border-bottom:1px solid var(--border);display:flex;gap:0;padding:0 32px;overflow-x:auto}
+.session-tab{padding:14px 20px;font-size:13px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;transition:all .15s;user-select:none}
+.session-tab:hover{color:var(--text)}
+.session-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.session-tab.done{color:var(--green)}
+.session-tab.done::after{content:' ✓';font-size:11px}
+
+/* LAYOUT */
+.mod-layout{display:grid;grid-template-columns:1fr 280px;gap:0;min-height:60vh}
+@media(max-width:860px){.mod-layout{grid-template-columns:1fr}}
+
+/* CONTENT PANEL */
+.content-panel{padding:28px 32px}
+
+.section-panel{display:none}
+.section-panel.active{display:block}
+
+.section-eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:6px}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--text);margin-bottom:6px}
+.section-sub{font-size:15px;color:var(--muted);margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+
+h3{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;color:var(--text);margin:28px 0 10px}
+h4{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:20px 0 8px}
+p{margin-bottom:14px;color:var(--text);font-size:14px;line-height:1.65}
+
+/* CALLOUTS */
+.callout{border-radius:8px;padding:14px 18px;margin:16px 0;font-size:14px}
+.callout.note{background:var(--teal-bg);border-left:4px solid var(--teal)}
+.callout.important{background:var(--amber-bg);border-left:4px solid var(--amber)}
+.callout.success{background:var(--green-bg);border-left:4px solid var(--green)}
+.callout-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px}
+.callout.note .callout-label{color:var(--teal)}
+.callout.important .callout-label{color:var(--amber)}
+.callout.success .callout-label{color:var(--green)}
+.callout p{margin:0}
+
+/* AGENDA TABLE */
+.agenda{border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:16px 0 24px;font-size:14px}
+.agenda-header{background:var(--header);display:grid;grid-template-columns:72px 1fr;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.6);padding:8px 14px}
+.agenda-row{display:grid;grid-template-columns:72px 1fr;border-top:1px solid var(--border)}
+.agenda-row:nth-child(even){background:var(--surface)}
+.agenda-time{padding:10px 12px;font-weight:700;font-size:12px;color:var(--accent);border-right:1px solid var(--border);background:rgba(176,125,79,.06)}
+.agenda-act{padding:10px 14px;line-height:1.5;color:var(--text)}
+.agenda-act strong{font-weight:600}
+
+/* VOCAB TABLE */
+.vocab-table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0 24px}
+.vocab-table th{background:var(--header);color:#fff;padding:9px 14px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.vocab-table td{padding:9px 14px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5}
+.vocab-table tbody tr:nth-child(odd){background:var(--surface)}
+.vocab-table tbody tr:nth-child(even){background:#fff}
+.vocab-table .vt-term{font-weight:600;color:var(--accent-dark)}
+
+/* ACTIVITY CARD */
+.activity-card{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:16px 0}
+.activity-card .ac-header{background:var(--header);padding:12px 20px;display:flex;align-items:center;gap:12px}
+.activity-card .ac-num{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--accent)}
+.activity-card .ac-title{font-size:14px;font-weight:600;color:#fff}
+.activity-card .ac-meta{font-size:11px;color:rgba(255,255,255,.5);margin-top:1px}
+.activity-card .ac-body{padding:16px 20px}
+
+/* BUDGET BUILDER (PROTOTYPE) */
+.budget-builder{background:var(--surface);border-radius:8px;padding:20px;margin-top:16px}
+.bb-income{text-align:center;padding:16px;background:#fff;border-radius:8px;margin-bottom:16px;border:1px solid var(--border)}
+.bb-income .bi-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:4px}
+.bb-income .bi-amount{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;color:var(--green)}
+.budget-categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+.budget-cat{background:#fff;border:1px solid var(--border);border-radius:8px;padding:14px}
+.budget-cat .bc-name{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}
+.budget-cat .bc-input{display:flex;align-items:center;gap:6px}
+.budget-cat .bc-input input{flex:1;border:1px solid var(--border);border-radius:5px;padding:6px 10px;font-size:14px;font-family:'Inter',sans-serif;width:100%}
+.budget-cat .bc-input input:focus{outline:2px solid var(--accent);border-color:transparent}
+.budget-cat .bc-input .bi-sign{font-size:14px;color:var(--muted)}
+.budget-summary{display:flex;justify-content:space-between;align-items:center;padding:14px;background:#fff;border-radius:8px;border:1px solid var(--border)}
+.budget-summary .bs-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.budget-summary .bs-val{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700}
+.bs-val.positive{color:var(--green)}
+.bs-val.negative{color:var(--red)}
+.budget-action{margin-top:16px;text-align:right}
+.budget-action button{background:var(--accent);color:#fff;font-size:13px;font-weight:700;padding:9px 20px;border:none;border-radius:6px;cursor:pointer;font-family:'Inter',sans-serif}
+.budget-action button:hover{background:var(--accent-dark)}
+
+/* RULE CHECKER */
+.rule-checker{margin-top:16px;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.rc-header{background:var(--surface);padding:10px 16px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.rc-row{display:flex;justify-content:space-between;padding:10px 16px;border-top:1px solid var(--border);font-size:13px}
+.rc-row .rr-label{color:var(--text)}
+.rc-row .rr-val{font-weight:700}
+.rr-val.pass{color:var(--green)}
+.rr-val.fail{color:var(--red)}
+.rr-val.pending{color:var(--amber)}
+
+/* QUIZ ENTRY */
+.quiz-cta{background:var(--accent);color:#fff;border-radius:10px;padding:20px 24px;margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.qc-info .qc-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.6);margin-bottom:4px}
+.qc-info .qc-title{font-size:16px;font-weight:600;color:#fff}
+.qc-info .qc-meta{font-size:12px;color:rgba(255,255,255,.65);margin-top:3px}
+.quiz-cta button{background:#fff;color:var(--accent);font-size:13px;font-weight:700;padding:10px 20px;border:none;border-radius:6px;cursor:pointer;white-space:nowrap;font-family:'Inter',sans-serif}
+.quiz-cta button:hover{background:var(--accent-light);color:var(--accent-dark)}
+
+/* SIDEBAR */
+.mod-sidebar{padding:24px 20px;background:var(--surface);border-left:1px solid var(--border)}
+.ms-block{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:14px}
+.ms-block h3{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;margin-bottom:10px}
+
+.obj-list{display:flex;flex-direction:column;gap:8px}
+.obj-row{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.4}
+.obj-row::before{content:'◇';color:var(--accent);flex-shrink:0;margin-top:1px}
+
+.session-nav{display:flex;flex-direction:column;gap:6px}
+.sn-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;cursor:pointer;border:1px solid transparent;transition:all .15s;font-size:13px;font-weight:500}
+.sn-row:hover{background:var(--accent-light);border-color:var(--accent)}
+.sn-row.active{background:var(--accent-light);border-color:var(--accent);color:var(--accent-dark)}
+.sn-row.done{color:var(--green)}
+.sn-num{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--accent);width:22px;text-align:center;flex-shrink:0}
+
+.resources-list{display:flex;flex-direction:column;gap:6px}
+.res-row{display:flex;align-items:center;gap:8px;font-size:12px;padding:6px 8px;border-radius:5px;border:1px solid var(--border);background:var(--surface)}
+.res-icon{font-size:14px}
+</style>
+</head>
+<body>
+
+<!-- BREADCRUMB -->
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="../../../ui/student-portal.html">Financial Systems Foundations</a>
+  <span>›</span>
+  <span>Unit 2 — The Core Decision Stack</span>
+  <span>›</span>
+  <span>M06 · Budgeting + Cash Flow</span>
+</nav>
+
+<!-- MODULE HERO -->
+<header class="mod-hero" aria-labelledby="module-title">
+  <div class="mh-pill">Module 06 · Week 6 · Feb 10–14</div>
+  <h1 id="module-title">Budgeting + Cash Flow</h1>
+  <div class="mh-meta"><strong>CAPHE-FIN-001</strong> · Standards: PF-02 · PF-04 · 3 Sessions · Quiz: 10% of grade</div>
+  <div class="mh-stats">
+    <div class="mh-stat"><div class="ms-num">3</div><div class="ms-label">Sessions</div></div>
+    <div class="mh-stat"><div class="ms-num">5</div><div class="ms-label">Objectives</div></div>
+    <div class="mh-stat"><div class="ms-num">8</div><div class="ms-label">Terms</div></div>
+    <div class="mh-stat"><div class="ms-num">10%</div><div class="ms-label">Quiz Weight</div></div>
+  </div>
+</header>
+
+<!-- SESSION TABS -->
+<nav class="session-tabs" role="tablist" aria-label="Module sessions">
+  <div class="session-tab active" role="tab" aria-selected="true" onclick="switchTab('overview',this)" aria-controls="panel-overview">Overview</div>
+  <div class="session-tab" role="tab" aria-selected="false" onclick="switchTab('s1',this)" aria-controls="panel-s1">Session 1 — The Budget Decision</div>
+  <div class="session-tab" role="tab" aria-selected="false" onclick="switchTab('s2',this)" aria-controls="panel-s2">Session 2 — The 50/30/20 Rule</div>
+  <div class="session-tab" role="tab" aria-selected="false" onclick="switchTab('s3',this)" aria-controls="panel-s3">Session 3 — Deficit + Budget Builder</div>
+  <div class="session-tab" role="tab" aria-selected="false" onclick="switchTab('vocab',this)" aria-controls="panel-vocab">Key Terms</div>
+</nav>
+
+<div class="mod-layout">
+
+  <!-- CONTENT -->
+  <main class="content-panel">
+
+    <!-- OVERVIEW PANEL -->
+    <div class="section-panel active" id="panel-overview" role="tabpanel">
+      <div class="section-eyebrow">Module 06 · Overview</div>
+      <div class="section-title">Budgeting + Cash Flow</div>
+      <p class="section-sub">The focal module of the course. Every concept you've learned — net pay, banking, goals, taxes — becomes a budget line here. Build your first balanced budget from real take-home pay.</p>
+
+      <div class="callout important">
+        <div class="callout-label">Why This Module Matters</div>
+        <p>M06 carries the highest quiz weight in the course (10%) and directly maps to the capstone simulation. Alex's budget scenario in this module is the same pattern as Ayden's budget in The First Paycheck.</p>
+      </div>
+
+      <h3>Learning Objectives</h3>
+      <div class="obj-list" aria-label="Module learning objectives">
+        <div class="obj-row">Define fixed, variable, and discretionary expenses — classify a list of household expenses correctly</div>
+        <div class="obj-row">Build a balanced monthly budget from a given net income, allocating to all required categories</div>
+        <div class="obj-row">Apply the 50/30/20 rule — identify categories that exceed or fall under target ratios</div>
+        <div class="obj-row">Rank deficit-response strategies when a budget cannot cover expenses</div>
+        <div class="obj-row">Explain how a budget connects short-term decisions to long-term financial goals</div>
+      </div>
+
+      <h3>What You'll Do in 3 Sessions</h3>
+      <div class="agenda" aria-label="Module overview by session">
+        <div class="agenda-header"><span>Session</span><span>What happens</span></div>
+        <div class="agenda-row"><div class="agenda-time">1</div><div class="agenda-act"><strong>The Budget Decision</strong> — Vocabulary, expense categorization activity, exit ticket. 50 min.</div></div>
+        <div class="agenda-row"><div class="agenda-time">2</div><div class="agenda-act"><strong>The 50/30/20 Rule</strong> — Alex's budget analysis, sinking funds intro, budget gap challenge. 50 min.</div></div>
+        <div class="agenda-row"><div class="agenda-time">3</div><div class="agenda-act"><strong>Deficit + Budget Builder</strong> — Month 3 scenario, individual budget activity, capstone preview. Quiz opens. 50 min.</div></div>
+      </div>
+
+      <h3>CA Standards Covered</h3>
+      <p><strong>PF-02</strong> — Budgeting for independent living. <strong>PF-04</strong> — Spending decisions and trade-offs. Both are required under AB 2927 (California Ed Code §51284.5) and appear on the M06 Quiz and the Final Assessment.</p>
+    </div>
+
+    <!-- SESSION 1 -->
+    <div class="section-panel" id="panel-s1" role="tabpanel">
+      <div class="section-eyebrow">Session 1 of 3</div>
+      <div class="section-title">The Budget Decision</div>
+      <p class="section-sub">50 minutes · Vocabulary foundation + expense categorization activity. No prior reading required.</p>
+
+      <div class="callout note">
+        <div class="callout-label">Opening Prompt</div>
+        <p>You got your first paycheck: <strong>$650 after taxes</strong>. Rent is $450. What do you do first? Talk with a partner for 2 minutes before we start.</p>
+      </div>
+
+      <h3>Agenda</h3>
+      <div class="agenda" aria-label="Session 1 agenda">
+        <div class="agenda-header"><span>Time</span><span>Activity</span></div>
+        <div class="agenda-row"><div class="agenda-time">0–5</div><div class="agenda-act"><strong>Opening decision prompt</strong> — $650 paycheck, $450 rent. No instruction yet. Let students talk.</div></div>
+        <div class="agenda-row"><div class="agenda-time">5–15</div><div class="agenda-act"><strong>Vocabulary (8 terms)</strong> — Gross pay, net pay, fixed expense, variable expense, discretionary spending, needs vs. wants, budget surplus, budget deficit</div></div>
+        <div class="agenda-row"><div class="agenda-time">15–35</div><div class="agenda-act"><strong>Categorization activity</strong> — 12 expense cards. Sort into Fixed/Variable AND Need/Want. Cards: rent, utilities, groceries, Netflix, gym, dining out, phone, transportation, clothing, emergency fund, savings, concert tickets</div></div>
+        <div class="agenda-row"><div class="agenda-time">35–45</div><div class="agenda-act"><strong>Class debrief</strong> — Which cards created disagreement and why? Key insight: gym membership = fixed AND want. Groceries = variable AND need.</div></div>
+        <div class="agenda-row"><div class="agenda-time">45–50</div><div class="agenda-act"><strong>Exit ticket (Moodle)</strong> — Name one fixed expense and one discretionary expense from your own life.</div></div>
+      </div>
+
+      <h3>Key Teaching Moment</h3>
+      <p>The gym membership card creates the most disagreement. Some students say it's a need (health). Some say it's a want. This is intentional — financial decisions always involve judgment, not just math. The right answer is that it's a <em>fixed</em> cost (predictable, same every month) AND a <em>discretionary</em> one (you can cancel it if money is tight).</p>
+      <p>This distinction will come back in Session 3 when Alex's budget runs a deficit.</p>
+    </div>
+
+    <!-- SESSION 2 -->
+    <div class="section-panel" id="panel-s2" role="tabpanel">
+      <div class="section-eyebrow">Session 2 of 3</div>
+      <div class="section-title">The 50/30/20 Rule</div>
+      <p class="section-sub">50 minutes · Analyze Alex's real budget, spot the imbalance, propose the fix.</p>
+
+      <div class="callout note">
+        <div class="callout-label">The Alex Scenario</div>
+        <p>Alex takes home <strong>$1,650/month</strong>. Total expenses: <strong>$1,605</strong>. Surplus: only $45. But the split is wrong — needs exceed the 50% target. Students find the imbalance.</p>
+      </div>
+
+      <h3>Agenda</h3>
+      <div class="agenda" aria-label="Session 2 agenda">
+        <div class="agenda-header"><span>Time</span><span>Activity</span></div>
+        <div class="agenda-row"><div class="agenda-time">0–10</div><div class="agenda-act"><strong>50/30/20 introduction</strong> — 50% needs (housing, food, utilities, transport), 30% wants (dining, entertainment, gym), 20% savings and debt repayment</div></div>
+        <div class="agenda-row"><div class="agenda-time">10–30</div><div class="agenda-act"><strong>Alex's budget analysis</strong> — Reveal expenses one by one. Students calculate totals and apply the rule.<br><br>Needs: $930 (56% — exceeds 50%)<br>Wants: $420 (25% — OK)<br>Savings: $250 (15% — below target)</div></div>
+        <div class="agenda-row"><div class="agenda-time">30–40</div><div class="agenda-act"><strong>Sinking funds</strong> — Small monthly amounts set aside for predictable irregular expenses: car maintenance ($40/mo), holiday gifts ($30/mo), annual subscriptions ($20/mo)</div></div>
+        <div class="agenda-row"><div class="agenda-time">40–50</div><div class="agenda-act"><strong>Exit ticket (Moodle)</strong> — What is one specific adjustment Alex could make to bring needs below 50%? Name the category and the dollar amount.</div></div>
+      </div>
+
+      <h3>Alex's Budget — Full Breakdown</h3>
+      <table class="vocab-table" aria-label="Alex's budget for analysis">
+        <thead><tr><th>Category</th><th>Type</th><th>Amount</th><th>% of $1,650</th></tr></thead>
+        <tbody>
+          <tr><td>Rent</td><td>Fixed / Need</td><td>$600</td><td>36.4%</td></tr>
+          <tr><td>Utilities</td><td>Variable / Need</td><td>$90</td><td>5.5%</td></tr>
+          <tr><td>Groceries</td><td>Variable / Need</td><td>$180</td><td>10.9%</td></tr>
+          <tr><td>Transportation</td><td>Variable / Need</td><td>$60</td><td>3.6%</td></tr>
+          <tr><td>Dining out</td><td>Variable / Want</td><td>$120</td><td>7.3%</td></tr>
+          <tr><td>Gym</td><td>Fixed / Want</td><td>$45</td><td>2.7%</td></tr>
+          <tr><td>Entertainment</td><td>Discretionary / Want</td><td>$80</td><td>4.9%</td></tr>
+          <tr><td>Clothing</td><td>Discretionary / Want</td><td>$80</td><td>4.9%</td></tr>
+          <tr><td>Phone</td><td>Fixed / Need</td><td>$0 (covered by work)</td><td>0%</td></tr>
+          <tr><td>Emergency fund</td><td>Savings</td><td>$150</td><td>9.1%</td></tr>
+          <tr><td>General savings</td><td>Savings</td><td>$100</td><td>6.1%</td></tr>
+          <tr><td><strong>Total</strong></td><td></td><td><strong>$1,505</strong></td><td><strong>91.2%</strong></td></tr>
+          <tr style="background:#edf5f1"><td><strong>Surplus</strong></td><td></td><td><strong>$145</strong></td><td><strong>8.8%</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SESSION 3 — BUDGET BUILDER -->
+    <div class="section-panel" id="panel-s3" role="tabpanel">
+      <div class="section-eyebrow">Session 3 of 3</div>
+      <div class="section-title">Deficit + Budget Builder</div>
+      <p class="section-sub">50 minutes · Handle the month Alex's income drops, then build your own balanced budget. Quiz opens at end of session.</p>
+
+      <div class="callout important">
+        <div class="callout-label">Month 3 Scenario</div>
+        <p>Alex's hours are cut. Take-home drops to <strong>$1,375</strong>. Same expenses = <strong>−$130 deficit</strong>. Students rank 4 response strategies.</p>
+      </div>
+
+      <h3>Agenda</h3>
+      <div class="agenda" aria-label="Session 3 agenda">
+        <div class="agenda-header"><span>Time</span><span>Activity</span></div>
+        <div class="agenda-row"><div class="agenda-time">0–15</div><div class="agenda-act"><strong>Month 3 scenario</strong> — Income drops to $1,375, same expenses = −$130. Rank 4 deficit responses: (1) cut discretionary → (2) reduce variable → (3) find extra income → (4) defer savings temporarily</div></div>
+        <div class="agenda-row"><div class="agenda-time">15–35</div><div class="agenda-act"><strong>Budget Builder activity</strong> — Each student builds a $1,100/month budget with 6 expense categories. Must be balanced. Savings line required. Use the tool below or paper worksheet.</div></div>
+        <div class="agenda-row"><div class="agenda-time">35–45</div><div class="agenda-act"><strong>Capstone preview</strong> — Brief intro to The First Paycheck simulation. Ayden will face a $380 unexpected expense in a budget like this one.</div></div>
+        <div class="agenda-row"><div class="agenda-time">45–50</div><div class="agenda-act"><strong>Exit reflection (Moodle — submitted for grade)</strong> — If your income dropped by $200 next month, what is the first budget line you would cut, and why?</div></div>
+      </div>
+
+      <!-- BUDGET BUILDER PROTOTYPE -->
+      <div class="activity-card" role="region" aria-labelledby="bb-title">
+        <div class="ac-header">
+          <div class="ac-num">★</div>
+          <div>
+            <div class="ac-title" id="bb-title">Budget Builder — Interactive Activity</div>
+            <div class="ac-meta">$1,100/month take-home · Must balance · Savings required</div>
+          </div>
+        </div>
+        <div class="ac-body">
+          <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Build a balanced monthly budget. Enter amounts for each category. The surplus/deficit updates automatically. You must save at least $50/month.</p>
+
+          <div class="budget-builder" role="form" aria-label="Budget builder">
+            <div class="bb-income">
+              <div class="bi-label">Monthly Take-Home Pay</div>
+              <div class="bi-amount" aria-live="polite">$1,100.00</div>
+            </div>
+
+            <div class="budget-categories">
+              <div class="budget-cat">
+                <div class="bc-name">Housing / Rent</div>
+                <div class="bc-input"><span class="bi-sign">$</span><input type="number" id="cat-rent" min="0" max="1100" value="450" aria-label="Housing amount" oninput="calcBudget()"></div>
+              </div>
+              <div class="budget-cat">
+                <div class="bc-name">Food + Groceries</div>
+                <div class="bc-input"><span class="bi-sign">$</span><input type="number" id="cat-food" min="0" max="1100" value="150" aria-label="Food amount" oninput="calcBudget()"></div>
+              </div>
+              <div class="budget-cat">
+                <div class="bc-name">Transportation</div>
+                <div class="bc-input"><span class="bi-sign">$</span><input type="number" id="cat-transport" min="0" max="1100" value="80" aria-label="Transportation amount" oninput="calcBudget()"></div>
+              </div>
+              <div class="budget-cat">
+                <div class="bc-name">Utilities + Phone</div>
+                <div class="bc-input"><span class="bi-sign">$</span><input type="number" id="cat-utilities" min="0" max="1100" value="80" aria-label="Utilities amount" oninput="calcBudget()"></div>
+              </div>
+              <div class="budget-cat">
+                <div class="bc-name">Wants / Discretionary</div>
+                <div class="bc-input"><span class="bi-sign">$</span><input type="number" id="cat-wants" min="0" max="1100" value="150" aria-label="Wants amount" oninput="calcBudget()"></div>
+              </div>
+              <div class="budget-cat">
+                <div class="bc-name">Savings (required ≥$50)</div>
+                <div class="bc-input"><span class="bi-sign">$</span><input type="number" id="cat-savings" min="0" max="1100" value="100" aria-label="Savings amount" oninput="calcBudget()"></div>
+              </div>
+            </div>
+
+            <div class="budget-summary" aria-live="polite">
+              <div><div class="bs-label">Total Expenses</div><div id="total-exp" class="bs-val">$1,010</div></div>
+              <div><div class="bs-label">Surplus / Deficit</div><div id="surplus" class="bs-val positive">+$90</div></div>
+            </div>
+
+            <div class="rule-checker" aria-live="polite" aria-label="Budget rules check">
+              <div class="rc-header">Budget Rules Check</div>
+              <div class="rc-row"><span class="rr-label">Savings ≥ $50/month</span><span id="rule-savings" class="rr-val pass">✓ Pass</span></div>
+              <div class="rc-row"><span class="rr-label">Budget is balanced (no deficit)</span><span id="rule-balanced" class="rr-val pass">✓ Pass</span></div>
+              <div class="rc-row"><span class="rr-label">All categories filled in</span><span id="rule-filled" class="rr-val pass">✓ Pass</span></div>
+              <div class="rc-row"><span class="rr-label">Needs within 50% ($550)</span><span id="rule-5030" class="rr-val pending">? Check</span></div>
+            </div>
+
+            <div class="budget-action">
+              <button onclick="submitBudget()" aria-label="Submit budget to Moodle">Submit Budget to Moodle →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUIZ CTA -->
+      <div class="quiz-cta" role="region" aria-label="Module quiz">
+        <div class="qc-info">
+          <div class="qc-label">M06 Quiz · 10% of Grade</div>
+          <div class="qc-title">Budgeting + Cash Flow Quiz</div>
+          <div class="qc-meta">10 questions · 20 minutes · Opens at end of Session 3 · 1 retake allowed</div>
+        </div>
+        <button aria-label="Open quiz in Moodle">Open Quiz in Moodle →</button>
+      </div>
+    </div>
+
+    <!-- VOCABULARY PANEL -->
+    <div class="section-panel" id="panel-vocab" role="tabpanel">
+      <div class="section-eyebrow">Module 06 · Key Terms</div>
+      <div class="section-title">Vocabulary</div>
+      <p class="section-sub">8 terms for the M06 Quiz and Final Assessment. These will appear in the M06 quiz and in The First Paycheck capstone.</p>
+
+      <table class="vocab-table" aria-label="Module 06 vocabulary terms and definitions">
+        <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+        <tbody>
+          <tr><td class="vt-term">Fixed expense</td><td>A cost that does not change month to month (rent, phone bill, loan payment)</td></tr>
+          <tr><td class="vt-term">Variable expense</td><td>A cost that fluctuates based on use or choice (groceries, transportation, utilities)</td></tr>
+          <tr><td class="vt-term">Discretionary spending</td><td>Non-essential purchases that can be reduced or eliminated if needed</td></tr>
+          <tr><td class="vt-term">Budget surplus</td><td>Money remaining after all expenses are paid</td></tr>
+          <tr><td class="vt-term">Budget deficit</td><td>Expenses exceed income — money owed or not covered</td></tr>
+          <tr><td class="vt-term">50/30/20 rule</td><td>A budgeting guideline: 50% needs, 30% wants, 20% savings and debt repayment</td></tr>
+          <tr><td class="vt-term">Sinking fund</td><td>Money set aside monthly for a known future expense (car repair, holiday gifts)</td></tr>
+          <tr><td class="vt-term">Emergency fund</td><td>Savings reserved only for genuine unexpected expenses — not part of regular spending</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <!-- MODULE SIDEBAR -->
+  <aside class="mod-sidebar" aria-label="Module navigation">
+
+    <div class="ms-block">
+      <h3>Sessions</h3>
+      <div class="session-nav">
+        <div class="sn-row done" onclick="switchTab('s1',null)" role="button" tabindex="0">
+          <div class="sn-num">1</div>
+          <div>The Budget Decision</div>
+        </div>
+        <div class="sn-row" onclick="switchTab('s2',null)" role="button" tabindex="0">
+          <div class="sn-num">2</div>
+          <div>The 50/30/20 Rule</div>
+        </div>
+        <div class="sn-row active" onclick="switchTab('s3',null)" role="button" tabindex="0">
+          <div class="sn-num">3</div>
+          <div>Deficit + Budget Builder</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ms-block">
+      <h3>Resources</h3>
+      <div class="resources-list">
+        <div class="res-row"><span class="res-icon">📄</span><span>M06 Budgeting Lesson Guide (PDF)</span></div>
+        <div class="res-row"><span class="res-icon">📊</span><span>Alex Budget Worksheet</span></div>
+        <div class="res-row"><span class="res-icon">🎮</span><span>The First Paycheck Game (Capstone preview)</span></div>
+        <div class="res-row"><span class="res-icon">📝</span><span>M06 Quiz (opens Session 3)</span></div>
+      </div>
+    </div>
+
+    <div class="ms-block" style="background:var(--accent-light);border-color:var(--accent)">
+      <h3 style="color:var(--accent-dark)">Capstone Connection</h3>
+      <p style="font-size:12px;color:var(--accent-dark);margin:0">The First Paycheck simulation (Week 19) uses the same budget framework you're building in this module. Ayden faces a $380 unexpected expense in a $1,650/month budget — exactly what you practiced with Alex.</p>
+    </div>
+
+  </aside>
+
+</div>
+
+<script>
+function switchTab(id, tabEl) {
+  document.querySelectorAll('.session-panel, .section-panel').forEach(p => p.classList.remove('active'));
+  const panel = document.getElementById('panel-' + id);
+  if (panel) panel.classList.add('active');
+  document.querySelectorAll('.session-tab').forEach(t => t.classList.remove('active'));
+  if (tabEl) tabEl.classList.add('active');
+}
+
+function calcBudget() {
+  const cats = ['rent','food','transport','utilities','wants','savings'];
+  let total = 0;
+  let allFilled = true;
+  cats.forEach(c => {
+    const v = parseFloat(document.getElementById('cat-'+c)?.value) || 0;
+    total += v;
+    if (v === 0) allFilled = false;
+  });
+  const income = 1100;
+  const surplus = income - total;
+  const savingsVal = parseFloat(document.getElementById('cat-savings')?.value) || 0;
+  const needsVal = (parseFloat(document.getElementById('cat-rent')?.value) || 0)
+    + (parseFloat(document.getElementById('cat-food')?.value) || 0)
+    + (parseFloat(document.getElementById('cat-transport')?.value) || 0)
+    + (parseFloat(document.getElementById('cat-utilities')?.value) || 0);
+
+  const totalEl = document.getElementById('total-exp');
+  const surplusEl = document.getElementById('surplus');
+  if (totalEl) totalEl.textContent = '$' + total.toFixed(2);
+  if (surplusEl) {
+    surplusEl.textContent = (surplus >= 0 ? '+' : '') + '$' + surplus.toFixed(2);
+    surplusEl.className = 'bs-val ' + (surplus >= 0 ? 'positive' : 'negative');
+  }
+
+  const rSav = document.getElementById('rule-savings');
+  const rBal = document.getElementById('rule-balanced');
+  const rFil = document.getElementById('rule-filled');
+  const r503 = document.getElementById('rule-5030');
+  if (rSav) { rSav.textContent = savingsVal >= 50 ? '✓ Pass' : '✗ Needs ≥$50'; rSav.className = 'rr-val ' + (savingsVal >= 50 ? 'pass' : 'fail'); }
+  if (rBal) { rBal.textContent = surplus >= 0 ? '✓ Pass' : '✗ Deficit: $' + Math.abs(surplus).toFixed(0); rBal.className = 'rr-val ' + (surplus >= 0 ? 'pass' : 'fail'); }
+  if (rFil) { rFil.textContent = allFilled ? '✓ Pass' : '? Some are $0'; rFil.className = 'rr-val ' + (allFilled ? 'pass' : 'pending'); }
+  if (r503) { r503.textContent = needsVal <= 550 ? '✓ Pass (' + Math.round(needsVal/income*100) + '%)' : '✗ ' + Math.round(needsVal/income*100) + '% (over 50%)'; r503.className = 'rr-val ' + (needsVal <= 550 ? 'pass' : 'fail'); }
+}
+
+function submitBudget() {
+  alert('In Phase 2 (Next.js portal), this will POST to the NestJS API → sync to Moodle gradebook.\n\nFor now: screenshot your budget and submit to your Moodle assignment.');
+}
+
+calcBudget();
+</script>
+
+<!--
+  ═══════════════════════════════════════════════════════
+  MOODLE INTEGRATION NOTES (developer reference)
+
+  File: modules/m06-budgeting/index.html
+  Moodle mapping:
+    - This file = Moodle "Page" activity in Section/Topic 6 of CAPHE-FIN-001
+    - Budget Builder submit button → Phase 2: POST /api/v1/games/sessions/:id/actions
+    - Quiz CTA button → href to native Moodle quiz (quiz ID: M06_QUIZ)
+    - Exit ticket textareas → submit to Moodle Assignment activity (ID: M06_EXIT_S1/S2/S3)
+    - Breadcrumb back link → Moodle course overview page or student-portal.html
+
+  Moodle REST endpoints (Phase 2 wiring):
+    mod_quiz_get_quizzes_by_courses → fetch M06_QUIZ url
+    core_completion_get_activities_completion_status → update session tab .done class
+    mod_assign_submit_for_grading → exit ticket submission
+
+  Game SDK interface (Phase 3 — Budget Builder game):
+    initialize({activityId:'budget-m06', courseId:'CAPHE-FIN-001', studentId: from session})
+    submitAction({category, amount})
+    calculateScore() → returns rubric against 50/30/20 targets
+    complete() → triggers grade sync to Moodle gradebook
+  ═══════════════════════════════════════════════════════
+-->
+</body>
+</html>

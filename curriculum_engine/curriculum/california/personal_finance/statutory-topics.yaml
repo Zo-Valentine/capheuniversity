@@ -1,0 +1,20 @@
+framework_id: CA-EC-51284-5-PERSONAL-FINANCE
+source_url: https://www.cde.ca.gov/ci/cr/cf/personalfinance.asp
+topics:
+  - {id: PF-01, title: Banking for personal use, scope: Checking, savings, minimizing fees}
+  - {id: PF-02, title: Budgeting for independent living}
+  - {id: PF-03, title: Employment and net income}
+  - {id: PF-04, title: Credit and debt, scope: Credit scores, debt, interest}
+  - {id: PF-05, title: Loans and student loans, scope: Costs and forgiveness policies}
+  - {id: PF-06, title: Insurance, scope: Home, auto, health, and life}
+  - {id: PF-07, title: Taxes, scope: Personal income, filing, tax forms, pay stubs}
+  - {id: PF-08, title: Investing and wealth building, scope: Retirement accounts, stocks, bonds, mutual funds, index funds}
+  - {id: PF-09, title: Consumer protection, scope: Scams, fraud, identity theft}
+  - {id: PF-10, title: Financing education and career pathways, scope: College, workforce, community college, CTE, apprenticeships, aid, loans, CalKIDS where relevant}
+  - {id: PF-11, title: Psychology and financial well-being}
+  - {id: PF-12, title: Charitable giving}
+  - {id: PF-13, title: Other directly relevant personal finance topics, scope: CDE examples include renting, buying a home, vehicle decisions, digital finance, predatory lending, California-specific programs}
+rules:
+  - Address all 13 statutory topic areas.
+  - Keep topic 13 directly and specifically relevant to personal finance.
+  - Verify final scope against adopted guide and current law.

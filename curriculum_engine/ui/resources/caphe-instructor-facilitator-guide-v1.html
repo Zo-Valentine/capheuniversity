@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instructor &amp; Facilitator Guide — Caphé University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest:      #173f35;
+  --forest-deep: #102f29;
+  --forest-soft: #285c4d;
+  --forest-lt:   #3a7363;
+  --ivory:       #f7f5ee;
+  --paper:       #fffefa;
+  --sage:        #dce5d9;
+  --sage-dark:   #aebfae;
+  --gold:        #c9a86a;
+  --gold-lt:     #e3c68e;
+  --ink:         #202b27;
+  --muted:       #68736d;
+  --rule:        #e0e3d8;
+  --serif:       "Playfair Display", Georgia, serif;
+  --sans:        "DM Sans", Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--sans); color: var(--ink); background: #c8c8c0; font-size: 10.5pt; line-height: 1.6; }
+
+/* ── Page shell ── */
+.page {
+  width: 8.5in; min-height: 11in; margin: 0.4in auto;
+  background: var(--paper); padding: 0.7in 0.8in 0.65in;
+  position: relative; box-shadow: 0 4px 32px rgba(0,0,0,0.18);
+  page-break-after: always;
+}
+.page-inner { max-width: 100%; }
+
+/* ── Cover ── */
+.cover {
+  background: var(--forest-deep); min-height: 11in; margin: 0.4in auto;
+  width: 8.5in; padding: 0; display: flex; flex-direction: column;
+  position: relative; overflow: hidden; box-shadow: 0 4px 32px rgba(0,0,0,0.22);
+}
+.cover-gold-spine { position: absolute; top: 0; left: 0; width: 10px; height: 100%; background: var(--gold); }
+.cover-body { flex: 1; padding: 1in 0.9in 0.6in 1.05in; display: flex; flex-direction: column; }
+.cover-series { font-family: var(--sans); font-size: 8pt; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.1in; }
+.cover-label { font-family: var(--sans); font-size: 8.5pt; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 14px; }
+.cover-title { font-family: var(--serif); font-size: 36pt; font-weight: 700; color: #fff; line-height: 1.08; margin-bottom: 20px; max-width: 5.5in; }
+.cover-rule { width: 60px; height: 4px; background: var(--gold); margin-bottom: 20px; }
+.cover-subtitle { font-size: 11pt; color: rgba(255,255,255,0.72); line-height: 1.55; max-width: 5in; margin-bottom: 0.25in; }
+.cover-byline { font-size: 8pt; color: rgba(255,255,255,0.5); letter-spacing: 0.03em; margin-bottom: 0.3in; }
+.cover-byline em { font-style: italic; }
+.cover-toc { margin-top: auto; }
+.cover-toc-label { font-family: var(--sans); font-size: 7.5pt; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+.cover-toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 32px; }
+.cover-toc-item { display: flex; align-items: baseline; gap: 8px; font-size: 9pt; color: rgba(255,255,255,0.6); }
+.cover-toc-num { font-family: var(--serif); font-size: 11pt; color: var(--gold-lt); flex-shrink: 0; min-width: 16px; }
+.cover-footer-strip { background: rgba(0,0,0,0.25); padding: 14px 1.05in; display: flex; justify-content: space-between; align-items: center; font-family: var(--sans); font-size: 7.5pt; color: rgba(255,255,255,0.4); }
+
+/* ── Page furniture ── */
+.page-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; margin-bottom: 24px; border-bottom: 1px solid var(--rule); }
+.page-header-brand { font-family: var(--sans); font-size: 7.5pt; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--forest-soft); }
+.page-header-section { font-family: var(--sans); font-size: 7.5pt; color: var(--muted); letter-spacing: 0.05em; }
+.page-footer { position: absolute; bottom: 0.45in; left: 0.8in; right: 0.8in; display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 7pt; color: var(--muted); }
+.page-num { color: var(--forest-soft); font-weight: 700; }
+
+/* ── Typography ── */
+.section-eyebrow { font-family: var(--sans); font-size: 7.5pt; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--forest-soft); margin-bottom: 8px; }
+.section-title { font-family: var(--serif); font-size: 20pt; font-weight: 600; color: var(--forest); line-height: 1.15; margin-bottom: 14px; }
+.section-lead { font-size: 11pt; color: var(--muted); line-height: 1.65; margin-bottom: 20px; max-width: 6.5in; }
+h3 { font-family: var(--serif); font-size: 13pt; font-weight: 600; color: var(--forest); margin-bottom: 8px; margin-top: 20px; }
+p { color: var(--ink); font-size: 10pt; line-height: 1.65; margin-bottom: 10px; }
+p.muted { color: var(--muted); }
+
+/* ── Components ── */
+.section-divider { height: 1px; background: var(--rule); border: none; margin: 24px 0; }
+
+.callout { background: var(--ivory); border-left: 4px solid var(--gold); padding: 13px 16px; border-radius: 0 6px 6px 0; margin: 16px 0; font-size: 9.5pt; line-height: 1.55; }
+.callout strong { display: block; color: var(--forest); margin-bottom: 4px; font-size: 10pt; }
+.callout p { color: var(--muted); margin-bottom: 0; font-size: 9.5pt; }
+
+.callout-warn { background: #fdf4f0; border-left: 4px solid #c0533a; padding: 10px 14px; border-radius: 0 6px 6px 0; margin: 10px 0; font-size: 9pt; }
+.callout-warn strong { color: #9e3a26; display: block; margin-bottom: 2px; font-size: 9pt; }
+
+.say-block { background: rgba(23,63,53,0.06); border-left: 4px solid var(--forest-soft); padding: 10px 14px; border-radius: 0 6px 6px 0; margin: 10px 0; font-size: 9pt; font-style: italic; color: var(--ink); line-height: 1.55; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin: 14px 0; }
+
+.info-card { border: 1.5px solid var(--rule); border-radius: 8px; padding: 14px 16px; }
+.info-card.card-green { border-color: var(--forest-soft); background: rgba(23,63,53,0.04); }
+.info-card .card-label { font-family: var(--sans); font-size: 7.5pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
+.info-card .card-heading { font-family: var(--serif); font-size: 11pt; font-weight: 600; color: var(--forest); margin-bottom: 6px; }
+.info-card p { font-size: 9.5pt; color: var(--muted); margin-bottom: 0; }
+
+.checklist { list-style: none; padding: 0; margin: 10px 0; }
+.checklist li { display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--rule); font-size: 9.5pt; line-height: 1.5; }
+.checklist li:last-child { border-bottom: none; }
+.check-box { width: 15px; height: 15px; min-width: 15px; border: 1.5px solid var(--sage-dark); border-radius: 3px; margin-top: 1px; background: #fff; }
+
+.moment-card { border: 1.5px solid var(--rule); border-radius: 8px; padding: 14px 16px; margin: 12px 0; }
+.moment-num { display: inline-block; font-family: var(--sans); font-size: 7.5pt; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: var(--forest); color: #fff; padding: 3px 10px; border-radius: 3px; margin-bottom: 6px; }
+.moment-title { font-family: var(--serif); font-size: 11.5pt; font-weight: 600; color: var(--forest); margin-bottom: 7px; }
+
+.topic-row { display: grid; grid-template-columns: 60px 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+.topic-row:last-child { border-bottom: none; }
+.topic-pill { font-family: var(--sans); font-size: 8pt; font-weight: 700; color: var(--forest-soft); background: var(--sage); padding: 3px 8px; border-radius: 4px; text-align: center; }
+.topic-content { font-size: 9.5pt; line-height: 1.55; }
+.topic-content strong { display: block; color: var(--ink); margin-bottom: 3px; font-size: 10pt; }
+.topic-content span { color: var(--muted); font-size: 9pt; }
+
+.day-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 14px 0; }
+.day-table thead th { background: var(--forest); color: #fff; font-family: var(--sans); font-size: 8.5pt; font-weight: 600; padding: 7px 10px; text-align: left; }
+.day-table tbody td { padding: 7px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.day-table tr:nth-child(even) td { background: var(--ivory); }
+.day-label { font-family: var(--sans); font-size: 8pt; font-weight: 700; color: var(--forest-soft); white-space: nowrap; }
+
+.prompt-block { margin: 10px 0; }
+.prompt-topic { font-family: var(--sans); font-size: 8pt; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--forest-soft); margin-bottom: 5px; }
+.prompt-list { list-style: none; padding: 0; }
+.prompt-list li { font-size: 9.5pt; color: var(--ink); padding: 4px 0 4px 14px; border-bottom: 1px dashed var(--rule); line-height: 1.5; position: relative; }
+.prompt-list li:last-child { border-bottom: none; }
+.prompt-list li::before { content: "›"; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+
+.services-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 14px 0; }
+.services-table th { background: var(--forest); color: #fff; font-family: var(--sans); font-size: 8.5pt; font-weight: 600; padding: 7px 12px; text-align: left; }
+.services-table td { padding: 8px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.services-table tr:nth-child(even) td { background: var(--ivory); }
+.price-tag { font-weight: 700; color: var(--forest-soft); white-space: nowrap; }
+
+.disclaimer { background: var(--ivory); border: 1px solid var(--rule); border-radius: 6px; padding: 11px 14px; font-family: var(--sans); font-size: 7.5pt; color: var(--muted); line-height: 1.55; margin-top: 20px; }
+
+/* ── Print ── */
+@media print {
+  body { background: #fff; }
+  .cover, .page { width: 8.5in; min-height: 11in; margin: 0; box-shadow: none; page-break-after: always; }
+  .cover { background: var(--forest-deep) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cover-gold-spine { background: var(--gold) !important; }
+  .cover-footer-strip { background: rgba(0,0,0,0.25) !important; }
+  .day-table thead th, .services-table th { background: var(--forest) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .moment-num { background: var(--forest) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .no-break { page-break-inside: avoid; }
+  h3 { page-break-after: avoid; }
+}
+@media screen {
+  .print-btn { position: fixed; top: 16px; right: 16px; z-index: 100; padding: 10px 18px; background: var(--forest); color: #fff; font-family: var(--sans); font-size: 11px; font-weight: 700; border: none; border-radius: 6px; cursor: pointer; letter-spacing: 0.05em; }
+  .print-btn:hover { background: var(--forest-soft); }
+}
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">Save as PDF ↓</button>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-gold-spine"></div>
+  <div class="cover-body">
+    <div class="cover-series">Caphé University · California Financial Literacy Educator Series</div>
+    <div class="cover-label">Resource 05 · Free Educator Edition</div>
+    <div class="cover-title">Instructor &amp;<br>Facilitator<br>Guide</div>
+    <div class="cover-rule"></div>
+    <div class="cover-subtitle">
+      A practical guide for educators preparing to teach California personal
+      finance — from subject matter preparation and pre-course orientation
+      through facilitation techniques, classroom discussion prompts, and
+      professional standards.
+    </div>
+    <div class="cover-byline">Authored by Zo Valentine &nbsp;·&nbsp; <em>Systems Architect &amp; Founder, Caphé University</em></div>
+    <div class="cover-toc">
+      <div class="cover-toc-label">Contents</div>
+      <div class="cover-toc-grid">
+        <div class="cover-toc-item"><span class="cover-toc-num">1</span><span>Who This Guide Is For</span></div>
+        <div class="cover-toc-item"><span class="cover-toc-num">2</span><span>The Instructor's Role</span></div>
+        <div class="cover-toc-item"><span class="cover-toc-num">3</span><span>Subject Matter Preparation</span></div>
+        <div class="cover-toc-item"><span class="cover-toc-num">4</span><span>Pre-Course Checklist</span></div>
+        <div class="cover-toc-item"><span class="cover-toc-num">5</span><span>Facilitation Techniques</span></div>
+        <div class="cover-toc-item"><span class="cover-toc-num">6</span><span>Discussion Prompts</span></div>
+        <div class="cover-toc-item"><span class="cover-toc-num">7</span><span>Sample Facilitation Plan</span></div>
+        <div class="cover-toc-item"><span class="cover-toc-num">8</span><span>Professional Standards</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="cover-footer-strip">
+    <span>CU-RES-005-v1 · 2026–2027</span>
+    <span>caphe.university</span>
+    <span>Free Educator Edition · Not for resale</span>
+  </div>
+</div>
+
+
+<!-- PAGE 1 — §1 & §2 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · California Financial Literacy Educator Series</span>
+    <span class="page-header-section">Sections 1 &amp; 2</span>
+  </div>
+  <div class="page-inner">
+
+    <div class="section-eyebrow">Section 1</div>
+    <div class="section-title">Who This Guide Is For</div>
+    <p class="section-lead">
+      This guide is for educators who have been assigned — or are preparing — to
+      teach a California personal finance course, whether for the first time or as
+      a returning instructor reviewing their practice.
+    </p>
+    <p>
+      It bridges two things that must both be in place for instruction to work:
+      <strong>subject matter confidence</strong> and <strong>facilitation skill</strong>. An instructor
+      who knows the content but can't hold a classroom discussion loses students.
+      An instructor who can run a great discussion but doesn't know the material
+      gives students the wrong information. This guide addresses both.
+    </p>
+    <p>
+      It assumes you will be using or have reviewed the Caphé University
+      CAPHE-FIN-001 course materials (High School Financial Systems Foundations),
+      and that you have read the California Personal Finance Educator Starter Kit
+      (CU-RES-001) first. Cross-references to those materials appear throughout.
+    </p>
+    <div class="callout">
+      <strong>How to use this guide</strong>
+      <p>Work through Sections 3–4 before the course begins — these are your preparation sections.
+      Keep Sections 5–6 accessible during the semester. Section 7 is a planning scaffold for
+      your first unit. Section 8 applies throughout the course.</p>
+    </div>
+
+    <hr class="section-divider">
+
+    <div class="section-eyebrow">Section 2</div>
+    <div class="section-title">The Instructor's Role in Financial Literacy Education</div>
+    <p class="section-lead">
+      Teaching personal finance is different from teaching most subjects. The
+      content is real, immediate, and sometimes personal in ways that algebra
+      and history are not.
+    </p>
+
+    <div class="two-col">
+      <div class="info-card card-green">
+        <div class="card-label">What you are</div>
+        <div class="card-heading">An instructional guide</div>
+        <p>
+          Your role is to help students build financial reasoning skills using
+          realistic scenarios. You facilitate, ask questions, model thinking,
+          and connect concepts to California life. You are not a financial
+          planner or financial advisor.
+        </p>
+      </div>
+      <div class="info-card">
+        <div class="card-label">What you are not</div>
+        <div class="card-heading">A financial advisor</div>
+        <p>
+          Never give personal financial advice to students or families.
+          If a student or parent asks what they personally should do, refer
+          them to a qualified financial professional. This boundary protects
+          students and you.
+        </p>
+      </div>
+    </div>
+
+    <h3>Building Student Confidence</h3>
+    <p>
+      Many students arrive in this class believing that financial decisions are
+      either obvious (and they already know what to do) or impossibly complex
+      (and best left to adults or professionals). Neither is true, and both
+      attitudes undermine learning.
+    </p>
+    <p>
+      Your job is to build a third belief: that financial decisions are
+      <strong>learnable skills</strong> — that with the right framework, most financial
+      questions become manageable, and that the skills practiced in this class
+      directly apply to decisions students will face within months of graduation.
+    </p>
+    <p>
+      California-specific examples are essential here. A student who can reason
+      about Ayden's $2,400 net income against a $1,800/month LA rent — and
+      understand why a shared house in Riverside is not a lifestyle choice but a
+      financial reality — is building judgment that applies to their own future.
+      The specificity is the point.
+    </p>
+
+  </div>
+  <div class="page-footer">
+    <span>Caphé University · CU-RES-005-v1 · Free Educator Edition · 2026–27</span>
+    <span class="page-num">2</span>
+  </div>
+</div>
+
+
+<!-- PAGE 2 — §3: SUBJECT MATTER PREPARATION -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · California Financial Literacy Educator Series</span>
+    <span class="page-header-section">Section 3</span>
+  </div>
+  <div class="page-inner">
+
+    <div class="section-eyebrow">Section 3</div>
+    <div class="section-title">Subject Matter Preparation Overview</div>
+    <p class="section-lead">
+      Beyond the basic definition, what do you need to know deeply for each
+      topic area? The nuances below are the ones students push on — and where
+      an unprepared instructor loses credibility or gives wrong information.
+    </p>
+
+    <div class="topic-row">
+      <div class="topic-pill">PF-01</div>
+      <div class="topic-content">
+        <strong>Banking for Personal Use</strong>
+        <span>Know how to compare checking and savings accounts by fee structure, not just features. The Bank On certification (bankoncertification.org) is the California standard for no-fee accounts — be able to explain what it means. Students often ask about digital wallets and apps (Cash App, Venmo, Chime): know what FDIC insurance does and doesn't cover in those contexts.</span>
+      </div>
+    </div>
+    <div class="topic-row">
+      <div class="topic-pill">PF-02</div>
+      <div class="topic-content">
+        <strong>Budgeting for Independent Living</strong>
+        <span>Know the 50/30/20 rule applied to California wages — not national averages. CA minimum wage = $17/hr; full-time monthly gross ≈ $2,890; net ≈ $2,400. The 50/30/20 split on $2,400 = $1,200 / $720 / $480. The needs vs. wants debate (is a cell phone a need?) is intentional: the answer depends on the scenario and that reasoning is the lesson.</span>
+      </div>
+    </div>
+    <div class="topic-row">
+      <div class="topic-pill">PF-03</div>
+      <div class="topic-content">
+        <strong>Employment and Net Income</strong>
+        <span>Be able to read every line of a standard California pay stub — gross pay, federal/state/SDI/SUI withholding, Social Security, Medicare, any voluntary deductions. The key teaching tension: students must budget from net, not gross. The gap ($2,890 gross vs. $2,400 net) is real and surprises students who have never seen a pay stub.</span>
+      </div>
+    </div>
+    <div class="topic-row">
+      <div class="topic-pill">PF-04</div>
+      <div class="topic-content">
+        <strong>Credit and Debt</strong>
+        <span>Know the five FICO score factors and their weights. Be able to calculate credit utilization. Know at least one predatory lending product common in California (payday loans, rent-to-own, buy-here-pay-here auto). Students often confuse credit score and credit report — clarify the distinction.</span>
+      </div>
+    </div>
+    <div class="topic-row">
+      <div class="topic-pill">PF-05</div>
+      <div class="topic-content">
+        <strong>Loans and Student Loans</strong>
+        <span>Know how to compare two loan offers by total repayment cost (not monthly payment). Know PSLF and income-based repayment qualifications. Cal Grant A and Cal Grant B have different eligibility criteria — know the difference. AB 540 / CA Dream Act students access state aid through CSAC, not FAFSA — this comes up.</span>
+      </div>
+    </div>
+    <div class="topic-row">
+      <div class="topic-pill">PF-06</div>
+      <div class="topic-content">
+        <strong>Insurance</strong>
+        <span>CA minimum auto liability: $15,000/$30,000/$5,000 (pre-2025 limits) → updated to $30,000/$60,000/$15,000. Know Covered California's basic structure. Know California's prohibition on gender-based auto insurance pricing (SB 2). Know that most landlords require renters insurance — approximate cost is $15–$30/mo.</span>
+      </div>
+    </div>
+    <div class="topic-row">
+      <div class="topic-pill">PF-07</div>
+      <div class="topic-content">
+        <strong>Taxes</strong>
+        <span>Be able to explain a W-4, W-2, and a simple 1040. Know the difference between marginal and effective tax rate. Know CalFile (free CA state filing) and VITA sites (free federal filing). California SDI (State Disability Insurance) and PFL (Paid Family Leave) are on the pay stub and confuse students — know what they fund.</span>
+      </div>
+    </div>
+    <div class="topic-row">
+      <div class="topic-pill">PF-08</div>
+      <div class="topic-content">
+        <strong>Investing and Wealth Building</strong>
+        <span>Know Roth IRA vs. Traditional IRA vs. 401(k) differences. Be able to run a compound interest comparison (10 years vs. 30 years at 7%). CalSavers is California's state retirement savings program for employees without employer-sponsored plans — mention it. Index funds beat most actively managed funds over time — know why (expense ratios, turnover).</span>
+      </div>
+    </div>
+    <div class="topic-row">
+      <div class="topic-pill">PF-09</div>
+      <div class="topic-content">
+        <strong>Consumer Protection</strong>
+        <span>Know the CA DFPI Scam Tracker (dfpi.ca.gov) — a California-specific resource. Know at least three current scam patterns targeting young adults (fake job offers, crypto investment, phishing). Identity theft resolution steps: freeze credit at all three bureaus (free in CA), file FTC report, notify banks.</span>
+      </div>
+    </div>
+    <div class="topic-row">
+      <div class="topic-pill">PF-10</div>
+      <div class="topic-content">
+        <strong>Financing Education and Career Pathways</strong>
+        <span>Be able to compare the true cost of four paths: 4-year UC/CSU, community college + transfer, apprenticeship, direct workforce entry. CalKIDS provides college savings accounts for income-eligible K-5 students. Know CCC free tuition for first two years (AB 1934). The comparison is not prescriptive — the lesson is the analysis framework.</span>
+      </div>
+    </div>
+    <div class="topic-row">
+      <div class="topic-pill">PF-11</div>
+      <div class="topic-content">
+        <strong>Psychology and Financial Well-Being</strong>
+        <span>Know the behavioral finance terms: loss aversion, payment decoupling, present bias, mental accounting. "Pay yourself first" (automated savings) beats "save what's left" because present bias means discretionary spending expands to fill available funds. These aren't moral failures — they are documented patterns that budgeting systems are designed to work around.</span>
+      </div>
+    </div>
+    <div class="topic-row">
+      <div class="topic-pill">PF-12</div>
+      <div class="topic-content">
+        <strong>Charitable Giving</strong>
+        <span>Know how to include giving in a budget (a fixed monthly amount, not whatever's left). Know donor-advised funds at a basic level. Be aware that tithing and community giving practices are culturally significant for many students — present giving as a legitimate budget category, not a luxury.</span>
+      </div>
+    </div>
+    <div class="topic-row">
+      <div class="topic-pill">PF-13</div>
+      <div class="topic-content">
+        <strong>Other Relevant Topics</strong>
+        <span>Know the renting vs. buying decision framework in a California context. Know CalFresh eligibility (~$1,732/mo gross for 1-person household — above this threshold, students can't qualify and may not realize it). Know Medi-Cal eligibility cutoffs. CalEITC (CA Earned Income Tax Credit) benefits low-income workers and supplements the federal EITC — many students' families qualify.</span>
+      </div>
+    </div>
+
+  </div>
+  <div class="page-footer">
+    <span>Caphé University · CU-RES-005-v1 · Free Educator Edition · 2026–27</span>
+    <span class="page-num">3</span>
+  </div>
+</div>
+
+
+<!-- PAGE 3 — §4: PRE-COURSE CHECKLIST -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · California Financial Literacy Educator Series</span>
+    <span class="page-header-section">Section 4</span>
+  </div>
+  <div class="page-inner">
+
+    <div class="section-eyebrow">Section 4</div>
+    <div class="section-title">Preparing to Teach — Pre-Course Checklist</div>
+    <p class="section-lead">
+      Complete this checklist before delivering the course for the first time.
+      Returning instructors should revisit Steps 1 and 3 each semester to
+      catch any updates to California rates, programs, or requirements.
+    </p>
+
+    <h3>Step 1 — Review All Course Materials (~20 min)</h3>
+    <ul class="checklist">
+      <li><div class="check-box"></div><span>Read the course syllabus (CAPHE-FIN-001) end to end, including all learning objectives.</span></li>
+      <li><div class="check-box"></div><span>Review all unit lesson plans including pacing notes and common misconceptions.</span></li>
+      <li><div class="check-box"></div><span>Review any classroom activities and workbook exercises — know what students will be asked to do before they do it.</span></li>
+      <li><div class="check-box"></div><span>Scan the differentiation guide — know what learner accommodations are built into the materials.</span></li>
+    </ul>
+
+    <h3>Step 2 — Play Through the Course Simulation (~40 min)</h3>
+    <ul class="checklist">
+      <li><div class="check-box"></div><span>Open BudgetScene: The First Paycheck from the student perspective (games/the_first_paycheck/index.html on the platform).</span></li>
+      <li><div class="check-box"></div><span>Read Ayden's scenario: CA minimum wage, full-time hours, shared housing in Riverside, monthly fixed costs $1,040, remaining budget $1,360.</span></li>
+      <li><div class="check-box"></div><span>Allocate all spending categories — make deliberate choices, not random ones. Try to hit the 10% savings target ($240/month).</span></li>
+      <li><div class="check-box"></div><span>Encounter the scenario events (car repair, birthday dinner or equivalent). Note how they disrupt your plan.</span></li>
+      <li><div class="check-box"></div><span>View the results screen. If you missed the savings target, identify what one change would have made the difference — that question is the debrief core.</span></li>
+    </ul>
+
+    <h3>Step 3 — Complete the Subject Matter Self-Assessment (~15 min)</h3>
+    <ul class="checklist">
+      <li><div class="check-box"></div><span>Rate your confidence in each of the 13 topic areas using a simple 1–5 scale before the course begins.</span></li>
+      <li><div class="check-box"></div><span>For any area you rate below 3, complete a targeted review: a current CDE resource, a reputable personal finance reference, or the Caphé subject matter preparation notes in Section 3 of this guide.</span></li>
+      <li><div class="check-box"></div><span>Verify these California-specific numbers: CA min wage $17/hr; full-time gross ≈ $2,890/mo; net ≈ $2,400/mo; proportional rent rule ≤30% gross = $867 max; CalFresh 1-person limit ≈ $1,732/mo gross.</span></li>
+      <li><div class="check-box"></div><span>Know at least one California resource per topic area that students can follow up with on their own.</span></li>
+    </ul>
+
+    <h3>Step 4 — Prepare for Sensitive Classroom Moments (~10 min)</h3>
+    <ul class="checklist">
+      <li><div class="check-box"></div><span>Review Section 5 of this guide (facilitation moments) — especially the protocol for when a student discloses financial hardship.</span></li>
+      <li><div class="check-box"></div><span>Have student support resources ready: CalFresh (benefitscal.com), 211 CA (211.org or dial 2-1-1), school counselor referral pathway.</span></li>
+      <li><div class="check-box"></div><span>Confirm the class privacy protocol: no student shares personal financial information with the class. All examples use the course scenarios.</span></li>
+    </ul>
+
+    <h3>Step 5 — Confirm Technology and Accessibility (~10 min)</h3>
+    <ul class="checklist">
+      <li><div class="check-box"></div><span>Confirm the simulation and course platform load correctly in the classroom's browser environment.</span></li>
+      <li><div class="check-box"></div><span>Prepare a paper fallback version of key activities for students without device access or who need an alternative format.</span></li>
+      <li><div class="check-box"></div><span>Know which students have IEP/504 accommodations and what adjustments apply to this course in advance.</span></li>
+      <li><div class="check-box"></div><span>Have large-print materials available. Have the ELL glossary terms ready for Unit 1 vocabulary (need/necesidad, want/deseo in Spanish).</span></li>
+    </ul>
+
+    <div class="callout">
+      <strong>First-time vs. returning instructors</strong>
+      <p>All five steps are required for first-time delivery. Returning instructors should repeat Steps 1 and 3 each semester — California minimum wage, program eligibility thresholds, and state guidance update annually. What was accurate last year may not be accurate this year.</p>
+    </div>
+
+  </div>
+  <div class="page-footer">
+    <span>Caphé University · CU-RES-005-v1 · Free Educator Edition · 2026–27</span>
+    <span class="page-num">4</span>
+  </div>
+</div>
+
+
+<!-- PAGE 4 — §5: FACILITATION TECHNIQUES -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · California Financial Literacy Educator Series</span>
+    <span class="page-header-section">Section 5</span>
+  </div>
+  <div class="page-inner">
+
+    <div class="section-eyebrow">Section 5</div>
+    <div class="section-title">Facilitation Techniques</div>
+    <p class="section-lead">
+      These are the moments that determine whether a lesson lands or loses the
+      room. Know them before you teach. The language suggested below is a
+      starting point — adapt it to your style and your students.
+    </p>
+
+    <div class="moment-card no-break">
+      <div class="moment-num">Moment 1</div>
+      <div class="moment-title">The Needs vs. Wants Debate</div>
+      <p>When students disagree on how to categorize an expense (cell phone? internet service? a uniform?), that disagreement is the lesson — not a problem to resolve. Good budgeting requires exactly this kind of situational analysis. Your job is to surface the reasoning, not close the debate.</p>
+      <div class="say-block">"Here's what I want you to notice: two thoughtful people looked at the same expense and classified it differently — and both could be right depending on the scenario. That's what budgeting forces you to do every month. The category matters less than your reasoning."</div>
+      <div class="callout-warn"><strong>Avoid:</strong> Declaring one correct answer for genuinely ambiguous items. The ambiguity is the instructional point.</div>
+    </div>
+
+    <div class="moment-card no-break">
+      <div class="moment-num">Moment 2</div>
+      <div class="moment-title">The Missed Savings Target Debrief</div>
+      <p>After the BudgetScene simulation, ask the class who met the 10% savings target and who didn't. About 40–60% of students typically miss it on the first run. Normalize this before unpacking the cause — the data is more instructive than the judgment.</p>
+      <div class="say-block">"In real life, most first-time budgeters miss the savings target in their first month — not because they're bad at math, but because there's always one unexpected expense or one impulse that takes priority. The question isn't whether you missed it — it's what one change would have made the difference."</div>
+      <div class="callout-warn"><strong>Avoid:</strong> Framing the missed target as a moral failure. The goal is financial analysis skills, not judgment about past decisions.</div>
+    </div>
+
+    <div class="moment-card no-break">
+      <div class="moment-num">Moment 3</div>
+      <div class="moment-title">The California Rent Reality Moment</div>
+      <p>At some point in the budgeting unit, show the LA average 1-bedroom rent number ($1,800/month). Let students sit with it for a moment. Many have not connected California wages to California housing costs before — this is often the most memorable instructional moment in the course.</p>
+      <div class="say-block">"At CA minimum wage, a solo 1-bedroom apartment in Los Angeles takes 75% of your take-home pay. That's why Ayden's scenario uses a room in a shared house in Riverside — it's not a lifestyle choice, it's the math. This is exactly why understanding your budget before you sign a lease matters."</div>
+      <div class="callout-warn"><strong>Avoid:</strong> Suggesting the solution is "get a better job" — the module teaches budgeting within current income. Income planning is a different lesson (covered in PF-10).</div>
+    </div>
+
+    <div class="moment-card no-break">
+      <div class="moment-num">Moment 4</div>
+      <div class="moment-title">When a Student Discloses Financial Hardship</div>
+      <p>Financial literacy discussions can surface real student circumstances — food insecurity, inability to pay rent, family financial crisis. If this happens in class, respond with dignity and without drawing attention to the student in front of peers.</p>
+      <div class="say-block">(Privately, after class) "Thank you for sharing that with me. This course is designed to show that many Californians face exactly this situation. Can I share some resources with you?"</div>
+      <p style="font-size:9pt;color:var(--muted);margin-top:8px;">Resources to have ready: CalFresh (benefitscal.com), 211 LA/CA (211.org or dial 2-1-1), school counselor referral. Know your school's mandatory reporting obligations and follow them if the situation involves neglect or abuse.</p>
+      <div class="callout-warn"><strong>Avoid:</strong> Asking the student to share personal financial details with the class. Never identify a student's financial situation publicly in any context.</div>
+    </div>
+
+    <h3>Handling Common Student Pushbacks</h3>
+    <div class="two-col">
+      <div class="info-card">
+        <div class="card-label">Student says</div>
+        <div class="card-heading">"The 50/30/20 rule doesn't work for everyone"</div>
+        <p>"You're right — no single rule fits every situation. That's why the course covers three different methods. 50/30/20 is a starting framework, not a law."</p>
+      </div>
+      <div class="info-card">
+        <div class="card-label">Student says</div>
+        <div class="card-heading">"My family can't afford to save anything"</div>
+        <p>"Saving $5/week is still saving. The habit matters more than the amount when you're starting out. Even a $240 emergency fund prevents one crisis."</p>
+      </div>
+      <div class="info-card">
+        <div class="card-label">Student says</div>
+        <div class="card-heading">"Why do we pay taxes before we get our check?"</div>
+        <p>"That's withholding — the government estimates your annual tax and takes a share each paycheck. If they take too much, you get a refund. If too little, you owe. We cover this in the taxes unit."</p>
+      </div>
+      <div class="info-card">
+        <div class="card-label">Student says</div>
+        <div class="card-heading">"My parents do it completely differently"</div>
+        <p>"Different families have different systems — and many of them work. The goal here is that you understand the options and can make a deliberate choice, not inherit one."</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="page-footer">
+    <span>Caphé University · CU-RES-005-v1 · Free Educator Edition · 2026–27</span>
+    <span class="page-num">5</span>
+  </div>
+</div>
+
+
+<!-- PAGE 5 — §6: DISCUSSION PROMPTS -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · California Financial Literacy Educator Series</span>
+    <span class="page-header-section">Section 6</span>
+  </div>
+  <div class="page-inner">
+
+    <div class="section-eyebrow">Section 6</div>
+    <div class="section-title">Classroom Discussion Prompts</div>
+    <p class="section-lead">
+      Two to three ready-to-use prompts per topic area. Use these to open a
+      unit, close a lesson, or restart attention. All are designed to use
+      illustrative scenarios — no personal financial information required.
+    </p>
+
+    <div class="two-col">
+      <div>
+        <div class="prompt-block">
+          <div class="prompt-topic">PF-01 — Banking</div>
+          <ul class="prompt-list">
+            <li>A friend says "I keep my money at home because bank fees eat up everything." What would you tell them, and what specific account would you suggest they look into?</li>
+            <li>What's the difference between using Venmo and using a bank account to store money? What happens if Venmo gets hacked?</li>
+          </ul>
+        </div>
+        <div class="prompt-block">
+          <div class="prompt-topic">PF-02 — Budgeting</div>
+          <ul class="prompt-list">
+            <li>Ayden earns $2,400/month take-home. Walk us through how the 50/30/20 rule applies. What goes in each bucket?</li>
+            <li>Is streaming a need or a want? Does your answer change if Ayden uses it for job searching or studying?</li>
+            <li>What's one expense you might forget to put in a budget until you're already short?</li>
+          </ul>
+        </div>
+        <div class="prompt-block">
+          <div class="prompt-topic">PF-03 — Employment &amp; Net Income</div>
+          <ul class="prompt-list">
+            <li>Ayden's gross pay is $2,890 but their net is $2,400. Where did the $490 go? Walk through each line.</li>
+            <li>What's the difference between a W-2 and a W-4? Which one do you fill out before you start a job?</li>
+          </ul>
+        </div>
+        <div class="prompt-block">
+          <div class="prompt-topic">PF-04 — Credit and Debt</div>
+          <ul class="prompt-list">
+            <li>Two people apply for the same apartment. Person A has a 720 credit score; Person B has no score at all. What does the landlord see in each case?</li>
+            <li>You owe $500 on a credit card with 24% APR. If you pay only the minimum ($15/month), how long does it take to pay off? Use the class estimate.</li>
+          </ul>
+        </div>
+        <div class="prompt-block">
+          <div class="prompt-topic">PF-05 — Loans</div>
+          <ul class="prompt-list">
+            <li>Loan A: $5,000, 6% APR, 10 years. Loan B: $5,000, 10% APR, 5 years. Which has the lower monthly payment? Which costs less total?</li>
+            <li>What's the difference between a Cal Grant A and a Cal Grant B? Which would matter more to a student who already has housing covered?</li>
+          </ul>
+        </div>
+        <div class="prompt-block">
+          <div class="prompt-topic">PF-06 — Insurance</div>
+          <ul class="prompt-list">
+            <li>Ayden moves into a new apartment. What's the minimum insurance they should have on day one? Roughly what does it cost?</li>
+            <li>What is Covered California? Who qualifies to use it, and when is the enrollment window?</li>
+          </ul>
+        </div>
+        <div class="prompt-block">
+          <div class="prompt-topic">PF-07 — Taxes</div>
+          <ul class="prompt-list">
+            <li>Ayden gets a tax refund of $400. Is that a good thing or a bad thing? Explain why there are two answers to this question.</li>
+            <li>What is SDI on a California pay stub? What does it fund? Who benefits from it?</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="prompt-block">
+          <div class="prompt-topic">PF-08 — Investing</div>
+          <ul class="prompt-list">
+            <li>Ayden puts $50/month into a Roth IRA starting at age 18. Someone else starts the same at age 28. At retirement, who has more — and roughly by how much?</li>
+            <li>What's CalSavers? Who is it for, and what problem does it solve?</li>
+          </ul>
+        </div>
+        <div class="prompt-block">
+          <div class="prompt-topic">PF-09 — Consumer Protection</div>
+          <ul class="prompt-list">
+            <li>You receive a text saying you won a $500 gift card — just click the link to claim it. What are the red flags, and what do you do?</li>
+            <li>What are the first three steps if you discover someone opened a credit card in your name?</li>
+            <li>What is the CA DFPI Scam Tracker, and how do you use it?</li>
+          </ul>
+        </div>
+        <div class="prompt-block">
+          <div class="prompt-topic">PF-10 — Education &amp; Career</div>
+          <ul class="prompt-list">
+            <li>Compare two people: one attends a UC for 4 years, one attends community college for 2 years then transfers. What are the financial differences at graduation?</li>
+            <li>What is a registered apprenticeship, and what are two examples of well-paying trades that use them in California?</li>
+          </ul>
+        </div>
+        <div class="prompt-block">
+          <div class="prompt-topic">PF-11 — Psychology</div>
+          <ul class="prompt-list">
+            <li>Why is "save what's left at the end of the month" less effective than "pay yourself first at the start"? What does the research say about why this happens?</li>
+            <li>You have $200 in cash on a night out. You have $200 in a savings account. Studies show most people spend more with the savings account available. Why?</li>
+          </ul>
+        </div>
+        <div class="prompt-block">
+          <div class="prompt-topic">PF-12 — Giving</div>
+          <ul class="prompt-list">
+            <li>How would you include charitable giving in a monthly budget? Should it come before savings, after savings, or be treated separately?</li>
+            <li>Some families give a set percentage of income to their religious community or extended family. How does this change the budgeting framework?</li>
+          </ul>
+        </div>
+        <div class="prompt-block">
+          <div class="prompt-topic">PF-13 — California-Specific</div>
+          <ul class="prompt-list">
+            <li>Ayden's income is $2,890/month gross. Do they qualify for CalFresh? What about Medi-Cal? Walk through the numbers.</li>
+            <li>What is the CalEITC, and what type of worker benefits most from it? How is it different from the federal EITC?</li>
+            <li>What is a security deposit, and what are a California tenant's legal rights when they move out?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="page-footer">
+    <span>Caphé University · CU-RES-005-v1 · Free Educator Edition · 2026–27</span>
+    <span class="page-num">6</span>
+  </div>
+</div>
+
+
+<!-- PAGE 6 — §7: SAMPLE FACILITATION PLAN -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · California Financial Literacy Educator Series</span>
+    <span class="page-header-section">Section 7</span>
+  </div>
+  <div class="page-inner">
+
+    <div class="section-eyebrow">Section 7</div>
+    <div class="section-title">Sample Facilitation Plan — One Unit, Five Days</div>
+    <p class="section-lead">
+      This five-day structure adapts the M02 Budgeting &amp; Cash Flow unit model
+      to a typical class period. Adjust timing for your period length and
+      student pace. The core logic (experience before vocabulary) applies
+      across all topic areas.
+    </p>
+
+    <table class="day-table">
+      <thead>
+        <tr>
+          <th style="width:70px">Day</th>
+          <th style="width:38%">What happens</th>
+          <th>Instructor focus</th>
+          <th style="width:28%">Deliverable / Artifact</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="day-label">Day 1<br><span style="font-weight:400;color:var(--muted)">Open + Pre-assess</span></td>
+          <td>Warm-up activates prior knowledge. Quick poll or think-pair-share on the topic. Pre-assessment: 4–5 questions students answer before instruction begins.</td>
+          <td>Keep energy high. Avoid lecturing. Your job today is to surface what students already believe — correct and incorrect. Note the misconceptions you hear for Day 3.</td>
+          <td>Pre-assessment completed (formative, not graded). Instructor notes on student misconceptions.</td>
+        </tr>
+        <tr>
+          <td class="day-label">Day 2<br><span style="font-weight:400;color:var(--muted)">Concept exploration</span></td>
+          <td>Core vocabulary introduced through scenario or activity — not lecture. Students encounter the concept through a decision or categorization task before you name it. Discussion prompts surface where students disagree (use Section 6 prompts).</td>
+          <td>Use the "I do / We do / You do" structure. Model your own reasoning aloud before asking students to do it. The 2×2 debate moments in this phase are productive — do not resolve them too quickly.</td>
+          <td>Activity worksheet or participation notes. Exit ticket: one thing they understood, one question they still have.</td>
+        </tr>
+        <tr>
+          <td class="day-label">Day 3<br><span style="font-weight:400;color:var(--muted)">Instruction + simulation</span></td>
+          <td>Formal instruction on the concept. For budgeting units: BudgetScene. For other units: a comparable scenario-based activity. Students apply the concept with real (illustrative) numbers.</td>
+          <td>Launch fast — students learn by doing, not by watching you set up. Circulate during the activity and use Facilitation Moments 1–4 (Section 5) as they occur. The debrief after the simulation is the most important part of the lesson.</td>
+          <td>Simulation or activity output. Debrief discussion — no written output needed unless you assess the debrief.</td>
+        </tr>
+        <tr>
+          <td class="day-label">Day 4<br><span style="font-weight:400;color:var(--muted)">Practice + consolidation</span></td>
+          <td>Students apply the concept independently or in pairs to a new scenario (different from Day 3). This is where the concept moves from "I followed the instructions" to "I can do it myself."</td>
+          <td>Name the framework explicitly here — now that students have experienced the concept, the vocabulary and rules land. 50/30/20 is taught on Day 4 of the budgeting unit, not Day 1.</td>
+          <td>Practice problem set or worksheet. Peer comparison: compare approaches, not answers. California real-world application: one number from actual state data.</td>
+        </tr>
+        <tr>
+          <td class="day-label">Day 5<br><span style="font-weight:400;color:var(--muted)">Reflect + assess</span></td>
+          <td>Closing reflection. Students write or say one thing they would do differently in real life based on what they learned this week. Exit assessment (formative or summative).</td>
+          <td>Bridge to the next unit: show students how what they just learned connects to what comes next. The best financial literacy instruction is a chain — each topic adds a layer, not a new subject.</td>
+          <td>Reflection (written or verbal). Exit ticket or brief quiz. Instructor note: which misconceptions from Day 1 were addressed? Which remain?</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout" style="margin-top:16px;">
+      <strong>The experience-first sequence (game → vocabulary)</strong>
+      <p>
+        This model is intentional: students encounter the concept through a real
+        trade-off before they are formally taught the vocabulary and rules. This
+        creates genuine need for the framework — students ask "what's the right way
+        to categorize this?" before you teach them the categories. That question
+        makes the instruction stick. Resist the temptation to front-load definitions
+        on Day 1. The warm-up is not review — it is the activation event.
+      </p>
+    </div>
+
+  </div>
+  <div class="page-footer">
+    <span>Caphé University · CU-RES-005-v1 · Free Educator Edition · 2026–27</span>
+    <span class="page-num">7</span>
+  </div>
+</div>
+
+
+<!-- PAGE 7 — §8: PROFESSIONAL STANDARDS + APPENDIX -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · California Financial Literacy Educator Series</span>
+    <span class="page-header-section">Section 8 &amp; Services</span>
+  </div>
+  <div class="page-inner">
+
+    <div class="section-eyebrow">Section 8</div>
+    <div class="section-title">Professional Standards and Boundaries</div>
+    <p class="section-lead">
+      These standards protect students, protect you, and protect the
+      instructional integrity of the course. They are not optional.
+    </p>
+
+    <div class="two-col">
+      <div>
+        <h3>Student Data Privacy</h3>
+        <ul class="checklist">
+          <li><div class="check-box"></div><span><strong>FERPA.</strong> Student records are protected. Do not share individual student performance data with other students or outside parties without authorization.</span></li>
+          <li><div class="check-box"></div><span><strong>AB 1584 / SOPIPA (California).</strong> Any digital tools used in the course must be reviewed for California student privacy compliance before students use them.</span></li>
+          <li><div class="check-box"></div><span><strong>No personal financial data in class.</strong> Students must never be asked to share real personal financial information — account numbers, actual family income, real debt amounts — in any classroom activity. All work uses illustrative scenarios.</span></li>
+          <li><div class="check-box"></div><span>Review all third-party vendor data agreements before tools are used with students.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Instruction vs. Advice</h3>
+        <ul class="checklist">
+          <li><div class="check-box"></div><span>All examples and scenarios in this course are for educational purposes only. They do not constitute personal financial advice.</span></li>
+          <li><div class="check-box"></div><span>If a student or family member asks what they personally should do with their money, refer them to a qualified financial professional. Do not advise.</span></li>
+          <li><div class="check-box"></div><span>If a student shares real financial difficulty in class, respond with dignity and refer to support resources privately — after class, not in front of peers.</span></li>
+          <li><div class="check-box"></div><span>Tell students at the start of the course: "In this class, we use scenarios and examples. We are building skills, not advising personal financial situations."</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Mandatory Reporting</h3>
+    <p>
+      If a student discloses information during a financial discussion that suggests neglect,
+      abuse, or risk of harm, your mandatory reporting obligations apply. Financial hardship
+      alone does not trigger mandatory reporting. Know your school's protocol and follow it.
+    </p>
+
+    <hr class="section-divider">
+
+    <div class="section-eyebrow">Appendix — Professional Development</div>
+    <div class="section-title" style="font-size:16pt;">How Caphé Supports Instructor Preparation</div>
+    <p style="margin-bottom:12px;">
+      These engagements are available to individual instructors and institutions.
+      Contact caphe.university for scope and scheduling.
+    </p>
+
+    <table class="services-table">
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>What it covers</th>
+          <th style="text-align:right">Starting at</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Professor Readiness Audit</strong></td>
+          <td>Instructor subject matter assessment across all 13 topic areas with preparation recommendations and a resolution plan</td>
+          <td class="price-tag" style="text-align:right">$750</td>
+        </tr>
+        <tr>
+          <td><strong>Education Intelligence Brief</strong></td>
+          <td>California personal finance landscape analysis, alignment review, and implementation intelligence for a specific school or district</td>
+          <td class="price-tag" style="text-align:right">$750</td>
+        </tr>
+        <tr>
+          <td><strong>Instructor Workshop</strong></td>
+          <td>Facilitated instructor development session: course content, pedagogy, BudgetScene facilitation, and classroom management for financial topics</td>
+          <td class="price-tag" style="text-align:right">$1,500</td>
+        </tr>
+        <tr>
+          <td><strong>Course Blueprint Development</strong></td>
+          <td>Custom course architecture, learning objectives, unit plan, and lesson design aligned to your school's existing schedule and student population</td>
+          <td class="price-tag" style="text-align:right">$2,000</td>
+        </tr>
+        <tr>
+          <td><strong>Institutional Readiness Audit</strong></td>
+          <td>Comprehensive school readiness review: curriculum, instructor preparation, scheduling, materials, privacy compliance, and local curriculum review documentation</td>
+          <td class="price-tag" style="text-align:right">$2,000</td>
+        </tr>
+        <tr>
+          <td><strong>Curriculum Alignment Audit</strong></td>
+          <td>Systematic coverage review mapping lessons and assessments to all 13 statutory topic areas with documentation for LEA review</td>
+          <td class="price-tag" style="text-align:right">$2,500</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="disclaimer">
+      <strong>DISCLAIMER:</strong> This resource is an independently developed educational publication by Caphé University.
+      It is intended to support personal finance instructor preparation and facilitation practice. It does not constitute
+      a California state teaching credential, legal advice, or individualized financial advice. All scenario examples
+      are illustrative only. Requirements are defined in California Education Code §51284.5 and the Personal Finance
+      Curriculum Guide (SBE, March 2026). Always verify requirements against current official CDE guidance.
+    </div>
+
+    <div style="margin-top:24px; padding-top:16px; border-top:1px solid var(--rule); display:flex; justify-content:space-between; align-items:flex-end;">
+      <div>
+        <div style="font-family:var(--serif); font-size:16pt; font-weight:600; color:var(--forest);">Caphé University</div>
+        <div style="font-family:var(--sans); font-size:8.5pt; color:var(--muted); margin-top:4px;">California Financial Literacy Educator Series · Free Educator Edition<br>CU-RES-005-v1 · 2026–2027 · caphe.university</div>
+      </div>
+      <div style="font-family:var(--sans); font-size:7.5pt; color:var(--sage-dark); text-align:right; max-width:3in;">
+        Free for educator use. Not for resale.<br>Not an official CDE publication.
+      </div>
+    </div>
+
+  </div>
+  <div class="page-footer">
+    <span>Caphé University · CU-RES-005-v1 · Free Educator Edition · 2026–27</span>
+    <span class="page-num">8</span>
+  </div>
+</div>
+
+</body>
+</html>

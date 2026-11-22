@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caphè University — Financial Literacy Preparation E-Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
+<style>
+/* ═══════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════ */
+:root {
+  --bg: #faf9f7;
+  --surface: #f2ede6;
+  --surface-2: #e8e0d6;
+  --header-bg: #1a1917;
+  --sidebar-bg: #141210;
+  --accent: #b07d4f;
+  --accent-light: #f0e6d8;
+  --accent-dark: #8a5f38;
+  --accent-xdark: #5c3d1e;
+  --text: #1a1917;
+  --muted: #6b6460;
+  --border: #e0d8ce;
+  --teal: #2e8a9e;
+  --teal-bg: #e8f4f7;
+  --gold: #c8820a;
+  --gold-bg: #fff8ed;
+  --green: #2d6a4f;
+  --green-bg: #edf5f1;
+  --sidebar-width: 280px;
+  --chapter-max: 760px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.75;display:flex;min-height:100vh}
+
+/* ═══════════════════════════════════════
+   SIDEBAR / TOC
+═══════════════════════════════════════ */
+.sidebar{
+  width:var(--sidebar-width);flex-shrink:0;background:var(--sidebar-bg);
+  position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;
+  border-right:1px solid #2a2520
+}
+.sidebar-brand{padding:28px 24px 20px;border-bottom:1px solid #2a2520}
+.sidebar-brand .s-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;font-weight:500;color:#fff;line-height:1.3}
+.sidebar-brand .s-name span{color:var(--accent)}
+.sidebar-brand .s-sub{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.4);margin-top:5px}
+.sidebar-brand .s-doc{font-size:11px;color:rgba(255,255,255,.5);margin-top:10px;line-height:1.4;font-style:italic}
+.toc{padding:16px 0 32px;flex:1}
+.toc-section{margin-bottom:4px}
+.toc-section-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.25);padding:10px 24px 4px}
+.toc a{display:block;padding:7px 24px;font-size:12px;font-weight:500;color:rgba(255,255,255,.55);text-decoration:none;border-left:2px solid transparent;transition:all .15s;line-height:1.4}
+.toc a:hover{color:rgba(255,255,255,.9);background:rgba(255,255,255,.04);border-left-color:var(--accent)}
+.toc a.active{color:#fff;border-left-color:var(--accent);background:rgba(255,255,255,.06)}
+.toc a .ch-num{font-size:10px;font-weight:600;color:var(--accent);display:block;margin-bottom:1px}
+.sidebar-footer{padding:16px 24px;border-top:1px solid #2a2520;font-size:10px;color:rgba(255,255,255,.3);line-height:1.6}
+
+/* ═══════════════════════════════════════
+   MAIN CONTENT
+═══════════════════════════════════════ */
+.main{flex:1;min-width:0;overflow-x:hidden}
+
+/* BOOK COVER */
+.cover{background:var(--header-bg);min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding:80px 72px}
+.cover::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 20% 50%,rgba(176,125,79,.12) 0%,transparent 60%);pointer-events:none}
+.cover-label{font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:rgba(255,255,255,.4);margin-bottom:20px}
+.cover h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:52px;font-weight:700;color:#fff;line-height:1.1;max-width:620px;margin-bottom:16px}
+.cover h1 span{color:var(--accent)}
+.cover .cover-sub{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:400;font-style:italic;color:rgba(255,255,255,.6);margin-bottom:40px;max-width:500px}
+.cover-meta{display:flex;flex-direction:column;gap:6px}
+.cover-meta .cm-row{font-size:13px;color:rgba(255,255,255,.55)}
+.cover-meta .cm-row strong{color:rgba(255,255,255,.85)}
+.cover-divider{width:60px;height:3px;background:var(--accent);margin-bottom:28px;border-radius:2px}
+.cover-scroll{position:absolute;bottom:40px;left:72px;font-size:11px;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.1em;display:flex;align-items:center;gap:8px}
+.cover-scroll::after{content:'↓';font-size:14px}
+
+/* CHAPTER */
+.chapter{max-width:var(--chapter-max);margin:0 auto;padding:72px 48px 80px;border-bottom:1px solid var(--border)}
+.ch-eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);margin-bottom:10px}
+.chapter h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:38px;font-weight:600;line-height:1.15;color:var(--text);margin-bottom:12px}
+.chapter-lead{font-size:18px;color:var(--muted);line-height:1.7;max-width:600px;margin-bottom:40px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:600;color:var(--text);margin:40px 0 14px}
+h4{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);margin:28px 0 10px}
+p{margin-bottom:16px;color:var(--text)}
+p+h3{margin-top:48px}
+strong{font-weight:600}
+em{font-style:italic}
+
+/* PULL QUOTE */
+.pull-quote{border-left:4px solid var(--accent);padding:20px 28px;margin:32px 0;background:var(--accent-light);border-radius:0 8px 8px 0}
+.pull-quote p{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;font-weight:500;font-style:italic;color:var(--accent-xdark);margin:0;line-height:1.5}
+
+/* CALLOUT BOXES */
+.callout{border-radius:10px;padding:18px 22px;margin:24px 0}
+.callout.note{background:var(--teal-bg);border:1px solid #9fd0dc}
+.callout.important{background:var(--gold-bg);border:1px solid #f0c97a;border-left:4px solid var(--gold)}
+.callout.success{background:var(--green-bg);border:1px solid #b7d9c8;border-left:4px solid var(--green)}
+.callout-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:7px}
+.callout.note .callout-label{color:var(--teal)}
+.callout.important .callout-label{color:var(--gold)}
+.callout.success .callout-label{color:var(--green)}
+.callout p{margin:0;font-size:15px;line-height:1.6}
+
+/* STAT TILES */
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin:24px 0 32px}
+.stat-tile{background:#fff;border:1px solid var(--border);border-radius:10px;padding:20px 20px 16px;text-align:center}
+.stat-tile .st-num{font-family:'Cormorant Garamond',Georgia,serif;font-size:40px;font-weight:700;color:var(--accent);line-height:1;margin-bottom:6px}
+.stat-tile .st-label{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;line-height:1.3}
+
+/* MODULE GRID */
+.module-grid{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:16px 0 32px}
+.module-row{display:grid;grid-template-columns:52px 1fr auto;gap:0;border-bottom:1px solid var(--border)}
+.module-row:last-child{border-bottom:none}
+.module-row.unit-header{background:var(--header-bg);grid-template-columns:1fr}
+.module-row.unit-header .unit-label{padding:10px 20px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.module-row.capstone-row{background:var(--accent-light)}
+.mod-num{background:var(--surface);padding:14px 0;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-size:16px;font-weight:600;color:var(--accent);border-right:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px}
+.mod-body{padding:12px 16px}
+.mod-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px}
+.mod-topics{font-size:11px;color:var(--muted)}
+.mod-assess{padding:12px 16px;text-align:right;white-space:nowrap;display:flex;align-items:center}
+.assess-chip{font-size:10px;font-weight:700;padding:3px 8px;border-radius:3px;background:var(--accent-light);color:var(--accent-dark);border:1px solid #d4a876}
+.focal-chip{background:#fff3cd;color:#856404;border-color:#ffc107}
+
+/* TABLE */
+.ebook-table{width:100%;border-collapse:collapse;margin:16px 0 28px;font-size:14px}
+.ebook-table th{background:var(--header-bg);color:#fff;padding:10px 14px;text-align:left;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.ebook-table td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5}
+.ebook-table tbody tr:nth-child(odd){background:var(--surface)}
+.ebook-table tbody tr:nth-child(even){background:#fff}
+
+/* LESSON PLAN */
+.session-card{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:16px 0}
+.session-card .sc-header{background:var(--header-bg);padding:14px 20px;display:flex;align-items:center;gap:14px}
+.session-card .sc-num{font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;font-weight:600;color:var(--accent);flex-shrink:0}
+.session-card .sc-title{font-size:15px;font-weight:600;color:#fff}
+.session-card .sc-meta{font-size:12px;color:rgba(255,255,255,.55);margin-top:2px}
+.session-card .sc-body{padding:20px}
+.agenda-row{display:flex;gap:0;border-bottom:1px solid var(--border);font-size:13px}
+.agenda-row:last-child{border-bottom:none}
+.agenda-time{width:60px;flex-shrink:0;padding:10px 12px;color:var(--accent);font-weight:700;font-size:12px;border-right:1px solid var(--border);background:var(--surface)}
+.agenda-activity{padding:10px 14px;line-height:1.5;color:var(--text)}
+
+/* ASSESSMENT TABLE */
+.assess-weight{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:3px;margin-left:6px}
+
+/* CERTIFICATE BLOCK */
+.cert-block{background:linear-gradient(135deg,#1a1917 0%,#2a2010 100%);border-radius:12px;padding:32px 36px;margin:28px 0;color:#fff;border:1px solid #3a3020}
+.cert-block .cert-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:12px}
+.cert-block h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:600;color:#fff;margin-bottom:16px}
+.cert-block p{font-size:14px;color:rgba(255,255,255,.7);margin-bottom:0;line-height:1.6}
+.cert-reqs{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.cert-req{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:rgba(255,255,255,.8)}
+.cert-req::before{content:'✓';color:var(--accent);font-weight:700;flex-shrink:0;margin-top:1px}
+
+/* FRAMEWORK CARDS */
+.framework-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:20px 0 32px}
+.framework-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:20px}
+.framework-card .fc-num{font-family:'Cormorant Garamond',Georgia,serif;font-size:36px;font-weight:700;color:var(--accent);line-height:1;margin-bottom:8px}
+.framework-card h4{font-size:13px;font-weight:700;text-transform:none;letter-spacing:0;color:var(--text);margin-bottom:6px}
+.framework-card p{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+
+/* SECTION DIVIDER */
+.section-rule{border:none;border-top:2px solid var(--accent-light);margin:48px 0 0}
+
+/* FOOTER */
+.ebook-footer{background:var(--header-bg);padding:28px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.ebook-footer p{font-size:11px;color:rgba(255,255,255,.4)}
+.ebook-footer strong{color:rgba(255,255,255,.65)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .sidebar{display:none}
+  .cover{padding:48px 32px}
+  .cover h1{font-size:36px}
+  .chapter{padding:48px 28px}
+}
+@media(max-width:600px){
+  .cover h1{font-size:28px}
+  .cover-sub{font-size:17px}
+  .stat-row{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════
+     SIDEBAR / TABLE OF CONTENTS
+═══════════════════════════════ -->
+<nav class="sidebar" aria-label="Table of contents">
+  <div class="sidebar-brand">
+    <div class="s-name">Caphé <span>University</span></div>
+    <div class="s-sub">Financial Literacy</div>
+    <div class="s-doc">Financial Literacy<br>Preparation E-Book<br>Spring 2027 Edition</div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-section">
+      <div class="toc-section-label">Introduction</div>
+      <a href="#cover" class="active"><span class="ch-num">Cover</span>Welcome</a>
+      <a href="#ch-about"><span class="ch-num">Chapter 1</span>About This E-Book</a>
+    </div>
+    <div class="toc-section">
+      <div class="toc-section-label">Course Overview</div>
+      <a href="#ch-overview"><span class="ch-num">Chapter 2</span>Course Overview</a>
+      <a href="#ch-syllabus"><span class="ch-num">Chapter 3</span>Syllabus</a>
+      <a href="#ch-calendar"><span class="ch-num">Chapter 4</span>Course Calendar</a>
+    </div>
+    <div class="toc-section">
+      <div class="toc-section-label">Sample Module</div>
+      <a href="#ch-m06"><span class="ch-num">Chapter 5</span>M06: Budgeting (Sample)</a>
+    </div>
+    <div class="toc-section">
+      <div class="toc-section-label">Assessment & Credentials</div>
+      <a href="#ch-assessment"><span class="ch-num">Chapter 6</span>Assessment Framework</a>
+      <a href="#ch-certificate"><span class="ch-num">Chapter 7</span>The Certificate</a>
+    </div>
+    <div class="toc-section">
+      <div class="toc-section-label">Learner Readiness</div>
+      <a href="#ch-support"><span class="ch-num">Chapter 8</span>Learner Support</a>
+      <a href="#ch-next"><span class="ch-num">Chapter 9</span>How to Enroll</a>
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    CAPHE-FIN-001 · v1.0<br>
+    Instructor: Zo Valentine<br>
+    Professor of Information Systems
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════
+     MAIN
+═══════════════════════════════ -->
+<main>
+
+<!-- COVER -->
+<section id="cover" class="cover" aria-labelledby="cover-title">
+  <div class="cover-label">Caphé University · Spring 2027</div>
+  <div class="cover-divider"></div>
+  <h1 id="cover-title">Financial Literacy<br><span>Preparation</span><br>E-Book</h1>
+  <p class="cover-sub">Your complete guide to Financial Systems Foundations — the course, the calendar, and what to expect.</p>
+  <div class="cover-meta">
+    <div class="cm-row"><strong>Course:</strong> Financial Systems Foundations · CAPHE-FIN-001</div>
+    <div class="cm-row"><strong>Instructor:</strong> Zo Valentine, Professor of Information Systems</div>
+    <div class="cm-row"><strong>Term:</strong> Spring 2027 · January 6 – May 23</div>
+    <div class="cm-row"><strong>Standard:</strong> California Ed Code §51284.5 · AB 2927</div>
+  </div>
+  <div class="cover-scroll" aria-hidden="true">Begin Reading</div>
+</section>
+
+<!-- CHAPTER 1 — ABOUT -->
+<section id="ch-about" class="chapter" aria-labelledby="ch-about-title">
+  <div class="ch-eyebrow">Chapter 1</div>
+  <h2 id="ch-about-title">About This E-Book</h2>
+  <p class="chapter-lead">This guide is for anyone entering, reviewing, or implementing Financial Systems Foundations — California's AB 2927-aligned personal finance course from Caphé University.</p>
+
+  <p>Whether you're a student preparing to enroll, a school administrator reviewing our curriculum, or an instructor preparing to teach, this e-book gives you the full picture: what the course covers, how it's structured, what good work looks like, and how to earn the Caphé Certificate of Financial Literacy Foundations.</p>
+
+  <p>The course you are reading about is built from California's AB 2927 personal finance mandate. That law requires all California high school students graduating in the class of 2030–31 or later to complete a personal finance course. This course covers all 13 statutory topic areas required by the law.</p>
+
+  <div class="callout important">
+    <div class="callout-label">What You Will Find Here</div>
+    <p>This e-book contains the official course overview, full syllabus, 20-week calendar, a complete sample module (Module 6: Budgeting), the full assessment framework, certificate requirements, and learner support information.</p>
+  </div>
+
+  <h3>How the E-Book Is Organized</h3>
+  <div class="framework-grid">
+    <div class="framework-card">
+      <div class="fc-num">1–2</div>
+      <h4>Introduction</h4>
+      <p>What this course is, who it is for, and why California created this requirement.</p>
+    </div>
+    <div class="framework-card">
+      <div class="fc-num">3–4</div>
+      <h4>Structure</h4>
+      <p>The full syllabus and 20-week calendar with every module, date, and assessment.</p>
+    </div>
+    <div class="framework-card">
+      <div class="fc-num">5</div>
+      <h4>Sample Module</h4>
+      <p>A complete look inside Module 6 — Budgeting and Cash Flow — the course's focal module.</p>
+    </div>
+    <div class="framework-card">
+      <div class="fc-num">6–7</div>
+      <h4>Assessment</h4>
+      <p>How students are graded, what the capstone requires, and how to earn the certificate.</p>
+    </div>
+    <div class="framework-card">
+      <div class="fc-num">8–9</div>
+      <h4>Support + Enrollment</h4>
+      <p>How to access accommodations, what support looks like, and how to enroll.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 2 — COURSE OVERVIEW -->
+<section id="ch-overview" class="chapter" aria-labelledby="ch-overview-title">
+  <div class="ch-eyebrow">Chapter 2</div>
+  <h2 id="ch-overview-title">Course Overview</h2>
+  <p class="chapter-lead">Financial Systems Foundations is an 18-module, semester-long course covering every personal finance skill California requires — plus the judgment to apply them.</p>
+
+  <div class="stat-row" role="list" aria-label="Course facts">
+    <div class="stat-tile" role="listitem">
+      <div class="st-num">18</div>
+      <div class="st-label">Modules</div>
+    </div>
+    <div class="stat-tile" role="listitem">
+      <div class="st-num">20</div>
+      <div class="st-label">Weeks</div>
+    </div>
+    <div class="stat-tile" role="listitem">
+      <div class="st-num">13</div>
+      <div class="st-label">CA Statutory Topics Covered</div>
+    </div>
+    <div class="stat-tile" role="listitem">
+      <div class="st-num">1</div>
+      <div class="st-label">Certificate Earned</div>
+    </div>
+  </div>
+
+  <h3>What Makes This Course Different</h3>
+  <p>Most personal finance courses ask students to memorize definitions. This course asks students to make decisions — the same decisions they will face within two years of leaving high school. Every module is anchored in a real choice: how to open a bank account, how to build a first budget, how to handle an unexpected expense, how to evaluate a loan.</p>
+
+  <div class="pull-quote">
+    <p>"Net pay — not the hourly rate on your offer letter — is what you actually budget with."</p>
+  </div>
+
+  <p>Lessons are built around named characters and scenarios that carry across the full semester. The capstone simulation, <em>The First Paycheck</em>, pulls every skill together into a single compressed financial scenario that students navigate individually.</p>
+
+  <h3>The Four Instructional Principles</h3>
+  <div class="framework-grid">
+    <div class="framework-card">
+      <div class="fc-num">01</div>
+      <h4>Decision-First</h4>
+      <p>Every module opens with a real decision, not a definition. What choice does a person face? What information do they need?</p>
+    </div>
+    <div class="framework-card">
+      <div class="fc-num">02</div>
+      <h4>Case-Driven</h4>
+      <p>Every abstract concept is illustrated with a named scenario. The same characters recur across modules to build continuity.</p>
+    </div>
+    <div class="framework-card">
+      <div class="fc-num">03</div>
+      <h4>Standard-Aligned</h4>
+      <p>All 13 California personal finance statutory topics are covered. The standards are the floor, not the ceiling.</p>
+    </div>
+    <div class="framework-card">
+      <div class="fc-num">04</div>
+      <h4>Capstone-Visible</h4>
+      <p>From week one, students know the capstone exists. <em>The First Paycheck</em> is introduced on day one and referenced at every module.</p>
+    </div>
+  </div>
+
+  <h3>California Standards Alignment</h3>
+  <p>This course satisfies all 13 personal finance topic areas required under California Education Code §51284.5 (AB 2927). Each topic is explicitly mapped to one or more modules in the 18-module sequence.</p>
+
+  <table class="ebook-table" aria-label="California personal finance topics and which course modules cover them">
+    <thead><tr><th>PF Topic</th><th>Subject</th><th>Module</th></tr></thead>
+    <tbody>
+      <tr><td>PF-01</td><td>Banking and financial services</td><td>M03</td></tr>
+      <tr><td>PF-02</td><td>Budgeting for independent living</td><td>M06</td></tr>
+      <tr><td>PF-03</td><td>Employment and net income</td><td>M04</td></tr>
+      <tr><td>PF-04</td><td>Spending decisions and trade-offs</td><td>M06</td></tr>
+      <tr><td>PF-05</td><td>Credit and credit scores</td><td>M07</td></tr>
+      <tr><td>PF-06</td><td>Loans, debt, and student loans</td><td>M08</td></tr>
+      <tr><td>PF-07</td><td>Taxes and filing</td><td>M05</td></tr>
+      <tr><td>PF-08</td><td>Investing and retirement</td><td>M13, M14</td></tr>
+      <tr><td>PF-09</td><td>Insurance and risk management</td><td>M09</td></tr>
+      <tr><td>PF-10</td><td>Education and career financing</td><td>M11, M12</td></tr>
+      <tr><td>PF-11</td><td>Financial psychology and goals</td><td>M02, M17</td></tr>
+      <tr><td>PF-12</td><td>Charitable giving and community finance</td><td>M15</td></tr>
+      <tr><td>PF-13</td><td>Consumer protection, housing, vehicles</td><td>M10, M12, M16</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- CHAPTER 3 — SYLLABUS -->
+<section id="ch-syllabus" class="chapter" aria-labelledby="ch-syllabus-title">
+  <div class="ch-eyebrow">Chapter 3</div>
+  <h2 id="ch-syllabus-title">Course Syllabus</h2>
+  <p class="chapter-lead">Everything a student or administrator needs to know before the first day — expectations, policies, grades, and what success looks like.</p>
+
+  <h3>Basic Course Information</h3>
+  <table class="ebook-table" aria-label="Basic course information">
+    <tbody>
+      <tr><td><strong>Course title</strong></td><td>Financial Systems Foundations</td></tr>
+      <tr><td><strong>Course code</strong></td><td>CAPHE-FIN-001</td></tr>
+      <tr><td><strong>Instructor</strong></td><td>Zo Valentine, Professor of Information Systems</td></tr>
+      <tr><td><strong>Institution</strong></td><td>Caphé University</td></tr>
+      <tr><td><strong>Term</strong></td><td>Spring 2027 · January 6 – May 23, 2027</td></tr>
+      <tr><td><strong>Enrollment opens</strong></td><td>January 1, 2027</td></tr>
+      <tr><td><strong>Platform</strong></td><td>Moodle LMS (online delivery)</td></tr>
+      <tr><td><strong>Standard</strong></td><td>California Ed Code §51284.5 · AB 2927</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Course Description</h3>
+  <p>Financial Systems Foundations is a semester-long personal finance course designed for California high school students. The course covers all 13 statutory personal finance topic areas required by AB 2927, taught through real-world decision scenarios, applied activities, and a capstone financial simulation. Students who complete the course and meet certificate requirements earn the Caphé Certificate of Financial Literacy Foundations.</p>
+
+  <h3>Learning Outcomes</h3>
+  <p>By the end of this course, students will be able to:</p>
+  <table class="ebook-table" aria-label="Course learning outcomes">
+    <thead><tr><th>#</th><th>Outcome</th><th>Module(s)</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Read and interpret a pay stub, distinguish gross from net pay, and identify all California mandatory deductions</td><td>M04, M05</td></tr>
+      <tr><td>2</td><td>Build a balanced monthly budget and apply the 50/30/20 rule to a real income scenario</td><td>M06</td></tr>
+      <tr><td>3</td><td>Compare bank account options and select the lower-cost product using fee analysis</td><td>M03</td></tr>
+      <tr><td>4</td><td>Explain how credit scores are calculated and what behaviors improve or damage credit</td><td>M07</td></tr>
+      <tr><td>5</td><td>Calculate the total cost of a loan including interest and identify the characteristics of predatory lending</td><td>M08</td></tr>
+      <tr><td>6</td><td>Describe the purpose of an emergency fund and calculate a personal savings target</td><td>M11</td></tr>
+      <tr><td>7</td><td>Identify common cognitive biases that affect financial decisions and apply strategies to mitigate them</td><td>M17</td></tr>
+      <tr><td>8</td><td>Apply cumulative financial skills to a compressed real-world scenario (The First Paycheck capstone)</td><td>Capstone</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Course Policies</h3>
+  <h4>Attendance</h4>
+  <p>Students are expected to attend all synchronous sessions. More than 3 unexcused absences in a semester triggers a mandatory check-in with the instructor before the student may continue.</p>
+
+  <h4>Late Work</h4>
+  <p>Module quizzes may be submitted up to 7 days late with no penalty. After 7 days, the maximum score is 70%. The Final Assessment and Capstone have fixed deadlines. No late submission is accepted for either, except in cases of a documented medical or family emergency.</p>
+
+  <h4>Academic Integrity</h4>
+  <p>All assessment work must be your own. The First Paycheck simulation is completed individually. Collaboration on homework and practice exercises is encouraged and expected.</p>
+
+  <h4>Communication</h4>
+  <p>The instructor responds to Moodle messages within 48 hours during the term. Urgent matters should be flagged with "URGENT" in the subject line. Office hours are posted in Moodle before January 6.</p>
+
+  <h4>Resubmission</h4>
+  <p>Students may resubmit each module quiz once after reviewing feedback. The higher score is recorded.</p>
+
+  <h3>Grading Scale</h3>
+  <table class="ebook-table" aria-label="Course grading scale">
+    <thead><tr><th>Grade</th><th>Score Range</th><th>Certificate Eligible?</th></tr></thead>
+    <tbody>
+      <tr><td><strong>A</strong></td><td>90–100%</td><td>Yes (with completed Capstone)</td></tr>
+      <tr><td><strong>B</strong></td><td>80–89%</td><td>Yes (with completed Capstone)</td></tr>
+      <tr><td><strong>C</strong></td><td>70–79%</td><td>Yes — minimum qualifying grade (with completed Capstone)</td></tr>
+      <tr><td><strong>D</strong></td><td>60–69%</td><td>No</td></tr>
+      <tr><td><strong>F</strong></td><td>Below 60%</td><td>No</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- CHAPTER 4 — CALENDAR -->
+<section id="ch-calendar" class="chapter" aria-labelledby="ch-calendar-title">
+  <div class="ch-eyebrow">Chapter 4</div>
+  <h2 id="ch-calendar-title">20-Week Course Calendar</h2>
+  <p class="chapter-lead">The full semester at a glance. 18 modules across 4 units, one midterm, one capstone, and one final — January 6 to May 23, 2027.</p>
+
+  <!-- UNIT 1 -->
+  <h3>Unit 1 — Foundations · Weeks 1–5</h3>
+  <div class="module-grid" role="list" aria-label="Unit 1 modules">
+    <div class="module-row" role="listitem">
+      <div class="mod-num">M01</div>
+      <div class="mod-body"><div class="mod-title">Introduction + Financial Foundations</div><div class="mod-topics">Jan 6–10 · First day: capstone introduced</div></div>
+      <div class="mod-assess"><span class="assess-chip">Pre-Assessment (ungraded)</span></div>
+    </div>
+    <div class="module-row" role="listitem">
+      <div class="mod-num">M02</div>
+      <div class="mod-body"><div class="mod-title">Goals + Decision-Making</div><div class="mod-topics">Jan 13–17 · PF-11 · Opportunity cost as a recurring lens</div></div>
+      <div class="mod-assess"></div>
+    </div>
+    <div class="module-row" role="listitem">
+      <div class="mod-num">M03</div>
+      <div class="mod-body"><div class="mod-title">Banking + Financial Services</div><div class="mod-topics">Jan 20–24 · PF-01 · Account comparison activity</div></div>
+      <div class="mod-assess"><span class="assess-chip">M03 Quiz · 5%</span></div>
+    </div>
+    <div class="module-row" role="listitem">
+      <div class="mod-num">M04</div>
+      <div class="mod-body"><div class="mod-title">Income + Pay</div><div class="mod-topics">Jan 27–31 · PF-03 · Pay stub lab</div></div>
+      <div class="mod-assess"></div>
+    </div>
+    <div class="module-row" role="listitem">
+      <div class="mod-num">M05</div>
+      <div class="mod-body"><div class="mod-title">Taxes + Filing</div><div class="mod-topics">Feb 3–7 · PF-07 · W-2/1040 activity</div></div>
+      <div class="mod-assess"><span class="assess-chip">M04 Quiz · 5%</span></div>
+    </div>
+  </div>
+
+  <!-- UNIT 2 -->
+  <h3>Unit 2 — The Core Decision Stack · Weeks 6–10</h3>
+  <div class="module-grid" role="list" aria-label="Unit 2 modules">
+    <div class="module-row capstone-row" role="listitem">
+      <div class="mod-num" style="background:var(--accent-light)">M06</div>
+      <div class="mod-body"><div class="mod-title">Budgeting + Cash Flow</div><div class="mod-topics">Feb 10–14 · PF-02, PF-04 · 50/30/20 rule · Alex scenario</div></div>
+      <div class="mod-assess"><span class="assess-chip focal-chip">M06 Quiz · 10% ★ Focal</span></div>
+    </div>
+    <div class="module-row" role="listitem">
+      <div class="mod-num">M07</div>
+      <div class="mod-body"><div class="mod-title">Credit + Credit Score</div><div class="mod-topics">Feb 17–21 · PF-05 · Score factors + credit report</div></div>
+      <div class="mod-assess"></div>
+    </div>
+    <div class="module-row" role="listitem">
+      <div class="mod-num">M08</div>
+      <div class="mod-body"><div class="mod-title">Loans + Debt</div><div class="mod-topics">Feb 24–28 · PF-06 · Predatory lending; student loans</div></div>
+      <div class="mod-assess"><span class="assess-chip">M07 Quiz · 5%</span></div>
+    </div>
+    <div class="module-row" role="listitem">
+      <div class="mod-num">M09</div>
+      <div class="mod-body"><div class="mod-title">Insurance + Risk</div><div class="mod-topics">Mar 3–7 · PF-09 · Unexpected event case study</div></div>
+      <div class="mod-assess"></div>
+    </div>
+    <div class="module-row" role="listitem">
+      <div class="mod-num">M10</div>
+      <div class="mod-body"><div class="mod-title">Consumer Protection</div><div class="mod-topics">Mar 10–14 · PF-13 · Scam detection; identity theft</div></div>
+      <div class="mod-assess"></div>
+    </div>
+  </div>
+
+  <!-- MIDTERM -->
+  <div class="callout note" role="note">
+    <div class="callout-label">Week 11 — Mid-Semester · Mar 17–21</div>
+    <p><strong>Midterm Assessment — 20% of final grade.</strong> Covers all material from M01–M09. Spring break follows: March 22–28.</p>
+  </div>
+
+  <!-- UNIT 3 -->
+  <h3>Unit 3 — Building Long-Term Wealth · Weeks 12–16</h3>
+  <div class="module-grid" role="list" aria-label="Unit 3 modules">
+    <div class="module-row" role="listitem">
+      <div class="mod-num">M11</div>
+      <div class="mod-body"><div class="mod-title">Saving + Emergency Fund</div><div class="mod-topics">Mar 31–Apr 4 · PF-10 · 3–6 month fund; sinking funds</div></div>
+      <div class="mod-assess"></div>
+    </div>
+    <div class="module-row" role="listitem">
+      <div class="mod-num">M12</div>
+      <div class="mod-body"><div class="mod-title">Education + Career Financing</div><div class="mod-topics">Apr 7–11 · PF-10, PF-13 · Cal Grant, CA Dream Act, CalKIDS</div></div>
+      <div class="mod-assess"></div>
+    </div>
+    <div class="module-row" role="listitem">
+      <div class="mod-num">M13</div>
+      <div class="mod-body"><div class="mod-title">Investing + Wealth Building</div><div class="mod-topics">Apr 14–18 · PF-08 · Compounding; 401(k)/IRA/index funds</div></div>
+      <div class="mod-assess"><span class="assess-chip">M13 Quiz · 5%</span></div>
+    </div>
+    <div class="module-row" role="listitem">
+      <div class="mod-num">M14</div>
+      <div class="mod-body"><div class="mod-title">Retirement Planning</div><div class="mod-topics">Apr 21–25 · PF-08 · What does $500K actually buy?</div></div>
+      <div class="mod-assess"></div>
+    </div>
+    <div class="module-row" role="listitem">
+      <div class="mod-num">M15</div>
+      <div class="mod-body"><div class="mod-title">Charitable Giving</div><div class="mod-topics">Apr 28–May 2 · PF-12 · Charity verification lab</div></div>
+      <div class="mod-assess"></div>
+    </div>
+  </div>
+
+  <!-- UNIT 4 -->
+  <h3>Unit 4 — Major Decisions + Capstone · Weeks 17–20</h3>
+  <div class="module-grid" role="list" aria-label="Unit 4 modules">
+    <div class="module-row" role="listitem">
+      <div class="mod-num">M16</div>
+      <div class="mod-body"><div class="mod-title">Major Decisions — Vehicle + Housing</div><div class="mod-topics">May 5–9 · PF-13 · Rent vs. buy; vehicle total cost</div></div>
+      <div class="mod-assess"></div>
+    </div>
+    <div class="module-row" role="listitem">
+      <div class="mod-num">M17</div>
+      <div class="mod-body"><div class="mod-title">Financial Psychology</div><div class="mod-topics">May 12–16 · PF-11 · Cognitive bias case studies</div></div>
+      <div class="mod-assess"></div>
+    </div>
+    <div class="module-row" role="listitem">
+      <div class="mod-num">M18</div>
+      <div class="mod-body"><div class="mod-title">Life Planning + Capstone Prep</div><div class="mod-topics">May 12–16 · Full-period capstone briefing + game rules review</div></div>
+      <div class="mod-assess"></div>
+    </div>
+    <div class="module-row capstone-row" role="listitem">
+      <div class="mod-num" style="background:var(--accent-light)">★</div>
+      <div class="mod-body"><div class="mod-title">The First Paycheck — Capstone Simulation</div><div class="mod-topics">May 19–21 · PF-01, PF-02, PF-03 · Individual; unexpected event reveal</div></div>
+      <div class="mod-assess"><span class="assess-chip focal-chip">Capstone · 25%</span></div>
+    </div>
+    <div class="module-row capstone-row" role="listitem">
+      <div class="mod-num" style="background:var(--accent-light)">★</div>
+      <div class="mod-body"><div class="mod-title">Final Assessment + Certificate Issuance</div><div class="mod-topics">May 19–23 · All 13 PF topics · Certificate issued within 7 business days</div></div>
+      <div class="mod-assess"><span class="assess-chip focal-chip">Final · 25%</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 5 — M06 SAMPLE MODULE -->
+<section id="ch-m06" class="chapter" aria-labelledby="ch-m06-title">
+  <div class="ch-eyebrow">Chapter 5 — Sample Module</div>
+  <h2 id="ch-m06-title">Module 6: Budgeting + Cash Flow</h2>
+  <p class="chapter-lead">The focal module of the course. Three sessions, one real-world scenario, and the skill that connects everything that comes before and after: building a working budget from actual take-home pay.</p>
+
+  <div class="callout success">
+    <div class="callout-label">Why This Module?</div>
+    <p>Module 6 is the course's highest-weighted quiz (10% of final grade) and the first module where every prior concept — net pay, banking, goals, taxes — becomes a budget line. It is the sample MVP module for this e-book because it represents the full instructional pattern used across all 18 modules.</p>
+  </div>
+
+  <h3>Learning Objectives</h3>
+  <table class="ebook-table" aria-label="Module 6 learning objectives">
+    <thead><tr><th>#</th><th>Objective</th><th>Bloom's Level</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Define fixed, variable, and discretionary expenses and correctly classify a list of household expenses</td><td>Knowledge / Application</td></tr>
+      <tr><td>2</td><td>Build a balanced monthly budget from a given net income, allocating to all required categories</td><td>Application</td></tr>
+      <tr><td>3</td><td>Apply the 50/30/20 rule to evaluate a budget and identify categories that exceed or fall under target ratios</td><td>Analysis</td></tr>
+      <tr><td>4</td><td>Identify and rank deficit-response strategies when a budget cannot cover expenses</td><td>Evaluation</td></tr>
+      <tr><td>5</td><td>Explain how a budget connects short-term decisions to long-term financial goals</td><td>Synthesis</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Three-Session Plan</h3>
+
+  <!-- Session 1 -->
+  <div class="session-card" role="region" aria-label="Session 1 of Module 6">
+    <div class="sc-header">
+      <div class="sc-num">1</div>
+      <div>
+        <div class="sc-title">The Budget Decision</div>
+        <div class="sc-meta">50 minutes · Categorization + vocabulary foundation</div>
+      </div>
+    </div>
+    <div class="sc-body">
+      <p style="font-size:14px;color:var(--muted);margin-bottom:12px"><strong>Opening prompt:</strong> You got your first paycheck: $650 after taxes. Rent is $450. What do you do first? Students talk for 2 minutes, then share. This surfaces exactly the vocabulary the session will teach.</p>
+      <div role="list" aria-label="Session 1 agenda">
+        <div class="agenda-row" role="listitem"><div class="agenda-time">0–5</div><div class="agenda-activity"><strong>Opening decision prompt</strong> — $650 paycheck, $450 rent. No instruction. Let students talk.</div></div>
+        <div class="agenda-row" role="listitem"><div class="agenda-time">5–15</div><div class="agenda-activity"><strong>Vocabulary (8 terms):</strong> gross pay, net pay, fixed expense, variable expense, discretionary spending, needs vs. wants, budget surplus, budget deficit</div></div>
+        <div class="agenda-row" role="listitem"><div class="agenda-time">15–35</div><div class="agenda-activity"><strong>Categorization activity</strong> — 12 expense cards (rent, utilities, groceries, Netflix, gym, dining out, phone, transportation, clothing, emergency fund, savings, concert tickets). Students sort into Fixed/Variable and Need/Want.</div></div>
+        <div class="agenda-row" role="listitem"><div class="agenda-time">35–45</div><div class="agenda-activity"><strong>Class debrief</strong> — which cards created disagreement and why. Key teaching point: "gym membership" = fixed AND want. Groceries = variable AND need.</div></div>
+        <div class="agenda-row" role="listitem"><div class="agenda-time">45–50</div><div class="agenda-activity"><strong>Exit ticket:</strong> Name one fixed expense and one discretionary expense from your own life.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Session 2 -->
+  <div class="session-card" role="region" aria-label="Session 2 of Module 6">
+    <div class="sc-header">
+      <div class="sc-num">2</div>
+      <div>
+        <div class="sc-title">The 50/30/20 Rule</div>
+        <div class="sc-meta">50 minutes · Alex scenario + budget analysis</div>
+      </div>
+    </div>
+    <div class="sc-body">
+      <div class="callout note" style="margin:0 0 14px">
+        <div class="callout-label">The Alex Scenario</div>
+        <p>Alex takes home <strong>$1,650/month</strong>. Expenses total <strong>$1,605</strong> — leaving only a $45 surplus. Needs exceed the 50% threshold. Students must find the imbalance.</p>
+      </div>
+      <div role="list" aria-label="Session 2 agenda">
+        <div class="agenda-row" role="listitem"><div class="agenda-time">0–10</div><div class="agenda-activity"><strong>50/30/20 introduction</strong> — 50% needs, 30% wants, 20% savings/debt repayment</div></div>
+        <div class="agenda-row" role="listitem"><div class="agenda-time">10–30</div><div class="agenda-activity"><strong>Alex's budget analysis</strong> — reveal expenses one by one. Students calculate totals, apply 50/30/20, identify where Alex exceeds the rule. Needs: $930 (56% — exceeds 50%). Wants: $420 (25%). Savings: $250 (15%).</div></div>
+        <div class="agenda-row" role="listitem"><div class="agenda-time">30–40</div><div class="agenda-activity"><strong>Sinking funds intro</strong> — small monthly allocations for large irregular expenses (car maintenance, holiday gifts, annual subscriptions)</div></div>
+        <div class="agenda-row" role="listitem"><div class="agenda-time">40–50</div><div class="agenda-activity"><strong>Exit ticket:</strong> What is one adjustment Alex could make to bring needs below 50%? Be specific — name the category and the dollar amount.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Session 3 -->
+  <div class="session-card" role="region" aria-label="Session 3 of Module 6">
+    <div class="sc-header">
+      <div class="sc-num">3</div>
+      <div>
+        <div class="sc-title">The Deficit + Your Own Budget</div>
+        <div class="sc-meta">50 minutes · Deficit response + individual budget construction</div>
+      </div>
+    </div>
+    <div class="sc-body">
+      <div role="list" aria-label="Session 3 agenda">
+        <div class="agenda-row" role="listitem"><div class="agenda-time">0–15</div><div class="agenda-activity"><strong>Month 3 scenario</strong> — Alex's income drops to $1,375 (reduced hours). Same expenses = −$260 deficit. Students rank 4 response strategies from best to worst: cut discretionary → reduce variable → find extra income → defer savings temporarily.</div></div>
+        <div class="agenda-row" role="listitem"><div class="agenda-time">15–35</div><div class="agenda-activity"><strong>Individual budget activity</strong> — each student builds a $1,100/month budget with 6 expense categories. Must be balanced. Savings line required.</div></div>
+        <div class="agenda-row" role="listitem"><div class="agenda-time">35–45</div><div class="agenda-activity"><strong>Capstone preview</strong> — brief introduction to <em>The First Paycheck</em> scenario. Ayden will face a $380 unexpected expense in a budget very similar to this one.</div></div>
+        <div class="agenda-row" role="listitem"><div class="agenda-time">45–50</div><div class="agenda-activity"><strong>Exit reflection (submitted to Moodle):</strong> If your income dropped by $200 next month, what is the first budget line you would cut, and why?</div></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Key Vocabulary — Module 6</h3>
+  <table class="ebook-table" aria-label="Module 6 vocabulary terms and definitions">
+    <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Fixed expense</strong></td><td>A cost that does not change month to month (rent, phone bill, loan payment)</td></tr>
+      <tr><td><strong>Variable expense</strong></td><td>A cost that fluctuates based on use or choice (groceries, transportation, utilities)</td></tr>
+      <tr><td><strong>Discretionary spending</strong></td><td>Non-essential purchases that can be reduced or eliminated if needed</td></tr>
+      <tr><td><strong>Budget surplus</strong></td><td>Money remaining after all expenses are paid</td></tr>
+      <tr><td><strong>Budget deficit</strong></td><td>Expenses exceed income — money owed or not covered</td></tr>
+      <tr><td><strong>50/30/20 rule</strong></td><td>A budgeting guideline: 50% needs, 30% wants, 20% savings and debt repayment</td></tr>
+      <tr><td><strong>Sinking fund</strong></td><td>Money set aside monthly for a known future expense (car repair, holiday gifts)</td></tr>
+      <tr><td><strong>Emergency fund</strong></td><td>Savings reserved only for genuine unexpected expenses — not part of regular spending</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- CHAPTER 6 — ASSESSMENT -->
+<section id="ch-assessment" class="chapter" aria-labelledby="ch-assessment-title">
+  <div class="ch-eyebrow">Chapter 6</div>
+  <h2 id="ch-assessment-title">Assessment Framework</h2>
+  <p class="chapter-lead">How students demonstrate learning in this course — and how every assessment connects to a real-world skill.</p>
+
+  <h3>Assessment Weight Summary</h3>
+  <table class="ebook-table" aria-label="Complete assessment schedule with weights and due dates">
+    <thead><tr><th>Assessment</th><th>Weight</th><th>Week Due</th><th>Format</th></tr></thead>
+    <tbody>
+      <tr><td>Pre-Assessment</td><td><strong>0%</strong> (ungraded baseline)</td><td>Week 1</td><td>10 MC</td></tr>
+      <tr><td>M03 Quiz — Banking</td><td><strong>5%</strong></td><td>Week 3</td><td>10 MC</td></tr>
+      <tr><td>M04 Quiz — Income + Taxes</td><td><strong>5%</strong></td><td>Week 5</td><td>10 MC</td></tr>
+      <tr><td>M06 Quiz — Budgeting ★</td><td><strong>10%</strong></td><td>Week 6</td><td>10 MC</td></tr>
+      <tr><td>M07 Quiz — Credit</td><td><strong>5%</strong></td><td>Week 8</td><td>8 questions</td></tr>
+      <tr><td>Midterm — M01–M09</td><td><strong>20%</strong></td><td>Week 11</td><td>Mixed format</td></tr>
+      <tr><td>M13 Quiz — Investing</td><td><strong>5%</strong></td><td>Week 14</td><td>10 MC</td></tr>
+      <tr><td>The First Paycheck Capstone</td><td><strong>25%</strong></td><td>Week 19</td><td>Simulation (4 modules)</td></tr>
+      <tr><td>Final Assessment</td><td><strong>25%</strong></td><td>Week 20</td><td>25 MC + 1 essay</td></tr>
+      <tr><td><strong>Total</strong></td><td><strong>100%</strong></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h3>The First Paycheck — Capstone Rubric</h3>
+  <p>The capstone simulation evaluates four modules of play. Each module is scored independently. Students must complete all four modules for the submission to count toward the certificate.</p>
+  <table class="ebook-table" aria-label="Capstone rubric by module">
+    <thead><tr><th>Module</th><th>Skill Tested</th><th>Points</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Module 1</strong> — Paycheck Reading</td><td>Correctly interpret gross pay, net pay, and all 5 deduction lines on a California pay stub</td><td>20 pts</td></tr>
+      <tr><td><strong>Module 2</strong> — Budget Construction</td><td>Build a balanced monthly budget from net income; allocate to fixed, variable, savings, and discretionary categories</td><td>30 pts</td></tr>
+      <tr><td><strong>Module 3</strong> — Banking Decision</td><td>Compare two checking accounts and select the lower-cost option with explanation</td><td>20 pts</td></tr>
+      <tr><td><strong>Module 4</strong> — Unexpected Event</td><td>Choose the financially sound response to a $380 unexpected expense and explain the trade-off</td><td>30 pts</td></tr>
+      <tr><td><strong>Total</strong></td><td></td><td><strong>100 pts</strong></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout note">
+    <div class="callout-label">Accessible Capstone</div>
+    <p>An accessible text-based companion version of The First Paycheck simulation is available for students using assistive technology or who cannot access the interactive canvas game. Both versions use the same rubric and earn the same points.</p>
+  </div>
+</section>
+
+<!-- CHAPTER 7 — CERTIFICATE -->
+<section id="ch-certificate" class="chapter" aria-labelledby="ch-cert-title">
+  <div class="ch-eyebrow">Chapter 7</div>
+  <h2 id="ch-cert-title">The Certificate</h2>
+  <p class="chapter-lead">Students who complete this course at the C level or above and submit a full capstone earn a real credential — the Caphé Certificate of Financial Literacy Foundations.</p>
+
+  <div class="cert-block" role="region" aria-label="Certificate details">
+    <div class="cert-label">Certificate of Financial Literacy Foundations</div>
+    <h3>Caphé University</h3>
+    <p>Issued to students who demonstrate competency in California's 13 personal finance statutory topic areas through coursework, assessments, and the capstone simulation.</p>
+    <div class="cert-reqs" aria-label="Certificate requirements">
+      <div class="cert-req">Score 70% or above on the Final Assessment</div>
+      <div class="cert-req">Complete all 4 modules of The First Paycheck capstone simulation</div>
+      <div class="cert-req">Earn a final course grade of C (70%) or above</div>
+    </div>
+  </div>
+
+  <h3>What the Certificate Represents</h3>
+  <p>The Caphé Certificate of Financial Literacy Foundations is an internal credential issued by Caphé University. It is a proof-of-process document representing that the holder has completed a standards-aligned personal finance course, passed a comprehensive final assessment covering all 13 California statutory topics, and applied their skills to a real-world financial simulation.</p>
+
+  <p>The certificate is designed to be attached to a college application, resume, or financial aid portfolio as evidence of financial literacy preparation. It is issued digitally within 7 business days of the last day of the semester.</p>
+</section>
+
+<!-- CHAPTER 8 — LEARNER SUPPORT -->
+<section id="ch-support" class="chapter" aria-labelledby="ch-support-title">
+  <div class="ch-eyebrow">Chapter 8</div>
+  <h2 id="ch-support-title">Learner Support</h2>
+  <p class="chapter-lead">This course is designed to work for every student. Asking for support is part of learning — not a sign of weakness.</p>
+
+  <div class="pull-quote">
+    <p>"Financial literacy matters most to the students who face the most financial pressure."</p>
+  </div>
+
+  <h3>What Support Is Available</h3>
+  <table class="ebook-table" aria-label="Support options available to students">
+    <thead><tr><th>Need</th><th>What We Offer</th></tr></thead>
+    <tbody>
+      <tr><td>More time on quizzes or the final</td><td>Extended time is available. Notify your instructor before the assessment — no paperwork required for a first request.</td></tr>
+      <tr><td>Help with financial vocabulary</td><td>Every quiz allows use of your notes and the course glossary. The goal is understanding, not memorization.</td></tr>
+      <tr><td>English as a second language</td><td>Key financial terms are defined in class and in writing. Bilingual vocabulary support can be arranged — ask your instructor.</td></tr>
+      <tr><td>IEP / 504 plan accommodations</td><td>Share your plan at the start of the semester. All documented accommodations will be in place before your first graded activity.</td></tr>
+      <tr><td>No personal device at home</td><td>All activities can be completed during class time. No assignment requires a home device or internet connection.</td></tr>
+      <tr><td>Breaking big projects into steps</td><td>Every major project has a step-by-step breakdown. The capstone includes a full setup walkthrough.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout success">
+    <div class="callout-label">California Standards Commitment</div>
+    <p>This course meets California's AB 2927 personal finance instruction standards. Accessibility is not an add-on — it is part of how this course was built. Any student who needs an adjustment should contact the instructor at least one week before the relevant activity.</p>
+  </div>
+</section>
+
+<!-- CHAPTER 9 — HOW TO ENROLL -->
+<section id="ch-next" class="chapter" aria-labelledby="ch-next-title">
+  <div class="ch-eyebrow">Chapter 9</div>
+  <h2 id="ch-next-title">How to Enroll</h2>
+  <p class="chapter-lead">Enrollment for Spring 2027 opens January 1, 2027. The first day of class is January 6, 2027.</p>
+
+  <h3>Enrollment Steps</h3>
+  <table class="ebook-table" aria-label="Enrollment steps for Spring 2027">
+    <thead><tr><th>Step</th><th>Action</th><th>When</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1</strong></td><td>Contact your school counselor or district office to confirm eligibility</td><td>Before Jan 1</td></tr>
+      <tr><td><strong>2</strong></td><td>Enroll through your school's Moodle enrollment process</td><td>Jan 1 – Jan 5</td></tr>
+      <tr><td><strong>3</strong></td><td>Log into Moodle and confirm course access</td><td>By Jan 5</td></tr>
+      <tr><td><strong>4</strong></td><td>Attend orientation (first class session, Jan 6)</td><td>Jan 6</td></tr>
+    </tbody>
+  </table>
+
+  <h3>For School Administrators and District Buyers</h3>
+  <p>If you are evaluating this course for adoption at your school or district, the full course package — including the Appendix 6 California provider alignment filing, instructor preparation system, and accessibility documentation — is available on request. Contact Caphé University through the information below.</p>
+
+  <div class="callout important">
+    <div class="callout-label">Institution Inquiry</div>
+    <p>Schools and districts interested in adopting CAPHE-FIN-001 for the 2027–28 school year (required for California schools under AB 2927) should request the institutional packet, which includes the full standards alignment filing, instructor credential documentation, and licensing terms.</p>
+  </div>
+
+  <h3>Contact</h3>
+  <table class="ebook-table" aria-label="Contact information">
+    <tbody>
+      <tr><td><strong>Instructor</strong></td><td>Zo Valentine, Professor of Information Systems</td></tr>
+      <tr><td><strong>Institution</strong></td><td>Caphé University · Los Angeles, CA</td></tr>
+      <tr><td><strong>Course inquiries</strong></td><td>Contact through Moodle once enrolled · Institutional inquiries via Caphé University admissions</td></tr>
+      <tr><td><strong>Response time</strong></td><td>Within 48 hours during the term</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- FOOTER -->
+<footer class="ebook-footer" role="contentinfo">
+  <p><strong>Caphé University</strong> · Financial Literacy Preparation E-Book · Spring 2027 Edition</p>
+  <p>CAPHE-FIN-001 · v1.0 · 2026-11-12 · Instructor: Zo Valentine, Professor of Information Systems</p>
+  <p>California Ed Code §51284.5 · AB 2927 · Internal course document — not a legal compliance certification</p>
+</footer>
+
+</main>
+
+<script>
+// Active nav tracking on scroll
+const sections = document.querySelectorAll('section[id], #cover');
+const navLinks = document.querySelectorAll('.toc a');
+
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { threshold: 0.3, rootMargin: '0px 0px -50% 0px' });
+
+sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>

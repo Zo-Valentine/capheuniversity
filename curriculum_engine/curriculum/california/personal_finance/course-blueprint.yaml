@@ -1,0 +1,247 @@
+course_code: CAPHE-FIN-001
+version: 1.0.0
+status: active
+note: 18-module sequence aligned to CAPHE-FIN-001 course calendar v1.0 (2026-11-12). 20-week Spring 2027 delivery. Supersedes 12-module draft (v0.1.0).
+term: Spring 2027
+weeks: 20
+enrollment_opens: 2027-01-01
+first_day: 2027-01-06
+last_day: 2027-05-23
+capstone_week: 19
+final_week: 20
+
+units:
+  - id: UNIT-1
+    title: Foundations
+    weeks: 1-5
+    modules: [M01, M02, M03, M04, M05]
+
+  - id: UNIT-2
+    title: The Core Decision Stack
+    weeks: 6-10
+    modules: [M06, M07, M08, M09, M10]
+
+  - id: UNIT-3
+    title: Building Long-Term Wealth
+    weeks: 12-16
+    modules: [M11, M12, M13, M14, M15]
+
+  - id: UNIT-4
+    title: Major Decisions + Capstone Prep
+    weeks: 17-20
+    modules: [M16, M17, M18, CAPSTONE, FINAL]
+
+modules:
+  - id: M01
+    title: Introduction + Financial Foundations
+    week: 1
+    dates: Jan 6–10
+    topics: []
+    pf_topics: []
+    outputs: [pre_assessment_ungraded, capstone_introduction]
+    notes: First day — introduce The First Paycheck game concept
+
+  - id: M02
+    title: Goals + Decision-Making
+    week: 2
+    dates: Jan 13–17
+    topics: [PF-11]
+    pf_topics: [PF-11]
+    outputs: [opportunity_cost_activity, goal_setting_worksheet]
+    notes: Establish opportunity cost as a recurring lens
+
+  - id: M03
+    title: Banking + Financial Services
+    week: 3
+    dates: Jan 20–24
+    topics: [PF-01]
+    pf_topics: [PF-01]
+    outputs: [checking_savings_comparison, fee_detection_activity, m03_quiz]
+    assessment: {id: M03_QUIZ, weight: 0.05, due_week: 3}
+    notes: MLK Day Jan 20 — adjust if applicable
+
+  - id: M04
+    title: Income + Pay
+    week: 4
+    dates: Jan 27–31
+    topics: [PF-03]
+    pf_topics: [PF-03]
+    outputs: [pay_stub_lab, net_income_calculator]
+    notes: Bring anonymized pay stub to class
+
+  - id: M05
+    title: Taxes + Filing
+    week: 5
+    dates: Feb 3–7
+    topics: [PF-07]
+    pf_topics: [PF-07]
+    outputs: [w2_1040_activity, tax_document_lab]
+    assessment: {id: M04_QUIZ, weight: 0.05, due_week: 5}
+    notes: Tax season timing is relevant; W-2/1040 activity
+
+  - id: M06
+    title: Budgeting + Cash Flow
+    week: 6
+    dates: Feb 10–14
+    topics: [PF-02, PF-04]
+    pf_topics: [PF-02, PF-04]
+    outputs: [budget_simulation, cost_of_living_case, m06_quiz]
+    assessment: {id: M06_QUIZ, weight: 0.10, due_week: 6}
+    focal_module: true
+    lesson_plan: docs/md/m06-budgeting-lesson-plan.md
+    notes: FOCAL MODULE — full 3-session lesson plan built
+
+  - id: M07
+    title: Credit + Credit Score
+    week: 7
+    dates: Feb 17–21
+    topics: [PF-05]
+    pf_topics: [PF-05]
+    outputs: [credit_score_scenario, credit_report_activity]
+    notes: Presidents Day Feb 17 — adjust if applicable
+
+  - id: M08
+    title: Loans + Debt
+    week: 8
+    dates: Feb 24–28
+    topics: [PF-06]
+    pf_topics: [PF-06]
+    outputs: [loan_cost_comparison, predatory_lending_case]
+    assessment: {id: M07_QUIZ, weight: 0.05, due_week: 8}
+    notes: Predatory lending examples; student loan forgiveness section
+
+  - id: M09
+    title: Insurance + Risk
+    week: 9
+    dates: Mar 3–7
+    topics: [PF-09]
+    pf_topics: [PF-09]
+    outputs: [insurance_decision_case, risk_matrix]
+    notes: Use game's unexpected event (medical/car) as in-class case
+
+  - id: M10
+    title: Consumer Protection
+    week: 10
+    dates: Mar 10–14
+    topics: [PF-13]
+    pf_topics: [PF-13]
+    outputs: [scam_detection_lab, identity_theft_workflow]
+
+  - id: MIDTERM
+    title: Mid-Semester Review + Midterm
+    week: 11
+    dates: Mar 17–21
+    topics: [PF-01, PF-02, PF-03, PF-04, PF-05, PF-06, PF-07, PF-09, PF-11, PF-13]
+    assessment: {id: MIDTERM, weight: 0.20, due_week: 11}
+    notes: Covers M01–M09; spring break Mar 22–28
+
+  - id: M11
+    title: Saving + Emergency Fund
+    week: 12
+    dates: Mar 31–Apr 4
+    topics: [PF-10]
+    pf_topics: [PF-10]
+    outputs: [emergency_fund_calculator, sinking_funds_activity]
+    notes: 3–6 month fund; sinking funds intro
+
+  - id: M12
+    title: Education + Career Financing
+    week: 13
+    dates: Apr 7–11
+    topics: [PF-10, PF-13]
+    pf_topics: [PF-10, PF-13]
+    outputs: [college_cost_comparison, cal_grant_pathway_map, ca_dream_act_guide]
+    notes: Cal Grant, CA Dream Act, CalKIDS; invite college counselor if possible
+
+  - id: M13
+    title: Investing + Wealth Building
+    week: 14
+    dates: Apr 14–18
+    topics: [PF-08]
+    pf_topics: [PF-08]
+    outputs: [compound_growth_simulation, diversification_activity, index_fund_case]
+    assessment: {id: M13_QUIZ, weight: 0.05, due_week: 14}
+    notes: Compounding visualization; 401(k)/IRA/index funds
+
+  - id: M14
+    title: Retirement Planning
+    week: 15
+    dates: Apr 21–25
+    topics: [PF-08]
+    pf_topics: [PF-08]
+    outputs: [retirement_scenario_activity, 500k_purchasing_power_case]
+
+  - id: M15
+    title: Charitable Giving
+    week: 16
+    dates: Apr 28–May 2
+    topics: [PF-12]
+    pf_topics: [PF-12]
+    outputs: [charity_verification_lab, giving_decision_case]
+
+  - id: M16
+    title: Major Decisions — Vehicle + Housing
+    week: 17
+    dates: May 5–9
+    topics: [PF-13]
+    pf_topics: [PF-13]
+    outputs: [rent_vs_buy_case, vehicle_total_cost_activity]
+
+  - id: M17
+    title: Financial Psychology
+    week: 18
+    dates: May 12–16
+    topics: [PF-11]
+    pf_topics: [PF-11]
+    outputs: [cognitive_bias_case_studies, decision_bias_reflection]
+
+  - id: M18
+    title: Life Planning + Capstone Prep
+    week: 18
+    dates: May 12–16
+    topics: []
+    pf_topics: []
+    outputs: [capstone_briefing_session, full_game_rules_review]
+    notes: Full-period capstone briefing; review all game rules
+
+  - id: CAPSTONE
+    title: The First Paycheck Simulation
+    week: 19
+    dates: May 19–21
+    topics: [PF-01, PF-02, PF-03]
+    pf_topics: [PF-01, PF-02, PF-03]
+    outputs: [capstone_submission, capstone_rubric_scored]
+    assessment: {id: CAPSTONE, weight: 0.25, due_week: 19}
+    game: games/the_first_paycheck/
+    companion: games/the_first_paycheck/public/companion.html
+    notes: Individual simulation; unexpected event reveal; accessible companion available
+
+  - id: FINAL
+    title: Final Assessment + Certificate Issuance
+    week: 20
+    dates: May 19–23
+    topics: [PF-01, PF-02, PF-03, PF-04, PF-05, PF-06, PF-07, PF-08, PF-09, PF-10, PF-11, PF-12, PF-13]
+    outputs: [final_assessment_scored, certificate_issued]
+    assessment: {id: FINAL, weight: 0.25, due_week: 20}
+    notes: Certificate issued within 7 business days to qualifying students (C+ on Final + completed Capstone)
+
+assessments:
+  - {id: PRE_ASSESSMENT, label: Pre-Assessment, weight: 0.00, week: 1, graded: false}
+  - {id: M03_QUIZ,       label: M03 Quiz,       weight: 0.05, week: 3}
+  - {id: M04_QUIZ,       label: M04 Quiz,       weight: 0.05, week: 5}
+  - {id: M06_QUIZ,       label: M06 Quiz,       weight: 0.10, week: 6}
+  - {id: M07_QUIZ,       label: M07 Quiz,       weight: 0.05, week: 8}
+  - {id: MIDTERM,        label: Midterm,         weight: 0.20, week: 11}
+  - {id: M13_QUIZ,       label: M13 Quiz,        weight: 0.05, week: 14}
+  - {id: CAPSTONE,       label: The First Paycheck Capstone, weight: 0.25, week: 19}
+  - {id: FINAL,          label: Final Assessment, weight: 0.25, week: 20}
+
+certificate:
+  id: CAPHE-CERT-FIN-001
+  title: Caphé Certificate of Financial Literacy Foundations
+  requirements:
+    - Final Assessment score >= 70
+    - Capstone submission complete (all 4 modules)
+    - Final course grade >= C (70)
+  issued_by: Caphé University
+  issuance_window_days: 7

@@ -1,0 +1,15 @@
+jurisdiction:
+  code: US-CA
+  name: California
+  local_focus: Los Angeles County
+  segments: [public_high_school, charter_high_school, district_program, county_education_program, community_education]
+  initial_course:
+    title: Personal Finance
+    grades: [9, 10, 11, 12]
+    standalone_semester: true
+    first_offer_year: 2027-2028
+    graduation_cohort: 2030-2031
+  caveats:
+    - Local adoption and procurement vary by LEA.
+    - Verify current law, guidance, and district policy before deployment.
+    - Never claim CDE or district approval without written authorization.

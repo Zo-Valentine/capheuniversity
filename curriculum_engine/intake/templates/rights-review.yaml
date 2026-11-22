@@ -1,0 +1,16 @@
+entity_id: ""
+reviewer: ""
+review_date: ""
+source_owner_identified: false
+license_identified: false
+internal_storage_allowed: null
+extraction_allowed: null
+adaptation_allowed: null
+redistribution_allowed: null
+commercial_use_allowed: null
+attribution_text: ""
+third_party_assets: []
+permission_evidence_key: ""
+decision: pending
+permitted_use_scope: []
+restrictions: []

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "code",
+    "title",
+    "framework",
+    "jurisdiction",
+    "source_version_id"
+  ],
+  "properties": {
+    "code": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "framework": {
+      "type": "string"
+    },
+    "jurisdiction": {
+      "type": "string"
+    },
+    "source_version_id": {
+      "type": "string"
+    },
+    "parent_code": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "page_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "candidate",
+        "verified",
+        "superseded",
+        "withdrawn"
+      ]
+    }
+  }
+}

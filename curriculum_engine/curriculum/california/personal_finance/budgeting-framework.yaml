@@ -1,0 +1,444 @@
+# ============================================================
+# Caphè University — Budgeting Content Framework
+# Module: M02 · Budgeting and Independent Living
+# CDE Topic: PF-02
+# Source Analysis: EVERFI Financial Literacy for High School (2024–25)
+# Status: draft · 2026-11-06
+# ============================================================
+# PURPOSE
+# This file is the ontological skeleton for Caphè University's
+# Budgeting unit. It captures the concept taxonomy, instructional
+# architecture, standards map, and dissonance analysis extracted
+# from the EVERFI source materials — stripped of proprietary
+# narrative and formatted so original Caphè content can be
+# generated from each node without reproducing EVERFI's work.
+# ============================================================
+
+module:
+  id: M02
+  title: Budgeting and Independent Living
+  cde_topic: PF-02
+  caphe_course: CAPHE-CA-PF-001
+  target_grade_band: 9–12
+  total_instructional_minutes: 90   # Caphè target; EVERFI synchronous = 20 min + ~40 min digital
+  deliverable_formats:
+    - student_pdf
+    - administrator_guide
+    - institutional_overview
+
+# ── STANDARDS MAP ──────────────────────────────────────────────────────────────
+standards:
+  jumpstart_2021:
+    - id: Spending-12-1b
+      text: "Develop a budget to allocate current income to necessary and desired spending, including estimates for both fixed and variable expenses."
+    - id: Spending-12-1c
+      text: "Explain methods for adjusting a budget for unexpected expenses or emergencies."
+    - id: Spending-12-1d
+      text: "Evaluate the advantage of using budgeting tools, such as spreadsheets or apps."
+    - id: Spending-12-9a
+      text: "Explain how having a system for financial record-keeping can make it easier to make financial decisions."
+    - id: Spending-12-9b
+      text: "Develop a system for keeping track of spending, saving, and investing."
+  cde_california_ec51284:
+    - id: PF-02
+      scope: "Budgeting for independent living"
+      note: "CDE frames budgeting in the context of students managing real living expenses — rent, utilities, groceries — not abstract consumer spending."
+
+# ── CONCEPT ONTOLOGY ───────────────────────────────────────────────────────────
+# Each concept node is a generative unit: Caphè writes original
+# explanatory text, examples, and activities from the concept
+# definition below, NOT from EVERFI's proprietary narrative.
+concepts:
+  - id: C01
+    label: "Why Budgets Matter"
+    tier: foundational
+    sub_concepts:
+      - id: C01-a
+        label: "Overspending prevention"
+        definition: "A budget creates a ceiling on discretionary spending by making planned allocation visible before money is spent."
+      - id: C01-b
+        label: "Financial direction"
+        definition: "A budget translates income into intentional categories, replacing reactive spending with proactive planning."
+      - id: C01-c
+        label: "Better decision-making"
+        definition: "Seeing income and expenses together forces trade-off awareness — every yes to one thing is a no to another."
+      - id: C01-d
+        label: "Stress reduction"
+        definition: "Financial uncertainty is a primary driver of economic anxiety; a written budget converts unknown future costs into manageable known quantities."
+    caphe_framing: "Ground in California context: statewide minimum wage, cost of living index, and the gap between teen income and basic living costs in major metro areas."
+
+  - id: C02
+    label: "Financial Goal Taxonomy"
+    tier: foundational
+    sub_concepts:
+      - id: C02-a
+        label: "Short-term goals"
+        definition: "Achievable within 0–12 months from current income. Examples: a used phone, a trip, emergency cushion."
+        horizon_months: "0–12"
+      - id: C02-b
+        label: "Mid-term goals"
+        definition: "Require 1–5 years of sustained saving. Examples: a used car, first/last month's rent deposit, vocational certification."
+        horizon_months: "12–60"
+      - id: C02-c
+        label: "Long-term goals"
+        definition: "5+ year horizon; compound growth strategies apply. Examples: college, homeownership, retirement."
+        horizon_months: "60+"
+    caphe_framing: "Use California-specific examples: CalKIDS, CSU/UC application timelines, CalFresh eligibility as income floor reference."
+
+  - id: C03
+    label: "Financial Data Collection"
+    tier: procedural
+    sub_concepts:
+      - id: C03-a
+        label: "Income documentation"
+        definition: "Pay stubs, 1099 forms, cash income logs. Net pay (after-tax take-home) is the only number that enters a budget."
+      - id: C03-b
+        label: "Expense documentation"
+        definition: "Bank and credit card statements, utility bills, subscription confirmations. Establishes baseline spending reality vs. assumed spending."
+      - id: C03-c
+        label: "Gap analysis"
+        definition: "Income minus documented expenses = surplus (save/invest) or deficit (cut or earn more). The gap drives all subsequent budget decisions."
+    caphe_framing: "Tie to real artifacts students already have: Zelle/Venmo history, Apple Pay receipts, CashApp transaction logs."
+
+  - id: C04
+    label: "Expense Classification"
+    tier: analytical
+    sub_concepts:
+      - id: C04-a
+        label: "Needs"
+        definition: "Expenses required for basic survival and functioning: food, housing, transportation to work/school, essential clothing, utilities."
+      - id: C04-b
+        label: "Wants"
+        definition: "Expenses that improve quality of life but are not survival-critical: entertainment, dining out, luxury subscriptions, cosmetics."
+      - id: C04-c
+        label: "Fixed expenses"
+        definition: "Costs that are the same amount every period: rent, loan payments, subscription fees."
+      - id: C04-d
+        label: "Variable expenses"
+        definition: "Costs that fluctuate period to period: groceries, gas, entertainment, clothing."
+      - id: C04-e
+        label: "Recurring expenses"
+        definition: "Any expense that repeats on a predictable schedule, whether fixed (rent) or variable (grocery runs). Must be explicitly budgeted as a category, not a one-time event."
+    caphe_note: "EVERFI simplifies needs/wants as a binary. Caphè expands this to a 2×2 (need/want × fixed/variable) which is more practically useful for independent living budgeting."
+
+  - id: C05
+    label: "Budgeting Methods"
+    tier: applied
+    sub_concepts:
+      - id: C05-a
+        label: "50/30/20 Method"
+        definition: "Allocates after-tax income as: 50% to needs, 30% to wants, 20% to savings and debt repayment. Best for predictable, steady income."
+        formula: "Needs ≤ 0.50×net_income | Wants ≤ 0.30×net_income | Savings+Debt ≥ 0.20×net_income"
+      - id: C05-b
+        label: "Envelope Method"
+        definition: "Cash (or digital equivalent) is physically divided into category envelopes at the start of a period. Spending stops when the envelope is empty. Builds concrete spending boundaries."
+        digital_equivalent: "Separate checking sub-accounts, prepaid debit cards per category, or budgeting app 'envelopes'."
+      - id: C05-c
+        label: "Pay Yourself First"
+        definition: "Savings and investment contributions are transferred immediately upon receiving income, before any spending occurs. Treats savings as a non-negotiable expense."
+        mechanism: "Automate savings transfer on payday. Budget the remainder for all other categories."
+      - id: C05-d
+        label: "Zero-Based Budgeting"
+        definition: "Every dollar of income is assigned a job (needs, wants, savings, debt). Net income minus all allocations equals zero. Forces full intentionality about every dollar."
+        formula: "net_income − (all allocations) = 0"
+    caphe_framing: "Add a 5th method not in EVERFI: Proportional Rent Budgeting — works backward from California average rent to determine required income and remaining allocations. Directly relevant to PF-02 independent living scope."
+    caphe_method_addition:
+      id: C05-e
+      label: "Proportional Rent Budgeting (CA context)"
+      definition: "Uses the 30% housing affordability rule to determine required monthly income given local rent. Reverse-engineers the budget from the largest fixed expense outward."
+      formula: "required_income = monthly_rent / 0.30 | remaining = net_income − rent"
+      california_data_hook: "Reference California Housing Finance Agency median rent by county for current-year localization."
+
+  - id: C06
+    label: "Budget Planning Reserves"
+    tier: applied
+    sub_concepts:
+      - id: C06-a
+        label: "Savings allocation"
+        definition: "A planned percentage of income set aside in every budget cycle, not held back after spending. Prioritized before wants."
+      - id: C06-b
+        label: "Emergency fund"
+        definition: "A liquid reserve covering 3–6 months of essential expenses. Stored separately from spending accounts to prevent casual use."
+        target: "3–6 months of essential expenses"
+      - id: C06-c
+        label: "Debt management allocation"
+        definition: "A fixed monthly payment toward outstanding debt, integrated into the budget like any other fixed expense. Minimum payments are a floor, not a goal."
+
+  - id: C07
+    label: "Budget Tracking Tools"
+    tier: applied
+    sub_concepts:
+      - id: C07-a
+        label: "Paper / notebook method"
+        definition: "Manual logging of income and expenses. High friction, high awareness. Effective for learners who need visceral engagement with their spending."
+      - id: C07-b
+        label: "Spreadsheet"
+        definition: "Structured digital ledger with formula-based calculations. Portable, free, and customizable. Recommended for initial learning."
+      - id: C07-c
+        label: "Budgeting apps"
+        definition: "Software tools with bank integration, automatic categorization, and alerts. Convenience trade-off: reduced friction may reduce awareness."
+        examples: ["YNAB", "Mint (legacy)", "Monarch Money", "Copilot", "CalFresh Connect (benefits tracking)"]
+      - id: C07-d
+        label: "Envelope / prepaid card"
+        definition: "Physical or digital cash partitioning. Highest tactile awareness, lowest analytic depth."
+    caphe_note: "Caphè guides students to spreadsheet-first, then app as a maintenance tool — not app-first. Supports understanding before automation."
+
+# ── INSTRUCTIONAL ARCHITECTURE ─────────────────────────────────────────────────
+# Maps EVERFI's delivery structure to a Caphè-native format.
+# Caphè strips the proprietary narrative characters (Kalik/Hanta) and
+# replaces with scenario-based case studies grounded in California
+# independent living contexts.
+instructional_architecture:
+  everfi_source_components:
+    - type: digital_lesson
+      duration_min: ~40
+      notes: "Proprietary EVERFI platform. Not reproducible. Concepts extractable, delivery not."
+    - type: lesson_plan
+      duration_min: 20
+      sections:
+        - {section: "Discussion", prompt: "What is the difference between a need and a want?", duration_min: 3}
+        - {section: "Activity", title: "Needs and Wants Worksheet", duration_min: 15}
+        - {section: "Exit Ticket", prompt: "How well did you remember costs of last 10 purchases?", duration_min: 2}
+    - type: guided_notes_student
+      question_count: 7
+      bloom_levels: [recall, comprehension, application, evaluation]
+      question_map:
+        - {q: 1, concept: C01, bloom: recall}
+        - {q: 2, concept: C02, bloom: comprehension}
+        - {q: 3, concept: C03, bloom: comprehension}
+        - {q: 4, concept: C04, bloom: recall}
+        - {q: 5, concept: C06, bloom: recall}
+        - {q: 6, concept: C05, bloom: comprehension}
+        - {q: 7, concept: C05, bloom: evaluation}
+    - type: student_activity
+      title: "Needs and Wants"
+      format: "10-row table: item, estimated cost, want/need, actual cost"
+      follow_up: "Compare estimate vs. actual; reflect on cost recall accuracy"
+    - type: assessment
+      format: "6-question multiple choice with diagnostic feedback"
+      question_map:
+        - {q: 1, concept: C01, correct: "Prioritize expenses and track spending"}
+        - {q: 2, concept: C01, correct: "Budgeting helps track spending and increases savings"}
+        - {q: 3, concept: C04, correct: "Needs and wants"}
+        - {q: 4, concept: C05-c, correct: "Put money in savings before paying other expenses"}
+        - {q: 5, concept: C07, correct: "Track your spending"}
+        - {q: 6, concept: C05-a, correct: "Needs (insurance = need in 50/30/20)"}
+
+  caphe_component_targets:
+    # Caphè writes these from scratch using the concept ontology above.
+    # No EVERFI content is reproduced — only the structure is informed by it.
+    - component: student_pdf
+      audience: student
+      sections:
+        - title: "What Is a Budget and Why Does It Matter?"
+          concept_nodes: [C01]
+          content_type: explainer
+          format: "2-page illustrated explainer with pull quotes"
+          california_grounding: "Minimum wage income scenarios; cost-of-living gap visualization"
+        - title: "Know Your Money: Income and Expense Audit"
+          concept_nodes: [C02, C03]
+          content_type: activity
+          format: "Guided worksheet: income documentation + 30-day expense log template"
+          california_grounding: "Pay stub example with CA SDI, state income tax line items labeled"
+        - title: "Needs vs. Wants: The 2×2 Framework"
+          concept_nodes: [C04]
+          content_type: concept + activity
+          format: "Concept card + categorization exercise using CA cost-of-living scenarios"
+          caphe_expansion: "Needs/wants × fixed/variable matrix (not in EVERFI)"
+        - title: "Choosing Your Budget Method"
+          concept_nodes: [C05]
+          content_type: decision_guide
+          format: "Method selector flowchart + comparison table (5 methods including Proportional Rent)"
+          california_grounding: "Pre-filled 50/30/20 example using $20/hr CA minimum wage take-home"
+        - title: "Build Your First Budget"
+          concept_nodes: [C05, C06]
+          content_type: template
+          format: "Fillable budget template: income, needs, wants, savings, emergency fund, debt"
+        - title: "Track It: Spending Awareness"
+          concept_nodes: [C07]
+          content_type: activity
+          format: "30-day spending tracker table + reflection prompt"
+          caphe_note: "More robust than EVERFI's 10-item list; includes estimate vs. actual column"
+
+    - component: administrator_guide
+      audience: administrator
+      sections:
+        - title: "Unit Overview and Learning Objectives"
+          content_type: summary
+          includes: [standards_map, learning_objectives, duration_guide]
+        - title: "Standards Alignment Table"
+          content_type: table
+          maps: [jumpstart_2021, cde_ec51284]
+        - title: "Facilitation Notes by Section"
+          content_type: instructional_notes
+          includes: [discussion_prompts, differentiation_strategies, extension_activities]
+        - title: "Assessment Rubric"
+          content_type: rubric
+          format: "4-point rubric for each learning objective; aligns to Bloom's taxonomy levels"
+        - title: "Dissonance Summary: EVERFI vs. CDE Scope"
+          content_type: analysis
+          reference: dissonance_analysis  # section below
+
+    - component: institutional_overview
+      audience: institution
+      sections:
+        - title: "Module Summary"
+          content_type: one_pager
+          format: "1-page PDF: topic, standards covered, duration, audience, format, learning outcomes"
+        - title: "CDE Compliance Mapping"
+          content_type: checklist
+          format: "Checkbox grid: each CDE PF-02 requirement and how this module addresses it"
+        - title: "Implementation Pathways"
+          content_type: guide
+          options:
+            - {pathway: "Standalone unit", time: "2 class periods"}
+            - {pathway: "Integrated with M03 Employment/Income", time: "3 class periods"}
+            - {pathway: "Capstone prep", time: "1 class period as M12 precursor"}
+
+# ── DISSONANCE ANALYSIS ────────────────────────────────────────────────────────
+# Maps the specific gaps between EVERFI's commercial content and
+# the CDE's statutory expectations. These gaps define where Caphè
+# University's original content adds the most institutional value.
+dissonance_analysis:
+  source_a: "EVERFI Financial Literacy for High School — Budgeting (2024–25)"
+  source_b: "California Education Code §51284.5 — PF-02 Budgeting for Independent Living"
+
+  gaps:
+
+    - id: D01
+      label: "Life-stage framing"
+      everfi_approach: "Consumer spending habits — what did you buy in the last 10 items? Abstract goal-setting (car, trip, college)."
+      cde_expectation: "PF-02 scope is explicitly 'independent living.' CDE expects students to understand budgeting as a tool for housing, utilities, groceries, and transportation — not consumer discretionary spending."
+      caphe_resolution: "Ground all examples in post-secondary transition scenarios: first apartment, shared housing, community college expenses, first full-time job income."
+
+    - id: D02
+      label: "Income realism"
+      everfi_approach: "Generic 'income' references; no California-specific income floor."
+      cde_expectation: "CDE PF-13 explicitly names California-specific programs and contexts as valid scope."
+      caphe_resolution: "Pre-fill templates using current CA minimum wage ($16/hr as of 2024), model scenarios in 3 regional tiers (rural, inland, coastal metro) using county-level cost data."
+
+    - id: D03
+      label: "Needs/Wants complexity"
+      everfi_approach: "Binary classification (need OR want). No distinction between fixed/variable or essential/contextual needs."
+      cde_expectation: "Independent living context implies needs exist on a spectrum (must have housing, but which housing?) and require trade-off reasoning, not simple binary sorting."
+      caphe_resolution: "Use the 2×2 matrix (need/want × fixed/variable) introduced in C04. Add a third layer: 'contextual need' — things that are needs in some life situations but not others (a car in rural CA vs. urban transit access)."
+
+    - id: D04
+      label: "Budgeting method selection"
+      everfi_approach: "Presents 4 methods neutrally; student selects preferred method. No guidance on which method fits which income pattern."
+      cde_expectation: "PF-02 emphasizes functional budgeting for independent living, implying students should be able to select and apply the method appropriate to their specific situation."
+      caphe_resolution: "Add Proportional Rent Budgeting (C05-e) as a California-first method. Build a decision flowchart: income stability × expense predictability → method recommendation."
+
+    - id: D05
+      label: "Assessment portability"
+      everfi_approach: "6-question digital MCQ with LMS auto-grading and in-platform feedback loops. Proprietary delivery; not usable outside EVERFI platform."
+      cde_expectation: "CDE assessments must be classroom-portable and teachable by district instructors without platform dependency."
+      caphe_resolution: "Design a fillable-PDF self-assessment with 3 sections: concept check (MCQ reconstructed from same concepts, original stems), applied scenario (budget calculation task), and reflection (open-ended goal-setting prompt). Include a scoring rubric for administrators."
+
+    - id: D06
+      label: "Digital tools framing"
+      everfi_approach: "Lists 'envelope method, notebook and pencil, and online budgeting software' as equivalent tools to track spending."
+      cde_expectation: "CDE PF-13 includes 'digital finance' in the scope of Other relevant topics; budgeting tools should be discussed with their trade-offs, not just enumerated."
+      caphe_resolution: "Add a tool-selection framework: paper → spreadsheet → app as a progression (awareness → understanding → automation). Note privacy trade-offs of bank-linked apps. Reference free options specifically available to CA students (Google Sheets templates, CFPB Money Smart)."
+
+    - id: D07
+      label: "Missing: Debt integration"
+      everfi_approach: "Mentions debt management as one of three planning reserves (Q5 of guided notes) but does not connect to the budgeting methods or provide a category in the student activity."
+      cde_expectation: "CDE PF-04 (Credit and Debt) is a separate topic, but PF-02 implies debt payments are part of the independent living budget."
+      caphe_resolution: "Include debt as an explicit line item in the Caphè budget template. Note the minimum payment floor and the cost of carrying credit card balances in the independent living context."
+
+# ── CONTENT GENERATION SCHEMA ──────────────────────────────────────────────────
+# Parameters that can be populated to generate localized, audience-
+# specific original content from this framework. No EVERFI content
+# is parameterized — all hooks generate net-new Caphè material.
+content_generation:
+  parameters:
+    - key: region
+      type: enum
+      values: [coastal_metro, inland_valley, rural_northern_ca, rural_southern_ca]
+      used_in: [C01, C02, C05-e, student_pdf.income_scenarios]
+    - key: income_level
+      type: enum
+      values: [minimum_wage_ca, median_teen_income, median_young_adult_income]
+      used_in: [C05-a, C05-e, student_pdf.build_your_first_budget]
+    - key: housing_type
+      type: enum
+      values: [family_home, shared_rental, studio_apartment, dorm]
+      used_in: [C04, C05-e, student_pdf.needs_vs_wants]
+    - key: audience
+      type: enum
+      values: [student, administrator, institution]
+      drives: [component selection, language register, format]
+    - key: delivery_mode
+      type: enum
+      values: [in_person, virtual, hybrid, self_directed]
+      used_in: [instructional_architecture.caphe_component_targets]
+
+  output_targets:
+    - output_id: OUT-M02-01
+      title: "Budgeting for Independent Living — Student Workbook"
+      format: pdf
+      audience: student
+      pages: "8–12"
+      components: [student_pdf]
+    - output_id: OUT-M02-02
+      title: "Budgeting Unit — Administrator Guide"
+      format: pdf
+      audience: administrator
+      pages: "4–6"
+      components: [administrator_guide]
+    - output_id: OUT-M02-03
+      title: "Budgeting Module — Institutional Summary"
+      format: pdf
+      audience: institution
+      pages: "1–2"
+      components: [institutional_overview]
+    - output_id: OUT-M02-04
+      title: "Budget Builder — Fillable Template"
+      format: pdf_fillable
+      audience: student
+      pages: "2"
+      components: [student_pdf.build_your_first_budget]
+    - output_id: OUT-M02-05
+      title: "30-Day Spending Tracker"
+      format: pdf_fillable
+      audience: student
+      pages: "1"
+      components: [student_pdf.track_it]
+
+# ── FOUNDATIONAL DOCUMENTS ─────────────────────────────────────────────────────
+# Sovereign public-facing documents that anchor Caphè University's CA compliance.
+# These are not module-specific — they span the full CAPHE-CA-PF-001 course.
+foundational_documents:
+
+  - doc_id: CA-ALIGN-001
+    title: "Caphè University California Standards Alignment and Unit Guide"
+    file: "deliverables/caphe-university-california-alignment-guide.html"
+    type: alignment_guide
+    status: active
+    authored: "2026-11-06"
+    version: "1.0"
+    audience: [district_administrator, instructor, compliance_officer]
+    scope: CAPHE-CA-PF-001  # full 12-module course sequence
+    statutory_anchor: "California Education Code §51284.5 (AB 2927)"
+    pfcg_version: "March 11, 2026 (SBE adoption)"
+    jumpstart_version: "2021"
+    description: >
+      Public-facing sovereignty document that maps all 13 required California statutory
+      topic areas (PF-01 through PF-13) to Caphè University's 12-module course sequence.
+      Includes: regulatory foundation, course overview, detailed unit guide for each
+      module (learning objectives, deliverables, standards references, CA grounding),
+      full compliance coverage matrix, and curriculum ontology reference.
+    covers_topics: [PF-01, PF-02, PF-03, PF-04, PF-05, PF-06, PF-07, PF-08, PF-09, PF-10, PF-11, PF-12, PF-13]
+    sovereignty_statement: >
+      This document is independently authored from public California education law, the
+      CDE Personal Finance Curriculum Guide, and Jump$tart 2021 National Standards.
+      No third-party commercial curriculum is reproduced or required.
+    related_files:
+      - statutory-topics.yaml
+      - course-blueprint.yaml
+      - budgeting-framework.yaml   # M02 — this file
+    output_note: >
+      Print or save as PDF from browser. All 13 PF topics verified in compliance
+      coverage matrix (Section 4). LEA adoption requires separate local review per
+      governance/los-angeles-local-review.md.

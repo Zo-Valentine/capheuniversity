@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M02 Institutional Overview — Budgeting and Independent Living</title>
+<style>
+  :root {
+    --navy: #0D1F2D; --teal: #2E8A9E; --gold: #E8A020;
+    --slate: #6B8291; --light: #f8fafc; --border: #dde6ed;
+    --success: #28a745;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; color: var(--navy); background: white; max-width: 760px; margin: 0 auto; padding: 32px 28px; line-height: 1.6; font-size: 13px; }
+
+  /* PAGE BREAK between the two pages */
+  .page { page-break-after: always; margin-bottom: 48px; padding-bottom: 32px; border-bottom: 2px dashed var(--border); }
+  .page:last-child { page-break-after: auto; border-bottom: none; }
+
+  /* ── PAGE 1 — ONE-PAGER ── */
+  .one-pager-header {
+    background: var(--navy);
+    color: white;
+    padding: 20px 24px;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .one-pager-header h1 { font-size: 20px; color: var(--gold); margin: 0 0 4px; }
+  .one-pager-header .sub { font-size: 12px; color: rgba(255,255,255,0.6); }
+  .badge-stack { display: flex; flex-direction: column; gap: 5px; align-items: flex-end; }
+  .badge { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
+  .badge-gold { background: var(--gold); color: var(--navy); }
+  .badge-teal { background: var(--teal); color: white; }
+
+  .info-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; border: 1px solid var(--border); border-top: none; }
+  .info-cell { padding: 10px 12px; border-right: 1px solid var(--border); }
+  .info-cell:last-child { border-right: none; }
+  .info-label { font-size: 9px; text-transform: uppercase; letter-spacing: 1px; color: var(--slate); font-weight: 700; margin-bottom: 3px; }
+  .info-value { font-size: 13px; font-weight: 700; color: var(--navy); }
+
+  .outcomes-section { margin: 16px 0; }
+  .outcomes-section h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--teal); border-bottom: 2px solid var(--teal); padding-bottom: 4px; margin-bottom: 10px; }
+
+  .outcome-row { display: flex; gap: 8px; align-items: flex-start; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+  .outcome-row:last-child { border-bottom: none; }
+  .outcome-code { font-family: monospace; font-size: 10px; background: rgba(46,138,158,0.1); color: var(--teal); padding: 1px 6px; border-radius: 3px; flex-shrink: 0; font-weight: 700; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  .box { background: var(--light); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; }
+  .box-head { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--slate); margin-bottom: 8px; }
+  .deliverable-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid var(--border); font-size: 11px; }
+  .deliverable-row:last-child { border-bottom: none; }
+  .del-label { color: var(--navy); }
+  .del-code { font-family: monospace; font-size: 10px; color: var(--slate); }
+
+  /* ── PAGE 2 — COMPLIANCE + PATHWAYS ── */
+  h2 { font-size: 15px; color: var(--navy); border-left: 4px solid var(--teal); padding-left: 10px; margin: 24px 0 12px; }
+  h3 { font-size: 12px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 0.5px; margin: 16px 0 8px; }
+
+  .compliance-grid { display: grid; grid-template-columns: auto 1fr auto; gap: 0; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; font-size: 11px; margin: 10px 0; }
+  .cg-head { background: var(--navy); color: white; padding: 7px 12px; font-weight: 700; font-size: 10px; }
+  .cg-cell { padding: 8px 12px; border-top: 1px solid var(--border); }
+  .cg-check { text-align: center; border-left: 1px solid var(--border); border-top: 1px solid var(--border); padding: 8px 12px; }
+  .check-y { color: var(--success); font-weight: 900; font-size: 14px; }
+  .check-p { color: var(--gold); font-weight: 900; }
+
+  .pathway-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 12px 0; }
+  .pathway-card { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; font-size: 11px; }
+  .pathway-card-head { background: var(--navy); color: white; padding: 8px 12px; }
+  .pathway-card-head strong { color: var(--gold); display: block; font-size: 12px; }
+  .pathway-card-body { padding: 10px 12px; }
+  .pathway-card-body p { margin-bottom: 6px; }
+
+  .contact-box { background: var(--navy); color: white; border-radius: 6px; padding: 14px 18px; margin: 16px 0; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+  .contact-box a { color: var(--gold); text-decoration: none; }
+
+  .footer { margin-top: 32px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 10px; color: var(--slate); display: flex; justify-content: space-between; }
+
+  @media print { body { padding: 20px; } .page { page-break-after: always; } }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE 1 — MODULE SUMMARY (ONE-PAGER)
+══════════════════════════════════════════════════════ -->
+<div class="page">
+
+  <div class="one-pager-header">
+    <div>
+      <h1>M02 · Budgeting and Independent Living</h1>
+      <div class="sub">CAPHE-CA-PF-001 · Module 02 of 12 · Institutional Summary</div>
+      <div class="sub" style="margin-top:4px;">California Education Code §51284.5 (AB 2927) · CDE Topic PF-02</div>
+    </div>
+    <div class="badge-stack">
+      <span class="badge badge-gold">PF-02 Compliant</span>
+      <span class="badge badge-teal">Jump$tart 2021</span>
+      <span class="badge" style="background:rgba(255,255,255,0.1); color:rgba(255,255,255,0.7);">Grades 9–12</span>
+    </div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-cell">
+      <div class="info-label">Duration</div>
+      <div class="info-value">90 min</div>
+      <div style="font-size:10px; color:var(--slate);">2 class periods</div>
+    </div>
+    <div class="info-cell">
+      <div class="info-label">CDE Topic</div>
+      <div class="info-value">PF-02</div>
+      <div style="font-size:10px; color:var(--slate);">Independent living</div>
+    </div>
+    <div class="info-cell">
+      <div class="info-label">Audience</div>
+      <div class="info-value">Gr. 9–12</div>
+      <div style="font-size:10px; color:var(--slate);">Adult / workforce ready</div>
+    </div>
+    <div class="info-cell">
+      <div class="info-label">Delivery</div>
+      <div class="info-value">In-person</div>
+      <div style="font-size:10px; color:var(--slate);">Virtual / hybrid adaptable</div>
+    </div>
+  </div>
+
+  <div class="outcomes-section" style="margin-top:16px;">
+    <h2>Learning Outcomes</h2>
+    <div class="outcome-row"><span class="outcome-code">LO-01</span>Explain at least three reasons why a written budget matters for independent living in California</div>
+    <div class="outcome-row"><span class="outcome-code">LO-02</span>Classify expenses using the 2×2 framework (need/want × fixed/variable)</div>
+    <div class="outcome-row"><span class="outcome-code">LO-03</span>Compare budgeting methods and select one appropriate to a given income scenario</div>
+    <div class="outcome-row"><span class="outcome-code">LO-04</span>Build a complete monthly budget from a California net income scenario</div>
+    <div class="outcome-row"><span class="outcome-code">LO-05</span>Evaluate trade-offs among budget tracking tools and recommend one for a described learner</div>
+    <div class="outcome-row"><span class="outcome-code">LO-06</span>Define emergency reserve and state the standard 3–6 month target range</div>
+  </div>
+
+  <div class="two-col">
+    <div class="box">
+      <div class="box-head">Standards Covered</div>
+      <div class="deliverable-row"><span class="del-label">CDE PF-02</span><span class="del-code">Budgeting for independent living</span></div>
+      <div class="deliverable-row"><span class="del-label">Jump$tart 12-1b</span><span class="del-code">Build a household budget</span></div>
+      <div class="deliverable-row"><span class="del-label">Jump$tart 12-1c</span><span class="del-code">Adjust for unexpected expenses</span></div>
+      <div class="deliverable-row"><span class="del-label">Jump$tart 12-1d</span><span class="del-code">Evaluate budgeting tools</span></div>
+      <div class="deliverable-row"><span class="del-label">Jump$tart 12-9a</span><span class="del-code">Financial record-keeping system</span></div>
+    </div>
+    <div class="box">
+      <div class="box-head">Included Deliverables</div>
+      <div class="deliverable-row"><span class="del-label">Teacher Slide Deck (20 slides)</span><span class="del-code">COL-B Slide</span></div>
+      <div class="deliverable-row"><span class="del-label">M02 Lesson Planner (5-day)</span><span class="del-code">COL-B-03</span></div>
+      <div class="deliverable-row"><span class="del-label">Student Workbook (8–12 pp)</span><span class="del-code">COL-C-02</span></div>
+      <div class="deliverable-row"><span class="del-label">Student Self-Assessment</span><span class="del-code">COL-B-05</span></div>
+      <div class="deliverable-row"><span class="del-label">First Paycheck Game (5 scenes)</span><span class="del-code">DL-02</span></div>
+      <div class="deliverable-row"><span class="del-label">Administrator Guide</span><span class="del-code">OUT-M02-02</span></div>
+    </div>
+  </div>
+
+  <div class="box" style="border-left:3px solid var(--gold);">
+    <div class="box-head">California Grounding — What Makes This Module California-Specific</div>
+    <div style="display:flex; gap:12px; flex-wrap:wrap; font-size:11px;">
+      <span>📍 CA minimum wage ($16/hr) as income baseline</span>
+      <span>🏠 Proportional Rent Budgeting — works backward from CA median rent</span>
+      <span>💰 CA SDI deduction in pay stub scenarios</span>
+      <span>📊 3 regional cost tiers: rural · inland · coastal metro</span>
+      <span>📋 CHFA, CalKIDS, CalFresh referenced as CA-specific tools</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE 2 — COMPLIANCE MAPPING + IMPLEMENTATION PATHWAYS
+══════════════════════════════════════════════════════ -->
+<div class="page">
+
+  <h2>CDE Compliance Mapping — PF-02</h2>
+  <p>The following grid maps each component of CDE Education Code §51284.5 topic PF-02 to the specific Caphè University M02 content that addresses it.</p>
+
+  <div class="compliance-grid">
+    <div class="cg-head">PF-02 Requirement</div>
+    <div class="cg-head">Caphè M02 Coverage</div>
+    <div class="cg-head" style="text-align:center;">Met</div>
+
+    <div class="cg-cell"><strong>Understand the purpose and components of a budget</strong></div>
+    <div class="cg-cell">Concepts C01 (Why Budgets Matter) and C03 (Data Collection). Slide 5 + COL-C-02 Section 1.</div>
+    <div class="cg-check"><span class="check-y">✓</span></div>
+
+    <div class="cg-cell"><strong>Classify expenses as needs vs. wants</strong></div>
+    <div class="cg-cell">Concept C04 — 2×2 matrix (need/want × fixed/variable). Slide 8. COL-C-02 classification activity.</div>
+    <div class="cg-check"><span class="check-y">✓</span></div>
+
+    <div class="cg-cell"><strong>Apply a budgeting method to income and expenses</strong></div>
+    <div class="cg-cell">Concept C05 — 5 methods including CA-specific Proportional Rent. Budget build activity Slide 14. COL-C-02 budget template.</div>
+    <div class="cg-check"><span class="check-y">✓</span></div>
+
+    <div class="cg-cell"><strong>Plan for savings within a budget</strong></div>
+    <div class="cg-cell">Concept C06 (Planning Reserves). Pay Yourself First method (C05-c). Savings ≥10% benchmark in budget activity.</div>
+    <div class="cg-check"><span class="check-y">✓</span></div>
+
+    <div class="cg-cell"><strong>Plan for unexpected expenses / emergency fund</strong></div>
+    <div class="cg-cell">Concept C06-b (Emergency Fund: 3–6 months). Game Scene 4 (Unexpected Expense: $380 tire blowout). COL-B-05 reflection.</div>
+    <div class="cg-check"><span class="check-y">✓</span></div>
+
+    <div class="cg-cell"><strong>Understand tools for tracking spending</strong></div>
+    <div class="cg-cell">Concept C07 — paper/notebook, spreadsheet, apps. Paper→spreadsheet→app progression. Slide 13. COL-C-02 30-day tracker.</div>
+    <div class="cg-check"><span class="check-y">✓</span></div>
+
+    <div class="cg-cell"><strong>Apply budgeting in an independent living context</strong></div>
+    <div class="cg-cell">All scenarios (Fresno/Los Angeles/Inland) use first-apartment, post-secondary transition framing. Jordan scenario ($900 rent, $2,400 net) is the primary worked example throughout.</div>
+    <div class="cg-check"><span class="check-y">✓</span></div>
+
+    <div class="cg-cell"><strong>Demonstrate goal-setting linked to a budget</strong></div>
+    <div class="cg-cell">Concept C02 (Financial Goal Taxonomy: short/mid/long-term). Goal discussion Slide 6. COL-C-02 goal section. COL-B-05 Part 3 reflection.</div>
+    <div class="cg-check"><span class="check-y">✓</span></div>
+
+    <div class="cg-cell" style="color:var(--slate);"><em>Debt management as budget component (PF-04 crossover)</em></div>
+    <div class="cg-cell" style="color:var(--slate);">Concept C06-c. Debt line item in COL-C-02 budget template. Note: full PF-04 coverage is in M05 (Credit). M02 provides the independent living budget integration only.</div>
+    <div class="cg-check"><span class="check-p">◑</span></div>
+  </div>
+  <p style="font-size:11px; color:var(--slate);">✓ = fully addressed in M02 · ◑ = partially addressed (full coverage in named module)</p>
+
+  <h2>Implementation Pathways</h2>
+  <p>Three pathways are supported depending on scheduling and integration context.</p>
+
+  <div class="pathway-cards">
+    <div class="pathway-card">
+      <div class="pathway-card-head">
+        <strong>Pathway A</strong>
+        Standalone Unit
+      </div>
+      <div class="pathway-card-body">
+        <p><strong>Duration:</strong> 2 class periods (90 min)</p>
+        <p><strong>Use when:</strong> PF-02 is the only CDE topic being addressed this term, or M02 is being piloted before full course adoption.</p>
+        <p><strong>Includes:</strong> All M02 deliverables as a self-contained unit. Requires no other Caphè module as a prerequisite.</p>
+        <p><strong>Assessment:</strong> COL-B-05 as the terminal activity.</p>
+      </div>
+    </div>
+    <div class="pathway-card">
+      <div class="pathway-card-head">
+        <strong>Pathway B</strong>
+        Integrated with M03
+      </div>
+      <div class="pathway-card-body">
+        <p><strong>Duration:</strong> 3 class periods</p>
+        <p><strong>Use when:</strong> M03 (Earning Income, PF-03) is taught in sequence. M02 budget templates use M03 paycheck data for greater coherence.</p>
+        <p><strong>Integration point:</strong> M03 gross-to-net income exercise feeds directly into M02 budget build activity. The First Paycheck game Scenes 1–3 cover both modules' content.</p>
+        <p><strong>Assessment:</strong> Combined scenario assessment spanning PF-02 and PF-03.</p>
+      </div>
+    </div>
+    <div class="pathway-card">
+      <div class="pathway-card-head">
+        <strong>Pathway C</strong>
+        Capstone Prep
+      </div>
+      <div class="pathway-card-body">
+        <p><strong>Duration:</strong> 1 class period</p>
+        <p><strong>Use when:</strong> Students have prior budgeting exposure and M02 serves as a refresher before the M12 Capstone project.</p>
+        <p><strong>Focus:</strong> Budget build activity (Slide 14) + Proportional Rent Budgeting (Slide 10) + game Scenes 3–5 for self-assessment.</p>
+        <p><strong>Assessment:</strong> COL-B-05 Part 2 (applied scenario) only.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Prerequisites and Connections</h3>
+  <table style="font-size:11px;">
+    <tr><th>Module</th><th>Relationship to M02</th><th>Recommended order</th></tr>
+    <tr><td><strong>M01 Banking Basics (PF-01, PF-04)</strong></td><td>Recommended prerequisite. Students should understand checking vs. savings accounts before building a budget that includes a savings allocation.</td><td>M01 → M02</td></tr>
+    <tr><td><strong>M03 Earning Income (PF-03)</strong></td><td>Natural follow-on. CA paycheck deductions (CA SDI, state tax) connect M02 net pay concept to M03 payroll detail.</td><td>M02 → M03 or concurrent</td></tr>
+    <tr><td><strong>M05 Credit (PF-07)</strong></td><td>M02 introduces debt as a budget line item (C06-c). Full credit treatment is in M05. Cross-reference when covering C06.</td><td>M02 → M05</td></tr>
+    <tr><td><strong>M12 Capstone (all topics)</strong></td><td>M02 budget template is the primary financial planning tool used in the Capstone project. Ensure all students have completed or reviewed M02 before M12.</td><td>M02 prerequisite to M12</td></tr>
+  </table>
+
+  <div class="contact-box">
+    <div>
+      <strong style="color:var(--gold);">Questions about this module?</strong><br>
+      <span style="color:rgba(255,255,255,0.7);">Contact the Caphè University curriculum team for adoption support, LEA review documentation, or accessibility accommodations.</span>
+    </div>
+    <div style="text-align:right;">
+      <a href="mailto:zovalentinen@gmail.com">zovalentinen@gmail.com</a><br>
+      <span style="color:rgba(255,255,255,0.4); font-size:10px;">Caphè University · caphe_university</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Caphè University · CAPHE-CA-PF-001 · M02 Institutional Overview · OUT-M02-03 · November 2026 · v1.0</span>
+    <span>California Education Code §51284.5 (AB 2927)</span>
+  </div>
+
+</div>
+</body>
+</html>

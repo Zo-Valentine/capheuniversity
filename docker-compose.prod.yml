@@ -1,0 +1,105 @@
+# Caphé University — Production Docker Compose
+#
+# Services:
+#   postgres-db   — lead store (university_leads table)
+#   university-api — FastAPI website backend (port 8003 on host loopback)
+#   static        — nginx serving PDFs + HTML curriculum files (port 8080 on host loopback)
+#   n8n           — intake automation / lead routing (port 5679 on host loopback)
+#   nginx         — public reverse proxy on 80 / 443
+#
+# Env vars are read from /opt/caphe_university/.env on the instance (chmod 600, never committed).
+# Required vars:
+#   DB_PASSWORD           — Postgres password
+#   DATABASE_URL          — postgresql+psycopg://cu_user:${DB_PASSWORD}@postgres-db:5432/caphe_university
+#   NOTION_UNIVERSITY_TOKEN
+#   NOTION_LEADS_DB_ID
+#   NOTION_SYNC_ENABLED   — set to true once token verified
+#   N8N_WEBHOOK_URL       — http://n8n:5678/webhook/cu-intake  (internal)
+#   N8N_BASIC_AUTH_USER
+#   N8N_BASIC_AUTH_PASSWORD
+#   ALLOWED_ORIGINS       — comma-separated public origins
+#   DOMAIN                — e.g. university.caphe.com (used in nginx SSL config)
+
+services:
+  postgres-db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: caphe_university
+      POSTGRES_USER: cu_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_cu_data:/var/lib/postgresql/data
+    networks: [cu-network]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cu_user -d caphe_university"]
+      interval: 5s
+      retries: 10
+
+  university-api:
+    build:
+      context: ./website-api
+    restart: unless-stopped
+    env_file: /opt/caphe_university/.env
+    environment:
+      DATABASE_URL: postgresql+psycopg://cu_user:${DB_PASSWORD}@postgres-db:5432/caphe_university
+    ports:
+      - "127.0.0.1:8003:8002"
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+    networks: [cu-network]
+
+  static:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    volumes:
+      - ./nginx/static.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./curriculum_engine/ui:/srv/static:ro
+    ports:
+      - "127.0.0.1:8080:80"
+    networks: [cu-network]
+
+  n8n:
+    image: n8nio/n8n:latest
+    restart: unless-stopped
+    environment:
+      N8N_HOST: ${DOMAIN:-localhost}
+      N8N_PORT: 5678
+      N8N_PROTOCOL: https
+      WEBHOOK_URL: https://${DOMAIN:-localhost}/n8n/
+      N8N_BASIC_AUTH_ACTIVE: "true"
+      N8N_BASIC_AUTH_USER: ${N8N_BASIC_AUTH_USER}
+      N8N_BASIC_AUTH_PASSWORD: ${N8N_BASIC_AUTH_PASSWORD}
+      GENERIC_TIMEZONE: America/Los_Angeles
+      N8N_HIRING_BANNER_ENABLED: "false"
+    volumes:
+      - n8n_data:/home/node/.n8n
+    ports:
+      - "127.0.0.1:5679:5678"
+    networks: [cu-network]
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - certbot_www:/var/www/certbot:ro
+    depends_on:
+      - university-api
+      - static
+      - n8n
+    networks: [cu-network]
+
+networks:
+  cu-network:
+    driver: bridge
+
+volumes:
+  postgres_cu_data:
+  n8n_data:
+  certbot_www:

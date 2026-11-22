@@ -1,0 +1,52 @@
+{
+  "scenario_id": "debt-types-001",
+  "title": "Good Debt vs Bad Debt",
+  "options": [
+    {
+      "id": "student_loan",
+      "label": "Take a Student Loan",
+      "attributes": {
+        "Amount":      "$8,000",
+        "APR":         "4.5% (federal subsidized)",
+        "Purpose":     "2-year accounting certificate",
+        "Est. ROI":    "+$12,000/yr salary increase",
+        "Type":        "Good debt — builds earning power"
+      },
+      "is_preferred": true,
+      "feedback": "This is exactly what 'good debt' means — you're borrowing to invest in future income. At 4.5%, the $8,000 loan costs about $1,800 in interest over 5 years. The salary increase pays that back in the first month.",
+      "monthly_cost_cents": 16500,
+      "hint": "The rule of thumb: if the return on the debt exceeds its interest rate, it's worth it."
+    },
+    {
+      "id": "personal_loan",
+      "label": "Personal Loan for a Car Upgrade",
+      "attributes": {
+        "Amount":      "$6,500",
+        "APR":         "18.5%",
+        "Purpose":     "Replace 2008 car with 2019 model",
+        "Est. ROI":    "No income increase",
+        "Type":        "Bad debt — depreciating asset"
+      },
+      "is_preferred": false,
+      "feedback": "Cars depreciate — a 2019 model loses value the moment you drive it. At 18.5% on $6,500, you'll pay over $3,100 in interest alone. The 2008 car still runs. This debt costs you money with nothing gained.",
+      "monthly_cost_cents": 23200,
+      "hint": "Ask: will this debt increase my net worth or my income? If no, avoid it."
+    },
+    {
+      "id": "credit_card_vacation",
+      "label": "Credit Card for a Vacation",
+      "attributes": {
+        "Amount":      "$2,200",
+        "APR":         "22.99%",
+        "Purpose":     "One week trip",
+        "Est. ROI":    "None",
+        "Type":        "Bad debt — experience, no asset"
+      },
+      "is_preferred": false,
+      "feedback": "Vacations on credit are the most expensive kind. $2,200 at 22.99% with minimum payments: you'll be paying for this trip for 3+ years and owe more than double in total interest.",
+      "monthly_cost_cents": 44000,
+      "hint": "Save for experiences. Only use credit for things that will outlast the payments."
+    }
+  ],
+  "reflection_question": "What's one type of debt you currently have — or might take on — and does it help build your future income or net worth?"
+}

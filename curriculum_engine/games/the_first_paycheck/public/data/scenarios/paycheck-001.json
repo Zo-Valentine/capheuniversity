@@ -1,0 +1,22 @@
+{
+  "scene_id": "paycheck_scene",
+  "title": "The First Paycheck",
+  "concept": "C02",
+  "cde_topic": "PF-03",
+  "jumpstart_standard": "Earning Income 12-1b",
+  "paystub": {
+    "employer": "Green Valley Community Center",
+    "pay_period": "Oct 1–15, 2026",
+    "hours_worked": 80,
+    "hourly_rate_cents": 1600,
+    "gross_pay_cents": 128000,
+    "federal_tax_cents": 14080,
+    "ca_state_tax_cents": 5120,
+    "social_security_cents": 7936,
+    "medicare_cents": 1856,
+    "ca_sdi_cents": 384,
+    "total_deductions_cents": 29376,
+    "net_pay_cents": 98624,
+    "note": "Bi-weekly; monthly net ~$2,400. Illustrative values — not financial advice."
+  }
+}

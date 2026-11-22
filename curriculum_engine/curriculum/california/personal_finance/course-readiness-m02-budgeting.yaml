@@ -1,0 +1,1117 @@
+# =============================================================================
+# Caphè University — Professor Course Readiness Manifest
+# Module: M02 · Budgeting and Independent Living
+# =============================================================================
+# This file is the foundational source of truth for professor readiness
+# and course completeness auditing for Module M02. It maps all 10 domains
+# from the Caphè Professor Readiness Standard to M02-specific deliverables,
+# cross-references the game simulation (BudgetScene / budget-001.json),
+# and provides audit fields for each deliverable so a professor or curriculum
+# reviewer can assess readiness before delivery.
+#
+# Sources used to build this manifest:
+#   - cheklist.md              (10-domain professor readiness standard)
+#   - budgeting-framework.yaml (concept ontology, standards, dissonance analysis)
+#   - budget-001.json          (game scenario — BudgetScene)
+#   - course-blueprint.yaml    (CAPHE-CA-PF-001 module sequence)
+#   - California Education Code §51284.5 (AB 2927)
+# =============================================================================
+
+metadata:
+  course_code: CAPHE-CA-PF-001
+  module_id: M02
+  module_title: Budgeting and Independent Living
+  standards_anchor:
+    cde: PF-02
+    statute: "California Education Code §51284.5 (AB 2927)"
+    jumpstart_2021: [Spending-12-1b, Spending-12-1c, Spending-12-1d, Spending-12-9a, Spending-12-9b]
+  target_grade_band: 9–12
+  total_instructional_minutes: 90
+  game_integration:
+    game_title: The First Paycheck
+    scene: BudgetScene
+    scene_index: 3
+    scenario_file: games/the_first_paycheck/public/data/scenarios/budget-001.json
+    scenario_id: budget_001
+    simulation_minutes: 15
+    simulation_role: >
+      Interactive budget simulation. Students allocate Ayden's $2,400 net monthly income
+      across fixed and variable categories. Fixed expenses are locked (rent, phone,
+      utilities). Students adjust variable and discretionary spending to reach balance.
+      Anchors classroom discussion on trade-off reasoning and the 50/30/20 method.
+  version: "0.1.0"
+  status: draft
+  authored: "2026-11-09"
+  author: Zo Valentine
+
+
+# =============================================================================
+# DOMAIN 1 — COURSE IDENTITY AND INSTRUCTIONAL PLANNING
+# Audit question: Can the professor explain what the course teaches, who it
+# serves, how long it runs, and what students should know at completion?
+# =============================================================================
+domain_01_course_identity:
+  audit_pass_criterion: >
+    Professor can state the module purpose, target audience, instructional duration,
+    and all 5 learning outcomes without consulting notes.
+
+  deliverables:
+
+    - id: D01-01
+      name: Course Description
+      status: complete
+      content: >
+        Budgeting and Independent Living (M02) teaches students how to build,
+        read, and maintain a personal monthly budget using their actual or
+        projected California income. The module uses the Caphè character Ayden's
+        post-graduation financial situation as a living case study, anchored
+        in the game simulation The First Paycheck.
+      notes: "Pre-populated from budgeting-framework.yaml"
+      file_ref: curriculum/california/personal_finance/budgeting-framework.yaml
+
+    - id: D01-02
+      name: Course Outline
+      status: complete
+      content:
+        unit_1:
+          title: "Why Budgets Matter + Financial Goal Types"
+          concepts: [C01, C02]
+          duration_min: 20
+        unit_2:
+          title: "Income Documentation + Expense Classification"
+          concepts: [C03, C04]
+          duration_min: 20
+        unit_3:
+          title: "Budgeting Methods + Game Simulation"
+          concepts: [C05]
+          duration_min: 25
+          includes_simulation: true
+          simulation_ref: budget-001.json
+        unit_4:
+          title: "Planning Reserves, Tracking Tools + Debrief"
+          concepts: [C06, C07]
+          duration_min: 25
+      notes: "Units map 1-to-1 with the concept ontology in budgeting-framework.yaml"
+
+    - id: D01-03
+      name: Syllabus
+      status: pending
+      required_sections:
+        - Module purpose and CDE alignment
+        - Learning outcomes (5 — see D01-04)
+        - Schedule (4 units, 90 min total or 2 × 45-min class periods)
+        - Materials list (game access, worksheet PDF, budget template)
+        - Grading policy (see Domain 5)
+        - Late-work and participation policy (see Domain 7)
+      notes: "Template to generate from this manifest. Use OUT-M02-01 student workbook sections as source."
+
+    - id: D01-04
+      name: Learning Outcomes
+      status: complete
+      outcomes:
+        - id: LO-01
+          text: "Define income, fixed expense, variable expense, and discretionary spending."
+          bloom_level: recall
+          concept: [C03, C04]
+          assessment_ref: A-01
+        - id: LO-02
+          text: "Classify a list of expenses as needs vs. wants AND as fixed vs. variable."
+          bloom_level: comprehension
+          concept: C04
+          assessment_ref: A-02
+        - id: LO-03
+          text: "Apply the 50/30/20 method to a given net income and produce a valid monthly budget."
+          bloom_level: application
+          concept: C05-a
+          game_link: "BudgetScene — student allocates Ayden's $2,400 net income"
+          assessment_ref: A-03
+        - id: LO-04
+          text: "Evaluate at least two budgeting methods and select the method appropriate to their own income situation."
+          bloom_level: evaluation
+          concept: [C05-a, C05-b, C05-c, C05-d, C05-e]
+          assessment_ref: A-04
+        - id: LO-05
+          text: "Construct a personal monthly budget that includes a savings line, an emergency reserve goal, and at least one debt or investment category."
+          bloom_level: synthesis
+          concept: [C05, C06]
+          assessment_ref: A-05
+          deliverable: "Budget Builder fillable template (OUT-M02-04)"
+
+    - id: D01-05
+      name: Prerequisites
+      status: complete
+      content: >
+        Recommended but not required: M01 (Money Systems and Banking).
+        Students need to understand the concept of net income (take-home pay
+        after taxes). M01 or the first scene of The First Paycheck (PaycheckScene)
+        provides this prerequisite. If M01 has not been taught, begin the module
+        with a 5-minute warm-up defining gross vs. net pay.
+      prerequisite_check: "Ask students: 'What is the difference between gross pay and net pay?' — if fewer than 60% respond correctly, run warm-up activity."
+
+    - id: D01-06
+      name: Target Audience
+      status: complete
+      content:
+        grade_band: 9–12
+        primary_target: "High school juniors and seniors completing AB 2927 requirements"
+        secondary_target: "Community college introductory personal finance students"
+        life_stage: "Pre-independence or early independence — approaching or in first independent living situation"
+        california_context: "Minimum wage workers ($16/hr+), 30-hour work weeks, inland valley and coastal metro cost scenarios"
+
+    - id: D01-07
+      name: Course Duration
+      status: complete
+      schedule_options:
+        - format: "Single block period"
+          sessions: 1
+          minutes_per_session: 90
+          notes: "Recommended for block scheduling. All 4 units in sequence."
+        - format: "Standard periods"
+          sessions: 2
+          minutes_per_session: 45
+          session_1_units: [1, 2]
+          session_2_units: [3, 4]
+          notes: "Split at game simulation. Session 2 opens with simulation then debrief."
+        - format: "Integrated with M03"
+          sessions: 3
+          notes: "50 min M02, 50 min M03 (Employment/Income), 50 min integrated capstone activity"
+
+    - id: D01-08
+      name: Instructional Philosophy
+      status: complete
+      content: >
+        Experience-first, then vocabulary. Students play the budget simulation
+        before receiving formal definitions. The game creates a concrete reference
+        point — Ayden's $2,400 budget — that all subsequent vocabulary and frameworks
+        are anchored to. Classroom instruction reinforces, extends, and personalizes
+        what the simulation surfaced.
+      california_grounding: >
+        All income figures, expense examples, and housing references use current
+        California data: CA minimum wage ($16/hr as of 2024), county-level
+        median rents, and CalFresh as an income-floor reference.
+
+
+# =============================================================================
+# DOMAIN 2 — CURRICULUM AND STANDARDS ALIGNMENT
+# Audit question: Are relevant standards mapped to course topics, and are all
+# required statutory topics accounted for?
+# =============================================================================
+domain_02_curriculum_alignment:
+  audit_pass_criterion: >
+    Professor can demonstrate which Jumpstart standard and which CDE PF-02
+    sub-topic each lesson addresses.
+
+  deliverables:
+
+    - id: D02-01
+      name: Standards Alignment Matrix
+      status: complete
+      matrix:
+        - standard: Spending-12-1b
+          text: "Develop a budget to allocate current income to necessary and desired spending, including estimates for fixed and variable expenses."
+          addressed_in: [LO-03, LO-05, unit_3, unit_4]
+          game_ref: "BudgetScene — allocate $2,400 net income across fixed and variable categories"
+        - standard: Spending-12-1c
+          text: "Explain methods for adjusting a budget for unexpected expenses or emergencies."
+          addressed_in: [LO-05, C06-b]
+          game_ref: "UnexpectedScene — scenario continuation from BudgetScene"
+          note: "Emergency reserve is surfaced as a reflection question in budget-001.json"
+        - standard: Spending-12-1d
+          text: "Evaluate the advantage of using budgeting tools such as spreadsheets or apps."
+          addressed_in: [LO-04, C07]
+          activity_ref: "Track It activity — paper → spreadsheet → app progression"
+        - standard: Spending-12-9a
+          text: "Explain how having a system for financial record-keeping can make it easier to make financial decisions."
+          addressed_in: [C03, C07, unit_2]
+          activity_ref: "Income + Expense Audit worksheet"
+        - standard: Spending-12-9b
+          text: "Develop a system for keeping track of spending, saving, and investing."
+          addressed_in: [LO-05, C07]
+          activity_ref: "30-Day Spending Tracker (OUT-M02-05)"
+        - standard: CDE PF-02
+          text: "Budgeting for independent living"
+          addressed_in: [all_units]
+          california_grounding:
+            - "All income examples use CA minimum wage at 30 hrs/week = $2,400/mo net"
+            - "Rent scenario: $900/mo (30% of gross income at $16/hr x 30hrs, inland valley)"
+            - "Proportional Rent Budgeting method added as C05-e (not in EVERFI)"
+
+    - id: D02-02
+      name: Curriculum Map (Concept × Learning Outcome × Unit × Assessment)
+      status: complete
+      map:
+        - unit: 1
+          concepts: [C01, C02]
+          outcomes: [LO-01]
+          activities: [warm_up_discussion, needs_wants_intro]
+          assessment: A-01
+        - unit: 2
+          concepts: [C03, C04]
+          outcomes: [LO-01, LO-02]
+          activities: [income_expense_audit_worksheet, two_by_two_categorization]
+          assessment: A-02
+        - unit: 3
+          concepts: [C05]
+          outcomes: [LO-03, LO-04]
+          activities: [game_simulation_budget_scene, method_selector_flowchart]
+          assessment: A-03
+          game_simulation:
+            scenario: budget-001.json
+            net_income_cents: 240000
+            savings_target_pct: 10
+            reflection_question: >
+              "If your savings goal is 10% of net income, what dollar amount does that mean
+              you should save each month on a $2,400 net income?"
+        - unit: 4
+          concepts: [C06, C07]
+          outcomes: [LO-05]
+          activities: [budget_builder_template, spending_tracker, debrief_discussion]
+          assessment: [A-04, A-05]
+
+    - id: D02-03
+      name: Topic Coverage Matrix (all 13 PF statutory topics)
+      status: partial
+      m02_coverage: PF-02
+      full_coverage_ref: curriculum/california/personal_finance/statutory-topics.yaml
+      note: "M02 covers PF-02 only. Full 13-topic coverage is across CAPHE-CA-PF-001 (12 modules). See CA-ALIGN-001."
+
+    - id: D02-04
+      name: Learning Objective Map (Bloom's Taxonomy alignment)
+      status: complete
+      bloom_distribution:
+        remember:    [LO-01]
+        understand:  [LO-02]
+        apply:       [LO-03]
+        analyze:     []
+        evaluate:    [LO-04]
+        create:      [LO-05]
+      note: "No LO at 'analyze' level — gap to address in M02 v0.2. Add: 'Compare two budget scenarios and explain which achieves the student's stated goal.'"
+
+    - id: D02-05
+      name: Content Accuracy Review
+      status: pending
+      review_items:
+        - "CA minimum wage ($16/hr): verify against current rate before each term"
+        - "Inland valley / coastal rent medians: update from CHFA data annually"
+        - "50/30/20 benchmark: validate against current CA cost-of-living; may need regional adjustment"
+        - "CalFresh income limits: verify against current FY thresholds"
+      reviewer: null
+      last_reviewed: null
+
+    - id: D02-06
+      name: Curriculum Gap Analysis
+      status: complete
+      gaps_from_framework:
+        - ref: D01
+          label: "Life-stage framing"
+          resolution_status: addressed
+          how: "All examples use first-apartment / post-graduation scenarios"
+        - ref: D02
+          label: "Income realism"
+          resolution_status: addressed
+          how: "Pre-filled with CA $16/hr minimum wage; regional tiers documented"
+        - ref: D03
+          label: "Needs/Wants complexity"
+          resolution_status: addressed
+          how: "2×2 matrix replaces binary sort (C04 expansion)"
+        - ref: D04
+          label: "Budgeting method selection"
+          resolution_status: addressed
+          how: "Decision flowchart + C05-e Proportional Rent added"
+        - ref: D05
+          label: "Assessment portability"
+          resolution_status: pending
+          how: "Fillable PDF assessment designed; needs production"
+        - ref: D06
+          label: "Digital tools framing"
+          resolution_status: addressed
+          how: "Paper → spreadsheet → app progression framework in C07"
+        - ref: D07
+          label: "Missing debt integration"
+          resolution_status: partial
+          how: "Debt included as explicit line in budget template (C06-c); full treatment in M04"
+
+
+# =============================================================================
+# DOMAIN 3 — LESSON PLANS AND INSTRUCTIONAL MATERIALS
+# Audit question: Does each lesson have a defined instructional structure?
+# =============================================================================
+domain_03_lesson_materials:
+  audit_pass_criterion: >
+    Professor can deliver each of the 4 units using the materials in this
+    domain without supplementing from EVERFI or other proprietary sources.
+
+  deliverables:
+
+    - id: D03-01
+      name: Scope and Sequence
+      status: complete
+      sequence:
+        - seq: 1
+          unit_id: U01
+          title: "Why Budgets Matter + Goal Types"
+          minutes: 20
+          opening: "Discussion — 'What do you spend money on in a typical week?'"
+          instruction: "Concept overview C01 (why budget) + C02 (goal taxonomy)"
+          activity: "Student: set one short-term, one mid-term, one long-term goal"
+          close: "Vocabulary check — 5 terms"
+        - seq: 2
+          unit_id: U02
+          title: "Income + Expense Classification"
+          minutes: 20
+          opening: "Show a pay stub (Ayden's illustrative CA stub from PaycheckScene)"
+          instruction: "C03 income documentation + C04 2×2 expense matrix"
+          activity: "Income and Expense Audit worksheet — 30-day log template"
+          close: "Partner share — one fixed need and one variable want from their own life"
+        - seq: 3
+          unit_id: U03
+          title: "Budgeting Methods + Game Simulation"
+          minutes: 25
+          opening: "Brief intro to 50/30/20 (3 min)"
+          simulation:
+            launch: "Open The First Paycheck → BudgetScene"
+            task: "Allocate Ayden's $2,400 net income. Must include savings. Fixed expenses locked."
+            debrief_question: "What forced you to cut? What did you refuse to cut? Why?"
+            reflection_question: "If your savings goal is 10% of net, how much is that in dollars?"
+          instruction: "C05 — 5 budgeting methods, decision flowchart"
+          close: "Method selector: student chooses method for their own income"
+        - seq: 4
+          unit_id: U04
+          title: "Planning Reserves + Tracking"
+          minutes: 25
+          opening: "Emergency fund scenario — 'Your car breaks down. How does your budget respond?'"
+          instruction: "C06 reserves + C07 tracking tools (paper → spreadsheet → app)"
+          activity: "Budget Builder fillable template — student completes their own first budget"
+          close: "Exit ticket: student submits budget with LO-05 self-assessment"
+
+    - id: D03-02
+      name: Individual Lesson Plans (4 units)
+      status: pending
+      format:
+        required_sections:
+          - Lesson title and duration
+          - Learning objectives (from D01-04)
+          - Required materials
+          - Opening activity
+          - Instructional content (from concept nodes)
+          - Guided practice
+          - Independent practice
+          - Discussion / reflection
+          - Assessment
+          - Instructor notes and anticipated misconceptions
+      anticipated_misconceptions:
+        - misconception: "Students confuse gross pay with net pay when budgeting"
+          resolution: "Open Unit 2 by writing 'You cannot spend your gross pay' on the board. All budgets use net only."
+        - misconception: "50/30/20 is a rule, not a guideline"
+          resolution: "Show California rent example — in coastal metro, housing alone may consume 40–50% of net income. Framework adapts."
+        - misconception: "Savings is what's left over after spending"
+          resolution: "Pay Yourself First (C05-c) reframes savings as a fixed expense — transferred on payday, not post-spending."
+        - misconception: "Budget = restriction"
+          resolution: "Reframe: a budget is permission to spend intentionally. Having a 'wants' category is part of a healthy budget."
+
+    - id: D03-03
+      name: Presentation Slides
+      status: pending
+      slide_deck_structure:
+        - slide: 1
+          title: "What Is a Budget?"
+          content: "C01 — 4 reasons budgets matter"
+        - slide: 2
+          title: "Goal Types"
+          content: "C02 — short / mid / long-term with CA examples"
+        - slide: 3
+          title: "Know Your Numbers"
+          content: "C03 — pay stub walk-through, net vs. gross"
+        - slide: 4
+          title: "Needs vs. Wants × Fixed vs. Variable"
+          content: "C04 — 2×2 matrix with CA examples"
+        - slide: 5
+          title: "5 Budgeting Methods"
+          content: "C05 — comparison table including C05-e (Proportional Rent)"
+        - slide: 6
+          title: "BudgetScene — Ayden's $2,400"
+          content: "Simulation launch instructions and debrief framing"
+        - slide: 7
+          title: "Planning Your Reserves"
+          content: "C06 — savings, emergency fund, debt minimum"
+        - slide: 8
+          title: "Tracking Tools"
+          content: "C07 — paper / spreadsheet / app progression"
+        - slide: 9
+          title: "Build Your First Budget"
+          content: "Independent activity launch — OUT-M02-04 fillable template"
+
+    - id: D03-04
+      name: Student Readings + Glossary
+      status: partial
+      glossary_terms:
+        - {term: "Net income", definition: "Take-home pay after all taxes and deductions are withheld."}
+        - {term: "Gross income", definition: "Total earnings before any deductions or taxes."}
+        - {term: "Fixed expense", definition: "A cost that is the same amount every month, such as rent or a loan payment."}
+        - {term: "Variable expense", definition: "A cost that changes from month to month, such as groceries or gas."}
+        - {term: "Discretionary spending", definition: "Spending on wants — non-essential purchases that improve quality of life."}
+        - {term: "50/30/20 rule", definition: "A budgeting guideline: 50% of net income to needs, 30% to wants, 20% to savings and debt."}
+        - {term: "Pay Yourself First", definition: "A savings strategy in which money is transferred to savings before any spending occurs."}
+        - {term: "Zero-based budgeting", definition: "A method in which every dollar of income is assigned a category so that income minus all allocations equals zero."}
+        - {term: "Emergency fund", definition: "A liquid reserve of 3–6 months of essential expenses, held separately from spending accounts."}
+        - {term: "Proportional Rent Rule", definition: "A housing affordability guideline: monthly rent should not exceed 30% of gross income."}
+      full_glossary_ref: docs/financial-literacy/EVERFI_FinanacialLiteracy_Glossary.pdf
+      caphe_glossary_file: glossary.txt
+
+
+# =============================================================================
+# DOMAIN 4 — ACTIVITIES AND STUDENT ENGAGEMENT
+# =============================================================================
+domain_04_activities:
+
+  deliverables:
+
+    - id: D04-01
+      name: Opening Activity — Week-of-Spending Warm-Up
+      status: complete
+      description: >
+        Students list every purchase from the past 7 days. Categorize as need or
+        want. Sum both columns. Compare to their weekly take-home pay. Surface
+        any deficit. 5-minute independent work, 5-minute share-out.
+      learning_objective: LO-02
+      materials: "Index card or phone notes app"
+      debrief_questions:
+        - "Was there anything you categorized that you weren't sure about?"
+        - "If your spending was higher than your income, what would need to change?"
+
+    - id: D04-02
+      name: Guided Activity — 2×2 Expense Matrix
+      status: complete
+      description: >
+        Students receive a list of 16 California-grounded expense items. They
+        place each into the correct cell of a 2×2 matrix: Need/Want × Fixed/Variable.
+        A few items are intentionally ambiguous (e.g., car insurance in rural vs.
+        urban context, Netflix, CalFresh-eligible groceries).
+      learning_objective: LO-02
+      expense_items_sample:
+        - {item: "Rent — $900/mo, inland valley studio", correct_cell: "Need / Fixed"}
+        - {item: "Electricity", correct_cell: "Need / Variable"}
+        - {item: "Netflix", correct_cell: "Want / Fixed"}
+        - {item: "Gas (car required for work)", correct_cell: "Need / Variable"}
+        - {item: "Dining out", correct_cell: "Want / Variable"}
+        - {item: "Phone — basic plan", correct_cell: "Need / Fixed"}
+        - {item: "Name-brand shoes", correct_cell: "Want / Variable"}
+        - {item: "Gym membership", correct_cell: "Want / Fixed"}
+
+    - id: D04-03
+      name: Simulation — The First Paycheck BudgetScene
+      status: live
+      description: >
+        Students open The First Paycheck and navigate to BudgetScene (Scene 3).
+        They allocate Ayden's $2,400 monthly net income. Fixed expenses (rent $900,
+        phone $60, utilities $80) are pre-set and locked. Variable expenses
+        (groceries, transportation, clothing, entertainment) and savings are
+        adjustable. The game validates that total allocations ≤ net income and
+        that savings > 0.
+      learning_objective: LO-03
+      scenario_parameters:
+        net_income: "$2,400"
+        fixed_locked: ["rent $900", "phone $60", "utilities $80"]
+        total_fixed: "$1,040"
+        remaining_to_allocate: "$1,360"
+        savings_target_pct: 10
+        savings_target_dollars: "$240"
+        proportional_rent_check: "Rent ($900) = 37.5% of net = borderline; teacher notes this for discussion"
+      facilitation_notes:
+        pre_play: "Tell students: 'You will make real trade-offs. There is no perfect answer. Try to include savings.'"
+        during_play: "Circulate — ask students 'what did you cut first?' and 'what did you refuse to cut?'"
+        post_play_debrief: "Whole-class: show the reflection question on screen. Cold-call 3 students for allocations. Compare approaches."
+      reflection_question: >
+        "If your savings goal is 10% of net income, what dollar amount does that mean
+        you should save each month on a $2,400 net income?"
+      expected_answer: "$240 per month"
+
+    - id: D04-04
+      name: Independent Activity — Budget Builder
+      status: pending
+      description: >
+        Students complete the OUT-M02-04 fillable budget template using their own
+        income (actual or hypothetical at CA minimum wage). Must include: all expense
+        categories, a savings line ≥ 5% of net income, an emergency fund monthly
+        contribution, and a reflection on which category was hardest to limit.
+      learning_objective: LO-05
+      output_ref: OUT-M02-04
+
+    - id: D04-05
+      name: Group Activity — Budgeting Method Selector
+      status: pending
+      description: >
+        Groups of 3 receive a character profile (income level, housing situation,
+        income stability) and must recommend a budgeting method from C05, justify
+        it, and explain why the other methods are less suitable. Groups present to class.
+      learning_objective: LO-04
+      character_profiles:
+        - name: "Ayden"
+          income: "$2,400/mo net, steady hourly job, inland valley"
+          recommended_method: "50/30/20 or Zero-Based"
+        - name: "Kai"
+          income: "$800–1,400/mo net, gig delivery driver, coastal metro"
+          recommended_method: "Pay Yourself First + Envelope"
+        - name: "Priya"
+          income: "$3,200/mo net, full-time, $1,100 rent, paying student loans"
+          recommended_method: "Zero-Based or Proportional Rent"
+
+    - id: D04-06
+      name: Capstone / Final Project
+      status: pending
+      description: >
+        Students submit a completed 2-page personal budget for a hypothetical
+        first year of independent living in a California city of their choice.
+        Must include: chosen budgeting method, all 6 expense categories, savings
+        and emergency fund targets, a tool they will use to track it, and a
+        200-word reflection on trade-offs.
+      learning_objective: LO-05
+      rubric_ref: D05-06
+
+
+# =============================================================================
+# DOMAIN 5 — ASSESSMENT AND EVALUATION
+# =============================================================================
+domain_05_assessment:
+
+  deliverables:
+
+    - id: D05-01
+      name: Pre-Assessment
+      status: pending
+      format: "5-question quick check (oral or written)"
+      questions:
+        - {q: 1, text: "What is the difference between gross pay and net pay?", targets: LO-01}
+        - {q: 2, text: "Name two things you spent money on this week. Are they needs or wants?", targets: LO-02}
+        - {q: 3, text: "If you earn $600 this month and spend $650, what happened?", targets: LO-03}
+        - {q: 4, text: "Have you ever made a budget? What was hard about it?", targets: "diagnostic only"}
+        - {q: 5, text: "What is a savings goal you have right now?", targets: LO-01}
+      purpose: >
+        Establish prior knowledge baseline. If fewer than 50% can distinguish gross
+        from net pay, run the M01 warm-up before beginning.
+
+    - id: D05-02
+      name: Formative Assessments (per unit)
+      status: pending
+      checkpoints:
+        - unit: U01
+          type: "Exit ticket"
+          prompt: "Name one short-term and one long-term financial goal you have. How are they different?"
+        - unit: U02
+          type: "Thumbs / traffic light check"
+          prompt: "Show thumbs up / middle / down: 'I can place any expense into the 2×2 matrix.'"
+        - unit: U03
+          type: "BudgetScene completion check"
+          prompt: "Screenshot or verbal confirmation that student balanced Ayden's budget with savings > $0"
+        - unit: U04
+          type: "Budget Builder checkpoint"
+          prompt: "Does the student's budget include a savings line and emergency fund contribution?"
+
+    - id: D05-03
+      name: Concept Quizzes (2)
+      status: pending
+      quiz_1:
+        title: "Income, Expenses, and Goal Types"
+        concepts: [C01, C02, C03, C04]
+        question_count: 8
+        format: "Multiple choice + one short answer"
+        bloom_range: [recall, comprehension]
+        sample_items:
+          - {stem: "Which of the following is a fixed expense?", correct: "Monthly rent payment", distractors: ["Grocery bill", "Gas fill-up", "Movie ticket"]}
+          - {stem: "A budget that assigns 50% to needs, 30% to wants, and 20% to savings is called:", correct: "50/30/20 method", distractors: ["Envelope method", "Zero-based budget", "Pay Yourself First"]}
+      quiz_2:
+        title: "Budgeting Methods and Tracking"
+        concepts: [C05, C06, C07]
+        question_count: 8
+        format: "Multiple choice + one scenario calculation"
+        bloom_range: [comprehension, application]
+        scenario_item:
+          stem: "Ayden's net income is $2,400. Using the 50/30/20 rule, how much should go to needs, wants, and savings?"
+          correct: "Needs: $1,200 | Wants: $720 | Savings: $480"
+
+    - id: D05-04
+      name: Answer Keys
+      status: pending
+      files_needed:
+        - quiz_1_answer_key
+        - quiz_2_answer_key
+        - budget_builder_scoring_guide
+        - capstone_scoring_guide
+
+    - id: D05-05
+      name: Rubrics
+      status: pending
+      rubrics:
+        - id: RUB-01
+          name: "Budget Builder Rubric (LO-05)"
+          dimensions:
+            - {dimension: "Income accuracy", max_points: 2, criteria: "Net income used (not gross); documented source"}
+            - {dimension: "Expense completeness", max_points: 3, criteria: "All 6 categories present; each has a dollar amount"}
+            - {dimension: "Balance", max_points: 2, criteria: "Total allocations ≤ net income; difference explained"}
+            - {dimension: "Savings inclusion", max_points: 2, criteria: "Savings ≥ 5% of net; emergency fund contribution present"}
+            - {dimension: "Reflection quality", max_points: 1, criteria: "Identifies a trade-off made; explains reasoning"}
+          total_points: 10
+        - id: RUB-02
+          name: "Method Selector Group Activity Rubric (LO-04)"
+          dimensions:
+            - {dimension: "Method match", max_points: 3, criteria: "Recommended method matches income profile"}
+            - {dimension: "Justification", max_points: 3, criteria: "Uses C05 framework; references specific criteria"}
+            - {dimension: "Comparison", max_points: 2, criteria: "Explains why at least one other method is less suitable"}
+            - {dimension: "Presentation", max_points: 2, criteria: "Clear, organized, fielded at least one question"}
+          total_points: 10
+
+    - id: D05-06
+      name: Final Assessment
+      status: pending
+      format: "Fillable PDF — 3 sections"
+      section_1:
+        title: "Concept Check"
+        format: "8 MCQ, original stems (not EVERFI)"
+        bloom: [recall, comprehension]
+        maps_to: [LO-01, LO-02]
+      section_2:
+        title: "Applied Budget Scenario"
+        format: "Given a character profile and income, build a valid 50/30/20 budget"
+        bloom: application
+        maps_to: LO-03
+      section_3:
+        title: "Reflection + Method Selection"
+        format: "Open-ended, 150–200 words"
+        prompt: >
+          Describe the budgeting method you would use for your own life right now.
+          Explain why you chose it, what your savings goal would be, and what
+          one expense category you would monitor most carefully.
+        bloom: evaluation
+        maps_to: [LO-04, LO-05]
+
+
+# =============================================================================
+# DOMAIN 6 — ACCESSIBILITY AND LEARNER SUPPORT
+# =============================================================================
+domain_06_accessibility:
+
+  deliverables:
+
+    - id: D06-01
+      name: Accessibility Review
+      status: pending
+      standards: [WCAG 2.1 AA, California Ed Code §508 equivalent for K-12]
+      checklist:
+        - "All PDFs have accessible text (not scanned images)"
+        - "Color is not the only means of conveying information in charts or tables"
+        - "Game (The First Paycheck) has keyboard navigation and screen reader compatibility check needed"
+        - "Video content (if added): closed captions required"
+        - "Reading level target: Grade 8–9 Flesch-Kincaid for student materials"
+
+    - id: D06-02
+      name: Differentiation Guide
+      status: pending
+      strategies:
+        below_grade_level:
+          - "Pre-fill the net income and 2–3 expense categories in the Budget Builder"
+          - "Use whole numbers only — round $2,400 net income scenarios"
+          - "Pair game simulation with a printed 'translation guide' of UI vocabulary"
+        above_grade_level:
+          - "Add regional tier variation: same income, 3 different CA cities — how does the budget change?"
+          - "Research activity: find current CalHFA median rent for their county and build a Proportional Rent budget"
+          - "Compare two budgeting apps and present a recommendation (C07-c evaluation)"
+        ell_students:
+          - "Bilingual glossary: 10 key terms in Spanish and English"
+          - "Visual 2×2 matrix with icons for each quadrant"
+          - "Allow first attempt at BudgetScene in informal English/Spanish"
+
+    - id: D06-03
+      name: Learner Support Guide
+      status: pending
+      content_needed:
+        - "Where to get help with the game (technical)"
+        - "Where to access the student workbook PDF offline"
+        - "CalFresh, 211, and local financial counseling resources for students in financial stress"
+        - "Note: this module may surface real financial hardship — instructor should be prepared with referral resources"
+
+
+# =============================================================================
+# DOMAIN 7 — CLASSROOM AND COURSE OPERATIONS
+# =============================================================================
+domain_07_operations:
+
+  deliverables:
+
+    - id: D07-01
+      name: Course Calendar
+      status: pending
+      template:
+        single_session_90min:
+          - {time: "0:00–0:05", activity: "Pre-assessment warm-up"}
+          - {time: "0:05–0:25", activity: "Unit 1 — Why budgets + goal types"}
+          - {time: "0:25–0:45", activity: "Unit 2 — Income + expense classification"}
+          - {time: "0:45–1:10", activity: "Unit 3 — Budgeting methods + BudgetScene simulation"}
+          - {time: "1:10–1:25", activity: "Unit 4 — Reserves + tracking + Budget Builder"}
+          - {time: "1:25–1:30", activity: "Exit ticket + assessment distribution"}
+
+    - id: D07-02
+      name: Participation Expectations
+      status: pending
+      content:
+        - "Students are expected to engage with the game simulation individually"
+        - "Group activities require each student to contribute to the method selector presentation"
+        - "The Budget Builder is submitted individually"
+        - "Discussion contributions are encouraged but not graded"
+
+    - id: D07-03
+      name: Assignment Submission Instructions
+      status: pending
+      modes:
+        digital: "Moodle assignment drop box — PDF upload"
+        paper: "Printed Budget Builder fillable form submitted to instructor"
+      notes: "Budget Builder may contain personal financial information. Instructor stores securely."
+
+    - id: D07-04
+      name: Late Work Policy
+      status: pending
+      guidance: >
+        Budget Builder accepted up to one week late at full credit (formative purpose).
+        Final assessment follows standard school late-work policy. Game simulation
+        is in-class only — cannot be reproduced at home without game access.
+
+    - id: D07-05
+      name: Communication Policy
+      status: pending
+
+    - id: D07-06
+      name: Continuity Plan
+      status: pending
+      content: >
+        If game access is unavailable: use the printed Budget Builder worksheet
+        with Ayden's scenario ($2,400 net, $1,040 fixed) as a paper simulation.
+        Unit 3 becomes a guided group activity rather than individual simulation.
+        All learning objectives remain achievable without the digital game.
+
+
+# =============================================================================
+# DOMAIN 8 — DIGITAL COURSE AND TECHNOLOGY READINESS
+# =============================================================================
+domain_08_digital_technology:
+
+  deliverables:
+
+    - id: D08-01
+      name: Moodle Course Shell
+      status: pending
+      module_structure:
+        - section: "M02 Overview"
+          content: ["Module description", "Standards alignment (D02-01)", "Learning outcomes (D01-04)"]
+        - section: "Student Materials"
+          content: ["OUT-M02-01 Student Workbook PDF", "OUT-M02-04 Budget Builder (fillable)", "OUT-M02-05 Spending Tracker"]
+        - section: "Lesson Resources"
+          content: ["Slide deck (D03-03)", "Glossary (D03-04)", "Concept cards C01–C07"]
+        - section: "Activities"
+          content: ["2×2 Expense Matrix worksheet", "Budgeting Method Selector group activity sheet"]
+        - section: "The First Paycheck — BudgetScene"
+          content: ["Game access link", "Simulation instructions", "Reflection question prompt"]
+        - section: "Assessments"
+          content: ["Quiz 1 (Moodle quiz, D05-03)", "Quiz 2 (Moodle quiz, D05-03)", "Final assessment upload (D05-06)"]
+
+    - id: D08-02
+      name: Game Integration
+      status: live
+      game: The First Paycheck
+      scene: BudgetScene (Scene 3 of 5)
+      access: "Local development or hosted instance — see deployment docs"
+      deployment_ref: docs/caphe-deployment.md
+      technical_requirements:
+        - "Modern browser (Chrome, Firefox, Safari 16+)"
+        - "Internet connection OR local server via npm run dev"
+        - "No login required — game state is session-local"
+      instructor_preparation:
+        - "Play through BudgetScene yourself before class — 10 minutes"
+        - "Confirm game loads on classroom devices"
+        - "Review the reflection question (budget-001.json) — anticipate student answers"
+        - "Note: fixed expenses total $1,040; $1,360 remains for variable + savings"
+      game_scenario_parameters:
+        ref: games/the_first_paycheck/public/data/scenarios/budget-001.json
+        net_income_cents: 240000
+        savings_target_pct: 10
+        note_from_scenario: "Illustrative values based on CA minimum wage at 30 hrs/week. Not financial advice."
+
+    - id: D08-03
+      name: Gradebook Configuration (Moodle)
+      status: pending
+      categories:
+        - {category: "Participation", weight_pct: 10, items: ["BudgetScene completion", "Exit tickets"]}
+        - {category: "Activities", weight_pct: 30, items: ["Budget Builder (D04-04)", "Method Selector (D04-05)"]}
+        - {category: "Quizzes", weight_pct: 30, items: ["Quiz 1 (D05-03)", "Quiz 2 (D05-03)"]}
+        - {category: "Final Assessment", weight_pct: 30, items: ["Final fillable assessment (D05-06)"]}
+
+    - id: D08-04
+      name: Technical Guide
+      status: pending
+      content:
+        - "How to launch The First Paycheck on classroom devices"
+        - "What to do if game fails to load (paper fallback — D07-06)"
+        - "How to submit Budget Builder via Moodle"
+        - "Common issues: browser compatibility, offline access"
+
+
+# =============================================================================
+# DOMAIN 9 — INSTRUCTOR ONBOARDING AND TEACHING COMPETENCY
+# =============================================================================
+domain_09_professor_onboarding:
+
+  deliverables:
+
+    - id: D09-01
+      name: Instructor Orientation Checklist
+      status: pending
+      steps:
+        - "Read this readiness manifest (course-readiness-m02-budgeting.yaml)"
+        - "Read budgeting-framework.yaml — focus on concept nodes C01–C07 and dissonance analysis"
+        - "Play through all 5 scenes of The First Paycheck (30 min)"
+        - "Complete the Budget Builder template yourself using your own income scenario"
+        - "Review the EVERFI Budgeting source PDFs for scope awareness (not for instruction)"
+        - "Review domain_02 standards alignment — be able to cite which standard each unit addresses"
+
+    - id: D09-02
+      name: Subject Matter Preparation
+      status: pending
+      competency_check:
+        - {topic: "Gross vs. net income", question: "Can you explain CA tax withholdings on a $16/hr paycheck?"}
+        - {topic: "50/30/20 method", question: "Can you calculate 50/30/20 allocations for $2,400 net and explain when this method breaks down?"}
+        - {topic: "Proportional Rent Rule", question: "Can you explain why $900 rent on a $2,400 net income is at the edge of affordability?"}
+        - {topic: "Pay Yourself First", question: "Can you describe how automatic savings transfers work and why timing matters?"}
+        - {topic: "Emergency fund", question: "Can you explain the 3-to-6-month target and why it's separate from spending accounts?"}
+        - {topic: "California context", question: "Can you cite current CA minimum wage and reference at least one county-level housing cost?"}
+
+    - id: D09-03
+      name: Teaching Guide (facilitator notes)
+      status: pending
+      key_facilitation_moments:
+        - moment: "2×2 matrix — ambiguous items"
+          note: >
+            When students disagree on whether 'car' is a need or want, let the
+            debate run for 90 seconds. The answer depends on context (rural vs. urban CA).
+            That is the point — needs exist on a spectrum. Introduce 'contextual need.'
+        - moment: "BudgetScene debrief"
+          note: >
+            Ask 2–3 students to show their allocation on screen. If someone allocated
+            $0 to savings, ask: 'What happens in month 3 when the car needs a repair?'
+            Lead naturally into C06 emergency fund discussion.
+        - moment: "50/30/20 and California reality"
+          note: >
+            In coastal metro, rent alone may be 40–50% of net income. This is NOT
+            a student failure — it is California's housing reality. Acknowledge it
+            explicitly and pivot to C05-e Proportional Rent as the adaptive method.
+        - moment: "Budget Builder personal data"
+          note: >
+            Some students may be uncomfortable sharing their actual income.
+            Explicitly offer: 'Use Ayden's $2,400 if you prefer not to use your own numbers.'
+
+    - id: D09-04
+      name: Pilot Teaching / Rehearsal
+      status: pending
+      recommendation: >
+        Before first delivery, run Unit 3 (simulation + debrief) with 3–5 volunteer
+        students or colleagues. The simulation debrief is the highest-skill facilitation
+        moment in the module. Rehearse the trade-off discussion and the transition
+        into C06 reserves.
+
+    - id: D09-05
+      name: Instructor Readiness Sign-Off
+      status: pending
+      sign_off_fields:
+        - instructor_name: null
+        - date_reviewed: null
+        - reviewer: null
+        - delivery_authorized: false
+        - notes: null
+
+
+# =============================================================================
+# DOMAIN 10 — COURSE QUALITY, GOVERNANCE AND COMPLETION
+# =============================================================================
+domain_10_governance:
+
+  deliverables:
+
+    - id: D10-01
+      name: Instructional Review
+      status: pending
+      reviewer: null
+      scope: "Full module — instructional quality, standards alignment, Bloom's coverage, dissonance resolution"
+      reference_standard: "Caphè Professor Readiness Standard v1.0 (pending)"
+
+    - id: D10-02
+      name: Content Review
+      status: partial
+      items:
+        - {item: "CA minimum wage figure", status: "Verified as of 2026-11-09 ($16/hr)"}
+        - {item: "30% rent rule applied to scenario", status: "Verified — $900 = 30% of gross at $16/hr × 30 hrs"}
+        - {item: "Budgeting method definitions", status: "Verified against Jump$tart 2021 and CFPB definitions"}
+        - {item: "County rent data", status: "Pending — needs annual refresh from CHFA"}
+
+    - id: D10-03
+      name: Rights and Licensing Review
+      status: pending
+      items:
+        - {item: "EVERFI PDFs in docs/financial-literacy/", status: "Review-only source material — no content reproduced", risk: low}
+        - {item: "Budgeting framework concepts", status: "Independently authored from public standards", risk: none}
+        - {item: "Game simulation (The First Paycheck)", status: "Caphè-owned original work", risk: none}
+        - {item: "Student Workbook (OUT-M02-01)", status: "Pending production — will be original Caphè content", risk: none}
+
+    - id: D10-04
+      name: Privacy Review
+      status: pending
+      items:
+        - "Budget Builder may contain student income information — classify as educational record"
+        - "No student PII collected by game simulation (session-local, no authentication)"
+        - "Moodle submissions governed by district data retention policy"
+
+    - id: D10-05
+      name: Version Control
+      status: active
+      current_version: "0.1.0"
+      change_log:
+        - {version: "0.1.0", date: "2026-11-09", author: "Zo Valentine", changes: "Initial manifest — all 10 domains mapped; content complete where source exists; pending items flagged"}
+
+    - id: D10-06
+      name: Course Completion Criteria
+      status: complete
+      student_completion_requires:
+        - "BudgetScene simulation completed (participation credit)"
+        - "Budget Builder submitted (activity grade)"
+        - "Quiz 1 and Quiz 2 passed (≥ 70%)"
+        - "Final assessment submitted"
+      module_delivery_complete_when:
+        - "All 4 units delivered"
+        - "BudgetScene debrief conducted"
+        - "All assessments collected and graded"
+        - "Gradebook updated in Moodle"
+
+    - id: D10-07
+      name: Student Feedback Process
+      status: pending
+      format: "3-question exit survey (anonymous)"
+      questions:
+        - "What was the most useful thing you learned today?"
+        - "What was most confusing?"
+        - "On a scale of 1–5, how relevant is this to your life right now?"
+
+    - id: D10-08
+      name: Final Quality Approval
+      status: pending
+      gates:
+        - gate: 1
+          name: "Course Package Completeness"
+          criterion: "All D-prefixed deliverables in this manifest have status = complete or live"
+          approved: false
+        - gate: 2
+          name: "Instructional Quality Review"
+          criterion: "Domain 2 and Domain 3 sign-off by curriculum reviewer"
+          approved: false
+        - gate: 3
+          name: "Professor Delivery Readiness"
+          criterion: "Domain 9 sign-off by instructor and department lead"
+          approved: false
+
+
+# =============================================================================
+# READINESS SCORECARD
+# Quick-read audit summary across all 10 domains
+# =============================================================================
+readiness_scorecard:
+  scoring_weights:
+    domain_01_course_identity:        10
+    domain_02_curriculum_alignment:   15
+    domain_03_lesson_materials:       15
+    domain_04_activities:             10
+    domain_05_assessment:             15
+    domain_06_accessibility:          10
+    domain_07_operations:              5
+    domain_08_digital_technology:      5
+    domain_09_professor_onboarding:   10
+    domain_10_governance:              5
+    total:                           100
+
+  current_status:
+    domain_01_course_identity:
+      complete: [D01-01, D01-02, D01-04, D01-05, D01-06, D01-07, D01-08]
+      pending:  [D01-03]
+      score_pct: 88
+    domain_02_curriculum_alignment:
+      complete: [D02-01, D02-02, D02-04, D02-06]
+      partial:  [D02-03, D02-05]
+      pending:  []
+      score_pct: 80
+    domain_03_lesson_materials:
+      complete: [D03-01]
+      partial:  [D03-04]
+      pending:  [D03-02, D03-03]
+      score_pct: 40
+    domain_04_activities:
+      complete: [D04-01, D04-02]
+      live:     [D04-03]
+      pending:  [D04-04, D04-05, D04-06]
+      score_pct: 50
+    domain_05_assessment:
+      pending:  [D05-01, D05-02, D05-03, D05-04, D05-05, D05-06]
+      score_pct: 10
+    domain_06_accessibility:
+      pending:  [D06-01, D06-02, D06-03]
+      score_pct: 10
+    domain_07_operations:
+      pending:  [D07-01, D07-02, D07-03, D07-04, D07-05, D07-06]
+      score_pct: 10
+    domain_08_digital_technology:
+      live:     [D08-02]
+      pending:  [D08-01, D08-03, D08-04]
+      score_pct: 40
+    domain_09_professor_onboarding:
+      pending: [D09-01, D09-02, D09-03, D09-04, D09-05]
+      score_pct: 10
+    domain_10_governance:
+      active:   [D10-05]
+      partial:  [D10-02]
+      complete: [D10-06]
+      pending:  [D10-01, D10-03, D10-04, D10-07, D10-08]
+      score_pct: 25
+
+  weighted_score:
+    domain_01: 8.8   # 88% × 10
+    domain_02: 12.0  # 80% × 15
+    domain_03: 6.0   # 40% × 15
+    domain_04: 5.0   # 50% × 10
+    domain_05: 1.5   # 10% × 15
+    domain_06: 1.0   # 10% × 10
+    domain_07: 0.5   # 10% × 5
+    domain_08: 2.0   # 40% × 5
+    domain_09: 1.0   # 10% × 10
+    domain_10: 1.25  # 25% × 5
+    total:     39.05
+    out_of:    100
+
+  interpretation: "BELOW THRESHOLD — Module requires production work before delivery."
+  threshold_to_deliver: 75
+
+  critical_blockers:
+    - "No individual lesson plans (D03-02) — professor cannot deliver structured instruction"
+    - "No assessments produced (D05-01 through D05-06) — cannot evaluate student learning"
+    - "No slide deck (D03-03) — instructional presentation absent"
+    - "No student workbook PDF (OUT-M02-01) — no take-home reference for students"
+    - "No professor onboarding complete (D09-01 through D09-05) — delivery readiness unconfirmed"
+
+  highest_priority_next_steps:
+    - priority: 1
+      deliverable: D03-02
+      description: "Write 4 lesson plans (one per unit) using the scope and sequence in D03-01"
+    - priority: 2
+      deliverable: D03-03
+      description: "Build 9-slide presentation deck from slide structure in D03-03"
+    - priority: 3
+      deliverable: D05-03
+      description: "Write Quiz 1 and Quiz 2 (8 questions each) from concept nodes"
+    - priority: 4
+      deliverable: D04-04
+      description: "Produce Budget Builder fillable PDF (OUT-M02-04)"
+    - priority: 5
+      deliverable: D09-01
+      description: "Complete professor orientation checklist before pilot delivery"

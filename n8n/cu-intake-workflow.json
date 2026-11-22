@@ -1,0 +1,199 @@
+{
+  "name": "Caphé University — Lead Intake Workflow",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Los_Angeles"
+  },
+  "tags": [
+    { "name": "CaphéUniversity" },
+    { "name": "Intake" },
+    { "name": "Leads" }
+  ],
+  "nodes": [
+    {
+      "id": "note-top",
+      "name": "Read Me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-800, -400],
+      "parameters": {
+        "content": "## Caphé University — Lead Intake\n\n**Trigger:** POST /webhook/cu-intake from website-api after every new lead commit.\n\n**Payload shape:**\n```json\n{\n  \"id\": \"uuid\",\n  \"lead_type\": \"institution|sponsor|educator_registration\",\n  \"name\": \"...\",\n  \"email\": \"...\",\n  \"organization\": \"...\",\n  \"role\": \"...\",\n  \"interest\": \"...\",\n  \"organization_type\": \"...\",\n  \"contact_consent\": true,\n  \"source_page\": \"index.html|teachers.html\",\n  \"status\": \"new\",\n  \"created_at\": \"ISO-8601\"\n}\n```\n\n**Branches:**\n- Institution → Notify + Notion sync\n- Sponsor → Notify + Notion sync\n- Educator Registration → Welcome email + Notion sync + PDF access link",
+        "height": 440,
+        "width": 500
+      }
+    },
+    {
+      "id": "webhook-trigger",
+      "name": "Lead Intake Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-240, 0],
+      "webhookId": "cu-intake",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "cu-intake",
+        "responseMode": "lastNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "route-by-type",
+      "name": "Route by Lead Type",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [0, 0],
+      "parameters": {
+        "mode": "rules",
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": { "caseSensitive": false, "leftValue": "", "typeValidation": "strict" },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.lead_type }}",
+                    "rightValue": "institution",
+                    "operator": { "type": "string", "operation": "equals" }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "Institution"
+            },
+            {
+              "conditions": {
+                "options": { "caseSensitive": false, "leftValue": "", "typeValidation": "strict" },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.lead_type }}",
+                    "rightValue": "sponsor",
+                    "operator": { "type": "string", "operation": "equals" }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "Sponsor"
+            },
+            {
+              "conditions": {
+                "options": { "caseSensitive": false, "leftValue": "", "typeValidation": "strict" },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.lead_type }}",
+                    "rightValue": "educator_registration",
+                    "operator": { "type": "string", "operation": "equals" }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "EducatorRegistration"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "notify-institution",
+      "name": "Notify — Institution Inquiry",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [280, -180],
+      "parameters": {
+        "fromEmail": "noreply@caphe.com",
+        "toEmail": "prof.zovalentine@outlook.com",
+        "subject": "New Institution Inquiry — {{ $json.body.name }}",
+        "emailType": "html",
+        "html": "<h2>New Institution Inquiry</h2><table><tr><td><strong>Name</strong></td><td>{{ $json.body.name }}</td></tr><tr><td><strong>Email</strong></td><td>{{ $json.body.email }}</td></tr><tr><td><strong>Organization</strong></td><td>{{ $json.body.organization }}</td></tr><tr><td><strong>Role</strong></td><td>{{ $json.body.role }}</td></tr><tr><td><strong>Interest</strong></td><td>{{ $json.body.interest }}</td></tr><tr><td><strong>Lead ID</strong></td><td>{{ $json.body.id }}</td></tr></table>",
+        "options": {}
+      }
+    },
+    {
+      "id": "notify-sponsor",
+      "name": "Notify — Sponsor Inquiry",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [280, 0],
+      "parameters": {
+        "fromEmail": "noreply@caphe.com",
+        "toEmail": "prof.zovalentine@outlook.com",
+        "subject": "New Sponsor Inquiry — {{ $json.body.name }}",
+        "emailType": "html",
+        "html": "<h2>New Sponsor Inquiry</h2><table><tr><td><strong>Name</strong></td><td>{{ $json.body.name }}</td></tr><tr><td><strong>Email</strong></td><td>{{ $json.body.email }}</td></tr><tr><td><strong>Organization</strong></td><td>{{ $json.body.organization }}</td></tr><tr><td><strong>Org Type</strong></td><td>{{ $json.body.organization_type }}</td></tr><tr><td><strong>Interest</strong></td><td>{{ $json.body.interest }}</td></tr><tr><td><strong>Lead ID</strong></td><td>{{ $json.body.id }}</td></tr></table>",
+        "options": {}
+      }
+    },
+    {
+      "id": "welcome-educator",
+      "name": "Welcome — Educator Registration",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [280, 180],
+      "parameters": {
+        "fromEmail": "noreply@caphe.com",
+        "toEmail": "={{ $json.body.email }}",
+        "subject": "Welcome to Caphé University — Your Free Resources Are Ready",
+        "emailType": "html",
+        "html": "<h2>Welcome, {{ $json.body.name }}!</h2><p>Thank you for registering as a Caphé University educator. Your free resources are ready to download:</p><ul><li><a href='https://${DOMAIN}/resources/caphe-california-personal-finance-educator-starter-kit-v1.pdf'>California Personal Finance Educator Starter Kit</a></li><li><a href='https://${DOMAIN}/resources/caphe-california-personal-finance-course-blueprint-v1.pdf'>Course Blueprint</a></li><li><a href='https://${DOMAIN}/resources/caphe-student-financial-life-workbook-v1.pdf'>Student Financial Life Workbook</a></li><li><a href='https://${DOMAIN}/resources/caphe-california-13-topic-alignment-matrix-v1.pdf'>13-Topic Alignment Matrix</a></li><li><a href='https://${DOMAIN}/resources/caphe-instructor-facilitator-guide-v1.pdf'>Instructor &amp; Facilitator Guide</a></li></ul><p>We'll be in touch shortly with more information about educator access.</p><p>— Zo Valentine<br>Founder, Caphé University</p>",
+        "options": {}
+      }
+    },
+    {
+      "id": "notion-sync",
+      "name": "Sync to Notion Leads DB",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [560, 0],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.notion.com/v1/pages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "Bearer {{ $env.NOTION_UNIVERSITY_TOKEN }}" },
+            { "name": "Notion-Version", "value": "2022-06-28" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ parent: { database_id: $env.NOTION_LEADS_DB_ID }, properties: { Name: { title: [{ type: 'text', text: { content: $json.body.name || '' } }] }, 'Lead Type': { select: { name: { institution: 'Institution', sponsor: 'Sponsor', educator_registration: 'Educator Registration' }[$json.body.lead_type] || $json.body.lead_type } }, Status: { status: { name: 'New' } }, Email: { email: $json.body.email }, Organization: { rich_text: [{ type: 'text', text: { content: $json.body.organization || '' } }] }, Role: $json.body.role ? { select: { name: $json.body.role } } : undefined, Interest: $json.body.interest ? { select: { name: $json.body.interest } } : undefined, 'Organization Type': $json.body.organization_type ? { select: { name: $json.body.organization_type } } : undefined, 'Contact Consent': { checkbox: !!$json.body.contact_consent }, 'Source Page': $json.body.source_page ? { select: { name: $json.body.source_page } } : undefined, 'Lead ID': { rich_text: [{ type: 'text', text: { content: $json.body.id || '' } }] } } }) }}",
+        "options": {
+          "response": { "response": { "neverError": true } }
+        }
+      }
+    },
+    {
+      "id": "respond-ok",
+      "name": "Respond 200 OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [800, 0],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"received\": true }",
+        "options": { "responseCode": 200 }
+      }
+    }
+  ],
+  "connections": {
+    "Lead Intake Webhook": {
+      "main": [[{ "node": "Route by Lead Type", "type": "main", "index": 0 }]]
+    },
+    "Route by Lead Type": {
+      "main": [
+        [{ "node": "Notify — Institution Inquiry", "type": "main", "index": 0 }],
+        [{ "node": "Notify — Sponsor Inquiry",    "type": "main", "index": 0 }],
+        [{ "node": "Welcome — Educator Registration", "type": "main", "index": 0 }]
+      ]
+    },
+    "Notify — Institution Inquiry":     { "main": [[{ "node": "Sync to Notion Leads DB", "type": "main", "index": 0 }]] },
+    "Notify — Sponsor Inquiry":         { "main": [[{ "node": "Sync to Notion Leads DB", "type": "main", "index": 0 }]] },
+    "Welcome — Educator Registration":  { "main": [[{ "node": "Sync to Notion Leads DB", "type": "main", "index": 0 }]] },
+    "Sync to Notion Leads DB":          { "main": [[{ "node": "Respond 200 OK",          "type": "main", "index": 0 }]] }
+  }
+}

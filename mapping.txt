@@ -1,0 +1,238 @@
+================================================================================
+CAPHE UNIVERSITY — DIRECTORY STRUCTURE MAPPING
+Python Backend Naming Convention Alignment
+================================================================================
+Generated: 2026-11-08
+Scope:     caphe_university/ and all subdirectories
+Standard:  PEP 8 / Python packaging convention — snake_case, no hyphens,
+           valid Python identifiers throughout.
+
+RULE SUMMARY
+------------
+1. All directory names:   kebab-case  →  snake_case
+2. All Python file names: kebab-case  →  snake_case  (required — hyphens break imports)
+3. All YAML/JSON/MD names: kebab-case →  snake_case  (consistency + tooling safety)
+4. `workflows/`           →  `scripts/`  (Python convention for runnable CLI scripts)
+5. `database/`            →  `migrations/`  (SQLAlchemy / Alembic convention)
+6. `docs/md/`             →  flatten to `docs/`  (the md/ subdirectory is redundant)
+7. Top-level package      →  `curriculum_engine/`  (hyphens invalid in Python package names)
+8. HTML files in deliverables: kebab → snake_case (consistency; not imported, but tooling)
+
+NOTE: `src/`, `api/`, `public/` inside `games/the_first_paycheck/` are TypeScript/Vite
+      territory — those follow TS/Node conventions and are excluded from this mapping.
+      Python-side `api/main.py` filename is already compliant.
+
+================================================================================
+SECTION 1 — ROOT
+================================================================================
+
+CURRENT                                     RECOMMENDED
+---------------------------------------     ----------------------------------------
+caphe_university/                           caphe_university/           (no change)
+├── caphe-curriculum-intake-engine/     →   curriculum_engine/
+├── mvp_framework.md                        mvp_framework.md            (no change)
+├── strategic_plan.md                       strategic_plan.md           (no change)
+└── mapping.txt                             mapping.txt                 (this file)
+
+
+================================================================================
+SECTION 2 — curriculum_engine/ (was: caphe-curriculum-intake-engine/)
+================================================================================
+
+CURRENT                                     RECOMMENDED
+---------------------------------------     ----------------------------------------
+caphe-curriculum-intake-engine/         →   curriculum_engine/
+
+  api/                                      api/                        (no change)
+  └── contracts.md                      →   contracts.md                (no change)
+
+  config/                                   config/                     (no change)
+  ├── approval_gates.yaml                   approval_gates.yaml         (no change — already snake)
+  ├── jurisdiction.yaml                     jurisdiction.yaml           (no change)
+  ├── pipeline.yaml                         pipeline.yaml               (no change)
+  └── source_authority.yaml                 source_authority.yaml       (no change)
+
+  curriculum/                               curriculum/                 (no change)
+  └── california/                           california/                 (no change)
+      └── personal-finance/            →    personal_finance/
+          ├── budgeting-framework.yaml  →   budgeting_framework.yaml
+          ├── course-blueprint.yaml     →   course_blueprint.yaml
+          ├── course-intake.yaml        →   course_intake.yaml
+          ├── deliverables-source-of-truth.yaml → deliverables_source_of_truth.yaml
+          ├── deliverables.yaml             deliverables.yaml           (no change)
+          ├── source-register.yaml      →   source_register.yaml
+          └── statutory-topics.yaml     →   statutory_topics.yaml
+
+  database/                            →    migrations/
+  └── 001_curriculum_intake.sql            001_curriculum_intake.sql   (no change)
+
+  deliverables/                             deliverables/               (no change)
+  ├── collection-a/                    →    collection_a/
+  │   ├── 13-topics-explained.html     →    topics_13_explained.html
+  │   └── ca-pf-practical-guide.html   →    ca_pf_practical_guide.html
+  ├── collection-b/                    →    collection_b/
+  │   ├── m02-student-assessment.html  →    m02_student_assessment.html
+  │   └── sample-lesson-planner.html   →    sample_lesson_planner.html
+  ├── collection-c/                    →    collection_c/
+  │   └── first-paycheck-explainer.html →   first_paycheck_explainer.html
+  ├── collection-d/                    →    collection_d/
+  │   └── school-readiness-checklist.html → school_readiness_checklist.html
+  ├── caphe-university-california-alignment-guide.html → ca_alignment_guide.html
+  ├── student-workbook-m02-budgeting.html → student_workbook_m02_budgeting.html
+  ├── digital-deliverables-catalog.md  →    digital_deliverables_catalog.md
+  ├── information-model.md             →    information_model.md
+  └── package-manifest.example.json   →    package_manifest.example.json
+
+  docs/                                     docs/                       (no change)
+  ├── financial-literacy/              →    financial_literacy/
+  │   ├── caphe-deliverables/          →    caphe_deliverables/
+  │   │   └── [PDF files — keep existing filenames, they are not imported]
+  │   └── [EVERFI reference PDFs — keep existing filenames, external sources]
+  ├── games/                                games/                      (no change)
+  │   ├── caphe-game-checklist.md      →    caphe_game_checklist.md
+  │   ├── mvp-design.md                →    mvp_design.md
+  │   ├── requirements.txt                  requirements.txt            (no change)
+  │   └── tools.md                          tools.md                    (no change)
+  └── md/                              →    (FLATTEN: move files to docs/ root, remove md/)
+      ├── apdx6-provider-alignment-completed.md → docs/apdx6_provider_alignment.md
+      ├── curriculum-integration-map.md →   docs/curriculum_integration_map.md
+      ├── reference-register.md        →    docs/reference_register.md
+      └── source-of-truth.md           →    docs/source_of_truth.md
+
+  games/                                    games/                      (no change)
+  └── the-first-paycheck/             →     the_first_paycheck/
+      ├── api/                              api/        (TS/Python mixed — keep)
+      │   └── main.py                       main.py                     (no change)
+      ├── src/                              src/        (TypeScript — TS naming applies)
+      ├── public/                           public/     (web assets — keep)
+      ├── package.json                      package.json                (no change)
+      ├── tsconfig.json                     tsconfig.json               (no change)
+      ├── vite.config.ts                    vite.config.ts              (no change)
+      └── requirements.txt                  requirements.txt            (no change)
+
+  governance/                               governance/                 (no change)
+  ├── grant-and-sponsor-evidence.md   →     grant_and_sponsor_evidence.md
+  ├── licensing-and-provenance.md     →     licensing_and_provenance.md
+  ├── los-angeles-local-review.md     →     los_angeles_local_review.md
+  └── privacy-and-data-minimization.md →    privacy_and_data_minimization.md
+
+  intake/                                   intake/                     (no change)
+  └── templates/                            templates/                  (no change)
+      ├── accessibility-review.yaml   →     accessibility_review.yaml
+      ├── course-intake.yaml          →     course_intake.yaml
+      ├── instructional-review.yaml   →     instructional_review.yaml
+      ├── publication-request.yaml    →     publication_request.yaml
+      ├── rights-review.yaml          →     rights_review.yaml
+      ├── source-intake.yaml          →     source_intake.yaml
+      └── standards-mapping.yaml      →     standards_mapping.yaml
+
+  schemas/                                  schemas/                    (no change)
+  ├── course.schema.json                    course.schema.json          (no change)
+  ├── deliverable.schema.json               deliverable.schema.json     (no change)
+  ├── source.schema.json                    source.schema.json          (no change)
+  └── standard.schema.json                  standard.schema.json        (no change)
+
+  sources/                                  sources/                    (no change)
+  └── california/                           california/                 (no change)
+      └── cde-personal-finance/        →    cde_personal_finance/
+          ├── manifest.json                 manifest.json               (no change)
+          └── [PDF/DOCX source files — keep existing filenames, external documents]
+
+  workflows/                           →    scripts/
+  ├── extraction-pipeline.md           →    extraction_pipeline.md
+  ├── ingest_cde_pf_sources.py             ingest_cde_pf_sources.py    (no change — already snake)
+  ├── intake-state-machine.md          →    intake_state_machine.md
+  └── moodle-publication.md            →    moodle_publication.md
+
+
+================================================================================
+SECTION 3 — CHANGE PRIORITY
+================================================================================
+
+P0 — Breaks Python imports if left as-is (must rename before adding __init__.py):
+  caphe-curriculum-intake-engine/   →   curriculum_engine/
+  the-first-paycheck/               →   the_first_paycheck/
+  personal-finance/                 →   personal_finance/
+
+P1 — Consistency and tooling safety (rename before wiring CI/generators):
+  All kebab-case YAML file names in curriculum/ and intake/templates/
+  All kebab-case directory names (collection-a → collection_a, etc.)
+  workflows/   →   scripts/
+  database/    →   migrations/
+
+P2 — Low risk, do when convenient:
+  docs/md/ flatten into docs/
+  HTML deliverable filenames
+  Governance and docs MD filenames
+
+
+================================================================================
+SECTION 4 — WHAT DOES NOT CHANGE
+================================================================================
+
+The following are either already compliant, TypeScript-side, or external artifacts:
+
+  - config/*.yaml                     (already snake_case)
+  - schemas/*.schema.json             (dot-separated is standard for schema files)
+  - sources/**/[PDF, DOCX files]      (external documents, filenames not controlled)
+  - docs/financial-literacy/[EVERFI PDFs]  (external documents)
+  - games/the_first_paycheck/src/     (TypeScript — TS/Node naming conventions apply)
+  - games/the_first_paycheck/public/  (web assets)
+  - *.requirements.txt, *.lock files  (ecosystem-standard names)
+  - caphe_university/                 (already snake_case at root)
+  - mvp_framework.md, strategic_plan.md  (already snake_case)
+
+
+================================================================================
+SECTION 5 — RECOMMENDED FINAL TREE (abbreviated)
+================================================================================
+
+caphe_university/
+├── curriculum_engine/
+│   ├── api/
+│   ├── config/
+│   ├── curriculum/
+│   │   └── california/
+│   │       └── personal_finance/
+│   │           ├── budgeting_framework.yaml
+│   │           ├── course_blueprint.yaml
+│   │           ├── course_intake.yaml
+│   │           ├── deliverables_source_of_truth.yaml
+│   │           ├── deliverables.yaml
+│   │           ├── source_register.yaml
+│   │           └── statutory_topics.yaml
+│   ├── migrations/
+│   ├── deliverables/
+│   │   ├── collection_a/
+│   │   ├── collection_b/
+│   │   ├── collection_c/
+│   │   └── collection_d/
+│   ├── docs/
+│   │   ├── financial_literacy/
+│   │   │   └── caphe_deliverables/
+│   │   ├── games/
+│   │   ├── apdx6_provider_alignment.md
+│   │   ├── curriculum_integration_map.md
+│   │   ├── reference_register.md
+│   │   └── source_of_truth.md
+│   ├── games/
+│   │   └── the_first_paycheck/
+│   ├── governance/
+│   ├── intake/
+│   │   └── templates/
+│   ├── schemas/
+│   ├── scripts/
+│   │   ├── ingest_cde_pf_sources.py
+│   │   ├── extraction_pipeline.md
+│   │   ├── intake_state_machine.md
+│   │   └── moodle_publication.md
+│   └── sources/
+│       └── california/
+│           └── cde_personal_finance/
+├── mapping.txt                        (this file)
+├── mvp_framework.md
+└── strategic_plan.md
+
+================================================================================
+END OF MAPPING
+================================================================================

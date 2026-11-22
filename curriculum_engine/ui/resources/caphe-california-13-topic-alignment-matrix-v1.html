@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>California 13-Topic Alignment Matrix — Caphé University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/* ── Design tokens ─────────────────────────────────────── */
+:root {
+  --forest:      #173f35;
+  --forest-deep: #102f29;
+  --forest-soft: #285c4d;
+  --forest-lt:   #3a7363;
+  --ivory:       #f7f5ee;
+  --paper:       #fffefa;
+  --sage:        #dce5d9;
+  --sage-dark:   #aebfae;
+  --gold:        #c9a86a;
+  --gold-lt:     #e3c68e;
+  --ink:         #202b27;
+  --muted:       #68736d;
+  --rule:        #e0e3d8;
+  --serif:       "Playfair Display", Georgia, serif;
+  --sans:        "DM Sans", Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: #c8c8c0;
+  font-size: 10pt;
+  line-height: 1.6;
+}
+
+/* ── Page shell ─────────────────────────────────────────── */
+.page {
+  width: 8.5in;
+  min-height: 11in;
+  margin: 0.4in auto;
+  background: var(--paper);
+  padding: 0.65in 0.75in 0.6in;
+  position: relative;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.18);
+  page-break-after: always;
+}
+.page-inner { max-width: 100%; }
+
+/* ── Cover ───────────────────────────────────────────────── */
+.cover {
+  background: var(--forest-deep);
+  min-height: 11in;
+  margin: 0.4in auto;
+  width: 8.5in;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.22);
+}
+.cover-gold-spine {
+  position: absolute;
+  top: 0; left: 0;
+  width: 10px; height: 100%;
+  background: var(--gold);
+}
+.cover-body {
+  flex: 1;
+  padding: 1in 0.9in 0.6in 1.05in;
+  display: flex;
+  flex-direction: column;
+}
+.cover-series {
+  font-family: var(--sans);
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.1in;
+}
+.cover-label {
+  font-family: var(--sans);
+  font-size: 8.5pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 14px;
+}
+.cover-title {
+  font-family: var(--serif);
+  font-size: 36pt;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.08;
+  margin-bottom: 20px;
+  max-width: 5.5in;
+}
+.cover-rule {
+  width: 60px; height: 4px;
+  background: var(--gold);
+  margin-bottom: 20px;
+}
+.cover-subtitle {
+  font-size: 11pt;
+  color: rgba(255,255,255,0.72);
+  line-height: 1.55;
+  max-width: 5in;
+  margin-bottom: 0.25in;
+}
+.cover-byline { font-size: 8pt; color: rgba(255,255,255,0.5); letter-spacing: 0.03em; margin-bottom: 0.3in; }
+.cover-byline em { font-style: italic; }
+.cover-toc { margin-top: auto; }
+.cover-toc-label {
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.cover-toc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 32px;
+}
+.cover-toc-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 9pt;
+  color: rgba(255,255,255,0.6);
+}
+.cover-toc-num {
+  font-family: var(--serif);
+  font-size: 11pt;
+  color: var(--gold-lt);
+  flex-shrink: 0;
+  min-width: 16px;
+}
+.cover-footer-strip {
+  background: rgba(0,0,0,0.25);
+  padding: 14px 1.05in;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  color: rgba(255,255,255,0.4);
+}
+
+/* ── Page furniture ─────────────────────────────────────── */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.page-header-brand {
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--forest-soft);
+}
+.page-header-section {
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  color: var(--muted);
+}
+.page-footer {
+  position: absolute;
+  bottom: 0.4in;
+  left: 0.75in;
+  right: 0.75in;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 7pt;
+  color: var(--muted);
+}
+.page-num { color: var(--forest-soft); font-weight: 700; }
+
+/* ── Typography ─────────────────────────────────────────── */
+.section-eyebrow {
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--forest-soft);
+  margin-bottom: 8px;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: 20pt;
+  font-weight: 600;
+  color: var(--forest);
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+.section-lead {
+  font-size: 10pt;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 16px;
+  max-width: 6.5in;
+}
+h3 {
+  font-family: var(--serif);
+  font-size: 12pt;
+  font-weight: 600;
+  color: var(--forest);
+  margin-bottom: 7px;
+  margin-top: 16px;
+}
+p { font-size: 9.5pt; line-height: 1.65; margin-bottom: 8px; }
+p.muted { color: var(--muted); }
+
+/* ── Components ─────────────────────────────────────────── */
+.section-divider {
+  height: 1px;
+  background: var(--rule);
+  border: none;
+  margin: 20px 0;
+}
+.callout {
+  background: var(--ivory);
+  border-left: 4px solid var(--gold);
+  padding: 11px 15px;
+  border-radius: 0 6px 6px 0;
+  margin: 14px 0;
+  font-size: 9pt;
+  line-height: 1.55;
+}
+.callout strong { display: block; color: var(--forest); margin-bottom: 3px; font-size: 9.5pt; }
+.callout p { color: var(--muted); margin-bottom: 0; font-size: 9pt; }
+
+.step-list { list-style: none; padding: 0; margin: 10px 0; }
+.step-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 9pt;
+  line-height: 1.5;
+}
+.step-list li:last-child { border-bottom: none; }
+.step-num {
+  font-family: var(--serif);
+  font-size: 12pt;
+  color: var(--gold);
+  line-height: 1;
+  min-width: 18px;
+  margin-top: 1px;
+}
+
+/* ── Reference table (§2) ───────────────────────────────── */
+.ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9pt;
+  margin: 10px 0 14px;
+}
+.ref-table thead th {
+  background: var(--forest);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 8pt;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 6px 10px;
+  text-align: left;
+}
+.ref-table tbody tr:nth-child(even) td { background: var(--ivory); }
+.ref-table tbody td {
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+.ref-table tbody tr:last-child td { border-bottom: none; }
+.topic-id {
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  font-weight: 700;
+  color: var(--forest-soft);
+  white-space: nowrap;
+}
+.module-pill {
+  font-family: var(--sans);
+  font-size: 7pt;
+  font-weight: 700;
+  color: var(--forest-soft);
+  background: var(--sage);
+  padding: 1px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+/* ── Coverage matrix (§3) ──────────────────────────────── */
+.matrix-wrap {
+  overflow-x: auto;
+  margin: 12px 0;
+}
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--sans);
+  font-size: 7.5pt;
+}
+.matrix-table thead th {
+  background: var(--forest);
+  color: #fff;
+  text-align: center;
+  padding: 5px 2px;
+  line-height: 1.2;
+  font-weight: 700;
+  font-size: 7pt;
+  letter-spacing: 0.03em;
+  border-right: 1px solid rgba(255,255,255,0.15);
+}
+.matrix-table thead th.col-unit {
+  text-align: left;
+  padding: 5px 8px;
+  min-width: 1.6in;
+  font-size: 7.5pt;
+}
+.matrix-table thead th.col-pf {
+  min-width: 32px;
+  width: 36px;
+}
+.matrix-table tbody tr:nth-child(even) td { background: var(--ivory); }
+.matrix-table tbody td {
+  border-bottom: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  vertical-align: middle;
+  text-align: center;
+  padding: 5px 2px;
+  height: 28px;
+}
+.matrix-table tbody td.col-unit {
+  text-align: left;
+  padding: 5px 8px;
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.matrix-table tbody td.col-unit.example-row {
+  color: var(--forest-soft);
+  font-style: italic;
+}
+/* Example rows: pre-filled */
+.matrix-table tbody tr.example { background: rgba(23,63,53,0.04); }
+.matrix-table tbody tr.example td { background: rgba(23,63,53,0.04); }
+.matrix-table tbody tr.example td:nth-child(even) { background: rgba(23,63,53,0.07); }
+/* Blank rows: dashed */
+.matrix-table tbody tr.blank-row td {
+  border-bottom: 1px dashed var(--sage-dark);
+  height: 26px;
+}
+.matrix-table tbody tr.blank-row td.col-unit {
+  color: var(--muted);
+  font-style: italic;
+  font-size: 8pt;
+}
+.dot-mark { color: var(--forest-soft); font-size: 11pt; line-height: 1; }
+
+/* ── Assessment evidence table (§4) ───────────────────── */
+.evidence-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.5pt;
+  margin: 10px 0;
+}
+.evidence-table thead th {
+  background: var(--forest-soft);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  font-weight: 600;
+  padding: 6px 9px;
+  text-align: left;
+}
+.evidence-table tbody tr:nth-child(even) td { background: var(--ivory); }
+.evidence-table tbody td {
+  padding: 6px 9px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  font-size: 8.5pt;
+  color: var(--ink);
+}
+.evidence-table tbody tr.blank-row td {
+  border-bottom: 1px dashed var(--sage-dark);
+  height: 26px;
+  color: var(--muted);
+  font-style: italic;
+}
+.evidence-table tbody tr.example-row td {
+  background: rgba(23,63,53,0.04);
+  color: var(--forest-soft);
+  font-style: italic;
+}
+
+/* ── Checklist (§5) ──────────────────────────────────── */
+.checklist { list-style: none; padding: 0; margin: 10px 0; }
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 9pt;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.checklist li:last-child { border-bottom: none; }
+.check-box {
+  width: 15px; height: 15px;
+  min-width: 15px;
+  border: 1.5px solid var(--sage-dark);
+  border-radius: 3px;
+  margin-top: 1px;
+  background: #fff;
+}
+
+/* ── Disclaimer ─────────────────────────────────────── */
+.disclaimer {
+  background: var(--ivory);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 10px 13px;
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  color: var(--muted);
+  line-height: 1.55;
+  margin-top: 18px;
+}
+
+/* ── Print ──────────────────────────────────────────── */
+@media print {
+  body { background: #fff; }
+  .cover, .page {
+    width: 8.5in; min-height: 11in;
+    margin: 0; box-shadow: none;
+    page-break-after: always;
+  }
+  .cover { background: var(--forest-deep) !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cover-gold-spine { background: var(--gold) !important; }
+  .cover-footer-strip { background: rgba(0,0,0,0.25) !important; }
+  .matrix-table thead th,
+  .ref-table thead th {
+    background: var(--forest) !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .evidence-table thead th {
+    background: var(--forest-soft) !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .matrix-table tbody tr.example,
+  .matrix-table tbody tr.example td {
+    background: rgba(23,63,53,0.04) !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .callout { background: var(--ivory) !important; }
+  .disclaimer { background: var(--ivory) !important; }
+}
+
+@media screen {
+  .print-btn {
+    position: fixed;
+    top: 16px; right: 16px;
+    z-index: 100;
+    padding: 10px 18px;
+    background: var(--forest);
+    color: #fff;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 700;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+  }
+  .print-btn:hover { background: var(--forest-soft); }
+}
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">Save as PDF ↓</button>
+
+<!-- ══════════════════════════════════════════
+     COVER
+══════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-gold-spine"></div>
+  <div class="cover-body">
+    <div class="cover-series">Caphé University · California Financial Literacy Educator Series</div>
+
+    <div class="cover-label">Resource 04 · Free Educator Edition</div>
+    <div class="cover-title">California<br>13-Topic<br>Alignment<br>Matrix</div>
+    <div class="cover-rule"></div>
+    <div class="cover-subtitle">
+      A working documentation tool for recording how your course covers all
+      13 statutory personal finance topic areas required by California
+      Education Code §51284.5 and the PFCG (SBE, March 2026).
+    </div>
+    <div class="cover-byline">Authored by Zo Valentine &nbsp;·&nbsp; <em>Systems Architect &amp; Founder, Caphé University</em></div>
+
+    <div class="cover-toc">
+      <div class="cover-toc-label">Contents</div>
+      <div class="cover-toc-grid">
+        <div class="cover-toc-item"><span class="cover-toc-num">1</span><span>How to Use This Matrix</span></div>
+        <div class="cover-toc-item"><span class="cover-toc-num">2</span><span>13-Topic Quick Reference</span></div>
+        <div class="cover-toc-item"><span class="cover-toc-num">3</span><span>Coverage Documentation Matrix</span></div>
+        <div class="cover-toc-item"><span class="cover-toc-num">4</span><span>Assessment Evidence Table</span></div>
+        <div class="cover-toc-item"><span class="cover-toc-num">5</span><span>Completion Checklist</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="cover-footer-strip">
+    <span>CU-RES-004-v1 · 2026–2027</span>
+    <span>caphe.university</span>
+    <span>Free Educator Edition · Not for resale</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE 1 — §1 & §2
+══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · California Financial Literacy Educator Series</span>
+    <span class="page-header-section">Sections 1 &amp; 2</span>
+  </div>
+  <div class="page-inner">
+
+    <div class="section-eyebrow">Section 1</div>
+    <div class="section-title">How to Use This Matrix</div>
+    <p class="section-lead">
+      This matrix is a documentation tool. Use it to record and demonstrate
+      that your course addresses all 13 statutory personal finance topic areas
+      required by California Education Code §51284.5.
+    </p>
+
+    <ul class="step-list">
+      <li>
+        <span class="step-num">1</span>
+        <span><strong>List your course units or lessons</strong> in the leftmost column of the Coverage Matrix (Section 3). Enter each unit, module, or lesson as a separate row. If your course uses a textbook, list by chapter or chapter section.</span>
+      </li>
+      <li>
+        <span class="step-num">2</span>
+        <span><strong>Mark which topic areas each unit addresses.</strong> Review the 13-Topic Quick Reference (Section 2) for scope reminders. Place a ✓ or ● in the appropriate column for each topic your unit meaningfully covers. Incidental mentions do not count — instruction must be substantive enough for assessment.</span>
+      </li>
+      <li>
+        <span class="step-num">3</span>
+        <span><strong>Confirm all 13 columns have at least one mark.</strong> Every column (PF-01 through PF-13) must have coverage documented somewhere in the course. A column with no marks indicates a statutory gap.</span>
+      </li>
+      <li>
+        <span class="step-num">4</span>
+        <span><strong>Complete the Assessment Evidence Table (Section 4)</strong> to document how each topic area is assessed. Coverage without assessment evidence is weaker documentation for an LEA curriculum review.</span>
+      </li>
+      <li>
+        <span class="step-num">5</span>
+        <span><strong>File the completed matrix with your LEA curriculum review documentation.</strong> Keep a dated copy on file. Update it whenever the course is revised.</span>
+      </li>
+    </ul>
+
+    <div class="callout">
+      <strong>What "coverage" means</strong>
+      <p>A topic is covered when students receive substantive instruction on it and have an opportunity to demonstrate understanding. The CDE's Provider Curriculum Alignment Tool (PFCG Appendix 6) uses YES / PARTIAL / NO ratings. A topic taught in a single sentence or only mentioned in passing should be rated PARTIAL, not YES. When in doubt, add an explicit lesson.</p>
+    </div>
+
+    <hr class="section-divider">
+
+    <div class="section-eyebrow">Section 2</div>
+    <div class="section-title">13-Topic Quick Reference</div>
+    <p style="margin-bottom:10px; color:var(--muted); font-size:9pt;">Consult this table while completing the matrix. Each row gives the statutory ID, title, and one-line scope. See Resource 01 (Educator Starter Kit) for full descriptions.</p>
+
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th style="width:52px">ID</th>
+          <th style="width:38%">Topic Title</th>
+          <th>Statutory Scope (one line)</th>
+          <th style="width:72px; text-align:center;">Module</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="topic-id">PF-01</td><td><strong>Banking for Personal Use</strong></td><td>Checking, savings, minimizing fees, digital banking, Bank On accounts</td><td style="text-align:center;"><span class="module-pill">M01</span></td></tr>
+        <tr><td class="topic-id">PF-02</td><td><strong>Budgeting for Independent Living</strong></td><td>Allocating income across expenses; CA cost-of-living context</td><td style="text-align:center;"><span class="module-pill">M02</span></td></tr>
+        <tr><td class="topic-id">PF-03</td><td><strong>Employment &amp; Net Income</strong></td><td>Gross vs. net pay, payroll deductions, pay stub literacy, Ed Code §49110.5</td><td style="text-align:center;"><span class="module-pill">M03</span></td></tr>
+        <tr><td class="topic-id">PF-04</td><td><strong>Credit and Debt</strong></td><td>Credit scores, interest, responsible borrowing, predatory lending</td><td style="text-align:center;"><span class="module-pill">M04</span></td></tr>
+        <tr><td class="topic-id">PF-05</td><td><strong>Loans and Student Loans</strong></td><td>Loan costs, student loans, federal programs, loan forgiveness (PSLF)</td><td style="text-align:center;"><span class="module-pill">M04</span></td></tr>
+        <tr><td class="topic-id">PF-06</td><td><strong>Insurance</strong></td><td>Home, auto, health, and life insurance; Covered California; CA requirements</td><td style="text-align:center;"><span class="module-pill">M05</span></td></tr>
+        <tr><td class="topic-id">PF-07</td><td><strong>Taxes</strong></td><td>Income tax, W-2 / 1040 forms, filing requirements, CA Franchise Tax Board</td><td style="text-align:center;"><span class="module-pill">M03</span></td></tr>
+        <tr><td class="topic-id">PF-08</td><td><strong>Investing and Wealth Building</strong></td><td>Roth IRA, 401(k), index funds, compound growth; CalSavers</td><td style="text-align:center;"><span class="module-pill">M06</span></td></tr>
+        <tr><td class="topic-id">PF-09</td><td><strong>Consumer Protection</strong></td><td>Scams, fraud, identity theft; CA DFPI Scam Tracker; Stop–Verify–Report</td><td style="text-align:center;"><span class="module-pill">M07</span></td></tr>
+        <tr><td class="topic-id">PF-10</td><td><strong>Financing Education &amp; Career</strong></td><td>College costs, apprenticeships, scholarships, CalKIDS, CA Dream Act</td><td style="text-align:center;"><span class="module-pill">M08</span></td></tr>
+        <tr><td class="topic-id">PF-11</td><td><strong>Psychology &amp; Financial Well-Being</strong></td><td>Behavioral biases, loss aversion, goal-setting, spending habits</td><td style="text-align:center;"><span class="module-pill">M09</span></td></tr>
+        <tr><td class="topic-id">PF-12</td><td><strong>Charitable Giving</strong></td><td>Philanthropy, tithing, donor-advised funds, giving in a personal budget</td><td style="text-align:center;"><span class="module-pill">M10</span></td></tr>
+        <tr><td class="topic-id">PF-13</td><td><strong>Other Relevant PF Topics</strong></td><td>Renting, home purchase, vehicles, digital finance, CalFresh, Medi-Cal, CalEITC</td><td style="text-align:center;"><span class="module-pill">M11</span></td></tr>
+      </tbody>
+    </table>
+
+    <p class="muted" style="font-size:7.5pt;">Source: California Education Code §51284.5 and the Personal Finance Curriculum Guide (SBE, March 2026). "Module" column reflects Caphé's FIN-001 course sequence as a reference example only.</p>
+
+  </div>
+  <div class="page-footer">
+    <span>Caphé University · CU-RES-004-v1 · Free Educator Edition · 2026–27</span>
+    <span class="page-num">2</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE 2 — §3 Coverage Matrix
+══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · California Financial Literacy Educator Series</span>
+    <span class="page-header-section">Section 3 — Coverage Documentation Matrix</span>
+  </div>
+  <div class="page-inner">
+
+    <div class="section-eyebrow">Section 3</div>
+    <div class="section-title">Coverage Documentation Matrix</div>
+    <p style="margin-bottom:6px; font-size:9pt; color:var(--muted);">Mark each cell where your unit meaningfully covers that topic area. Place ✓ for full coverage, ~ for partial coverage. Leave blank if not addressed. Rows in <em>italic</em> are example entries from the Caphé FIN-001 course sequence.</p>
+
+    <div class="callout" style="margin-bottom:12px;">
+      <strong>How to complete this table</strong>
+      <p>List your own units or lessons in the "Unit / Lesson Name" column, replacing or adding to the example rows. Mark the PF topic columns where your unit provides substantive instruction. Every column must have at least one mark for complete statutory coverage.</p>
+    </div>
+
+    <div class="matrix-wrap">
+    <table class="matrix-table">
+      <thead>
+        <tr>
+          <th class="col-unit">Unit / Lesson Name</th>
+          <th class="col-pf">PF<br>01</th>
+          <th class="col-pf">PF<br>02</th>
+          <th class="col-pf">PF<br>03</th>
+          <th class="col-pf">PF<br>04</th>
+          <th class="col-pf">PF<br>05</th>
+          <th class="col-pf">PF<br>06</th>
+          <th class="col-pf">PF<br>07</th>
+          <th class="col-pf">PF<br>08</th>
+          <th class="col-pf">PF<br>09</th>
+          <th class="col-pf">PF<br>10</th>
+          <th class="col-pf">PF<br>11</th>
+          <th class="col-pf">PF<br>12</th>
+          <th class="col-pf">PF<br>13</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Example rows: Caphé FIN-001 reference -->
+        <tr class="example">
+          <td class="col-unit example-row">↳ M01–M02 Banking &amp; Budgeting (example)</td>
+          <td><span class="dot-mark">●</span></td>
+          <td><span class="dot-mark">●</span></td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td><span class="dot-mark">●</span></td>
+        </tr>
+        <tr class="example">
+          <td class="col-unit example-row">↳ M05 Insurance (example)</td>
+          <td></td><td></td><td></td><td></td><td></td>
+          <td><span class="dot-mark">●</span></td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr class="example">
+          <td class="col-unit example-row">↳ M06 Investing &amp; Wealth Building (example)</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td><span class="dot-mark">●</span></td>
+          <td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <!-- Blank rows for educator use -->
+        <tr class="blank-row">
+          <td class="col-unit">Unit / Lesson name</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr class="blank-row">
+          <td class="col-unit">Unit / Lesson name</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr class="blank-row">
+          <td class="col-unit">Unit / Lesson name</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr class="blank-row">
+          <td class="col-unit">Unit / Lesson name</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr class="blank-row">
+          <td class="col-unit">Unit / Lesson name</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr class="blank-row">
+          <td class="col-unit">Unit / Lesson name</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr class="blank-row">
+          <td class="col-unit">Unit / Lesson name</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr class="blank-row">
+          <td class="col-unit">Unit / Lesson name</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr class="blank-row">
+          <td class="col-unit">Unit / Lesson name</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr class="blank-row">
+          <td class="col-unit">Unit / Lesson name</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr class="blank-row">
+          <td class="col-unit">Unit / Lesson name</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr class="blank-row">
+          <td class="col-unit">Unit / Lesson name</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr class="blank-row">
+          <td class="col-unit">Unit / Lesson name</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr class="blank-row">
+          <td class="col-unit">Unit / Lesson name</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr class="blank-row">
+          <td class="col-unit">Unit / Lesson name</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+        <tr class="blank-row">
+          <td class="col-unit">Unit / Lesson name</td>
+          <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+          <td></td><td></td><td></td><td></td><td></td><td></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p style="font-size:7.5pt; color:var(--muted); margin-top:8px;">● = Full coverage confirmed · ~ = Partial coverage · blank = not addressed · Italic rows are example entries, not part of your documentation</p>
+
+  </div>
+  <div class="page-footer">
+    <span>Caphé University · CU-RES-004-v1 · Free Educator Edition · 2026–27</span>
+    <span class="page-num">3</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE 3 — §4 Assessment Evidence + §5 Checklist
+══════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-brand">Caphé University · California Financial Literacy Educator Series</span>
+    <span class="page-header-section">Sections 4 &amp; 5</span>
+  </div>
+  <div class="page-inner">
+
+    <div class="section-eyebrow">Section 4</div>
+    <div class="section-title">Assessment Evidence Table</div>
+    <p style="margin-bottom:10px; font-size:9pt; color:var(--muted);">
+      For each unit that covers a statutory topic, document how student understanding is assessed. This provides evidence of learning, not just exposure. Rows in <em>italic</em> are examples.
+    </p>
+
+    <table class="evidence-table">
+      <thead>
+        <tr>
+          <th style="width:28%">Unit / Lesson Name</th>
+          <th style="width:16%">Assessment Type</th>
+          <th style="width:28%">Assessment Title or Description</th>
+          <th style="width:14%">Submission Format</th>
+          <th style="width:14%">PF Topics Assessed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="example-row">
+          <td><em>M01–M02 Banking &amp; Budgeting</em></td>
+          <td>Simulation</td>
+          <td>Monthly budget plan — Jordan scenario (illustrative)</td>
+          <td>Written worksheet</td>
+          <td>PF-01, PF-02</td>
+        </tr>
+        <tr class="example-row">
+          <td><em>M05 Insurance</em></td>
+          <td>Case analysis</td>
+          <td>Insurance decision matrix — coverage type comparison</td>
+          <td>Written analysis</td>
+          <td>PF-06</td>
+        </tr>
+        <tr class="example-row">
+          <td><em>M06 Investing</em></td>
+          <td>Quiz</td>
+          <td>Compound growth and account types (Roth IRA, 401k)</td>
+          <td>Online quiz</td>
+          <td>PF-08</td>
+        </tr>
+        <!-- Blank rows -->
+        <tr class="blank-row">
+          <td><em>Unit name</em></td>
+          <td></td><td></td><td></td><td></td>
+        </tr>
+        <tr class="blank-row">
+          <td><em>Unit name</em></td>
+          <td></td><td></td><td></td><td></td>
+        </tr>
+        <tr class="blank-row">
+          <td><em>Unit name</em></td>
+          <td></td><td></td><td></td><td></td>
+        </tr>
+        <tr class="blank-row">
+          <td><em>Unit name</em></td>
+          <td></td><td></td><td></td><td></td>
+        </tr>
+        <tr class="blank-row">
+          <td><em>Unit name</em></td>
+          <td></td><td></td><td></td><td></td>
+        </tr>
+        <tr class="blank-row">
+          <td><em>Unit name</em></td>
+          <td></td><td></td><td></td><td></td>
+        </tr>
+        <tr class="blank-row">
+          <td><em>Unit name</em></td>
+          <td></td><td></td><td></td><td></td>
+        </tr>
+        <tr class="blank-row">
+          <td><em>Unit name</em></td>
+          <td></td><td></td><td></td><td></td>
+        </tr>
+        <tr class="blank-row">
+          <td><em>Unit name</em></td>
+          <td></td><td></td><td></td><td></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <hr class="section-divider">
+
+    <div class="section-eyebrow">Section 5</div>
+    <div class="section-title">Completion Checklist — Before LEA Review Submission</div>
+    <p style="margin-bottom:10px; font-size:9pt; color:var(--muted);">Complete each item before submitting your curriculum documentation to a district or LEA review committee.</p>
+
+    <ul class="checklist">
+      <li><div class="check-box"></div><span><strong>Coverage matrix complete:</strong> All 13 PF topic columns (PF-01 through PF-13) have at least one ● or ✓ mark.</span></li>
+      <li><div class="check-box"></div><span><strong>No PARTIAL-only topics:</strong> Any topic column with only partial (~ ) coverage has a plan for adding a full lesson before the course is offered.</span></li>
+      <li><div class="check-box"></div><span><strong>Assessment evidence documented:</strong> Each covered topic area has at least one corresponding entry in Section 4 describing how it is assessed.</span></li>
+      <li><div class="check-box"></div><span><strong>Source materials cited:</strong> All instructional materials referenced in this matrix are identified by title, publisher, and date. Third-party materials are reviewed for accuracy and appropriate licensing.</span></li>
+      <li><div class="check-box"></div><span><strong>California-specific content confirmed:</strong> PF-01 (Bank On), PF-02 (CA cost of living), PF-05 (Cal Grant / CA Dream Act), PF-06 (Covered CA), PF-07 (CalFile / VITA), PF-08 (CalSavers), PF-10 (CalKIDS), PF-13 (CalFresh / CalEITC) — each topic's California context is explicitly addressed, not implied.</span></li>
+      <li><div class="check-box"></div><span><strong>Course structure documented:</strong> The course is structured as a one-semester equivalent and the contact hours are documented.</span></li>
+      <li><div class="check-box"></div><span><strong>Instructor preparation confirmed:</strong> The assigned instructor has completed a subject matter review for all 13 topic areas and any identified preparation gaps have been addressed.</span></li>
+      <li><div class="check-box"></div><span><strong>Accessibility reviewed:</strong> Student materials are accessible: readable contrast, appropriate reading level, screen-reader compatible where digital materials are used.</span></li>
+      <li><div class="check-box"></div><span><strong>Privacy confirmed:</strong> All digital tools and platforms used are covered by district data privacy agreements (FERPA, AB 1584 / SOPIPA). No real personal financial data is collected from students.</span></li>
+      <li><div class="check-box"></div><span><strong>Matrix dated and filed:</strong> This completed matrix is dated, signed by the responsible educator or administrator, and filed with the LEA curriculum review documentation.</span></li>
+    </ul>
+
+    <div class="disclaimer">
+      <strong>DISCLAIMER:</strong> This matrix template is independently developed by Caphé University to support educator documentation practice. It is not an official CDE form or LEA review submission format. Requirements and review processes vary by district. Always confirm documentation requirements with your district curriculum office. Topic IDs and descriptions are independently authored from California Education Code §51284.5 and the Personal Finance Curriculum Guide (SBE, March 2026). CU-RES-004-v1 · 2026–27 · Free Educator Edition · Not for resale.
+    </div>
+
+  </div>
+  <div class="page-footer">
+    <span>Caphé University · CU-RES-004-v1 · Free Educator Edition · 2026–27</span>
+    <span class="page-num">4</span>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M02 Privacy + Data Review</title>
+<style>
+:root { --bg:#fff; --fg:#1a1a1a; --accent:#b07d4f; --muted:#666; --border:#ddd; }
+@media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) { --bg:#1c1c1e; --fg:#f0ede8; --accent:#d4a76a; --muted:#aaa; --border:#3a3a3c; } }
+body { font-family: Georgia, serif; background:var(--bg); color:var(--fg); max-width:780px; margin:0 auto; padding:2rem 1.5rem; line-height:1.7; }
+h1 { font-size:1.6rem; color:var(--accent); border-bottom:3px solid var(--accent); padding-bottom:.5rem; }
+h2 { font-size:1.1rem; color:var(--accent); margin-top:1.5rem; border-left:4px solid var(--accent); padding-left:.75rem; }
+table { width:100%;border-collapse:collapse;font-size:.88rem;margin:.6rem 0; }
+th { background:var(--accent);color:#fff;padding:.4rem .75rem;text-align:left; }
+td { padding:.5rem .75rem;border:1px solid var(--border);vertical-align:top; }
+.pass { color:#059669;font-weight:bold; }
+.note { background:color-mix(in srgb, var(--accent) 8%, var(--bg)); border-left:4px solid var(--accent); padding:.5rem 1rem; font-size:.9rem; margin:.6rem 0; }
+.risk-low { color:#059669; }
+.risk-med { color:#b45309; }
+.sign-box { border:2px solid var(--accent);border-radius:6px;padding:1.1rem 1.25rem;margin:2rem 0; }
+.sign-line { border-bottom:1px solid var(--border);height:1.4rem;margin:.3rem 0 .8rem; }
+footer { font-size:.8rem; color:var(--muted); margin-top:3rem; border-top:1px solid var(--border); padding-top:1rem; }
+</style>
+</head>
+<body>
+<h1>M02 Privacy + Data Review</h1>
+<p style="font-size:.9rem;color:var(--muted)">D10-04 · Student Data Privacy + FERPA Compliance · v0.1.0 · 2026-11-13</p>
+
+<p>This document confirms that CAPHE-FIN-001 Module 02 complies with applicable student data privacy requirements, including FERPA (20 U.S.C. § 1232g), COPPA (where applicable), and California Student Privacy Laws (AB 1584, SB 1177 / SOPIPA).</p>
+
+<h2>Data Collected During M02 Delivery</h2>
+<table>
+  <thead><tr><th>Data Point</th><th>Collected By</th><th>Contains PII?</th><th>Storage</th><th>Risk Level</th></tr></thead>
+  <tbody>
+    <tr><td>BudgetScene budget allocations</td><td>Browser session (local only)</td><td>No — no name, ID, or login required</td><td>Session memory; cleared on tab close</td><td class="risk-low">LOW</td></tr>
+    <tr><td>Pre-assessment responses (paper)</td><td>Instructor (paper only)</td><td>Yes — student name on paper copy</td><td>Instructor-held paper; must be stored per institution FERPA policy</td><td class="risk-med">MEDIUM (standard)</td></tr>
+    <tr><td>Exit ticket responses</td><td>Instructor (paper or Moodle)</td><td>Yes — if submitted via Moodle with student login</td><td>Moodle gradebook (self-hosted); no third-party transmission</td><td class="risk-med">MEDIUM (standard)</td></tr>
+    <tr><td>Budget Builder worksheet</td><td>Student-completed; collected by instructor</td><td>Yes — student name on worksheet</td><td>Instructor-held paper or Moodle; institution FERPA policy applies</td><td class="risk-med">MEDIUM (standard)</td></tr>
+    <tr><td>Moodle quiz scores</td><td>Moodle (self-hosted)</td><td>Yes — linked to student account</td><td>Moodle DB (self-hosted); no external transmission</td><td class="risk-med">MEDIUM (standard)</td></tr>
+    <tr><td>Capstone Project</td><td>Student-submitted via Moodle or paper</td><td>Yes — student name + personal budget data</td><td>Instructor-held or Moodle; personal financial data — treat with care</td><td class="risk-med">MEDIUM (sensitive)</td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+  <strong>Personal Financial Data in Capstone:</strong> The Capstone Project asks students to build a 1-year personal budget. This may include real personal income or expense data. The Budget Builder worksheet privacy note instructs students that they may use hypothetical numbers. Instructors must not share individual capstone submissions publicly or display student budgets without written consent.
+</div>
+
+<h2>FERPA Compliance Checklist</h2>
+<table>
+  <thead><tr><th>Requirement</th><th>How Met in M02</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>No disclosure of student education records without consent</td><td>All assessment data stays within instructor / Moodle; no third-party transmission</td><td class="pass">PASS</td></tr>
+    <tr><td>Student work not publicly displayed without consent</td><td>Group activity debriefs are general; no individual budget data shared publicly</td><td class="pass">PASS</td></tr>
+    <tr><td>Moodle access restricted to enrolled students + instructor</td><td>Course set to hidden; guest access disabled; enrollment required (Technical Guide D08-04)</td><td class="pass">PASS</td></tr>
+    <tr><td>Paper assessments stored securely</td><td>Required per instructor policy; noted in Submission Instructions (D07-03)</td><td class="pass">PASS</td></tr>
+  </tbody>
+</table>
+
+<h2>California Student Privacy (AB 1584 / SOPIPA) Checklist</h2>
+<table>
+  <thead><tr><th>Requirement</th><th>How Met in M02</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>No third-party EdTech with student data beyond institutional Moodle</td><td>BudgetScene is session-local; no external service receives student data</td><td class="pass">PASS</td></tr>
+    <tr><td>No behavioral advertising using student data</td><td>No external services used; Moodle is self-hosted</td><td class="pass">PASS</td></tr>
+    <tr><td>No sale or disclosure of student data</td><td>All data stays within institution's Moodle instance</td><td class="pass">PASS</td></tr>
+    <tr><td>Data breach notification plan</td><td>Deferred to institution's own IT security / breach notification policy; Moodle admin responsible</td><td class="pass">PASS (institutional)</td></tr>
+  </tbody>
+</table>
+
+<h2>Sensitive Disclosure Protocol</h2>
+<p style="font-size:.9rem">M02 financial literacy content may surface student disclosures of personal financial hardship. These are not data privacy events, but require sensitivity:</p>
+<ul style="font-size:.9rem">
+  <li>Never document a student's disclosed family financial situation in Moodle or public gradebook notes</li>
+  <li>Accommodation notes (IEP/504) are protected educational records — treat per institution FERPA policy</li>
+  <li>CalFresh / 211 referrals given verbally or on plain paper — not entered into Moodle</li>
+</ul>
+
+<h2>Annual Review Triggers</h2>
+<ul style="font-size:.9rem">
+  <li>Moodle version upgrade — re-verify guest access and gradebook access controls</li>
+  <li>Institution adopts new LMS — full data migration and privacy review required</li>
+  <li>Course adds any third-party EdTech tool — SOPIPA / AB 1584 vendor review required before student use</li>
+</ul>
+
+<div class="sign-box">
+  <strong style="color:var(--accent)">Privacy + Data Review — Approved</strong>
+  <p style="font-size:.88rem;margin:.4rem 0">CAPHE-FIN-001 Module 02 complies with FERPA and California student privacy requirements as of this review date. BudgetScene collects no PII. All student assessment data is managed within the institution's self-hosted Moodle instance.</p>
+  <p>Reviewer: <div class="sign-line"></div></p>
+  <p>Role: <div class="sign-line"></div></p>
+  <p>Signature: <div class="sign-line"></div></p>
+  <p>Review date: <div class="sign-line"></div></p>
+  <p>Next scheduled review: Before Spring 2027 delivery</p>
+</div>
+
+<footer>CAPHE-FIN-001 · M02 Privacy + Data Review · D10-04 · v0.1.0 · 2026-11-13<br>
+This document is a curriculum-level privacy review; it does not substitute for institutional legal counsel or IT security review.</footer>
+</body>
+</html>

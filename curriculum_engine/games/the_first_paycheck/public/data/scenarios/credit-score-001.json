@@ -1,0 +1,19 @@
+{
+  "scenario_id": "credit-score-001",
+  "title": "Understanding Your Credit Score",
+  "credit_factors": {
+    "payment_history":    { "weight": 35, "description": "On-time payments vs missed payments" },
+    "amounts_owed":       { "weight": 30, "description": "Credit utilization — % of limit used" },
+    "length_of_history":  { "weight": 15, "description": "Age of oldest and average accounts" },
+    "credit_mix":         { "weight": 10, "description": "Variety of account types" },
+    "new_credit":         { "weight": 10, "description": "Recent applications (hard inquiries)" }
+  },
+  "score_ranges": [
+    { "range": "300–579", "label": "Poor",        "color": "#dc3545" },
+    { "range": "580–669", "label": "Fair",         "color": "#ffc107" },
+    { "range": "670–739", "label": "Good",         "color": "#17a2b8" },
+    { "range": "740–799", "label": "Very Good",    "color": "#28a745" },
+    { "range": "800–850", "label": "Exceptional",  "color": "#0a3d1a" }
+  ],
+  "reflection_question": "What's the single most important thing you can do to protect a credit score you've built?"
+}

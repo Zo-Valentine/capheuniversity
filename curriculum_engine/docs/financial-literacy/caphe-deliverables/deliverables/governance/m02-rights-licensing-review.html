@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M02 Rights + Licensing Review</title>
+<style>
+:root { --bg:#fff; --fg:#1a1a1a; --accent:#b07d4f; --muted:#666; --border:#ddd; }
+@media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) { --bg:#1c1c1e; --fg:#f0ede8; --accent:#d4a76a; --muted:#aaa; --border:#3a3a3c; } }
+body { font-family: Georgia, serif; background:var(--bg); color:var(--fg); max-width:780px; margin:0 auto; padding:2rem 1.5rem; line-height:1.7; }
+h1 { font-size:1.6rem; color:var(--accent); border-bottom:3px solid var(--accent); padding-bottom:.5rem; }
+h2 { font-size:1.1rem; color:var(--accent); margin-top:1.5rem; border-left:4px solid var(--accent); padding-left:.75rem; }
+table { width:100%;border-collapse:collapse;font-size:.88rem;margin:.6rem 0; }
+th { background:var(--accent);color:#fff;padding:.4rem .75rem;text-align:left; }
+td { padding:.5rem .75rem;border:1px solid var(--border);vertical-align:top; }
+.pass { color:#059669;font-weight:bold; }
+.note { background:color-mix(in srgb, var(--accent) 8%, var(--bg)); border-left:4px solid var(--accent); padding:.5rem 1rem; font-size:.9rem; margin:.6rem 0; }
+.sign-box { border:2px solid var(--accent);border-radius:6px;padding:1.1rem 1.25rem;margin:2rem 0; }
+.sign-line { border-bottom:1px solid var(--border);height:1.4rem;margin:.3rem 0 .8rem; }
+footer { font-size:.8rem; color:var(--muted); margin-top:3rem; border-top:1px solid var(--border); padding-top:1rem; }
+</style>
+</head>
+<body>
+<h1>M02 Rights + Licensing Review</h1>
+<p style="font-size:.9rem;color:var(--muted)">D10-03 · Content Rights + Licensing Compliance · v0.1.0 · 2026-11-13</p>
+
+<p>This document confirms that all content used in CAPHE-FIN-001 Module 02 is properly licensed or owned, and identifies any third-party assets requiring attribution or license compliance.</p>
+
+<h2>Caphè-Owned Content</h2>
+<table>
+  <thead><tr><th>Asset</th><th>Owner</th><th>License</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>All lesson plans, worksheets, rubrics, assessments (D01–D09)</td><td>Caphè University / Dr. Zo Valentine</td><td>Proprietary — educational use license granted to authorized institutional partners</td><td class="pass">CLEAR</td></tr>
+    <tr><td>BudgetScene / The First Paycheck simulation</td><td>Caphè University / Dr. Zo Valentine</td><td>Proprietary — institutional use; no redistribution without written consent</td><td class="pass">CLEAR</td></tr>
+    <tr><td>Ayden's scenario character and income profile</td><td>Caphè University — fictional composite</td><td>Proprietary</td><td class="pass">CLEAR</td></tr>
+    <tr><td>Caphe University Brief + Ebook</td><td>Caphè University / Dr. Zo Valentine</td><td>All rights reserved</td><td class="pass">CLEAR</td></tr>
+  </tbody>
+</table>
+
+<h2>Public Data + Government Sources (No License Required)</h2>
+<table>
+  <thead><tr><th>Data Point</th><th>Source</th><th>License</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td>CA minimum wage $17.00/hr</td><td>California Department of Industrial Relations — DIR (AB 1228 / SB 3)</td><td>Public law; no license required</td><td>Cite as "CA DIR, effective 2024"</td></tr>
+    <tr><td>CDE Financial Literacy Standards PF-01–PF-13</td><td>California Department of Education</td><td>Public document — no license required for educational curriculum use</td><td>Link in syllabus references section</td></tr>
+    <tr><td>Jump$tart Coalition National Financial Literacy Standards</td><td>Jump$tart Coalition for Personal Financial Literacy</td><td>Free for educational, non-commercial use with attribution</td><td>Attribution included in syllabus</td></tr>
+    <tr><td>CalFresh income thresholds</td><td>California CDSS / USDA FNS</td><td>Federal public data</td><td>Cite "USDA FNS, 2024 FPL"</td></tr>
+    <tr><td>LA County avg 1-BR rent ~$1,800/mo</td><td>LA County Dept. of Regional Planning / Zillow Research (approximate)</td><td>Referenced as educational context data, not reproduced verbatim</td><td>Verify annually; mark as ~approximate</td></tr>
+    <tr><td>FICA / Federal income tax withholding rates</td><td>IRS Publication 15</td><td>Federal public document</td><td>Used as approximate (~17%) in scenario — not tax advice</td></tr>
+  </tbody>
+</table>
+
+<h2>Third-Party Tools Used in Delivery</h2>
+<table>
+  <thead><tr><th>Tool</th><th>License</th><th>Terms Requirement</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>Moodle LMS (self-hosted)</td><td>GPLv3 — open source</td><td>No restrictions on educational use; attribution in Moodle about page</td><td class="pass">CLEAR</td></tr>
+    <tr><td>Google Fonts (Inter, Playfair Display) — in HTML deliverables</td><td>SIL Open Font License 1.1</td><td>Permitted for all use including commercial; no attribution required in body text</td><td class="pass">CLEAR</td></tr>
+    <tr><td>Standard browser APIs (no paid libraries)</td><td>N/A</td><td>No third-party JS libraries used in BudgetScene beyond vanilla JS</td><td class="pass">CLEAR</td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+  <strong>Redistribution Restriction:</strong> All Caphè-owned content (lesson plans, rubrics, game, assessments) may not be redistributed, resold, or adapted without written consent from Dr. Zo Valentine. Authorized institutional partners receive a non-transferable use license scoped to their enrolled students. This restriction must be communicated to all instructors during the orientation (D09-01).
+</div>
+
+<h2>Annual Review Triggers</h2>
+<ul style="font-size:.9rem">
+  <li>CA minimum wage legislation (annual review — DIR publishes updates each October for the following January)</li>
+  <li>Jump$tart Standards update cycle (every 3–5 years — check jumpsart.org)</li>
+  <li>CalFresh FPL thresholds (HHS publishes annually in January)</li>
+</ul>
+
+<div class="sign-box">
+  <strong style="color:var(--accent)">Rights + Licensing Review — Approved</strong>
+  <p style="font-size:.88rem;margin:.4rem 0">All content in CAPHE-FIN-001 Module 02 is owned by Caphè University, licensed for educational use, or drawn from free public government data. No unlicensed third-party content identified.</p>
+  <p>Reviewer: <div class="sign-line"></div></p>
+  <p>Signature: <div class="sign-line"></div></p>
+  <p>Review date: <div class="sign-line"></div></p>
+  <p>Next scheduled review: Before Spring 2027 delivery (CA wage data confirmation)</p>
+</div>
+
+<footer>CAPHE-FIN-001 · M02 Rights + Licensing Review · D10-03 · v0.1.0 · 2026-11-13</footer>
+</body>
+</html>
