@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zo Valentine — Caphè University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap">
+<style>
+/* ── Tokens ───────────────────────────────────────── */
+:root {
+  --bg:      #0D1620;
+  --surface: rgba(255,255,255,.05);
+  --border:  rgba(255,255,255,.1);
+  --fg:      #FFFFFF;
+  --muted:   rgba(255,255,255,.5);
+  --dim:     rgba(255,255,255,.25);
+  --teal:    #2A8FA3;
+  --teal-lt: rgba(42,143,163,.18);
+  --gold:    #C4972E;
+  --gold-lt: rgba(196,151,46,.15);
+  --zoey:    #4D9EAF;
+  --ayden:   #7B6FAD;
+  --zari:    #4BAB6E;
+  --keito:   #D4A843;
+  --kammy:   #C85E3A;
+  --r: 12px;
+  --max: 520px;
+}
+color-scheme: dark;
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: var(--bg); color: var(--fg);
+  line-height: 1.6;
+  min-height: 100vh;
+  padding-block: env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px);
+  position: relative; overflow-x: hidden;
+}
+
+/* Ambient glow */
+body::before {
+  content: '';
+  position: fixed; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(42,143,163,.12) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 40% at 80% 80%, rgba(196,151,46,.07) 0%, transparent 60%);
+}
+
+/* ── Layout ───────────────────────────────────────── */
+.page {
+  max-width: var(--max); margin: 0 auto;
+  padding: 48px max(20px,env(safe-area-inset-left,0px)) 56px;
+  position: relative; z-index: 1;
+}
+
+/* ── Profile block ────────────────────────────────── */
+.profile { text-align: center; margin-bottom: 32px; }
+.avatar {
+  width: 76px; height: 76px; border-radius: 50%;
+  margin: 0 auto 14px;
+  background: linear-gradient(135deg, var(--teal) 0%, var(--ayden) 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif; font-size: 1.8rem;
+  font-weight: 600; color: #fff;
+  box-shadow: 0 0 0 3px rgba(42,143,163,.3), 0 0 0 6px rgba(42,143,163,.1);
+}
+.profile-name {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.3rem; font-weight: 600;
+  color: var(--fg); margin-bottom: 4px;
+}
+.profile-org { font-size: 13px; color: var(--teal); font-weight: 500; margin-bottom: 8px; }
+.profile-title {
+  font-size: 12px; color: var(--muted);
+  line-height: 1.5; max-width: 320px; margin: 0 auto 14px;
+}
+.profile-badges { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; }
+.badge {
+  font-size: 10px; font-weight: 500;
+  padding: 4px 10px; border-radius: 20px;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+/* ── Section label ────────────────────────────────── */
+.section-label {
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .14em;
+  color: var(--dim); margin: 28px 0 10px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-label::before, .section-label::after {
+  content: ''; flex: 1; height: 1px; background: rgba(255,255,255,.07);
+}
+
+/* ── Link buttons ─────────────────────────────────── */
+.links { display: flex; flex-direction: column; gap: 10px; }
+
+.link-btn {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 15px 18px;
+  text-decoration: none; color: var(--fg);
+  transition: background .15s, border-color .15s, transform .12s;
+  cursor: pointer; position: relative;
+  overflow: hidden;
+}
+.link-btn:hover {
+  background: rgba(255,255,255,.08);
+  border-color: rgba(255,255,255,.18);
+  transform: translateY(-1px);
+}
+.link-btn:active { transform: translateY(0); }
+
+/* Accent bar on left */
+.link-btn::before {
+  content: ''; position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px; border-radius: var(--r) 0 0 var(--r);
+  background: var(--accent-color, var(--teal));
+  opacity: .7;
+}
+
+.btn-icon {
+  flex-shrink: 0; width: 38px; height: 38px;
+  border-radius: 8px; display: flex;
+  align-items: center; justify-content: center;
+  font-size: 17px;
+  background: var(--icon-bg, var(--teal-lt));
+}
+.btn-body { flex: 1; min-width: 0; }
+.btn-label { font-size: 14px; font-weight: 600; line-height: 1.25; }
+.btn-desc { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+.btn-arrow {
+  flex-shrink: 0; font-size: 14px;
+  color: var(--dim); transition: color .15s;
+}
+.link-btn:hover .btn-arrow { color: var(--muted); }
+
+/* Featured button (teal border glow) */
+.link-btn.featured {
+  background: var(--teal-lt);
+  border-color: rgba(42,143,163,.35);
+  box-shadow: 0 0 0 1px rgba(42,143,163,.15);
+}
+.link-btn.featured:hover {
+  background: rgba(42,143,163,.22);
+  border-color: rgba(42,143,163,.5);
+}
+
+/* ── Character row ────────────────────────────────── */
+.char-row {
+  display: flex; gap: 10px; justify-content: center;
+  margin: 20px 0 4px;
+}
+.char-pip {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  flex: 1; max-width: 80px;
+}
+.pip-av {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif; font-size: 1rem; font-weight: 600; color: #fff;
+}
+.pip-name { font-size: 10px; color: var(--dim); }
+
+/* ── Footer ───────────────────────────────────────── */
+.foot {
+  text-align: center; margin-top: 40px;
+  font-size: 11px; color: var(--dim); line-height: 1.65;
+}
+.foot a { color: var(--teal); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Profile -->
+  <div class="profile">
+    <div class="avatar">ZV</div>
+    <div class="profile-name">Zo Valentine</div>
+    <div class="profile-org">Caphè University</div>
+    <div class="profile-title">Instructional Learning Systems Designer · Professor of Information Systems · California Financial Literacy</div>
+    <div class="profile-badges">
+      <span class="badge">Education Intelligence</span>
+      <span class="badge">Curriculum Design</span>
+      <span class="badge">Educator Readiness</span>
+      <span class="badge">AB 2927 Ready</span>
+    </div>
+  </div>
+
+  <!-- Characters -->
+  <div class="char-row">
+    <div class="char-pip">
+      <div class="pip-av" style="background:var(--zoey)">Z</div>
+      <div class="pip-name">Zoey</div>
+    </div>
+    <div class="char-pip">
+      <div class="pip-av" style="background:var(--ayden)">A</div>
+      <div class="pip-name">Ayden</div>
+    </div>
+    <div class="char-pip">
+      <div class="pip-av" style="background:var(--zari)">Z</div>
+      <div class="pip-name">Zari</div>
+    </div>
+    <div class="char-pip">
+      <div class="pip-av" style="background:var(--keito)">K</div>
+      <div class="pip-name">Keito</div>
+    </div>
+    <div class="char-pip">
+      <div class="pip-av" style="background:var(--kammy)">K</div>
+      <div class="pip-name">Kammy</div>
+    </div>
+  </div>
+
+  <!-- Partner links -->
+  <div class="section-label">Partnership &amp; Collaboration</div>
+  <div class="links">
+
+    <a class="link-btn featured" href="caphe-educator-partnership-ebook.html"
+       style="--accent-color:var(--teal);--icon-bg:var(--teal-lt)">
+      <div class="btn-icon">📘</div>
+      <div class="btn-body">
+        <div class="btn-label">Educator Partnership eBook</div>
+        <div class="btn-desc">12-page guide for schools — the LX, CAPHE-FIN-001, California alignment, implementation pathways</div>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+
+    <a class="link-btn" href="caphe-university-executive-brochure.html"
+       style="--accent-color:var(--gold);--icon-bg:var(--gold-lt)">
+      <div class="btn-icon">✦</div>
+      <div class="btn-body">
+        <div class="btn-label">Executive Brochure</div>
+        <div class="btn-desc">4-page institutional overview — platform, characters, featured course, service tiers</div>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+
+    <a class="link-btn" href="caphe-services-menu.html"
+       style="--accent-color:var(--ayden);--icon-bg:rgba(123,111,173,.18)">
+      <div class="btn-icon">📋</div>
+      <div class="btn-body">
+        <div class="btn-label">Professional Services Menu</div>
+        <div class="btn-desc">Full service catalog — 6 practice areas, 36 services, Packages A–F, engagement funnel</div>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+
+  </div>
+
+  <!-- Free Resources -->
+  <div class="section-label">Free Resources</div>
+  <div class="links">
+
+    <a class="link-btn" href="collection-a/ca-pf-practical-guide.html"
+       style="--accent-color:var(--zari);--icon-bg:rgba(75,171,110,.18)">
+      <div class="btn-icon">📄</div>
+      <div class="btn-body">
+        <div class="btn-label">California Financial Literacy Guide</div>
+        <div class="btn-desc">Free public resource — CA personal finance overview, AB 2927 context, 13 topic areas</div>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+
+    <a class="link-btn" href="student-workbook-m02-budgeting.html"
+       style="--accent-color:var(--keito);--icon-bg:rgba(212,168,67,.18)">
+      <div class="btn-icon">📒</div>
+      <div class="btn-body">
+        <div class="btn-label">Student Financial Life Workbook</div>
+        <div class="btn-desc">Sample workbook from CAPHE-FIN-001 Module 2 — demonstrates instructional quality</div>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+
+    <a class="link-btn" href="caphe-university-california-alignment-guide.html"
+       style="--accent-color:var(--teal);--icon-bg:var(--teal-lt)">
+      <div class="btn-icon">📊</div>
+      <div class="btn-body">
+        <div class="btn-label">California Curriculum Alignment Guide</div>
+        <div class="btn-desc">Standards mapping for CAPHE-FIN-001 — AB 2927 topic coverage and CA financial literacy requirements</div>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+
+    <a class="link-btn" href="collection-c/first-paycheck-explainer.html"
+       style="--accent-color:var(--kammy);--icon-bg:rgba(200,94,58,.18)">
+      <div class="btn-icon">💵</div>
+      <div class="btn-body">
+        <div class="btn-label">Your First Paycheck Explainer</div>
+        <div class="btn-desc">Free student resource — how to read a pay stub, deductions, and take-home pay explained</div>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+
+  </div>
+
+  <!-- Course -->
+  <div class="section-label">Course &amp; Curriculum</div>
+  <div class="links">
+
+    <a class="link-btn" href="fin001-syllabus.html"
+       style="--accent-color:var(--teal);--icon-bg:var(--teal-lt)">
+      <div class="btn-icon">🎓</div>
+      <div class="btn-body">
+        <div class="btn-label">CAPHE-FIN-001 Syllabus</div>
+        <div class="btn-desc">Official syllabus for Financial Literacy Foundations: Budgeting &amp; Your First Paycheck</div>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+
+    <a class="link-btn" href="collection-b/m02-slide-deck.html"
+       style="--accent-color:var(--gold);--icon-bg:var(--gold-lt)">
+      <div class="btn-icon">📽</div>
+      <div class="btn-body">
+        <div class="btn-label">M02 Course Slide Deck</div>
+        <div class="btn-desc">Presentation slides for the budgeting and your first paycheck module</div>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+
+    <a class="link-btn" href="collection-a/13-topics-explained.html"
+       style="--accent-color:var(--zari);--icon-bg:rgba(75,171,110,.18)">
+      <div class="btn-icon">🗂</div>
+      <div class="btn-body">
+        <div class="btn-label">13 Financial Topics Explained</div>
+        <div class="btn-desc">California personal finance topic reference — budgeting through entrepreneurship</div>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+
+  </div>
+
+  <!-- Educator Tools -->
+  <div class="section-label">Educator Tools</div>
+  <div class="links">
+
+    <a class="link-btn" href="instructor/m02-facilitation-guide.html"
+       style="--accent-color:var(--ayden);--icon-bg:rgba(123,111,173,.18)">
+      <div class="btn-icon">🧑‍🏫</div>
+      <div class="btn-body">
+        <div class="btn-label">Instructor Facilitation Guide</div>
+        <div class="btn-desc">Complete teaching guide for CAPHE-FIN-001 — pilot+ resource</div>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+
+    <a class="link-btn" href="collection-b/sample-lesson-planner.html"
+       style="--accent-color:var(--teal);--icon-bg:var(--teal-lt)">
+      <div class="btn-icon">📅</div>
+      <div class="btn-body">
+        <div class="btn-label">M02 Lesson Planner</div>
+        <div class="btn-desc">Unit lesson plan sample — objectives, instructional sequence, activity timing</div>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+
+    <a class="link-btn" href="collection-d/m02-institutional-overview.html"
+       style="--accent-color:var(--gold);--icon-bg:var(--gold-lt)">
+      <div class="btn-icon">🏫</div>
+      <div class="btn-body">
+        <div class="btn-label">Institutional Overview</div>
+        <div class="btn-desc">M02 overview for administrators — course structure, compliance, delivery pathways</div>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+
+    <a class="link-btn" href="collection-d/school-readiness-checklist.html"
+       style="--accent-color:var(--zari);--icon-bg:rgba(75,171,110,.18)">
+      <div class="btn-icon">✅</div>
+      <div class="btn-body">
+        <div class="btn-label">School Readiness Checklist</div>
+        <div class="btn-desc">Pre-implementation checklist for schools planning a financial literacy pilot</div>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+
+  </div>
+
+  <!-- Activities & Assessments -->
+  <div class="section-label">Student Activities &amp; Assessments</div>
+  <div class="links">
+
+    <a class="link-btn" href="activities/m02-budget-builder.html"
+       style="--accent-color:var(--teal);--icon-bg:var(--teal-lt)">
+      <div class="btn-icon">📊</div>
+      <div class="btn-body">
+        <div class="btn-label">Budget Builder Activity</div>
+        <div class="btn-desc">Interactive budgeting exercise for Unit 2 — apply the 50/30/20 framework</div>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+
+    <a class="link-btn" href="activities/m02-capstone-project.html"
+       style="--accent-color:var(--gold);--icon-bg:var(--gold-lt)">
+      <div class="btn-icon">🎯</div>
+      <div class="btn-body">
+        <div class="btn-label">Capstone Project</div>
+        <div class="btn-desc">End-of-course cumulative project — personal financial plan and presentation</div>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+
+    <a class="link-btn" href="assessments/m02-final-assessment.html"
+       style="--accent-color:var(--kammy);--icon-bg:rgba(200,94,58,.18)">
+      <div class="btn-icon">📝</div>
+      <div class="btn-body">
+        <div class="btn-label">Final Assessment</div>
+        <div class="btn-desc">CAPHE-FIN-001 final course assessment — available for authorized instructors</div>
+      </div>
+      <div class="btn-arrow">→</div>
+    </a>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="foot">
+    Caphè University · Financial Literacy. Modern Learning. Institutional Partnerships.<br>
+    CAPHE-FIN-001 · California AB 2927 Curriculum-Ready · 2026<br>
+    <span style="display:block;margin-top:8px">Zo Valentine — Instructional Learning Systems Designer</span>
+  </div>
+
+</div>
+</body>
+</html>

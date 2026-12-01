@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Headless LX — Strategy Map</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap">
+<style>
+:root {
+  --espresso:    #2c1810;
+  --copper:      #b07d4f;
+  --gold:        #d4a76a;
+  --gold-light:  #e8c990;
+  --cream:       #faf6f0;
+  --warm-white:  #fff9f4;
+  --fog:         #8a7968;
+  --border:      #e8ddd0;
+  --forest:      #173f35;
+  --forest-soft: #285c4d;
+  --sage:        #dce5d9;
+  --ink:         #202b27;
+
+  /* character accents */
+  --zoey:  #D96F91;
+  --ayden: #1C6049;
+  --zari:  #D6A329;
+  --keito: #3478B9;
+
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans:  'DM Sans', system-ui, sans-serif;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  font-family: var(--sans);
+  background: var(--warm-white);
+  color: var(--espresso);
+  line-height: 1.65;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 0 5rem;
+}
+
+/* ── Doc header ── */
+.doc-header {
+  background: var(--espresso);
+  color: var(--cream);
+  padding: 2.5rem 2.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.doc-header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 80% 50%, rgba(176,125,79,.2) 0%, transparent 68%);
+  pointer-events: none;
+}
+.doc-header-row {
+  display: flex; align-items: center; gap: .75rem; margin-bottom: 1.5rem;
+}
+.logo-mark {
+  width: 38px; height: 38px; background: var(--copper); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.logo-mark span { color: var(--espresso); font-family: var(--serif); font-size: 1rem; font-weight: 700; }
+.doc-brand { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.doc-title { font-family: var(--serif); font-size: 2rem; color: var(--cream); line-height: 1.2; margin-bottom: .5rem; }
+.doc-subtitle { font-size: .9rem; color: rgba(250,246,240,.65); }
+.doc-meta { display: flex; gap: 2rem; margin-top: 1.5rem; flex-wrap: wrap; }
+.doc-meta-item { font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; color: rgba(250,246,240,.5); }
+.doc-meta-item strong { color: var(--gold); display: block; font-size: .82rem; letter-spacing: 0; text-transform: none; margin-top: 2px; }
+
+/* ── TOC pill nav ── */
+.toc-nav {
+  display: flex; flex-wrap: wrap; gap: .5rem;
+  padding: 1.25rem 2.5rem;
+  background: rgba(44,24,16,.04);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 10;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: rgba(255,249,244,.92);
+}
+.toc-nav a {
+  font-size: .72rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 20px;
+  background: rgba(44,24,16,.06); color: var(--fog);
+  text-decoration: none; border: 1px solid transparent;
+  transition: .15s;
+}
+.toc-nav a:hover { background: var(--espresso); color: var(--cream); }
+
+/* ── Section ── */
+.section {
+  padding: 2.5rem 2.5rem 0;
+}
+.section + .section { padding-top: 2rem; }
+
+.section-eyebrow {
+  font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--copper); margin-bottom: .5rem;
+  display: flex; align-items: center; gap: .5rem;
+}
+.section-eyebrow::before {
+  content: ''; display: inline-block;
+  width: 20px; height: 2px; background: var(--copper);
+}
+.section-title {
+  font-family: var(--serif); font-size: 1.5rem; color: var(--espresso);
+  margin-bottom: 1rem; line-height: 1.25;
+}
+.section-body { font-size: .92rem; color: var(--espresso); }
+.section-body p + p { margin-top: .75rem; }
+
+.divider {
+  height: 1px; background: var(--border);
+  margin: 2rem 2.5rem 0;
+}
+
+/* ── Cards / tiles ── */
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.tile {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+}
+.tile-label {
+  font-size: .68rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--copper); margin-bottom: .4rem;
+}
+.tile-value { font-size: .88rem; color: var(--espresso); line-height: 1.5; }
+
+/* ── Layer diagram ── */
+.layer-stack { display: flex; flex-direction: column; gap: .5rem; margin-top: 1.25rem; }
+.layer {
+  display: flex; align-items: stretch;
+  border-radius: 8px; overflow: hidden;
+  border: 1px solid var(--border);
+}
+.layer-tag {
+  width: 110px; flex-shrink: 0;
+  background: var(--espresso); color: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .68rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  padding: .6rem .5rem; text-align: center; line-height: 1.3;
+}
+.layer-body {
+  flex: 1; padding: .65rem 1rem;
+  background: var(--cream);
+  font-size: .84rem; color: var(--espresso);
+}
+.layer-body strong { color: var(--forest); }
+.layer-body .note { font-size: .75rem; color: var(--fog); margin-top: 2px; }
+
+.layer.layer-ui    .layer-tag { background: var(--forest); color: var(--sage); }
+.layer.layer-api   .layer-tag { background: #2a3d35; color: var(--gold); }
+.layer.layer-data  .layer-tag { background: #1a2820; color: var(--gold-light); }
+.layer.layer-asset .layer-tag { background: var(--copper); color: var(--cream); }
+
+/* ── Route table ── */
+.route-table { width: 100%; border-collapse: collapse; margin-top: 1.25rem; font-size: .84rem; }
+.route-table th {
+  text-align: left; padding: .5rem .75rem;
+  background: var(--espresso); color: var(--gold);
+  font-size: .7rem; letter-spacing: .06em; text-transform: uppercase;
+}
+.route-table td { padding: .55rem .75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+.route-table tr:nth-child(even) td { background: var(--cream); }
+.route-table td:first-child { font-family: monospace; font-size: .8rem; color: var(--forest); }
+.route-table td:last-child { color: var(--fog); font-size: .8rem; }
+.badge {
+  display: inline-block; padding: 1px 7px; border-radius: 20px; font-size: .65rem;
+  font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+  margin-left: 4px; vertical-align: middle;
+}
+.badge-public  { background: rgba(23,63,53,.1); color: var(--forest); }
+.badge-auth    { background: rgba(52,120,185,.12); color: #3478B9; }
+.badge-mvp     { background: rgba(176,125,79,.15); color: var(--copper); }
+
+/* ── Character row ── */
+.char-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+.char-card {
+  flex: 1; min-width: 160px;
+  border-radius: 10px; overflow: hidden;
+  border: 1px solid var(--border);
+}
+.char-card-top {
+  padding: .75rem 1rem .5rem;
+  font-family: var(--serif); font-size: 1.05rem; font-weight: 600;
+  color: #fff;
+}
+.char-card-body { padding: .6rem 1rem .9rem; background: var(--cream); font-size: .78rem; color: var(--espresso); }
+.char-card-body .trait { color: var(--fog); font-size: .72rem; }
+.char-card-body .lesson { font-weight: 600; margin-top: .35rem; color: var(--forest); }
+
+/* ── Moodle snapshot ── */
+.moodle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.25rem; }
+.moodle-col { background: var(--cream); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.1rem; }
+.moodle-col h4 { font-size: .78rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--copper); margin-bottom: .6rem; }
+.moodle-col ul { list-style: none; display: flex; flex-direction: column; gap: .3rem; }
+.moodle-col li { font-size: .83rem; padding-left: 1.1rem; position: relative; }
+.moodle-col li::before { content: '→'; position: absolute; left: 0; color: var(--gold); }
+.moodle-col.keep { border-color: rgba(23,63,53,.3); }
+.moodle-col.replace { border-color: rgba(176,125,79,.3); }
+.moodle-col.keep h4   { color: var(--forest); }
+.moodle-col.replace h4 { color: var(--copper); }
+
+/* ── Phase timeline ── */
+.phase-list { display: flex; flex-direction: column; gap: 0; margin-top: 1.25rem; }
+.phase {
+  display: grid; grid-template-columns: 100px 1fr;
+  gap: 0;
+  position: relative;
+}
+.phase::before {
+  content: ''; position: absolute;
+  left: 46px; top: 36px; bottom: -1px; width: 2px;
+  background: var(--border);
+}
+.phase:last-child::before { display: none; }
+.phase-num {
+  display: flex; flex-direction: column; align-items: center;
+  padding-top: 4px;
+}
+.phase-dot {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--espresso); color: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .78rem; font-weight: 700;
+  position: relative; z-index: 1;
+  flex-shrink: 0;
+}
+.phase-dot.mvp { background: var(--forest); }
+.phase-body { padding: 0 0 1.75rem 0; }
+.phase-label {
+  font-size: .68rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--fog); margin-bottom: .2rem;
+}
+.phase-title { font-family: var(--serif); font-size: 1rem; color: var(--espresso); margin-bottom: .3rem; }
+.phase-desc { font-size: .82rem; color: var(--fog); line-height: 1.55; }
+.phase-mvp-badge {
+  display: inline-block; padding: 2px 8px; background: var(--forest);
+  color: var(--sage); font-size: .65rem; font-weight: 600; border-radius: 4px;
+  letter-spacing: .05em; text-transform: uppercase; margin-left: .4rem; vertical-align: middle;
+}
+
+/* ── File tree ── */
+.filetree {
+  font-family: monospace; font-size: .8rem;
+  background: #1a1208; color: #d4b896;
+  border-radius: 10px; padding: 1.25rem 1.5rem;
+  line-height: 1.8; margin-top: 1.25rem;
+  overflow-x: auto;
+}
+.filetree .dir  { color: var(--gold-light); }
+.filetree .file { color: #bcd4c0; }
+.filetree .note { color: rgba(212,167,106,.45); }
+.filetree .mvp  { color: var(--gold); font-weight: 700; }
+
+/* ── Status pill ── */
+.status { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; }
+.pill {
+  font-size: .7rem; font-weight: 500; letter-spacing: .04em;
+  padding: 3px 10px; border-radius: 20px;
+}
+.pill-done    { background: rgba(23,63,53,.12); color: var(--forest); border: 1px solid rgba(23,63,53,.2); }
+.pill-ready   { background: rgba(176,125,79,.12); color: var(--copper); border: 1px solid rgba(176,125,79,.2); }
+.pill-pending { background: rgba(44,24,16,.07); color: var(--fog); border: 1px solid var(--border); }
+
+@media (max-width: 600px) {
+  .doc-header, .section, .toc-nav { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .divider { margin-left: 1.25rem; margin-right: 1.25rem; }
+  .moodle-grid { grid-template-columns: 1fr; }
+  .char-card { min-width: 140px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<header class="doc-header">
+  <div class="doc-header-row">
+    <div class="logo-mark"><span>Cᴴ</span></div>
+    <div class="doc-brand">Caphè University · Internal Strategy</div>
+  </div>
+  <h1 class="doc-title">Headless Learning Experience<br>Strategy Map</h1>
+  <p class="doc-subtitle">Aligning the Vercel website, React LX app, character engine and Moodle backend for the MVP course</p>
+  <div class="doc-meta">
+    <div class="doc-meta-item">Status<strong>Strategy · Pre-implementation</strong></div>
+    <div class="doc-meta-item">MVP Course<strong>Budgeting &amp; Your First Paycheck</strong></div>
+    <div class="doc-meta-item">Website<strong>capheuniversity.tech</strong></div>
+    <div class="doc-meta-item">Date<strong>2026-11-21</strong></div>
+  </div>
+</header>
+
+<!-- ── TOC ── -->
+<nav class="toc-nav" aria-label="Document sections">
+  <a href="#context">Context</a>
+  <a href="#integration">Integration</a>
+  <a href="#headless-map">Headless UI Map</a>
+  <a href="#moodle-snapshot">Moodle Snapshot</a>
+  <a href="#characters">Characters × MVP</a>
+  <a href="#phases">Phases</a>
+  <a href="#directory">Directory</a>
+</nav>
+
+
+<!-- ════════════════════════════════════
+     §1 CONTEXT MAPPING
+════════════════════════════════════ -->
+<section class="section" id="context">
+  <div class="section-eyebrow">01</div>
+  <h2 class="section-title">Context Mapping</h2>
+  <div class="section-body">
+    <p>Caphè University currently runs as two separate concerns that share a brand but not a runtime. The <strong>public website</strong> is a deployed static site on Vercel (HTML/CSS/JS). The <strong>learning backend</strong> is Moodle — a full LMS storing course structure, enrollment, grades and progress. The gap between them is the problem this strategy closes.</p>
+    <p>The pivot: replace Moodle's default learner-facing UI with a custom <strong>headless React frontend</strong> that presents Moodle data through the Caphè visual identity, character system and design language. Moodle becomes a pure data layer. The public site and learning app share the same design tokens and deploy to the same Vercel project.</p>
+  </div>
+
+  <div class="tile-grid">
+    <div class="tile">
+      <div class="tile-label">Current — Public Site</div>
+      <div class="tile-value">Static HTML/CSS/JS<br>Hosted: Vercel (<code>capheuniversity.tech</code>)<br>Pages: index, teachers<br>API: FastAPI on EC2 → migrating</div>
+    </div>
+    <div class="tile">
+      <div class="tile-label">Current — LMS Backend</div>
+      <div class="tile-value">Moodle (native UI exposed)<br>Content: CAPHE-FIN-001 course<br>Records: enrollment, grades, completion<br>Gap: no Caphè brand, no characters</div>
+    </div>
+    <div class="tile">
+      <div class="tile-label">Target — Headless LX</div>
+      <div class="tile-value">React + TypeScript + Vite<br>Two apps: <code>website</code> + <code>learning</code><br>Shared design tokens + character engine<br>Moodle = storage only</div>
+    </div>
+    <div class="tile">
+      <div class="tile-label">MVP Scope</div>
+      <div class="tile-value">Course: Budgeting &amp; First Paycheck<br>Character: Zoey (lead) + Ayden, Zari, Keito<br>Lessons: 4 units<br>Gate: Vercel static → LX app</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ════════════════════════════════════
+     §2 INTEGRATION STRATEGY
+════════════════════════════════════ -->
+<section class="section" id="integration">
+  <div class="section-eyebrow">02</div>
+  <h2 class="section-title">Integration Strategy</h2>
+  <div class="section-body">
+    <p>The architecture follows a strict layer separation: the React frontend never touches Moodle's database directly. All LMS data flows through a FastAPI integration layer that translates Moodle Web Services into clean API contracts. The character engine is entirely independent of both — it reacts to lesson events fired by the React classroom, not Moodle.</p>
+  </div>
+
+  <div class="layer-stack">
+    <div class="layer layer-ui">
+      <div class="layer-tag">React LX UI</div>
+      <div class="layer-body">
+        <strong>apps/website + apps/learning</strong> — Vercel deployment, same project as current site
+        <div class="note">Renders content, characters, activities. Auth gates /learn/* routes. No direct Moodle calls.</div>
+      </div>
+    </div>
+    <div class="layer layer-asset">
+      <div class="layer-tag">Character Engine</div>
+      <div class="layer-body">
+        <strong>packages/character-engine</strong> — React/TypeScript, pose+expression state machine
+        <div class="note">CharacterEngine → CharacterStage → lesson events. Completely decoupled from Moodle. Assets served from /public/characters/.</div>
+      </div>
+    </div>
+    <div class="layer layer-api">
+      <div class="layer-tag">FastAPI Layer</div>
+      <div class="layer-body">
+        <strong>website-api / (future: lx-api)</strong> — currently <code>capheuniversity.tech/api/*</code> via Vercel rewrite
+        <div class="note">Exposes: /api/v1/learning/courses, /me/progress, /enrollments, /activities/:id/complete. Moodle token stays server-side only.</div>
+      </div>
+    </div>
+    <div class="layer layer-data">
+      <div class="layer-tag">Moodle WS</div>
+      <div class="layer-body">
+        <strong>Moodle Web Services</strong> — course catalog, enrollment, grades, completion, SCORM progress
+        <div class="note">Source of truth for all learning records. Never exposed directly to the browser. Moodle UI remains disabled for enrolled learners.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tile-grid" style="margin-top:1.25rem;">
+    <div class="tile">
+      <div class="tile-label">Lead-to-Enrollment Gate</div>
+      <div class="tile-value">teachers.html intake → <code>POST /api/v1/leads</code> → n8n workflow → Moodle enrollment trigger</div>
+    </div>
+    <div class="tile">
+      <div class="tile-label">Auth Flow</div>
+      <div class="tile-value">FastAPI issues JWT from Moodle token. React app holds JWT. /learn/* routes require valid token.</div>
+    </div>
+    <div class="tile">
+      <div class="tile-label">Progress Sync</div>
+      <div class="tile-value">Classroom fires <code>activity.completed</code> → <code>POST /api/v1/activities/:id/complete</code> → Moodle grade/completion write-back</div>
+    </div>
+    <div class="tile">
+      <div class="tile-label">Mock-first Dev</div>
+      <div class="tile-value">API client interface stays identical. Swap <code>VITE_USE_MOCK=true</code> to decouple UI dev from live Moodle.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ════════════════════════════════════
+     §3 HEADLESS UI MAP
+════════════════════════════════════ -->
+<section class="section" id="headless-map">
+  <div class="section-eyebrow">03</div>
+  <h2 class="section-title">Headless UI Map</h2>
+  <div class="section-body">
+    <p>Two separate Vite apps share the same monorepo, the same design tokens and the same Vercel deployment. The <strong>website app</strong> is public and acquisition-focused. The <strong>learning app</strong> is authenticated and experience-focused. They are linked at the navigation boundary — a "Start learning" CTA on the public site opens the learning shell.</p>
+  </div>
+
+  <table class="route-table">
+    <thead>
+      <tr>
+        <th>Route</th>
+        <th>App</th>
+        <th>Page / Component</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>/</td>
+        <td><span class="badge badge-public">Public</span></td>
+        <td>HomePage</td>
+        <td>Current index.html — migrate</td>
+      </tr>
+      <tr>
+        <td>/curriculum</td>
+        <td><span class="badge badge-public">Public</span></td>
+        <td>CurriculumPage</td>
+        <td>Headless front for Moodle catalog <span class="badge badge-mvp">MVP</span></td>
+      </tr>
+      <tr>
+        <td>/resources</td>
+        <td><span class="badge badge-public">Public</span></td>
+        <td>TeacherResourcesPage</td>
+        <td>Current teachers.html — migrate</td>
+      </tr>
+      <tr>
+        <td>/services</td>
+        <td><span class="badge badge-public">Public</span></td>
+        <td>ServicesPage</td>
+        <td>Institutional + sponsor forms</td>
+      </tr>
+      <tr>
+        <td>/learn</td>
+        <td><span class="badge badge-auth">Auth</span></td>
+        <td>DashboardPage</td>
+        <td>Learner home, enrolled courses</td>
+      </tr>
+      <tr>
+        <td>/learn/courses/:slug</td>
+        <td><span class="badge badge-auth">Auth</span></td>
+        <td>CoursePage</td>
+        <td>Outline, units, start CTA <span class="badge badge-mvp">MVP</span></td>
+      </tr>
+      <tr>
+        <td>/learn/classroom/:lessonId</td>
+        <td><span class="badge badge-auth">Auth</span></td>
+        <td>ClassroomPage</td>
+        <td>CharacterStage + video + activity <span class="badge badge-mvp">MVP</span></td>
+      </tr>
+      <tr>
+        <td>/learn/practice/:activityId</td>
+        <td><span class="badge badge-auth">Auth</span></td>
+        <td>PracticePage</td>
+        <td>H5P or custom activity component</td>
+      </tr>
+      <tr>
+        <td>/learn/simulation/:id</td>
+        <td><span class="badge badge-auth">Auth</span></td>
+        <td>SimulationPage</td>
+        <td>BudgetScene (Phaser) — post-MVP</td>
+      </tr>
+      <tr>
+        <td>/learn/progress</td>
+        <td><span class="badge badge-auth">Auth</span></td>
+        <td>ProgressPage</td>
+        <td>Moodle completion data</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top:1.5rem;" class="section-body">
+    <p><strong>Classroom page layout (MVP):</strong> The digital classroom renders in three regions — a character stage (left panel, 30%), a lesson content area (center, 50%) and an activity/progress panel (right, 20%). On mobile, they stack vertically. The character stage fires events via the CharacterEngine on lesson milestones; the content area streams Moodle SCORM/H5P activities; the right panel tracks unit progress and navigation.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ════════════════════════════════════
+     §4 MOODLE DESIGN SNAPSHOT
+════════════════════════════════════ -->
+<section class="section" id="moodle-snapshot">
+  <div class="section-eyebrow">04</div>
+  <h2 class="section-title">Current Moodle Design Snapshot</h2>
+  <div class="section-body">
+    <p>Moodle's default theme is visually disconnected from the Caphè brand and the character system. The strategy splits Moodle's responsibilities cleanly: everything it does well (record-keeping, activity grading, SCORM completion, enrollment) it keeps. Everything visible to the learner moves to the React LX frontend.</p>
+  </div>
+
+  <div class="moodle-grid">
+    <div class="moodle-col keep">
+      <h4>Keep in Moodle</h4>
+      <ul>
+        <li>Course catalog + content authoring</li>
+        <li>Enrollment management</li>
+        <li>Grade + completion records</li>
+        <li>SCORM / H5P activity hosting</li>
+        <li>Progress tracking (completion state)</li>
+        <li>Learner records / audit trail</li>
+        <li>Certificate generation</li>
+        <li>Instructor admin (gradebook)</li>
+      </ul>
+    </div>
+    <div class="moodle-col replace">
+      <h4>Replace with React LX</h4>
+      <ul>
+        <li>Default Moodle theme (Boost/Classic)</li>
+        <li>Moodle course navigation shell</li>
+        <li>Activity page wrappers</li>
+        <li>Learner-facing progress views</li>
+        <li>Notifications + messaging UI</li>
+        <li>Course catalog/browse page</li>
+        <li>Dashboard (my courses)</li>
+        <li>All character/persona presentation</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tile-grid" style="margin-top:1rem;">
+    <div class="tile">
+      <div class="tile-label">Moodle Access Point</div>
+      <div class="tile-value">Learners never see Moodle URL. All routes surface through <code>capheuniversity.tech/learn/*</code></div>
+    </div>
+    <div class="tile">
+      <div class="tile-label">Token Scope</div>
+      <div class="tile-value">Moodle token stored server-side in FastAPI. React app holds JWT only. No Moodle session in browser.</div>
+    </div>
+    <div class="tile">
+      <div class="tile-label">Current MVP Course</div>
+      <div class="tile-value">CAPHE-FIN-001 · Module 02 — Budgeting &amp; Independent Living. 4 units. AB 2927 aligned. Already fully authored.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ════════════════════════════════════
+     §5 CHARACTERS × MVP COURSE
+════════════════════════════════════ -->
+<section class="section" id="characters">
+  <div class="section-eyebrow">05</div>
+  <h2 class="section-title">Characters × MVP Course</h2>
+  <div class="section-body">
+    <p>The four characters are assigned across the four units of Budgeting &amp; Your First Paycheck. Each character leads their unit's classroom page as the primary guide. The CharacterEngine fires reactions to lesson events — no Moodle involvement in character behavior.</p>
+  </div>
+
+  <div class="char-row">
+    <div class="char-card">
+      <div class="char-card-top" style="background: var(--zoey);">Zoey</div>
+      <div class="char-card-body">
+        <div class="trait">Curious · Confident · Encouraging</div>
+        <div class="lesson">Unit 1 — Understanding Your First Paycheck</div>
+        <div class="trait" style="margin-top:.3rem;">Introduces gross pay, net pay, deductions</div>
+      </div>
+    </div>
+    <div class="char-card">
+      <div class="char-card-top" style="background: var(--ayden);">Ayden</div>
+      <div class="char-card-body">
+        <div class="trait">Analytical · Focused · Supportive</div>
+        <div class="lesson">Unit 2 — Comparing Banking Options</div>
+        <div class="trait" style="margin-top:.3rem;">Account features, fees, trade-offs</div>
+      </div>
+    </div>
+    <div class="char-card">
+      <div class="char-card-top" style="background: var(--zari);">Zari</div>
+      <div class="char-card-body">
+        <div class="trait">Creative · Expressive · Resourceful</div>
+        <div class="lesson">Unit 3 — Building Your First Budget</div>
+        <div class="trait" style="margin-top:.3rem;">Income allocation, 50/30/20 method</div>
+      </div>
+    </div>
+    <div class="char-card">
+      <div class="char-card-top" style="background: var(--keito);">Keito</div>
+      <div class="char-card-body">
+        <div class="trait">Logical · Innovative · Thoughtful</div>
+        <div class="lesson">Unit 4 — Making Financial Decisions</div>
+        <div class="trait" style="margin-top:.3rem;">Trade-offs, unexpected expenses</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-body" style="margin-top:1.25rem;">
+    <p><strong>Asset gate for MVP:</strong> Characters need authored SVG/WEBP assets before the classroom page can render. The runtime (CharacterEngine, CharacterStage, useCharacter) is complete in <code>char-production.md</code>. The blocker is production asset delivery — 8 poses × 4 characters = 32 WEBP exports minimum. Placeholder SVGs will stub the stage during UI development; real assets slot in without code changes.</p>
+    <p style="margin-top:.75rem;"><strong>Phase 1 character runtime</strong> (pre-generated statics) is sufficient for the MVP classroom. Rive/skeletal animation is Phase 3+.</p>
+  </div>
+
+  <div class="status">
+    <span class="pill pill-done">Runtime spec: complete</span>
+    <span class="pill pill-done">TypeScript types: complete</span>
+    <span class="pill pill-done">CharacterEngine: complete</span>
+    <span class="pill pill-done">CharacterStage: complete</span>
+    <span class="pill pill-ready">Asset directory: scaffolded</span>
+    <span class="pill pill-pending">Master SVGs: not yet authored</span>
+    <span class="pill pill-pending">Pose exports: not yet produced</span>
+    <span class="pill pill-pending">character.json manifests: not yet written</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ════════════════════════════════════
+     §6 PHASE PLAN
+════════════════════════════════════ -->
+<section class="section" id="phases">
+  <div class="section-eyebrow">06</div>
+  <h2 class="section-title">Implementation Phases</h2>
+  <div class="section-body">
+    <p>Phases are ordered by dependency. Character assets are the longest-lead item and can be produced in parallel with Phase 1–2 engineering. The MVP demo requires Phases 1–3 complete with mock data; live Moodle connection is Phase 4.</p>
+  </div>
+
+  <div class="phase-list">
+    <div class="phase">
+      <div class="phase-num"><div class="phase-dot mvp">1</div></div>
+      <div class="phase-body">
+        <div class="phase-label">Foundation <span class="phase-mvp-badge">MVP</span></div>
+        <div class="phase-title">Vite monorepo + design system + API client</div>
+        <div class="phase-desc">Scaffold <code>curriculum_engine/lx/</code> as Vite workspace. Install React 19, TypeScript, React Router. Port design tokens from deliverables palette. Build API client with mock-data flag. Wire Vercel deploy to output both apps.</div>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-num"><div class="phase-dot mvp">2</div></div>
+      <div class="phase-body">
+        <div class="phase-label">Public website migration <span class="phase-mvp-badge">MVP</span></div>
+        <div class="phase-title">Migrate index.html + teachers.html to React</div>
+        <div class="phase-desc">Port current static pages into <code>apps/website</code>. Curriculum page (headless Moodle catalog front) is the new primary addition. All existing lead intake forms remain wired to <code>/api/v1/leads</code>.</div>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-num"><div class="phase-dot mvp">3</div></div>
+      <div class="phase-body">
+        <div class="phase-label">Learning classroom — mock data <span class="phase-mvp-badge">MVP</span></div>
+        <div class="phase-title">ClassroomPage + CharacterStage + CAPHE-FIN-001</div>
+        <div class="phase-desc">Implement <code>/learn/classroom/:lessonId</code> with CharacterEngine. Load Zoey for Unit 1. Wire lesson events (started, correct, incorrect, completed) to character reactions. Use mock course data. BudgetScene simulation stubbed. Character assets: placeholder SVGs first, real WEBP on delivery.</div>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-num"><div class="phase-dot">4</div></div>
+      <div class="phase-body">
+        <div class="phase-label">Character asset production</div>
+        <div class="phase-title">Master SVGs → pose/expression WEBP exports</div>
+        <div class="phase-desc">Commission or produce: 4 character master SVGs (layered, Figma or Inkscape). Export 8 poses + 6 expressions per character. Write <code>character.json</code> manifests. Drop into <code>public/characters/*/</code> — no code changes needed.</div>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-num"><div class="phase-dot">5</div></div>
+      <div class="phase-body">
+        <div class="phase-label">Moodle live connection</div>
+        <div class="phase-title">FastAPI ↔ Moodle Web Services</div>
+        <div class="phase-desc">Implement <code>GET /api/v1/learning/*</code> and <code>POST /activities/:id/complete</code> against real Moodle. Enable auth flow. Swap <code>VITE_USE_MOCK=false</code>. No React changes required.</div>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-num"><div class="phase-dot">6</div></div>
+      <div class="phase-body">
+        <div class="phase-label">Advanced animation + simulation</div>
+        <div class="phase-title">Rive characters + BudgetScene Phaser</div>
+        <div class="phase-desc">Upgrade CharacterEngine to Rive skeletal runtime for smooth transitions. Implement BudgetScene simulation in Phaser 3. Add H5P activity adapter for existing Moodle H5P content.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ════════════════════════════════════
+     §7 DIRECTORY PREP
+════════════════════════════════════ -->
+<section class="section" id="directory">
+  <div class="section-eyebrow">07</div>
+  <h2 class="section-title">Directory Structure — Scaffolded</h2>
+  <div class="section-body">
+    <p>The <code>curriculum_engine/lx/</code> directory is now scaffolded. File placement map below. Directories marked <span style="color:var(--gold);font-weight:600;">gold</span> are MVP-critical; others are staged for later phases.</p>
+  </div>
+
+  <div class="filetree">
+<span class="dir">curriculum_engine/lx/</span>
+├── <span class="dir mvp">apps/</span>
+│   ├── <span class="dir mvp">website/</span>               <span class="note"># React port of current static site</span>
+│   │   ├── <span class="file">index.html</span>
+│   │   ├── <span class="file">vite.config.ts</span>
+│   │   └── <span class="dir">src/</span>
+│   │       ├── <span class="dir">pages/</span>              <span class="note"># HomePage, CurriculumPage, TeacherResourcesPage</span>
+│   │       └── <span class="dir">components/</span>
+│   └── <span class="dir mvp">learning/</span>              <span class="note"># Authenticated LX app</span>
+│       ├── <span class="file">index.html</span>
+│       ├── <span class="file">vite.config.ts</span>
+│       └── <span class="dir">src/</span>
+│           ├── <span class="dir mvp">pages/</span>              <span class="note"># DashboardPage, CoursePage, ClassroomPage ← MVP</span>
+│           ├── <span class="dir mvp">classroom/</span>          <span class="note"># CharacterStage, lesson layout</span>
+│           └── <span class="dir">activities/</span>         <span class="note"># H5P adapter, Phaser entry</span>
+├── <span class="dir">packages/</span>
+│   ├── <span class="dir mvp">character-engine/</span>      <span class="note"># From char-production.md — ready to implement</span>
+│   │   └── <span class="dir">src/</span>
+│   │       ├── <span class="dir">characters/</span>         <span class="note"># types.ts, registry.ts, CharacterEngine.ts, useCharacter.ts</span>
+│   │       ├── <span class="dir">classroom/</span>          <span class="note"># CharacterStage.tsx, character-stage.css</span>
+│   │       └── <span class="dir">integration/</span>        <span class="note"># lessonCharacterEvents.ts</span>
+│   ├── <span class="dir mvp">design-system/</span>         <span class="note"># tokens.css — shared by both apps</span>
+│   ├── <span class="dir">course-components/</span>     <span class="note"># Shared lesson UI atoms</span>
+│   └── <span class="dir">api-client/</span>            <span class="note"># Mock-first; swaps to live FastAPI</span>
+├── <span class="dir mvp">public/</span>
+│   └── <span class="dir mvp">characters/</span>
+│       ├── <span class="dir mvp">zoey/</span>               <span class="note"># poses/ expressions/ source/ character.json ← ASSET BLOCKER</span>
+│       ├── <span class="dir">ayden/</span>
+│       ├── <span class="dir">zari/</span>
+│       └── <span class="dir">keito/</span>
+├── <span class="dir">docs/</span>
+│   └── <span class="file mvp">HEADLESS-LX-STRATEGY.html</span>  <span class="note"># ← this file</span>
+└── <span class="file">package.json</span>               <span class="note"># pnpm workspace root</span>
+  </div>
+
+  <div class="tile-grid" style="margin-top:1.25rem;">
+    <div class="tile">
+      <div class="tile-label">What goes in first</div>
+      <div class="tile-value">Phase 1: <code>package.json</code> (pnpm workspace), <code>vite.config.ts</code> for both apps, <code>design-system/tokens.css</code></div>
+    </div>
+    <div class="tile">
+      <div class="tile-label">Character assets slot-in</div>
+      <div class="tile-value">Drop WEBP exports into <code>public/characters/[id]/poses/[pose].webp</code> — registry.ts auto-resolves. No code changes.</div>
+    </div>
+    <div class="tile">
+      <div class="tile-label">Vercel config</div>
+      <div class="tile-value">Add second <code>outputDirectory</code> or sub-deployment for <code>apps/learning</code> build output. Rewrite <code>/learn/*</code> to learning app.</div>
+    </div>
+    <div class="tile">
+      <div class="tile-label">Runtime source</div>
+      <div class="tile-value">All TypeScript from <code>char-production.md</code> is implementation-ready. Copy into <code>packages/character-engine/src/</code> as Phase 3 starts.</div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

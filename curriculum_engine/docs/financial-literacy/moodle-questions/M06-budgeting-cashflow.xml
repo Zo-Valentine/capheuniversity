@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Moodle Question Bank XML — M06: Budgeting + Cash Flow
+  Course: CAPHE-FIN-001 · High School Financial Systems Foundations
+  Category: Financial Literacy / Module 06
+  Import via: Moodle Admin → Question bank → Import → Moodle XML format
+  Then add to M06 Quiz (instance id=3) via quiz editor.
+-->
+<quiz>
+
+  <!-- ── Category header ──────────────────────────────────────────────── -->
+  <question type="category">
+    <category>
+      <text>$course$/Module 06 — Budgeting + Cash Flow</text>
+    </category>
+  </question>
+
+  <!-- ── Q1: Budget definition ─────────────────────────────────────── -->
+  <question type="multichoice">
+    <name><text>M06-Q1 Budget definition</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p>What is a budget (cash-flow plan)?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty>
+    <hidden>0</hidden><single>true</single>
+    <shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[A plan that matches expected income against expected expenses over a set period, made in advance]]></text>
+      <feedback format="html"><text>Correct. A budget is a forward-looking plan — decisions are made before the month happens, not discovered after the bank account runs out.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[A record of what you spent last month]]></text>
+      <feedback format="html"><text>That describes an expense log, not a budget. A budget plans ahead; a log records the past.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[A list of things you are not allowed to buy]]></text>
+      <feedback format="html"><text>A budget is not a restriction list — it is a control system for allocating limited resources across present and future needs.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[A savings account balance]]></text>
+      <feedback format="html"><text>A savings balance is an outcome; a budget is the plan that produces it.</text></feedback>
+    </answer>
+  </question>
+
+  <!-- ── Q2: 50/30/20 needs ────────────────────────────────────────── -->
+  <question type="multichoice">
+    <name><text>M06-Q2 50/30/20 needs allocation</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Zari earns $2,400/month net. Using the 50/30/20 rule, how much should go to <strong>needs</strong> (rent, food, transport)?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty>
+    <hidden>0</hidden><single>true</single>
+    <shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[$1,200]]></text>
+      <feedback format="html"><text>50% × $2,400 = $1,200. Needs include rent, groceries, utilities, and transportation — anything you cannot safely skip.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[$720]]></text>
+      <feedback format="html"><text>$720 is 30% of $2,400 — that is the wants allocation, not needs.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[$480]]></text>
+      <feedback format="html"><text>$480 is 20% of $2,400 — that is the savings and debt-repayment allocation.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[$960]]></text>
+      <feedback format="html"><text>$960 = 40% of $2,400. The 50/30/20 rule assigns 50% to needs, not 40%.</text></feedback>
+    </answer>
+  </question>
+
+  <!-- ── Q3: Needs vs wants ────────────────────────────────────────── -->
+  <question type="multichoice">
+    <name><text>M06-Q3 Needs vs wants</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Which of the following is a <strong>want</strong> rather than a <strong>need</strong>?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty>
+    <hidden>0</hidden><single>true</single>
+    <shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[Monthly streaming subscriptions]]></text>
+      <feedback format="html"><text>Streaming services are discretionary — skipping them causes inconvenience, not real harm. That makes them a want.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Groceries]]></text>
+      <feedback format="html"><text>Food is a need. You cannot safely skip it.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Minimum credit card payment]]></text>
+      <feedback format="html"><text>Skipping the minimum payment damages your credit and triggers fees and penalty APR — that makes it a need in budget terms.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Health insurance co-pay]]></text>
+      <feedback format="html"><text>Medical costs are a need. Skipping care to save money creates larger health and financial risks later.</text></feedback>
+    </answer>
+  </question>
+
+  <!-- ── Q4: Cash-flow calculation ────────────────────────────────── -->
+  <question type="multichoice">
+    <name><text>M06-Q4 Available for variable spending</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Net income: <strong>$2,400/month</strong>. Fixed expenses: <strong>$1,400</strong>. Savings target: <strong>$200</strong>. How much is available for variable (discretionary) spending?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty>
+    <hidden>0</hidden><single>true</single>
+    <shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[$800/month (about $184/week)]]></text>
+      <feedback format="html"><text>$2,400 − $1,400 − $200 = $800. At four weeks, that is about $200/week. If spending exceeds $200/week on variable items, the monthly plan shows a deficit before the bank account does.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[$1,000/month]]></text>
+      <feedback format="html"><text>$2,400 − $1,400 = $1,000, but the $200 savings target must also be subtracted first, leaving $800.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[$600/month]]></text>
+      <feedback format="html"><text>Close, but the correct arithmetic is $2,400 − $1,400 − $200 = $800, not $600.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[$2,200/month]]></text>
+      <feedback format="html"><text>$2,200 ignores the fixed expenses. After fixed costs and savings, far less remains for discretionary spending.</text></feedback>
+    </answer>
+  </question>
+
+  <!-- ── Q5: Counterexample – balance-checking ───────────────────── -->
+  <question type="multichoice">
+    <name><text>M06-Q5 Budget counterexample</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Which behaviour <strong>does NOT</strong> count as budgeting?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty>
+    <hidden>0</hidden><single>true</single>
+    <shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[Checking your bank balance right before making a purchase]]></text>
+      <feedback format="html"><text>Checking a balance tells you what is there now, not what is already committed to upcoming bills. A real budget plans forward — this is reactive, not proactive.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Listing expected income and expenses before the month starts]]></text>
+      <feedback format="html"><text>This is exactly what a budget is — a forward-looking plan.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Tracking actual spending against plan each week]]></text>
+      <feedback format="html"><text>Weekly tracking is an important part of a budget system — it closes the feedback loop.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Setting aside a monthly fraction for irregular annual expenses]]></text>
+      <feedback format="html"><text>Reserving money monthly for annual bills (like car registration) is a hallmark of a thorough budget.</text></feedback>
+    </answer>
+  </question>
+
+  <!-- ── Q6: Irregular expenses ───────────────────────────────────── -->
+  <question type="multichoice">
+    <name><text>M06-Q6 Irregular expenses</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p>A common budget mistake is forgetting <strong>irregular expenses</strong>. Which of these is the best example of an irregular expense?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty>
+    <hidden>0</hidden><single>true</single>
+    <shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[Annual car registration, holiday gifts, and yearly subscriptions]]></text>
+      <feedback format="html"><text>These show up only a few times a year but are predictable. The fix: divide the annual cost by 12 and reserve that amount monthly so the bill never surprises you.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Monthly rent]]></text>
+      <feedback format="html"><text>Rent is a fixed recurring expense — it appears every month and is easy to plan for.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Weekly grocery shopping]]></text>
+      <feedback format="html"><text>Weekly groceries are a regular variable expense, not an irregular one.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Daily coffee]]></text>
+      <feedback format="html"><text>Daily coffee is a frequent small expense. While it adds up, it is not an example of an irregular expense that catches people off guard once a year.</text></feedback>
+    </answer>
+  </question>
+
+  <!-- ── Q7: Shortfall diagnosis ──────────────────────────────────── -->
+  <question type="multichoice">
+    <name><text>M06-Q7 Shortfall diagnosis</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Someone earns $2,400/month net, has $1,400 in fixed costs, wants to save $200, but runs out of money before the last week of the month. What is the <strong>first</strong> thing to do?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty>
+    <hidden>0</hidden><single>true</single>
+    <shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[Track every dollar spent for 30 days to find where the $800 variable budget is leaking]]></text>
+      <feedback format="html"><text>$2,400 − $1,400 − $200 = $800 for variable spending (~$184/week). If the money runs out early, the 30-day log shows the exact overspend category. Diagnosis before action.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Take out a personal loan to cover next month]]></text>
+      <feedback format="html"><text>Borrowing without understanding the root cause just adds interest charges to the same underlying problem.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Stop saving — redirect the $200 to spending]]></text>
+      <feedback format="html"><text>Eliminating savings removes the financial buffer that absorbs future surprises. Address the root cause first.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Wait until income increases before budgeting]]></text>
+      <feedback format="html"><text>Budgeting on a constrained income is exactly when it matters most. More income without better habits typically produces the same shortfall at a higher level.</text></feedback>
+    </answer>
+  </question>
+
+  <!-- ── Q8: High-interest debt priority ──────────────────────────── -->
+  <question type="multichoice">
+    <name><text>M06-Q8 High-interest debt priority</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p>You have $200 left after needs and wants. You owe $3,000 on a credit card at <strong>24% APR</strong>. What is the best use of the $200?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty>
+    <hidden>0</hidden><single>true</single>
+    <shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[Pay the credit card first; build an emergency fund once the high-rate debt is cleared]]></text>
+      <feedback format="html"><text>24% APR means every $1,000 on the card costs $240/year in interest. No savings account or investment reliably returns 24%. Eliminating high-interest debt is the highest guaranteed return available.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Split 50/50 between savings and the card]]></text>
+      <feedback format="html"><text>While some split strategies have merit, a 24% APR card outweighs typical savings rates by a wide margin. Prioritize eliminating it first.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Save all $200 — you need an emergency fund first]]></text>
+      <feedback format="html"><text>A small emergency fund ($500–$1,000) is worth building, but keeping a full $200/month in savings while paying 24% interest on a $3,000 balance costs more than the safety net provides.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Invest in stocks for higher long-term returns]]></text>
+      <feedback format="html"><text>Stock market returns average 7–10% annually over long periods — still far below the guaranteed 24% cost of the credit card debt.</text></feedback>
+    </answer>
+  </question>
+
+  <!-- ── Q9: Essential question ────────────────────────────────────── -->
+  <question type="multichoice">
+    <name><text>M06-Q9 Essential question — system solvency</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Module 06's essential question is "Can my system stay solvent?" In personal finance, what does <strong>solvency</strong> mean?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty>
+    <hidden>0</hidden><single>true</single>
+    <shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[Having enough money coming in to cover all obligations without accumulating unsustainable debt]]></text>
+      <feedback format="html"><text>Solvency means your income system can meet its obligations over time. Budgeting is the control system that keeps you solvent — it matches resources to commitments before the fact.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Having zero debt]]></text>
+      <feedback format="html"><text>Zero debt is not required for solvency. Someone with manageable debt whose income consistently covers payments is solvent.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Earning more than the median household income]]></text>
+      <feedback format="html"><text>Solvency is about cash-flow balance, not income level. High earners can be insolvent; modest earners can be solvent.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Having a perfect credit score]]></text>
+      <feedback format="html"><text>Credit scores measure creditworthiness, not cash-flow solvency. You can have a good score and still run out of money every month.</text></feedback>
+    </answer>
+  </question>
+
+  <!-- ── Q10: Synthesis — budget as control system ─────────────────── -->
+  <question type="multichoice">
+    <name><text>M06-Q10 Budget as control system</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p>The Module 06 analogy describes a budget as a <em>control system</em> for allocating limited resources. Which behaviour best demonstrates using a budget as a control system?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty>
+    <hidden>0</hidden><single>true</single>
+    <shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[Planning monthly allocations before spending, then comparing actual to planned weekly and adjusting]]></text>
+      <feedback format="html"><text>A control system sets a target, measures actual performance against it, and feeds back differences to guide corrections. Plan → Track → Adjust is the budget loop.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Spending freely and reviewing totals at year-end]]></text>
+      <feedback format="html"><text>Year-end review is too late to correct course within a month. A control system needs frequent feedback to work.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Only buying things when they are on sale]]></text>
+      <feedback format="html"><text>Sale-seeking can reduce costs but is not a budget — it has no plan, no target, and no feedback loop.</text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Putting all income into a single checking account and spending from it]]></text>
+      <feedback format="html"><text>Using one account does not constitute a control system. Without planned allocations and tracking, there is no mechanism to detect or correct overspending.</text></feedback>
+    </answer>
+  </question>
+
+</quiz>

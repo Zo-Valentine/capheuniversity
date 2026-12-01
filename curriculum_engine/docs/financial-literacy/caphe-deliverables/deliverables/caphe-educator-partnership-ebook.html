@@ -1,0 +1,1194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caphè University — Educator Partnership eBook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap">
+<style>
+/* ── Tokens ─────────────────────────────────────────── */
+:root {
+  --bg:       #F9F8F7;
+  --surface:  #FFFFFF;
+  --navy:     #0D1620;
+  --fg:       #12181F;
+  --muted:    #6B7585;
+  --border:   #E4E0DB;
+  --teal:     #2A8FA3;
+  --teal-lt:  #E6F4F7;
+  --teal-dk:  #1E6E80;
+  --gold:     #C4972E;
+  --gold-lt:  #FDF6E3;
+  --zoey:     #4D9EAF;
+  --ayden:    #7B6FAD;
+  --zari:     #4BAB6E;
+  --keito:    #D4A843;
+  --kammy:    #C85E3A;
+  --sidebar:  260px;
+  --r:        10px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: var(--bg); color: var(--fg);
+  line-height: 1.7; font-size: 16px;
+  display: flex;
+}
+img { max-width: 100%; display: block; }
+
+/* ── Sidebar TOC ─────────────────────────────────────── */
+.sidebar {
+  width: var(--sidebar); flex-shrink: 0;
+  position: sticky; top: 0; height: 100vh;
+  overflow-y: auto; background: var(--navy);
+  display: flex; flex-direction: column;
+  border-right: 1px solid rgba(255,255,255,.07);
+}
+.sb-brand {
+  padding: 24px 20px 18px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.sb-logo {
+  font-family: 'Fraunces', serif;
+  font-size: 15px; font-weight: 600;
+  color: #fff; margin-bottom: 4px;
+}
+.sb-logo span { color: var(--teal); }
+.sb-doc { font-size: 10px; color: rgba(255,255,255,.35); line-height: 1.5; }
+.toc { padding: 14px 0 24px; flex: 1; }
+.toc-label {
+  font-size: 9px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .14em;
+  color: rgba(255,255,255,.25);
+  padding: 10px 20px 5px;
+}
+.toc a {
+  display: flex; align-items: baseline; gap: 8px;
+  padding: 7px 20px;
+  font-size: 11px; font-weight: 500;
+  color: rgba(255,255,255,.45);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  line-height: 1.35; transition: all .15s;
+}
+.toc a:hover { color: rgba(255,255,255,.85); background: rgba(255,255,255,.04); }
+.toc a.active { color: #fff; border-left-color: var(--teal); background: rgba(42,143,163,.1); }
+.toc-pg {
+  flex-shrink: 0; font-size: 9px;
+  font-family: 'DM Sans', monospace;
+  color: rgba(255,255,255,.25);
+  font-weight: 600; letter-spacing: .04em;
+  min-width: 20px;
+}
+.toc a.active .toc-pg { color: var(--teal); }
+.sb-footer {
+  padding: 14px 20px;
+  border-top: 1px solid rgba(255,255,255,.07);
+  font-size: 10px; color: rgba(255,255,255,.25);
+  line-height: 1.5;
+}
+
+/* ── Main Content ─────────────────────────────────────── */
+.main { flex: 1; min-width: 0; overflow-x: hidden; }
+
+/* Progress bar */
+.progress-bar {
+  position: fixed; top: 0; left: var(--sidebar); right: 0;
+  height: 3px; background: rgba(42,143,163,.15); z-index: 50;
+}
+.progress-fill {
+  height: 100%; background: var(--teal);
+  transition: width .1s linear; width: 0%;
+}
+
+/* Page sections */
+.page { scroll-margin-top: 0; }
+.page-inner {
+  max-width: 760px;
+  padding: 72px 56px 80px;
+}
+@media (max-width: 860px) { .page-inner { padding: 48px 32px 64px; } }
+
+/* Page number badge */
+.pg-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .12em;
+  color: var(--muted); margin-bottom: 20px;
+}
+.pg-badge::before {
+  content: '';
+  display: block; width: 20px; height: 2px;
+  background: var(--teal);
+}
+.pg-badge-dark { color: rgba(255,255,255,.4); }
+.pg-badge-dark::before { background: var(--teal); }
+
+.ch-heading {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 600; letter-spacing: -.025em;
+  line-height: 1.1; text-wrap: balance;
+  margin-bottom: 20px;
+}
+.ch-lead {
+  font-size: 17px; color: var(--muted);
+  line-height: 1.65; max-width: 580px;
+  margin-bottom: 44px;
+  padding-bottom: 36px; border-bottom: 1px solid var(--border);
+}
+
+/* Pull quote */
+.pull-quote {
+  border-left: 3px solid var(--teal);
+  padding: 16px 24px; margin: 28px 0;
+  background: var(--teal-lt); border-radius: 0 8px 8px 0;
+}
+.pull-quote p {
+  font-family: 'Fraunces', serif;
+  font-size: 18px; font-style: italic;
+  font-weight: 400; color: var(--teal-dk);
+  line-height: 1.5; margin: 0;
+}
+
+/* Stat row */
+.stat-row {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 16px; margin: 0 0 32px;
+}
+@media (max-width: 600px) { .stat-row { grid-template-columns: 1fr; } }
+.stat-tile {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 22px 20px;
+  border-top: 3px solid var(--teal);
+}
+.st-num {
+  font-family: 'Fraunces', serif;
+  font-size: 2.2rem; font-weight: 600;
+  color: var(--fg); line-height: 1; margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.st-num span { color: var(--teal); }
+.st-label { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+/* Callout */
+.callout {
+  border-radius: var(--r); padding: 18px 22px; margin: 24px 0;
+}
+.callout.note { background: var(--teal-lt); border: 1px solid rgba(42,143,163,.25); border-left: 3px solid var(--teal); }
+.callout.important { background: var(--gold-lt); border: 1px solid rgba(196,151,46,.25); border-left: 3px solid var(--gold); }
+.callout-label {
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .1em;
+  margin-bottom: 7px; display: block;
+}
+.callout.note .callout-label { color: var(--teal); }
+.callout.important .callout-label { color: var(--gold); }
+.callout p { font-size: 14px; line-height: 1.6; margin: 0; }
+
+/* Two-col layout */
+.two-col {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 28px; margin: 24px 0;
+}
+@media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+.box {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 22px 20px;
+}
+.box-head {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .08em;
+  color: var(--muted); margin-bottom: 12px;
+}
+
+/* Feature list */
+.feature-list { display: flex; flex-direction: column; gap: 18px; margin: 24px 0; }
+.feature-row { display: flex; gap: 14px; align-items: flex-start; }
+.feat-icon {
+  flex-shrink: 0; width: 36px; height: 36px;
+  background: var(--teal-lt); border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.feat-title { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.feat-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+/* Unit cards */
+.unit-stack { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; margin: 20px 0; }
+.unit-row {
+  display: grid; grid-template-columns: 60px 1fr;
+  border-bottom: 1px solid var(--border); align-items: stretch;
+}
+.unit-row:last-child { border-bottom: none; }
+.unit-num-cell {
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+  padding: 16px 0;
+}
+.unit-body { padding: 16px 20px; }
+.unit-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.unit-topics { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+/* Character cards */
+.char-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 14px; margin: 24px 0;
+}
+@media (max-width: 700px) { .char-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 480px) { .char-grid { grid-template-columns: repeat(2, 1fr); } }
+.char-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 20px 14px;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 10px; text-align: center;
+}
+.char-av {
+  width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif; font-size: 1.3rem;
+  font-weight: 600; color: #fff;
+}
+.char-nm { font-size: 13px; font-weight: 600; }
+.char-desc { font-size: 11px; color: var(--muted); line-height: 1.4; }
+.char-chip {
+  display: inline-block; font-size: 10px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: .06em;
+  padding: 3px 8px; border-radius: 10px;
+}
+
+/* Table */
+.eb-table { width: 100%; border-collapse: collapse; margin: 16px 0 28px; font-size: 13px; }
+.eb-table th {
+  background: var(--navy); color: #fff;
+  padding: 10px 14px; text-align: left;
+  font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .06em;
+}
+.eb-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.5; }
+.eb-table tbody tr:nth-child(even) { background: var(--surface); }
+.overflow { overflow-x: auto; }
+
+/* Resource list */
+.resource-list { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; margin: 20px 0; }
+.resource-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 18px; border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.resource-item:last-child { border-bottom: none; }
+.resource-item:nth-child(even) { background: var(--bg); }
+.res-icon {
+  flex-shrink: 0; width: 32px; height: 32px;
+  background: var(--teal-lt); border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+}
+.res-label { font-size: 13px; font-weight: 500; }
+.res-desc { font-size: 11px; color: var(--muted); margin-top: 1px; }
+.res-tag {
+  margin-left: auto; flex-shrink: 0;
+  font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .06em;
+  padding: 3px 8px; border-radius: 10px;
+}
+.tag-free { background: rgba(75,171,110,.12); color: #2d7a4e; }
+.tag-paid { background: var(--teal-lt); color: var(--teal); }
+
+/* Pathway cards */
+.pathway-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 16px; margin: 20px 0;
+}
+@media (max-width: 600px) { .pathway-grid { grid-template-columns: 1fr; } }
+.pathway-card {
+  border: 1px solid var(--border); border-radius: var(--r);
+  overflow: hidden;
+}
+.pathway-head {
+  background: var(--navy); padding: 14px 18px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.pathway-num {
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: var(--teal);
+}
+.pathway-title { font-size: 14px; font-weight: 600; color: #fff; }
+.pathway-body { padding: 16px 18px; background: var(--surface); }
+.pathway-body p { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 10px; }
+.pathway-price { font-size: 13px; font-weight: 600; color: var(--teal); }
+
+/* Service rows */
+.service-cards { display: flex; flex-direction: column; gap: 12px; margin: 20px 0; }
+.service-row {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px 20px;
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.svc-id {
+  flex-shrink: 0;
+  font-family: 'DM Sans', monospace; font-size: 11px; font-weight: 700;
+  letter-spacing: .04em; padding: 4px 8px; border-radius: 4px;
+  background: var(--navy); color: var(--teal);
+  margin-top: 2px;
+}
+.svc-name { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.svc-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.svc-price { flex-shrink: 0; font-weight: 600; color: var(--teal); font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* ══ SPECIAL PAGES ══════════════════════════════════════ */
+
+/* Page 1 — Cover */
+#p1 { background: var(--navy); min-height: 100vh; }
+#p1 .page-inner { padding: 80px 56px; max-width: 760px; display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; }
+.cover-eyebrow { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .16em; color: var(--teal); margin-bottom: 24px; }
+.cover-heading {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 600; line-height: 1.08;
+  color: #fff; letter-spacing: -.025em;
+  text-wrap: balance; margin-bottom: 20px;
+}
+.cover-heading em { font-style: italic; color: var(--teal); }
+.cover-subtitle {
+  font-family: 'Fraunces', serif;
+  font-size: 17px; font-style: italic;
+  font-weight: 400; color: rgba(255,255,255,.55);
+  line-height: 1.55; max-width: 520px; margin-bottom: 48px;
+}
+.cover-rule { width: 48px; height: 3px; background: var(--teal); border-radius: 2px; margin-bottom: 32px; }
+.cover-meta-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 16px; margin-bottom: 56px;
+}
+@media (max-width: 540px) { .cover-meta-grid { grid-template-columns: 1fr; } }
+.cover-meta-item {
+  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+  border-radius: 8px; padding: 16px 18px;
+}
+.cm-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: rgba(255,255,255,.3); margin-bottom: 6px; }
+.cm-value { font-size: 13px; color: rgba(255,255,255,.75); line-height: 1.4; }
+.cover-bottom {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+  padding-top: 28px; border-top: 1px solid rgba(255,255,255,.1);
+}
+.cover-org { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 600; color: rgba(255,255,255,.65); }
+.cover-org span { color: var(--teal); }
+.cover-pg-hint { font-size: 11px; color: rgba(255,255,255,.25); display: flex; align-items: center; gap: 6px; }
+
+/* Navy sections */
+.page-navy { background: var(--navy); }
+.page-navy .pg-badge { color: rgba(255,255,255,.35); }
+.page-navy .pg-badge::before { background: var(--teal); }
+.page-navy .ch-heading { color: #fff; }
+.page-navy .ch-lead { color: rgba(255,255,255,.55); border-bottom-color: rgba(255,255,255,.1); }
+.page-navy p { color: rgba(255,255,255,.7); }
+.page-navy strong { color: rgba(255,255,255,.9); }
+.page-navy .char-card { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.08); }
+.page-navy .char-nm { color: #fff; }
+.page-navy .char-desc { color: rgba(255,255,255,.45); }
+.page-navy .unit-stack { border-color: rgba(255,255,255,.1); }
+.page-navy .unit-row { border-bottom-color: rgba(255,255,255,.08); }
+.page-navy .unit-num-cell { background: rgba(255,255,255,.04); border-right-color: rgba(255,255,255,.08); color: var(--teal); }
+.page-navy .unit-body .unit-title { color: rgba(255,255,255,.85); }
+.page-navy .unit-topics { color: rgba(255,255,255,.45); }
+
+/* Page divider between sections */
+.page-divider { height: 1px; background: var(--border); }
+.page-divider-navy { height: 1px; background: rgba(255,255,255,.08); }
+
+/* CTA band */
+.cta-band {
+  background: var(--navy); border-radius: 14px;
+  padding: 48px 40px;
+  display: flex; flex-direction: column;
+  align-items: center; text-align: center; gap: 20px;
+  position: relative; overflow: hidden;
+  margin: 40px 0 0;
+}
+.cta-band::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 50% 100%, rgba(42,143,163,.2) 0%, transparent 60%);
+  pointer-events: none;
+}
+.cta-band * { position: relative; z-index: 1; }
+.cta-heading { font-family: 'Fraunces', serif; font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 600; color: #fff; text-wrap: balance; }
+.cta-sub { font-size: 15px; color: rgba(255,255,255,.55); max-width: 460px; }
+.cta-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.btn-p { display: inline-block; background: var(--teal); color: #fff; font-size: 14px; font-weight: 500; padding: 12px 26px; border-radius: 6px; text-decoration: none; }
+.btn-g { display: inline-block; border: 1px solid rgba(255,255,255,.25); color: rgba(255,255,255,.7); font-size: 14px; font-weight: 500; padding: 11px 22px; border-radius: 6px; text-decoration: none; }
+
+/* Footer */
+footer { background: var(--navy); border-top: 1px solid rgba(255,255,255,.07); padding: 28px 56px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+.foot-brand { font-family: 'Fraunces', serif; font-size: 14px; font-weight: 600; color: rgba(255,255,255,.55); }
+.foot-brand span { color: var(--teal); }
+.foot-note { font-size: 10px; color: rgba(255,255,255,.25); line-height: 1.6; text-align: right; }
+
+/* Mobile sidebar off-canvas */
+@media (max-width: 720px) {
+  body { display: block; }
+  .sidebar { display: none; }
+  .progress-bar { left: 0; }
+  .page-inner { padding: 48px 24px 60px; }
+  #p1 .page-inner { padding: 56px 24px; }
+  footer { padding: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── Sidebar TOC ─────────────────────────────────────── -->
+<aside class="sidebar">
+  <div class="sb-brand">
+    <div class="sb-logo">Caphè<span> University</span></div>
+    <div class="sb-doc">Educator Partnership eBook<br>California Financial Literacy · 2026</div>
+  </div>
+  <nav class="toc">
+    <div class="toc-label">Contents</div>
+    <a href="#p1"><span class="toc-pg">01</span>Cover</a>
+    <a href="#p2"><span class="toc-pg">02</span>The Opportunity</a>
+    <a href="#p3"><span class="toc-pg">03</span>Introducing Caphè University</a>
+    <a href="#p4"><span class="toc-pg">04</span>Inside the Classroom</a>
+    <a href="#p5"><span class="toc-pg">05</span>Featured Course</a>
+    <a href="#p6"><span class="toc-pg">06</span>Characters &amp; Learning</a>
+    <a href="#p7"><span class="toc-pg">07</span>Educator Resources</a>
+    <a href="#p8"><span class="toc-pg">08</span>California Alignment</a>
+    <a href="#p9"><span class="toc-pg">09</span>Institutional Implementation</a>
+    <a href="#p10"><span class="toc-pg">10</span>Cohorts &amp; Instructor-Led</a>
+    <a href="#p11"><span class="toc-pg">11</span>Professional Services</a>
+    <a href="#p12"><span class="toc-pg">12</span>Partnership Invitation</a>
+  </nav>
+  <div class="sb-footer">12-page partnership guide<br>Request a demonstration: caphe.edu</div>
+</aside>
+
+<!-- ── Progress bar ───────────────────────────────────── -->
+<div class="progress-bar"><div class="progress-fill" id="pbar"></div></div>
+
+<!-- ── Main ──────────────────────────────────────────── -->
+<main class="main">
+
+<!-- PAGE 1 — COVER -->
+<section class="page" id="p1">
+  <div class="page-inner">
+    <div>
+      <p class="cover-eyebrow">A Partnership Guide for California Educators, Schools and Institutions</p>
+      <h1 class="cover-heading">
+        Bringing Financial Literacy<br>
+        to Life Through <em>Modern<br>
+        Learning Experiences</em>
+      </h1>
+      <p class="cover-subtitle">
+        How Caphè University equips educators, engages students, and delivers
+        a California-ready financial literacy curriculum through a purpose-built learning classroom.
+      </p>
+      <div class="cover-rule"></div>
+      <div class="cover-meta-grid">
+        <div class="cover-meta-item">
+          <div class="cm-label">Featured Course</div>
+          <div class="cm-value">CAPHE-FIN-001<br>Financial Literacy Foundations:<br>Budgeting &amp; Your First Paycheck</div>
+        </div>
+        <div class="cover-meta-item">
+          <div class="cm-label">Regulatory Context</div>
+          <div class="cm-value">California AB 2927<br>Personal Finance Graduation<br>Requirement · Class of 2030–31</div>
+        </div>
+        <div class="cover-meta-item">
+          <div class="cm-label">Learning Experience</div>
+          <div class="cm-value">Digital classroom with<br>5 animated characters,<br>4 interactive units</div>
+        </div>
+        <div class="cover-meta-item">
+          <div class="cm-label">Partnerships</div>
+          <div class="cm-value">Schools · Districts · Nonprofits<br>Banks · Foundations<br>Employer Programs</div>
+        </div>
+      </div>
+    </div>
+    <div class="cover-bottom">
+      <div class="cover-org">Caphè<span> University</span> · 2026</div>
+      <div class="cover-pg-hint">12 pages · Scroll or use the table of contents →</div>
+    </div>
+  </div>
+</section>
+
+<div class="page-divider-navy"></div>
+
+<!-- PAGE 2 — THE OPPORTUNITY -->
+<section class="page" id="p2">
+  <div class="page-inner">
+    <p class="pg-badge">Page 02 of 12 — The Landscape</p>
+    <h2 class="ch-heading">California needs financial literacy at scale — and time is running short.</h2>
+    <p class="ch-lead">AB 2927 creates a mandatory personal finance graduation requirement for California high school students. Schools must be ready. Most are not.</p>
+
+    <div class="stat-row">
+      <div class="stat-tile">
+        <div class="st-num">1<span>/3</span></div>
+        <div class="st-label">California high school students lack access to a dedicated personal finance course</div>
+      </div>
+      <div class="stat-tile" style="border-top-color:var(--gold)">
+        <div class="st-num" style="color:var(--fg)">2030<span style="color:var(--gold)">–31</span></div>
+        <div class="st-label">First California graduating class required to complete personal finance education under AB 2927</div>
+      </div>
+      <div class="stat-tile" style="border-top-color:var(--kammy)">
+        <div class="st-num" style="color:var(--fg)">$<span style="color:var(--kammy)">0</span></div>
+        <div class="st-label">Average district budget pre-allocated to standalone personal finance curriculum development</div>
+      </div>
+    </div>
+
+    <div class="callout important">
+      <span class="callout-label">AB 2927 — California Personal Finance Requirement</span>
+      <p>AB 2927 establishes a one-semester personal finance course as a California high school graduation requirement, effective for the graduating class of 2030–31. The course must address budgeting, saving, credit, banking, employment, insurance, and consumer rights. Schools must prepare curriculum, qualified instructors, and delivery infrastructure — now, not in 2030.</p>
+    </div>
+
+    <p>The mandate creates both urgency and opportunity. Schools that act early can build educator capacity, adopt proven curriculum, and establish institutional systems before the deadline pressure peaks. Schools that wait will face compressed timelines, limited resources, and unprepared instructors.</p>
+
+    <div class="pull-quote">
+      <p>"The challenge is not awareness. It's implementation — finding curriculum that works, educators who are ready, and a system that can scale."</p>
+    </div>
+
+    <p>Caphè University was built specifically to address this gap: a complete educational platform that moves from policy requirement to classroom delivery, with every component prepared and educator-ready.</p>
+  </div>
+</section>
+
+<div class="page-divider"></div>
+
+<!-- PAGE 3 — INTRODUCING CAPHÈ UNIVERSITY -->
+<section class="page" id="p3" style="background:var(--surface)">
+  <div class="page-inner">
+    <p class="pg-badge">Page 03 of 12 — The Organization</p>
+    <h2 class="ch-heading">Caphè University is an education intelligence and instructional design practice.</h2>
+    <p class="ch-lead">Not a free initiative. Not a content library. A commercially operated learning platform that provides accessible introductory resources while delivering curriculum, instruction, and institutional services at scale.</p>
+
+    <div class="two-col">
+      <div class="box">
+        <div class="box-head">What We Build</div>
+        <div class="feature-list" style="margin:0;gap:12px">
+          <div class="feature-row">
+            <div class="feat-icon">🔭</div>
+            <div><div class="feat-title" style="font-size:13px">Education Intelligence</div><div class="feat-desc" style="font-size:12px">Research, requirements, standards analysis, and institutional readiness assessments.</div></div>
+          </div>
+          <div class="feature-row">
+            <div class="feat-icon">📐</div>
+            <div><div class="feat-title" style="font-size:13px">Curriculum &amp; Instruction</div><div class="feat-desc" style="font-size:12px">Complete course packages, lesson systems, assessments, and educator resources.</div></div>
+          </div>
+          <div class="feature-row">
+            <div class="feat-icon">💻</div>
+            <div><div class="feat-title" style="font-size:13px">Digital Learning Platform</div><div class="feat-desc" style="font-size:12px">The LX classroom — an interactive, character-driven digital learning experience.</div></div>
+          </div>
+          <div class="feature-row">
+            <div class="feat-icon">🤝</div>
+            <div><div class="feat-title" style="font-size:13px">Institutional Partnerships</div><div class="feat-desc" style="font-size:12px">School pilots, educator cohorts, sponsor programs, and community campaigns.</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="box">
+        <div class="box-head">Who We Serve</div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+          <div style="font-size:13px;border-bottom:1px solid var(--border);padding-bottom:10px"><strong>Educators &amp; Professors</strong><br><span style="color:var(--muted);font-size:12px">Complete teaching packages, readiness audits, and instructor preparation.</span></div>
+          <div style="font-size:13px;border-bottom:1px solid var(--border);padding-bottom:10px"><strong>Schools &amp; Charter Networks</strong><br><span style="color:var(--muted);font-size:12px">Curriculum implementation, standards alignment, and educator support.</span></div>
+          <div style="font-size:13px;border-bottom:1px solid var(--border);padding-bottom:10px"><strong>District Administrators</strong><br><span style="color:var(--muted);font-size:12px">AB 2927 readiness, curriculum audits, and institutional program management.</span></div>
+          <div style="font-size:13px"><strong>Banks, Foundations &amp; Sponsors</strong><br><span style="color:var(--muted);font-size:12px">Funded financial literacy programs with implementation and impact reporting.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout note">
+      <span class="callout-label">Public Positioning</span>
+      <p><strong>Financial Literacy. Modern Learning. Institutional Partnerships.</strong> — Caphè University brings financial literacy to life through engaging digital classrooms, instructor-led learning, and professionally designed curriculum. From classroom-ready resources and student learning experiences to custom curriculum development, professional cohorts, and institutional partnerships, Caphè connects education with the systems that make learning scalable.</p>
+    </div>
+
+    <p>The commercial model is straightforward: free introductory resources create awareness and demonstrate quality. Paid services — curriculum design, educator preparation, institutional deployment, and sponsored programs — are where the organization earns and scales.</p>
+  </div>
+</section>
+
+<div class="page-divider"></div>
+
+<!-- PAGE 4 — INSIDE THE CLASSROOM -->
+<section class="page" id="p4">
+  <div class="page-inner">
+    <p class="pg-badge">Page 04 of 12 — The Platform</p>
+    <h2 class="ch-heading">Inside the Caphè Learning Classroom.</h2>
+    <p class="ch-lead">The Caphè LX is not a repurposed course platform. It is a purpose-built digital classroom — designed to pair interactive modules with animated learning characters who guide, respond, and adapt throughout each student's journey.</p>
+
+    <div class="feature-list">
+      <div class="feature-row">
+        <div class="feat-icon">🎓</div>
+        <div>
+          <div class="feat-title">Interactive Module Design</div>
+          <div class="feat-desc">Each unit pairs video-based concept delivery with hands-on interactive activities, real-world financial scenarios, and built-in formative checks. Students are never passive readers — they apply, decide, and practice.</div>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feat-icon">🧑‍🤝‍🧑</div>
+        <div>
+          <div class="feat-title">Animated Learning Characters</div>
+          <div class="feat-desc">Zoey, Ayden, Zari, Keito, and Kammy appear throughout every lesson — celebrating correct answers, offering hints when students are stuck, reframing difficult concepts, and making financial education feel approachable and personal.</div>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feat-icon">📋</div>
+        <div>
+          <div class="feat-title">Instructor Dashboard and Educator Resources</div>
+          <div class="feat-desc">Every instructor receives a full facilitation guide, lesson planners, assessments with answer keys, and a structured readiness toolkit. Educators are prepared before day one — not handed a folder and hoped for the best.</div>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feat-icon">📱</div>
+        <div>
+          <div class="feat-title">Multi-Device Student Experience</div>
+          <div class="feat-desc">The LX runs on any device — classroom computers, tablets, or phones. Students access their progress, characters, and activities from wherever they learn. No specialized hardware required.</div>
+        </div>
+      </div>
+      <div class="feature-row">
+        <div class="feat-icon">📍</div>
+        <div>
+          <div class="feat-title">California Standards Aligned</div>
+          <div class="feat-desc">All content maps to California's financial literacy education standards and AB 2927's personal finance graduation requirements. Alignment documentation is available for curriculum directors and administrators.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout note">
+      <span class="callout-label">Technology Note</span>
+      <p>The Caphè LX is a React-based digital classroom hosted on modern infrastructure. It connects to a managed Caphè LMS for institutional deployment. District and school IT teams receive integration documentation, deployment support, and technical onboarding through the institutional services package.</p>
+    </div>
+  </div>
+</section>
+
+<div class="page-divider"></div>
+
+<!-- PAGE 5 — FEATURED COURSE -->
+<section class="page" id="p5" style="background:var(--surface)">
+  <div class="page-inner">
+    <p class="pg-badge">Page 05 of 12 — The Curriculum</p>
+    <h2 class="ch-heading">Featured Course: Budgeting &amp; Your First Paycheck.</h2>
+    <p class="ch-lead">CAPHE-FIN-001 is a semester-ready financial literacy course structured across four progressive units — with assessments, activities, and instructor resources built in.</p>
+
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:28px;padding:16px 20px;background:var(--navy);border-radius:var(--r)">
+      <span style="font-family:monospace;font-size:11px;font-weight:700;color:var(--teal);letter-spacing:.06em">CAPHE-FIN-001</span>
+      <span style="color:rgba(255,255,255,.65);font-size:14px">Financial Literacy Foundations: Budgeting &amp; Your First Paycheck</span>
+      <span style="margin-left:auto;font-size:11px;color:rgba(255,255,255,.35);flex-shrink:0">4 Units · AB 2927 Ready</span>
+    </div>
+
+    <div class="unit-stack">
+      <div class="unit-row">
+        <div class="unit-num-cell" style="color:var(--teal)">1</div>
+        <div class="unit-body">
+          <div class="unit-title">Your Paycheck Decoded</div>
+          <div class="unit-topics">Read a pay stub · Gross vs. net income · Federal, state &amp; FICA deductions · Take-home pay across pay periods · Employer contributions</div>
+        </div>
+      </div>
+      <div class="unit-row">
+        <div class="unit-num-cell" style="color:var(--gold)">2</div>
+        <div class="unit-body">
+          <div class="unit-title">Budget Architecture</div>
+          <div class="unit-topics">Needs vs. wants · 50/30/20 budgeting framework · Building a first budget · Identifying and adjusting budget imbalances · Variable and fixed expenses</div>
+        </div>
+      </div>
+      <div class="unit-row">
+        <div class="unit-num-cell" style="color:var(--zoey)">3</div>
+        <div class="unit-body">
+          <div class="unit-title">The Saving Mindset</div>
+          <div class="unit-topics">Savings accounts vs. emergency funds · Compound interest calculations · 3-month savings milestone planning · FDIC insurance · High-yield savings accounts</div>
+        </div>
+      </div>
+      <div class="unit-row">
+        <div class="unit-num-cell" style="color:var(--zari)">4</div>
+        <div class="unit-body">
+          <div class="unit-title">Financial Goals &amp; Planning</div>
+          <div class="unit-topics">SMART goal-setting · Short- and long-term financial goals · Credit score fundamentals · Personal financial action plan · California financial resources</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:28px">
+      <div class="box-head" style="margin-bottom:12px">Included Activities &amp; Materials</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <span style="font-size:12px;padding:5px 12px;background:var(--teal-lt);color:var(--teal);border-radius:20px;border:1px solid rgba(42,143,163,.2)">📊 Budget Builder Activity</span>
+        <span style="font-size:12px;padding:5px 12px;background:var(--teal-lt);color:var(--teal);border-radius:20px;border:1px solid rgba(42,143,163,.2)">👥 Group Scenario Activity</span>
+        <span style="font-size:12px;padding:5px 12px;background:var(--teal-lt);color:var(--teal);border-radius:20px;border:1px solid rgba(42,143,163,.2)">🎯 Capstone Project</span>
+        <span style="font-size:12px;padding:5px 12px;background:var(--teal-lt);color:var(--teal);border-radius:20px;border:1px solid rgba(42,143,163,.2)">📝 Pre, Formative &amp; Final Assessments</span>
+        <span style="font-size:12px;padding:5px 12px;background:var(--teal-lt);color:var(--teal);border-radius:20px;border:1px solid rgba(42,143,163,.2)">📒 Student Workbook</span>
+        <span style="font-size:12px;padding:5px 12px;background:var(--teal-lt);color:var(--teal);border-radius:20px;border:1px solid rgba(42,143,163,.2)">🧑‍🏫 Instructor Facilitation Guide</span>
+        <span style="font-size:12px;padding:5px 12px;background:var(--teal-lt);color:var(--teal);border-radius:20px;border:1px solid rgba(42,143,163,.2)">📄 Answer Keys &amp; Rubrics</span>
+        <span style="font-size:12px;padding:5px 12px;background:var(--teal-lt);color:var(--teal);border-radius:20px;border:1px solid rgba(42,143,163,.2)">📋 Unit Lesson Plans (×4)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="page-divider"></div>
+
+<!-- PAGE 6 — CHARACTERS -->
+<section class="page page-navy" id="p6">
+  <div class="page-inner">
+    <p class="pg-badge pg-badge-dark">Page 06 of 12 — The Learning Cast</p>
+    <h2 class="ch-heading">Characters that make financial concepts stick.</h2>
+    <p class="ch-lead">Each Caphè character has a distinct personality, communication style, and subject strength — making financial literacy feel like a conversation, not a lecture.</p>
+
+    <div class="char-grid">
+      <div class="char-card">
+        <div class="char-av" style="background:var(--zoey)">Z</div>
+        <div class="char-nm">Zoey</div>
+        <div class="char-desc">The encouraging lead. Warm, steady, focused on the why behind money decisions.</div>
+        <span class="char-chip" style="background:rgba(77,158,175,.2);color:var(--zoey)">Encouraging</span>
+      </div>
+      <div class="char-card">
+        <div class="char-av" style="background:var(--ayden)">A</div>
+        <div class="char-nm">Ayden</div>
+        <div class="char-desc">The analytical thinker. Breaks down numbers, shows the math, celebrates precision.</div>
+        <span class="char-chip" style="background:rgba(123,111,173,.2);color:var(--ayden)">Analytical</span>
+      </div>
+      <div class="char-card">
+        <div class="char-av" style="background:var(--zari)">Z</div>
+        <div class="char-nm">Zari</div>
+        <div class="char-desc">The creative strategist. Reframes challenges as solvable problems with fresh angles.</div>
+        <span class="char-chip" style="background:rgba(75,171,110,.2);color:var(--zari)">Strategic</span>
+      </div>
+      <div class="char-card">
+        <div class="char-av" style="background:var(--keito)">K</div>
+        <div class="char-nm">Keito</div>
+        <div class="char-desc">The goal-setter. Connects today's habits to tomorrow's bigger picture.</div>
+        <span class="char-chip" style="background:rgba(212,168,67,.2);color:var(--keito)">Goal-Oriented</span>
+      </div>
+      <div class="char-card">
+        <div class="char-av" style="background:var(--kammy)">K</div>
+        <div class="char-nm">Kammy</div>
+        <div class="char-desc">The real-talk voice. Honest, grounded, brings lived experience to financial conversations.</div>
+        <span class="char-chip" style="background:rgba(200,94,58,.2);color:var(--kammy)">Authentic</span>
+      </div>
+    </div>
+
+    <div style="margin-top:28px">
+      <div style="font-size:13px;color:rgba(255,255,255,.55);margin-bottom:14px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:11px">How characters appear in the LX</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:16px 18px">
+          <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.75);margin-bottom:6px">Lesson delivery</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.45)">Characters appear in the classroom panel explaining concepts, narrating examples, and connecting theory to real-world context.</div>
+        </div>
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:16px 18px">
+          <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.75);margin-bottom:6px">Reactive feedback</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.45)">Characters react to student answers — celebrating correct responses, offering encouragement on incorrect ones, and providing hints on request.</div>
+        </div>
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:16px 18px">
+          <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.75);margin-bottom:6px">9 expressive poses</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.45)">Each character has 9 poses: idle, explaining, pointing, thinking, listening, celebrating, concerned, happy, encouraging — each triggered by lesson events.</div>
+        </div>
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:16px 18px">
+          <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.75);margin-bottom:6px">Unit assignment</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.45)">Characters are matched to units by subject strength — Ayden leads the numbers-heavy Unit 1, Keito leads goal-setting in Unit 4.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="page-divider-navy"></div>
+
+<!-- PAGE 7 — EDUCATOR RESOURCES -->
+<section class="page" id="p7">
+  <div class="page-inner">
+    <p class="pg-badge">Page 07 of 12 — Educator Resources</p>
+    <h2 class="ch-heading">What educators receive.</h2>
+    <p class="ch-lead">Caphè University provides two resource tiers — a free public library to introduce the curriculum, and a complete instructor package for schools implementing CAPHE-FIN-001.</p>
+
+    <div class="resource-list">
+      <div class="resource-item">
+        <div class="res-icon">📄</div>
+        <div>
+          <div class="res-label">California Financial Literacy Guide</div>
+          <div class="res-desc">Public overview of California's financial education requirements, AB 2927, and 13 core topic areas.</div>
+        </div>
+        <span class="res-tag tag-free">Free</span>
+      </div>
+      <div class="resource-item">
+        <div class="res-icon">📋</div>
+        <div>
+          <div class="res-label">Practical Personal Finance Guide</div>
+          <div class="res-desc">California-specific personal finance overview covering budgeting, saving, banking, credit, employment, and consumer rights.</div>
+        </div>
+        <span class="res-tag tag-free">Free</span>
+      </div>
+      <div class="resource-item">
+        <div class="res-icon">📊</div>
+        <div>
+          <div class="res-label">California Curriculum Alignment Guide</div>
+          <div class="res-desc">Standards mapping for CAPHE-FIN-001 against California financial literacy requirements and AB 2927 topic areas.</div>
+        </div>
+        <span class="res-tag tag-free">Free</span>
+      </div>
+      <div class="resource-item">
+        <div class="res-icon">📒</div>
+        <div>
+          <div class="res-label">Student Financial Life Workbook (M02 excerpt)</div>
+          <div class="res-desc">Sample student workbook section from the budgeting module — demonstrates instructional quality before pilot commitment.</div>
+        </div>
+        <span class="res-tag tag-free">Free</span>
+      </div>
+      <div class="resource-item">
+        <div class="res-icon">🧑‍🏫</div>
+        <div>
+          <div class="res-label">Instructor Facilitation Guide</div>
+          <div class="res-desc">Complete teaching guide for CAPHE-FIN-001 — lesson narrative, discussion prompts, classroom management guidance, and differentiation strategies.</div>
+        </div>
+        <span class="res-tag tag-paid">Pilot+</span>
+      </div>
+      <div class="resource-item">
+        <div class="res-icon">📅</div>
+        <div>
+          <div class="res-label">Unit Lesson Plans (×4)</div>
+          <div class="res-desc">Individual lesson plans for each unit — learning objectives, instructional sequence, activity timing, and formative check integration.</div>
+        </div>
+        <span class="res-tag tag-paid">Pilot+</span>
+      </div>
+      <div class="resource-item">
+        <div class="res-icon">📝</div>
+        <div>
+          <div class="res-label">Assessment Suite</div>
+          <div class="res-desc">Pre-assessment, four formative checks, final assessment, rubrics, and answer keys — ready for classroom deployment.</div>
+        </div>
+        <span class="res-tag tag-paid">Pilot+</span>
+      </div>
+      <div class="resource-item">
+        <div class="res-icon">✅</div>
+        <div>
+          <div class="res-label">Professor Readiness Audit</div>
+          <div class="res-desc">Structured readiness review confirming instructor preparation — course knowledge, facilitation skills, and delivery readiness.</div>
+        </div>
+        <span class="res-tag tag-paid">EDU-01</span>
+      </div>
+    </div>
+
+    <p style="font-size:14px;color:var(--muted);margin-top:16px">Pilot+ resources are included in all institutional and cohort partnerships. Free resources are publicly available through the Caphè University resource library.</p>
+  </div>
+</section>
+
+<div class="page-divider"></div>
+
+<!-- PAGE 8 — CALIFORNIA ALIGNMENT -->
+<section class="page" id="p8" style="background:var(--surface)">
+  <div class="page-inner">
+    <p class="pg-badge">Page 08 of 12 — California Alignment</p>
+    <h2 class="ch-heading">Built for California's financial literacy requirements.</h2>
+    <p class="ch-lead">CAPHE-FIN-001 is designed around California's financial literacy education landscape and AB 2927's personal finance graduation mandate — not retrofitted to meet state requirements after the fact.</p>
+
+    <div class="callout important">
+      <span class="callout-label">AB 2927 — Implementation Timeline</span>
+      <p>AB 2927 requires a one-semester personal finance course for California high school graduation, effective for the class of 2030–31. School districts must verify implementation requirements, timeline, and local policies with their curriculum directors and legal counsel against current California Department of Education guidance.</p>
+    </div>
+
+    <div class="overflow" style="margin-top:24px">
+      <table class="eb-table">
+        <thead>
+          <tr>
+            <th>Content Area</th>
+            <th>AB 2927 / CA Requirement</th>
+            <th>CAPHE-FIN-001 Coverage</th>
+            <th>Unit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Employment &amp; Income</strong></td>
+            <td>Paychecks, deductions, taxes and income</td>
+            <td>Paycheck reading, gross/net, deduction types, employer contributions</td>
+            <td>Unit 1</td>
+          </tr>
+          <tr>
+            <td><strong>Budgeting</strong></td>
+            <td>Saving, budgeting and personal money management</td>
+            <td>50/30/20 framework, needs/wants, budget construction and adjustment</td>
+            <td>Unit 2</td>
+          </tr>
+          <tr>
+            <td><strong>Banking</strong></td>
+            <td>Deposit accounts, fees, interest and responsible banking</td>
+            <td>Savings accounts, FDIC insurance, high-yield accounts, fees</td>
+            <td>Unit 3</td>
+          </tr>
+          <tr>
+            <td><strong>Saving</strong></td>
+            <td>Emergency funds and saving strategies</td>
+            <td>Compound interest, savings milestones, 3-month fund planning</td>
+            <td>Unit 3</td>
+          </tr>
+          <tr>
+            <td><strong>Credit &amp; Debt</strong></td>
+            <td>Credit, debt and consumer awareness</td>
+            <td>Credit score factors, responsible credit use, debt awareness</td>
+            <td>Unit 4</td>
+          </tr>
+          <tr>
+            <td><strong>Financial Planning</strong></td>
+            <td>Goal-setting and long-term financial decisions</td>
+            <td>SMART goals, short- and long-term planning, personal action plan</td>
+            <td>Unit 4</td>
+          </tr>
+          <tr>
+            <td><strong>Consumer Protection</strong></td>
+            <td>California consumer rights and financial safety</td>
+            <td>Consumer rights overview, California-specific financial resources</td>
+            <td>Units 2, 4</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="font-size:13px;color:var(--muted);margin-top:8px">Standards alignment documentation — including the full California Curriculum Alignment Guide — is available to curriculum directors and district administrators upon request. Final alignment verification should be confirmed by the district's academic leadership.</p>
+  </div>
+</section>
+
+<div class="page-divider"></div>
+
+<!-- PAGE 9 — INSTITUTIONAL IMPLEMENTATION -->
+<section class="page" id="p9">
+  <div class="page-inner">
+    <p class="pg-badge">Page 09 of 12 — Implementation</p>
+    <h2 class="ch-heading">Three ways schools participate.</h2>
+    <p class="ch-lead">Every institution starts with a discovery conversation and a readiness assessment. From there, three participation pathways are available depending on the school's timeline, resources, and goals.</p>
+
+    <div class="pathway-grid">
+      <div class="pathway-card">
+        <div class="pathway-head">
+          <div class="pathway-num">Pathway 01</div>
+          <div class="pathway-title">Curriculum Adoption</div>
+        </div>
+        <div class="pathway-body">
+          <p>License CAPHE-FIN-001 for use in your school's existing classroom environment. Receive complete curriculum materials, assessments, educator resources, and alignment documentation.</p>
+          <p>Best for: Schools with existing instructors who need curriculum-ready materials.</p>
+          <div class="pathway-price">CUR-08 · $2,500–$12,000/yr</div>
+        </div>
+      </div>
+      <div class="pathway-card">
+        <div class="pathway-head">
+          <div class="pathway-num">Pathway 02</div>
+          <div class="pathway-title">Pilot Program</div>
+        </div>
+        <div class="pathway-body">
+          <p>A managed school pilot — curriculum, educator preparation, LMS deployment, instructor support, and program review included. Full access to the Caphè LX digital classroom.</p>
+          <p>Best for: Schools testing a full implementation before district-wide commitment.</p>
+          <div class="pathway-price">Package C + EDU-02 · From $8,500</div>
+        </div>
+      </div>
+      <div class="pathway-card">
+        <div class="pathway-head">
+          <div class="pathway-num">Pathway 03</div>
+          <div class="pathway-title">Institutional Partnership</div>
+        </div>
+        <div class="pathway-body">
+          <p>A full institutional engagement — multi-site implementation, cohort instruction, educator professional development, ongoing curriculum maintenance, and program reporting.</p>
+          <p>Best for: Charter networks, districts, or schools with multi-year goals.</p>
+          <div class="pathway-price">Package D/E · $12,000–$25,000+</div>
+        </div>
+      </div>
+    </div>
+
+    <p>All three pathways begin the same way: a discovery conversation to understand the school's situation, a requirements brief to map what is needed, and an institutional readiness assessment to identify what is in place and what needs to be built.</p>
+
+    <div class="two-col" style="margin-top:24px">
+      <div class="box">
+        <div class="box-head">What we bring</div>
+        <ul style="font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:7px;padding-left:16px">
+          <li>Curriculum, lesson plans, assessments</li>
+          <li>Educator orientation and readiness audit</li>
+          <li>Digital classroom (LX) deployment</li>
+          <li>California standards alignment documentation</li>
+          <li>Ongoing educator resource support</li>
+          <li>Program review and improvement plan</li>
+        </ul>
+      </div>
+      <div class="box">
+        <div class="box-head">What schools provide</div>
+        <ul style="font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:7px;padding-left:16px">
+          <li>A designated instructor or teaching cohort</li>
+          <li>Classroom access and scheduling</li>
+          <li>Device access for students (any device)</li>
+          <li>Administrative point of contact</li>
+          <li>Participation in readiness and review process</li>
+          <li>Feedback for program improvement</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="page-divider"></div>
+
+<!-- PAGE 10 — COHORTS -->
+<section class="page" id="p10" style="background:var(--surface)">
+  <div class="page-inner">
+    <p class="pg-badge">Page 10 of 12 — Cohort Learning</p>
+    <h2 class="ch-heading">Instructor-led learning that scales.</h2>
+    <p class="ch-lead">Beyond the digital classroom, Caphè University delivers instructor-led cohort programs — structured learning experiences for educator groups, student cohorts, and community organizations.</p>
+
+    <div class="two-col">
+      <div>
+        <h3 style="font-family:'Fraunces',serif;font-size:1.2rem;font-weight:600;margin-bottom:14px">Educator Cohorts</h3>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:12px">Professional development workshops for teachers and administrators — building financial literacy subject-matter competency, instructional skills, and course delivery readiness.</p>
+        <div style="font-size:13px;border:1px solid var(--border);border-radius:var(--r);overflow:hidden">
+          <div style="padding:10px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between"><span>Half-day workshop</span><span style="color:var(--teal);font-weight:600">$1,000–$1,500</span></div>
+          <div style="padding:10px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between"><span>Full-day workshop</span><span style="color:var(--teal);font-weight:600">$2,000–$3,000</span></div>
+          <div style="padding:10px 14px;display:flex;justify-content:space-between"><span>Multi-session series</span><span style="color:var(--teal);font-weight:600">Custom scope</span></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:'Fraunces',serif;font-size:1.2rem;font-weight:600;margin-bottom:14px">Student Cohorts</h3>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:12px">Instructor-led financial literacy programs for student groups — after-school, summer, or community programs combining the LX digital classroom with live facilitation.</p>
+        <div style="font-size:13px;border:1px solid var(--border);border-radius:var(--r);overflow:hidden">
+          <div style="padding:10px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between"><span>4-week program</span><span style="color:var(--teal);font-weight:600">Custom scope</span></div>
+          <div style="padding:10px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between"><span>Semester program</span><span style="color:var(--teal);font-weight:600">Custom scope</span></div>
+          <div style="padding:10px 14px;display:flex;justify-content:space-between"><span>Sponsored community program</span><span style="color:var(--teal);font-weight:600">Package F</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout note" style="margin-top:28px">
+      <span class="callout-label">Cohort Model Note</span>
+      <p>Caphè University does not issue government teaching credentials or state certifications. The educator cohort and professional development programs build subject-matter competency, instructional skill, and course-delivery readiness. Schools should verify their own state requirements for teacher qualification independently.</p>
+    </div>
+
+    <p>Sponsored community cohorts — funded by banks, credit unions, foundations, or employers — are available through Package F. The sponsor funds the program; Caphè provides curriculum, instruction, delivery coordination, and aggregate impact reporting.</p>
+  </div>
+</section>
+
+<div class="page-divider"></div>
+
+<!-- PAGE 11 — PROFESSIONAL SERVICES -->
+<section class="page" id="p11">
+  <div class="page-inner">
+    <p class="pg-badge">Page 11 of 12 — Services</p>
+    <h2 class="ch-heading">Professional services for every stage.</h2>
+    <p class="ch-lead">Every engagement can start small and scale. The fastest path to a first engagement is a Requirements Brief or Professor Readiness Audit — both deliver a tangible result within two weeks.</p>
+
+    <div class="service-cards">
+      <div class="service-row">
+        <span class="svc-id">INT-01</span>
+        <div>
+          <div class="svc-name">Education Intelligence Brief</div>
+          <div class="svc-desc">Requirements summary, curriculum coverage checklist, and implementation implications. The fastest-to-close entry offer — usable before any curriculum work begins.</div>
+        </div>
+        <div class="svc-price">$350–$900</div>
+      </div>
+      <div class="service-row">
+        <span class="svc-id">EDU-01</span>
+        <div>
+          <div class="svc-name">Professor Readiness Audit</div>
+          <div class="svc-desc">Structured audit confirming instructor preparation — knowledge, facilitation skills, course delivery readiness, remediation report, and sign-off documentation.</div>
+        </div>
+        <div class="svc-price">$350–$850</div>
+      </div>
+      <div class="service-row">
+        <span class="svc-id">INT-02</span>
+        <div>
+          <div class="svc-name">Curriculum Alignment Audit</div>
+          <div class="svc-desc">Standards matrix, gap analysis, and coverage report mapping existing curriculum against California requirements and AB 2927.</div>
+        </div>
+        <div class="svc-price">$1,500–$4,000</div>
+      </div>
+      <div class="service-row">
+        <span class="svc-id">CUR-03</span>
+        <div>
+          <div class="svc-name">Full Course Development</div>
+          <div class="svc-desc">Complete course package — syllabus, curriculum map, lesson plans, instructor guides, student activities, assessments, accessibility review, and digital deployment specs.</div>
+        </div>
+        <div class="svc-price">$8,000–$25,000+</div>
+      </div>
+      <div class="service-row">
+        <span class="svc-id">PAR-02</span>
+        <div>
+          <div class="svc-name">Sponsored Course Development</div>
+          <div class="svc-desc">Funded course development for banks, foundations, and employers — branded course package, institutional delivery plan, and aggregate outcome reporting.</div>
+        </div>
+        <div class="svc-price">$10,000–$40,000+</div>
+      </div>
+    </div>
+
+    <p style="font-size:13px;color:var(--muted);margin-top:20px">The full service catalog — 36 services across six practice areas — is available in the Caphè Professional Services Menu. Pricing represents commercial ranges; final scope is confirmed at proposal.</p>
+  </div>
+</section>
+
+<div class="page-divider"></div>
+
+<!-- PAGE 12 — PARTNERSHIP INVITATION -->
+<section class="page page-navy" id="p12">
+  <div class="page-inner">
+    <p class="pg-badge pg-badge-dark">Page 12 of 12 — Next Steps</p>
+    <h2 class="ch-heading">Bring financial literacy to your school.</h2>
+    <p class="ch-lead">Every partnership starts with a conversation. Tell us about your school, your timeline, and your goals — we will propose an appropriate starting engagement.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:36px">
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:20px 18px">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);margin-bottom:8px">Step 1</div>
+        <div style="font-size:14px;font-weight:600;color:#fff;margin-bottom:6px">Discovery Conversation</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.5)">30-minute call to understand your goals, timeline, instructor situation, and what you need to deliver.</div>
+      </div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:20px 18px">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);margin-bottom:8px">Step 2</div>
+        <div style="font-size:14px;font-weight:600;color:#fff;margin-bottom:6px">Requirements Brief</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.5)">A paid diagnostic mapping what your institution needs against available curriculum and service options.</div>
+      </div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:20px 18px">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);margin-bottom:8px">Step 3</div>
+        <div style="font-size:14px;font-weight:600;color:#fff;margin-bottom:6px">Proposal &amp; Scope</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.5)">A scoped proposal matching your pathway — Curriculum Adoption, Pilot Program, or Institutional Partnership.</div>
+      </div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:20px 18px">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);margin-bottom:8px">Step 4</div>
+        <div style="font-size:14px;font-weight:600;color:#fff;margin-bottom:6px">Implementation</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.5)">Curriculum delivery, educator preparation, platform access, and ongoing institutional support.</div>
+      </div>
+    </div>
+
+    <div class="cta-band">
+      <h2 class="cta-heading">Ready to schedule an institutional demonstration?</h2>
+      <p class="cta-sub">A live walkthrough of the Caphè learning classroom, the character system, and CAPHE-FIN-001 — with time to discuss your school's specific needs and timeline.</p>
+      <div class="cta-actions">
+        <a href="#p1" class="btn-p" style="font-size:15px;padding:14px 32px">Schedule a Demonstration</a>
+        <a href="#p1" class="btn-g" style="font-size:15px;padding:13px 28px">Download the Services Menu</a>
+      </div>
+      <p style="font-size:13px;color:rgba(255,255,255,.35);margin-top:4px">
+        Zo Valentine · Instructional Learning Systems Designer<br>
+        Caphè University · California Financial Literacy &amp; Institutional Partnerships
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="foot-brand">Caphè<span> University</span></div>
+  <div class="foot-note">
+    Educator Partnership eBook · 12 Pages · 2026<br>
+    CAPHE-FIN-001 · California AB 2927 Curriculum-Ready · Financial Literacy. Modern Learning. Institutional Partnerships.
+  </div>
+</footer>
+
+</main>
+
+<script>
+// Progress bar
+const pbar = document.getElementById('pbar');
+window.addEventListener('scroll', () => {
+  const max = document.body.scrollHeight - window.innerHeight;
+  pbar.style.width = (window.scrollY / max * 100) + '%';
+});
+
+// Active TOC link
+const pages = document.querySelectorAll('.page[id]');
+const links = document.querySelectorAll('.toc a[href^="#p"]');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+    }
+  });
+}, { threshold: 0.3 });
+pages.forEach(p => obs.observe(p));
+</script>
+</body>
+</html>

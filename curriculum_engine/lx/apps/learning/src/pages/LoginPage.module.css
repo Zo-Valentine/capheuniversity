@@ -1,0 +1,174 @@
+.page {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg);
+  padding: var(--space-6);
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: var(--space-10) var(--space-8);
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 8px 40px rgb(44 24 16 / 7%);
+}
+
+/* ── Logo ── */
+.logoRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-8);
+}
+
+.logoMark {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.logoText {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.logoText em {
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+/* ── Heading ── */
+.heading {
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+  line-height: 1.2;
+}
+
+.sub {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  margin-bottom: var(--space-8);
+  line-height: 1.5;
+}
+
+/* ── Role picker grid ── */
+.roleGrid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.roleCard {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, transform 100ms ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.roleCard:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  background: var(--color-surface);
+}
+
+.roleCard:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.roleCard:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.roleCardLoading {
+  border-color: var(--color-primary) !important;
+  background: var(--color-surface) !important;
+}
+
+.roleIcon {
+  grid-row: span 2;
+  font-size: 1.5rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.roleLabel {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+.roleDesc {
+  grid-column: 2;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+.roleSpinner {
+  grid-column: 3;
+  grid-row: span 2;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 600ms linear infinite;
+  margin-left: var(--space-2);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Error ── */
+.error {
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  color: #c0392b;
+  background: #fdf0ee;
+  border: 1px solid #f5c6c0;
+  border-radius: 8px;
+  padding: .55rem .8rem;
+  line-height: 1.4;
+}
+
+/* ── Hint ── */
+.hint {
+  margin-top: var(--space-6);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  line-height: 1.55;
+  text-align: center;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-5);
+}
+
+@media (max-width: 480px) {
+  .card { padding: var(--space-8) var(--space-5); }
+  .roleCard { grid-template-columns: 2rem 1fr auto; }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "keito",
+  "name": "Keito",
+  "version": "1.1.0",
+  "style": "caphe-modern-2d",
+  "description": "Logical · Helpful · Driven",
+  "accent": "#3478B9",
+  "canvas": {
+    "width": 1200,
+    "height": 1600,
+    "background": "transparent"
+  },
+  "poses": {
+    "idle":        "poses/idle.webp",
+    "explaining":  "poses/explaining.webp",
+    "pointing":    "poses/pointing.webp",
+    "thinking":    "poses/thinking.webp",
+    "listening":   "poses/listening.webp",
+    "celebrating": "poses/celebrating.webp",
+    "concerned":   "poses/concerned.webp",
+    "happy":       "poses/happy.webp",
+    "encouraging": "poses/encouraging.webp"
+  },
+  "fallbacks": {},
+  "expressions": {
+    "neutral":    null,
+    "happy":      null,
+    "curious":    null,
+    "confused":   null,
+    "surprised":  null,
+    "concerned":  null
+  },
+  "assetStatus": {
+    "posesDelivered": ["idle", "explaining", "pointing", "thinking", "listening", "celebrating", "concerned", "happy", "encouraging"],
+    "posesPlaceholder": [],
+    "posesPending": [],
+    "expressionsPending": ["neutral", "happy", "curious", "confused", "surprised", "concerned"],
+    "note": "P0 poses (explaining/pointing/celebrating/encouraging) delivered 2026-11-30 from keito-poses-p0.png. All 9 poses complete."
+  }
+}

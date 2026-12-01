@@ -1,0 +1,47 @@
+{
+  "id": "kammy",
+  "name": "Kammy",
+  "version": "1.0.0",
+  "style": "caphe-modern-2d",
+  "description": "Energetic · Bold · Resourceful",
+  "accent": "#C85E3A",
+  "canvas": {
+    "width": 1200,
+    "height": 1600,
+    "background": "transparent"
+  },
+  "poses": {
+    "idle":        "poses/idle.webp",
+    "explaining":  "poses/explaining.webp",
+    "pointing":    "poses/pointing.webp",
+    "thinking":    "poses/thinking.webp",
+    "listening":   "poses/listening.webp",
+    "celebrating": "poses/celebrating.webp",
+    "concerned":   "poses/concerned.webp",
+    "happy":       "poses/happy.webp",
+    "encouraging": "poses/encouraging.webp"
+  },
+  "fallbacks": {
+    "explaining":  "thinking",
+    "celebrating": "happy",
+    "pointing":    "idle",
+    "encouraging": "listening"
+  },
+  "expressions": {
+    "neutral":    "expressions/neutral.webp",
+    "happy":      "expressions/happy.webp",
+    "curious":    "expressions/curious.webp",
+    "confused":   "expressions/confused.webp",
+    "surprised":  "expressions/surprised.webp",
+    "concerned":  "expressions/concerned.webp"
+  },
+  "assetStatus": {
+    "posesDelivered": ["idle", "explaining", "pointing", "thinking", "listening", "celebrating", "concerned", "happy", "encouraging"],
+    "posesPlaceholder": [],
+    "posesPending": [],
+    "expressionsDelivered": ["neutral", "happy", "curious", "confused", "surprised", "concerned"],
+    "expressionsPending": [],
+    "sourceSheet": "source/kammy-pose-sheet.png",
+    "note": "All 9 poses + 6 expressions complete as of 2026-11-30. TrueColorAlpha WEBP, transparent bg, q90."
+  }
+}

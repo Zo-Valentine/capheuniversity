@@ -1,0 +1,75 @@
+/* Caphè Design System — Shared tokens across website + learning apps */
+
+:root {
+  /* ── Brand palette ── */
+  --caphe-espresso:    #2c1810;
+  --caphe-copper:      #b07d4f;
+  --caphe-gold:        #d4a76a;
+  --caphe-gold-light:  #e8c990;
+  --caphe-cream:       #faf6f0;
+  --caphe-warm-white:  #fff9f4;
+  --caphe-fog:         #8a7968;
+  --caphe-border:      #e8ddd0;
+  --caphe-forest:      #173f35;
+  --caphe-forest-soft: #285c4d;
+  --caphe-sage:        #dce5d9;
+  --caphe-ink:         #202b27;
+
+  /* ── Character accents ── */
+  --caphe-char-zoey:  #D96F91;
+  --caphe-char-ayden: #1C6049;
+  --caphe-char-zari:  #D6A329;
+  --caphe-char-keito: #3478B9;
+
+  /* ── Semantic tokens ── */
+  --color-bg:        var(--caphe-warm-white);
+  --color-surface:   #ffffff;
+  --color-text:      var(--caphe-espresso);
+  --color-muted:     var(--caphe-fog);
+  --color-border:    var(--caphe-border);
+  --color-primary:   var(--caphe-forest);
+  --color-accent:    var(--caphe-gold);
+
+  /* ── Typography ── */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans:  'DM Sans', system-ui, sans-serif;
+  --font-mono:  'DM Mono', 'Fira Code', monospace;
+
+  /* ── Type scale ── */
+  --text-xs:   .72rem;
+  --text-sm:   .84rem;
+  --text-base: 1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.35rem;
+  --text-2xl:  1.65rem;
+  --text-3xl:  2rem;
+
+  /* ── Spacing ── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ── Radius ── */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* ── Shadow ── */
+  --shadow-sm:  0 1px 3px rgba(44,24,16,.07);
+  --shadow-md:  0 4px 16px rgba(44,24,16,.1);
+  --shadow-lg:  0 8px 32px rgba(44,24,16,.14);
+
+  /* ── Layout ── */
+  --container: 1100px;
+  --sidebar-w: 240px;
+  --stage-w:   300px;
+}

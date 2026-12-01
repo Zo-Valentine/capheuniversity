@@ -1,0 +1,75 @@
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  height: 56px;
+  background: var(--caphe-espresso);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  text-decoration: none;
+}
+
+.logoMark {
+  width: 32px;
+  height: 32px;
+  background: var(--caphe-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--caphe-espresso);
+  flex-shrink: 0;
+}
+
+.logoText {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--caphe-cream);
+}
+
+.logoText em {
+  font-style: italic;
+  color: var(--caphe-gold);
+  margin-left: .2rem;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: .84rem;
+  color: rgba(250,246,240,.65);
+}
+
+.links a { transition: color .15s; }
+.links a:hover { color: var(--caphe-cream); }
+.active { color: var(--caphe-gold) !important; font-weight: 500; }
+
+.external { font-size: .76rem; letter-spacing: .03em; }
+
+.signOut {
+  background: none;
+  border: 1px solid rgba(250,246,240,.3);
+  border-radius: 6px;
+  padding: .2rem .65rem;
+  font-size: .78rem;
+  color: rgba(250,246,240,.65);
+  cursor: pointer;
+  transition: border-color .15s, color .15s;
+}
+.signOut:hover {
+  border-color: rgba(250,246,240,.7);
+  color: var(--caphe-cream);
+}

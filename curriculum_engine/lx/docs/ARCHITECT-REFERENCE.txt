@@ -1,0 +1,200 @@
+CAPHÈ LX — ARCHITECT REFERENCE
+Living document — update when system boundaries, data flows, or foundational
+design decisions change.
+Last updated: 2026-11-23
+================================================================================
+
+
+SYSTEM OVERVIEW
+----------------
+Three runtime tiers:
+
+  React LX app (Vite, port 5175)
+    Student-facing classroom. Manages all UI state locally. Calls website-api
+    for course content and progress. Can operate fully without Moodle.
+
+  FastAPI website-api (port 8002)
+    Serves course content, persists completion to SQLite, best-effort syncs
+    to Moodle.
+
+  Moodle LMS (port 8890)
+    Institutional LMS. Display layer only. Never the source of truth for
+    completion state.
+
+
+DATA FLOW
+----------
+Course content (read path)
+  course_content.py
+    → GET /api/v1/learning/courses/{slug}
+    → getCourse() in api-client
+    → ClassroomPage
+  The moodle_cmid per unit is stripped server-side before the response.
+  Moodle metadata (moodle_id, moodle_fullname) is appended opportunistically
+  if Moodle is reachable.
+
+Progress — write path
+  1. User completes a unit in ClassroomPage
+  2. completeUnit(courseId, unitId) → POST /api/v1/learning/activities/{unit_id}/complete
+  3. FastAPI upserts LearnerProgress row in SQLite (durable record)
+  4. FastAPI calls MoodleClient.mark_activity_complete(cmid) — best-effort,
+     all exceptions swallowed
+  5. Response returns {ok: true} immediately regardless of Moodle outcome
+
+Progress — read path
+  On any page load:
+  getProgress(courseId) → GET /api/v1/learning/me/progress/{course_id}
+    → reads SQLite
+    → returns {completedUnits[], percentComplete}
+
+Mock vs Live
+  VITE_USE_MOCK (default true) short-circuits all fetch calls to return
+  in-memory mock data. Set to false for real API calls.
+  Build-time env var only — no backend restart needed.
+
+
+COMPLETION ARCHITECTURE — SQLITE-PRIMARY
+-----------------------------------------
+LearnerProgress table is the source of truth:
+
+  id            UUID PK
+  learner_id    "demo" (MVP); inject via JWT middleware in production
+  course_id     "caphe-fin-001"
+  unit_id       "unit-1" through "unit-4"
+  completed_at  datetime
+  UNIQUE(learner_id, unit_id)
+
+Why SQLite-primary, not Moodle-primary?
+  Moodle's mark_activity_complete API requires the specific module type to
+  have completion tracking configured. Quiz modules return [cannotmanualctrack].
+  Page modules work but are fragile to LMS reconfiguration. Decoupling
+  completion from Moodle means a Moodle outage or misconfiguration never
+  breaks the classroom.
+
+Production path:
+  Replace DEMO_LEARNER_ID = "demo" with a JWT middleware that injects
+  learner_id per request. The table schema needs no changes — only Alembic
+  migration to Postgres.
+
+
+FRONTEND ARCHITECTURE
+----------------------
+Four routes, each calling getProgress() on mount for live completion state:
+
+  /learn
+    DashboardPage — enrolled course card with progress bar
+                  + "Coming Soon" shell courses section
+
+  /learn/courses/:slug
+    CoursePage — full unit outline with locked shell units (Units 5–7)
+                 each live unit card shows a character portrait (idle pose)
+
+  /learn/classroom/:id
+    ClassroomPage — 3-panel layout: character stage | lesson | unit sidebar
+                    Character reacts to lesson events via CharacterEngine
+
+  /learn/progress
+    ProgressPage — per-unit completion with progress bar
+
+DashboardPage, CoursePage, ProgressPage import MOCK_COURSE directly for
+structure. ClassroomPage calls getCourse() to pick up live API data and
+any Moodle metadata.
+
+
+CHARACTER SYSTEM DESIGN
+------------------------
+CharacterEngine is a framework-agnostic pub/sub state machine — not Redux,
+not React Context. It lives outside the component tree and is passed as a
+prop to CharacterStage.
+
+  CharacterEngine
+    → useSyncExternalStore
+    → useCharacter hook
+    → CharacterStage
+    → <img>
+
+Pose asset resolution:
+  1. engine.getAsset() reads {characterId, pose, expression} from internal state
+  2. Checks character.variants[pose.expression] first (reserved for future variant art)
+  3. Falls back to character.poses[pose]
+  4. character.poses[pose] resolves to /characters/{id}/poses/{src}.webp
+     where src may be remapped by POSE_FALLBACKS for the 3 mini-crop poses
+
+Serving constraint:
+  WEBP files MUST live in lx/public/characters/. The vite.config.ts
+  publicDir override is non-negotiable until that config is changed.
+  See Engineer Reference for verification steps.
+
+Pose inventory (per character):
+  Full-size (✅ use in reactions and portraits):
+    idle, thinking, happy, concerned, listening
+
+  Mini-crop (❌ 77–85px wide — do not use directly):
+    explaining, celebrating, pointing
+    → redirected via POSE_FALLBACKS until full-size art is exported
+
+CoursePage portrait:
+  Uses idle pose (charPortraitSrc default = 'idle').
+  Previously used 'explaining' — changed because explaining is a mini-crop.
+
+
+COURSE CATALOG DESIGN
+----------------------
+Three layers of content, each with different ownership:
+
+  Layer          Source                      Backend needed?  Visible in classroom?
+  ─────────────────────────────────────────────────────────────────────────────────
+  Live units     course_content.py           Yes              Yes
+  (1–4)          + mock.ts
+  Shell units    mock.ts → SHELL_UNITS       No               No — outline only
+  (5–7)
+  Shell courses  mock.ts → SHELL_COURSES     No               No
+
+Shell units carry locked: true, no questions[], no moodle_cmid.
+To graduate a shell unit to live:
+  1. Add questions in mock.ts
+  2. Add matching entry with moodle_cmid in course_content.py
+  3. Enable completion on the Moodle page module
+  4. Remove from SHELL_UNITS
+
+Grade-band structure:
+  CAPHE-FIN-5-001   Grade 5 — shell (Money Foundations)
+  CAPHE-FIN-001     HS Modules 04–06 — live (Budgeting & Your First Paycheck)
+  CAPHE-FIN-002     HS Modules 07–10 — shell (Banking, Saving & Interest)
+
+
+MOODLE INTEGRATION MAP
+-----------------------
+Course: CAPHE-FIN-001, Moodle course ID 7
+
+  Unit                           Page cmid  Completion
+  ───────────────────────────────────────────────────────
+  Unit 1 — Understanding Your    12         Manual, enabled
+           Paycheck
+  Unit 2 — Gross vs. Net Pay     13         Manual, enabled
+  Unit 3 — Build Your Budget     14         Manual, enabled
+  Unit 4 — Check Your            14         Manual, enabled
+           Understanding
+
+Quiz shells cmids 30–36 exist in Moodle but have no questions and
+completion not configured.
+M06 XML ready at:
+  curriculum_engine/docs/financial-literacy/moodle-questions/M06-budgeting-cashflow.xml
+
+
+DEPLOYMENT TOPOLOGY
+--------------------
+  Component        Current state                     Production target
+  ──────────────────────────────────────────────────────────────────────────
+  Learning app     Local Vite dev, port 5175          EC2 static build or CDN
+  Website API      Local uvicorn, port 8002           EC2 gunicorn + nginx or Railway
+  Database         SQLite local file                  Postgres on EC2 (Alembic ready)
+  Moodle           Local or Bitnami                   Existing institutional Moodle
+  Character assets lx/public/ dev-served              CDN or S3 at same /characters/ path
+  EC2 instance     54.144.93.210, key pair "curbiq"   Real data seeded:
+                                                       1 tenant, 5 offices, 48 agents
+
+FK seed order (critical for Postgres):
+  tenant → client → office → agent → property
+  SQLite silently ignores FK violations; Postgres enforces them.
+  This was root-caused and fixed in the EC2 deployment.

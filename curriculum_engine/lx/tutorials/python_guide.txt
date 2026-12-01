@@ -1,0 +1,168 @@
+PYTHON GUIDE — CAPHÈ UNIVERSITY SYSTEM SCRIPTS
+===============================================
+Updated: 2026-11-30
+
+This guide explains the Python utility scripts in tutorials/.
+Run all scripts from the repo root:
+  cd "/Users/crafted_sphere/caphe edu"
+  python3 drvalentine/caphe_university/curriculum_engine/lx/tutorials/check_env.py
+  python3 drvalentine/caphe_university/curriculum_engine/lx/tutorials/check_auth.py
+
+Or from the lx/ directory:
+  cd "/Users/crafted_sphere/caphe edu/drvalentine/caphe_university/curriculum_engine/lx"
+  python3 tutorials/check_env.py
+  python3 tutorials/check_auth.py
+
+Python version: 3.10+ (uses match/case style f-strings, pathlib)
+No extra packages needed beyond stdlib + python-dotenv (already in website-api/.venv)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SCRIPT 1 — check_env.py
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+What it does:
+  Loads the root .env file and checks every required variable is set.
+  Prints a pass/fail table. Exits with code 1 if anything is missing.
+
+Usage:
+  python3 tutorials/check_env.py
+
+Expected output (all passing):
+  ✓  MOODLE_URL             = http://localhost:8890
+  ✓  MOODLE_TOKEN           = SET (value hidden)
+  ✓  ROLE_TOKEN_STUDENT     = SET (value hidden)
+  ✓  ROLE_TOKEN_EDUCATOR    = SET (value hidden)
+  ✓  ROLE_TOKEN_ADMIN       = SET (value hidden)
+  ✓  VITE_API_BASE          = http://localhost:8002  (from lx .env)
+  ✓  VITE_USE_MOCK          = false  (from lx .env)
+  ─────────────────────────────
+  All 7 checks passed.
+
+How it works (key Python concepts):
+
+  pathlib.Path  — cross-platform file paths
+    REPO = Path(__file__).resolve().parents[6]
+    # resolves to "/Users/crafted_sphere/caphe edu"
+
+  dotenv.load_dotenv()  — reads a .env file into os.environ
+    load_dotenv(REPO / ".env")
+    load_dotenv(LX_APP / ".env")  # also checks lx app .env
+
+  os.environ.get(key)  — safely reads an env var, returns None if missing
+
+  sys.exit(1)  — exits with a non-zero code, signals failure to bash scripts
+    if failures: sys.exit(1)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SCRIPT 2 — check_auth.py
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+What it does:
+  Hits POST /auth/role for all 3 roles and prints the result.
+  Also tests GET /auth/session with the returned cookie.
+  Exits with code 1 if any role fails.
+
+Usage:
+  python3 tutorials/check_auth.py
+
+Expected output:
+  Testing http://localhost:8002/auth/role ...
+
+  student   →  ✓  valid  |  Caphe Student
+  educator  →  ✓  valid  |  Caphe Educator
+  admin     →  ✓  valid  |  Professor Zo Valentine
+
+  Session cookie check:
+  student   →  ✓  /auth/session  200  active=True
+  ─────────────────────────────
+  3/3 roles passed.
+
+How it works (key Python concepts):
+
+  urllib.request  — stdlib HTTP client (no extra packages needed)
+
+  json.dumps() / json.loads()
+    — serialize Python dict to JSON string for the POST body
+    — parse JSON response back to Python dict
+
+  http.cookiejar.CookieJar  — captures cookies from responses
+    Used to grab the caphe_session cookie set by /auth/role
+    and replay it to /auth/session to verify the session check works
+
+  Request + urlopen  — send POST with JSON body:
+    req = urllib.request.Request(
+        url,
+        data=json.dumps({"role": role}).encode(),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req) as resp:
+        body = json.loads(resp.read())
+
+  sys.exit(1)  — exits with failure code if any role returns valid=False
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PYTHON CONCEPTS — QUICK REFERENCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+pathlib.Path
+  from pathlib import Path
+  p = Path("/Users/crafted_sphere/caphe edu/.env")
+  p.exists()          # True / False
+  p.read_text()       # returns file contents as string
+  p.parent            # the directory containing this file
+  Path(__file__)      # the path of the currently running script
+  .parents[N]         # Nth ancestor directory
+
+os.environ
+  import os
+  os.environ.get("KEY")          # returns value or None
+  os.environ.get("KEY", "default")  # returns default if missing
+  os.environ["KEY"]              # raises KeyError if missing (avoid in scripts)
+
+dotenv
+  from dotenv import load_dotenv
+  load_dotenv("/path/to/.env")   # adds vars to os.environ
+
+json
+  import json
+  json.dumps({"key": "val"})     # dict → JSON string
+  json.loads('{"key":"val"}')    # JSON string → dict
+  json.load(file_object)         # read JSON from an open file
+
+urllib.request (stdlib — no pip install)
+  import urllib.request, json
+  url = "http://localhost:8002/auth/role"
+  body = json.dumps({"role": "student"}).encode()
+  req = urllib.request.Request(url, data=body,
+        headers={"Content-Type": "application/json"}, method="POST")
+  with urllib.request.urlopen(req, timeout=10) as r:
+      result = json.loads(r.read())
+
+sys.exit
+  import sys
+  sys.exit(0)   # success
+  sys.exit(1)   # failure — signals bash scripts that something went wrong
+
+f-strings
+  name = "Caphe Student"
+  print(f"User: {name}")         # → "User: Caphe Student"
+  print(f"{'student':<10} →")   # left-align in 10-char field
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RUNNING WITH THE WEBSITE-API VENV
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+The website-api's .venv has python-dotenv and httpx available.
+If you need those packages, run scripts with the venv's Python:
+
+  VENV="/Users/crafted_sphere/caphe edu/drvalentine/caphe_university/website-api/.venv"
+  $VENV/bin/python3 tutorials/check_env.py
+  $VENV/bin/python3 tutorials/check_auth.py
+
+check_env.py and check_auth.py use stdlib only (no extra packages),
+so the system python3 works fine too.

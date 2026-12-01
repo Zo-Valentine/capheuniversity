@@ -34,10 +34,10 @@ footer { font-size:.8rem; color:var(--muted); margin-top:3rem; border-top:1px so
   <tbody>
     <tr><td>BudgetScene budget allocations</td><td>Browser session (local only)</td><td>No — no name, ID, or login required</td><td>Session memory; cleared on tab close</td><td class="risk-low">LOW</td></tr>
     <tr><td>Pre-assessment responses (paper)</td><td>Instructor (paper only)</td><td>Yes — student name on paper copy</td><td>Instructor-held paper; must be stored per institution FERPA policy</td><td class="risk-med">MEDIUM (standard)</td></tr>
-    <tr><td>Exit ticket responses</td><td>Instructor (paper or Moodle)</td><td>Yes — if submitted via Moodle with student login</td><td>Moodle gradebook (self-hosted); no third-party transmission</td><td class="risk-med">MEDIUM (standard)</td></tr>
-    <tr><td>Budget Builder worksheet</td><td>Student-completed; collected by instructor</td><td>Yes — student name on worksheet</td><td>Instructor-held paper or Moodle; institution FERPA policy applies</td><td class="risk-med">MEDIUM (standard)</td></tr>
-    <tr><td>Moodle quiz scores</td><td>Moodle (self-hosted)</td><td>Yes — linked to student account</td><td>Moodle DB (self-hosted); no external transmission</td><td class="risk-med">MEDIUM (standard)</td></tr>
-    <tr><td>Capstone Project</td><td>Student-submitted via Moodle or paper</td><td>Yes — student name + personal budget data</td><td>Instructor-held or Moodle; personal financial data — treat with care</td><td class="risk-med">MEDIUM (sensitive)</td></tr>
+    <tr><td>Exit ticket responses</td><td>Instructor (paper or Caphè LMS)</td><td>Yes — if submitted via Caphè LMS with student login</td><td>the course gradebook (self-hosted); no third-party transmission</td><td class="risk-med">MEDIUM (standard)</td></tr>
+    <tr><td>Budget Builder worksheet</td><td>Student-completed; collected by instructor</td><td>Yes — student name on worksheet</td><td>Instructor-held paper or Caphè LMS; institution FERPA policy applies</td><td class="risk-med">MEDIUM (standard)</td></tr>
+    <tr><td>Caphè LMS quiz scores</td><td>Caphè LMS (self-hosted)</td><td>Yes — linked to student account</td><td>Caphè LMS DB (self-hosted); no external transmission</td><td class="risk-med">MEDIUM (standard)</td></tr>
+    <tr><td>Capstone Project</td><td>Student-submitted via Caphè LMS or paper</td><td>Yes — student name + personal budget data</td><td>Instructor-held or Caphè LMS; personal financial data — treat with care</td><td class="risk-med">MEDIUM (sensitive)</td></tr>
   </tbody>
 </table>
 
@@ -49,9 +49,9 @@ footer { font-size:.8rem; color:var(--muted); margin-top:3rem; border-top:1px so
 <table>
   <thead><tr><th>Requirement</th><th>How Met in M02</th><th>Status</th></tr></thead>
   <tbody>
-    <tr><td>No disclosure of student education records without consent</td><td>All assessment data stays within instructor / Moodle; no third-party transmission</td><td class="pass">PASS</td></tr>
+    <tr><td>No disclosure of student education records without consent</td><td>All assessment data stays within instructor / Caphè LMS; no third-party transmission</td><td class="pass">PASS</td></tr>
     <tr><td>Student work not publicly displayed without consent</td><td>Group activity debriefs are general; no individual budget data shared publicly</td><td class="pass">PASS</td></tr>
-    <tr><td>Moodle access restricted to enrolled students + instructor</td><td>Course set to hidden; guest access disabled; enrollment required (Technical Guide D08-04)</td><td class="pass">PASS</td></tr>
+    <tr><td>Caphè LMS access restricted to enrolled students + instructor</td><td>Course set to hidden; guest access disabled; enrollment required (Technical Guide D08-04)</td><td class="pass">PASS</td></tr>
     <tr><td>Paper assessments stored securely</td><td>Required per instructor policy; noted in Submission Instructions (D07-03)</td><td class="pass">PASS</td></tr>
   </tbody>
 </table>
@@ -60,31 +60,31 @@ footer { font-size:.8rem; color:var(--muted); margin-top:3rem; border-top:1px so
 <table>
   <thead><tr><th>Requirement</th><th>How Met in M02</th><th>Status</th></tr></thead>
   <tbody>
-    <tr><td>No third-party EdTech with student data beyond institutional Moodle</td><td>BudgetScene is session-local; no external service receives student data</td><td class="pass">PASS</td></tr>
-    <tr><td>No behavioral advertising using student data</td><td>No external services used; Moodle is self-hosted</td><td class="pass">PASS</td></tr>
-    <tr><td>No sale or disclosure of student data</td><td>All data stays within institution's Moodle instance</td><td class="pass">PASS</td></tr>
-    <tr><td>Data breach notification plan</td><td>Deferred to institution's own IT security / breach notification policy; Moodle admin responsible</td><td class="pass">PASS (institutional)</td></tr>
+    <tr><td>No third-party EdTech with student data beyond institutional Caphè LMS</td><td>BudgetScene is session-local; no external service receives student data</td><td class="pass">PASS</td></tr>
+    <tr><td>No behavioral advertising using student data</td><td>No external services used; Caphè LMS is self-hosted</td><td class="pass">PASS</td></tr>
+    <tr><td>No sale or disclosure of student data</td><td>All data stays within institution's Caphè LMS instance</td><td class="pass">PASS</td></tr>
+    <tr><td>Data breach notification plan</td><td>Deferred to institution's own IT security / breach notification policy; Platform admin responsible</td><td class="pass">PASS (institutional)</td></tr>
   </tbody>
 </table>
 
 <h2>Sensitive Disclosure Protocol</h2>
 <p style="font-size:.9rem">M02 financial literacy content may surface student disclosures of personal financial hardship. These are not data privacy events, but require sensitivity:</p>
 <ul style="font-size:.9rem">
-  <li>Never document a student's disclosed family financial situation in Moodle or public gradebook notes</li>
+  <li>Never document a student's disclosed family financial situation in Caphè LMS or public gradebook notes</li>
   <li>Accommodation notes (IEP/504) are protected educational records — treat per institution FERPA policy</li>
-  <li>CalFresh / 211 referrals given verbally or on plain paper — not entered into Moodle</li>
+  <li>CalFresh / 211 referrals given verbally or on plain paper — not entered into Caphè LMS</li>
 </ul>
 
 <h2>Annual Review Triggers</h2>
 <ul style="font-size:.9rem">
-  <li>Moodle version upgrade — re-verify guest access and gradebook access controls</li>
+  <li>Platform version upgrade — re-verify guest access and gradebook access controls</li>
   <li>Institution adopts new LMS — full data migration and privacy review required</li>
   <li>Course adds any third-party EdTech tool — SOPIPA / AB 1584 vendor review required before student use</li>
 </ul>
 
 <div class="sign-box">
   <strong style="color:var(--accent)">Privacy + Data Review — Approved</strong>
-  <p style="font-size:.88rem;margin:.4rem 0">CAPHE-FIN-001 Module 02 complies with FERPA and California student privacy requirements as of this review date. BudgetScene collects no PII. All student assessment data is managed within the institution's self-hosted Moodle instance.</p>
+  <p style="font-size:.88rem;margin:.4rem 0">CAPHE-FIN-001 Module 02 complies with FERPA and California student privacy requirements as of this review date. BudgetScene collects no PII. All student assessment data is managed within the institution's Caphè LMS instance.</p>
   <p>Reviewer: <div class="sign-line"></div></p>
   <p>Role: <div class="sign-line"></div></p>
   <p>Signature: <div class="sign-line"></div></p>

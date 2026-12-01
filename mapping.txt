@@ -234,5 +234,238 @@ caphe_university/
 └── strategic_plan.md
 
 ================================================================================
+SECTION 6 — CAPHE-FIN-001 LX ARCHITECTURE SNAPSHOT
+Updated: 2026-11-26
+================================================================================
+
+This section records the current headless-LMS architecture and course-completion
+status for CAPHE-FIN-001 (Budgeting Your First Paycheck). It supersedes the
+LX architecture sections in any prior snapshot.
+
+── SYSTEM TOPOLOGY ─────────────────────────────────────────────────────────────
+
+  React LX (Vite, port 5175)
+      └─ FastAPI website-api (port 8002)
+            └─ Moodle LMS (port 8890)   [display only]
+                                         SQLite = completion source of truth
+
+── COURSE CATALOG ──────────────────────────────────────────────────────────────
+
+  CAPHE-FIN-001  "Budgeting Your First Paycheck"  (Moodle course ID 7)
+    Unit 1  zoey    Understanding Your Paycheck     cmid 12  LIVE
+    Unit 2  ayden   Gross vs. Net Pay               cmid 13  LIVE
+    Unit 3  zari    Build Your Budget               cmid 14  LIVE
+    Unit 4  keito   Check Your Understanding        cmid 14  LIVE
+    Unit 5-7        (shell — locked: true, no questions, no cmid)
+
+  CAPHE-FIN-5-001  Grade 5 course    shell
+  CAPHE-FIN-002    Banking           shell
+
+── PILOT ROLES ─────────────────────────────────────────────────────────────────
+
+  Role      Login identity                     Token env var
+  --------  ---------------------------------  --------------------
+  admin     Zo Valentine (zovalentine)         MOODLE_TOKEN / ROLE_TOKEN_ADMIN
+  educator  educator@capheuniversity.com        ROLE_TOKEN_EDUCATOR
+  student   student@capheuniversity.com         ROLE_TOKEN_STUDENT
+
+  Auth flow: POST /auth/role {"role":"student"} → HttpOnly cookie caphe_session
+  Session check: GET /auth/session (Bearer or cookie)
+  Visit log: RoleAccessLog table, queryable via GET /auth/visits
+
+── GOOGLE DRIVE → LX ALIGNMENT (CAPHE-FIN-001 Teacher Packet) ──────────────────
+
+  21 files in folder 12Y38NeaiP1t1CblB7duj-bRBeIMaK_9I
+
+  WIRED / COVERED (8 items)
+    Syllabus — Module 02                     course structure matches 4 units
+    Lesson Plan Unit 1 (Paycheck)            aligned to zoey / gross-net / FICA Qs
+    Lesson Plan Unit 2 (Gross vs Net)        aligned to ayden / W-4 / pre-tax Qs
+    Lesson Plan Unit 3 (Budgeting)           aligned to zari / 50-30-20 Qs
+    Lesson Plan Unit 4 (Review)              aligned to keito / integrated review Qs
+    Group Activity — Budgeting Method (D04-05)  Qs cover 50/30/20, Envelope, Zero-Based
+    Final Assessment (D05-06, 100 pts)       maps to Unit 4 "Check Your Understanding"
+    Budget Builder Activity (OUT-M02-04)     aligned to Unit 3 cash-flow questions
+    Educator Packet D09-01..D09-05           standalone Drive resources, educator role
+    Student Handbook 2026-27                 student-facing Drive reference
+
+  WIRED 2026-11-30 (3 items now live)
+    Pre-Assessment (Baseline)                5-question baseline before Unit 1; PreAssessmentResult table
+    Exit Tickets / Formative Assessments     2 Qs per unit after activity, before unit-complete; ExitTicketResult table
+    Capstone Project — 1-Year Budget         /learn/classroom/:id/capstone; 12-line budget form + 50/30/20; CapstoneSubmission table
+
+  NOT YET WIRED (3 remaining pedagogical gaps)
+    Rubrics (RUB-02)                         no rubric display in LX UI
+    Differentiation Guide                    no accommodation layer in LX
+    Student Workbook (52KB HTML)             file exists in Drive, not surfaced in LX
+
+── BLOCKERS TO COURSE RELEASE ──────────────────────────────────────────────────
+
+  P0 — Asset Design (primary gate)
+  
+    32 character-pose WEBPs:
+      4 characters × (5 full-size poses + 3 mini-crop poses)
+      Destination: lx/public/characters/{id}/poses/
+      POSE_FALLBACKS: explaining→thinking, celebrating→happy, pointing→idle
+
+  P1 — Data Engineering → Engineering (~1 day after assets land)
+    Pose manifest wiring + unit-level character context in mock.ts
+
+  P2 — Engineering
+    EC2 Docker deployment: Docker not yet installed on 54.144.93.210
+    Compose config verified locally (57/57 Postgres tests pass)
+
+  FOUNDER DECISION NEEDED
+    Locked-module treatment: blurred preview vs. lock icon
+    Pilot cohort go-live date
+
+── DEPLOYMENT TARGETS ──────────────────────────────────────────────────────────
+
+  Local dev:    docker compose up  (postgres 5434, caphe-lx 8002, Moodle 8890)
+  EC2 staging:  54.144.93.210  (key pair "curbiq")  — Docker install pending
+  Prod:         SQLite → Postgres migration on EC2 when Docker is live
+
+================================================================================
+SECTION 7 — DRIVE FOUNDATIONAL REFERENCES & RECOMMENDATIONS
+Updated: 2026-11-30
+================================================================================
+
+── DRIVE DOCUMENT REVIEW ───────────────────────────────────────────────────────
+
+  Reviewed 2026-11-30:
+  • Caphe_University_Learning_Path.docx  (id: 13FzDa_4GTkspFzLib7tK7UnaOeUrHhiV)
+  • CA PF Educator Starter Kit v1        (id: 1dqlWuDrzSst9rkJIOddKs6ZpO9bn8tWB)
+
+── KEY FINDING: TWO DISTINCT PRODUCT TRACKS ────────────────────────────────────
+
+  The Learning Path document describes a SEPARATE product: an AI Systems Builder
+  curriculum (GHL + n8n, B2B freelancer pipeline). It is NOT a financial literacy
+  course. The Caphé framework (Observe → Model → Deploy → Monetize → Iterate)
+  applies to both tracks but with different learner profiles:
+
+    Learning Path   Builder track, 72/100 Scorecard tier, B2B/freelancer
+    CAPHE-FIN-001   Consumer track, Grade 9–12, California personal finance
+
+  Recommendation: Keep these as independent SKUs. Learning Path content should
+  NOT be imported into CAPHE-FIN-001 unit flow.
+
+── EDUCATIONAL PHILOSOPHY ALIGNMENT ────────────────────────────────────────────
+
+  The Learning Path's core principle — "deploy before you learn" — aligns well
+  with the financial literacy capstone model. Recommended adaptations for FIN-001:
+
+  1. CAPSTONE SEQUENCE (already wired 2026-11-30)
+     The 1-Year Budget capstone replicates the "deliverable first" philosophy.
+     Learners build a real budget immediately after completing units, not at
+     program end. This matches the Learning Path's Week 1 urgency model.
+
+  2. SCORECARD / INTAKE ALIGNMENT (recommendation, not yet wired)
+     The Learning Path personalises the curriculum from an intake scorecard
+     (Execution, Technical, Clarity, Urgency, System Thinking dimensions).
+     For CAPHE-FIN-001 this maps to the Pre-Assessment (now wired).
+     Recommendation: surface pre-assessment results in the educator view to
+     enable differentiated instruction. Currently pre-assessment scores are
+     stored (PreAssessmentResult table) but not displayed to educators.
+
+  3. 30-60-90 DAY TIMELINE MODEL (recommendation)
+     The Learning Path structures milestones in 30/60/90-day arcs with
+     revenue targets. For the financial literacy track this translates to:
+       Days 1–30:   Complete course + first budget plan (Capstone)
+       Days 31–60:  Apply 50/30/20 for one pay cycle; track actuals vs plan
+       Days 61–90:  Adjust budget for one variable expense; identify savings gap
+     These post-course milestones are not currently in the LX but could be
+     added as a "My Progress" follow-up module (units 5–7 shells are available).
+
+  4. MODULAR REUSE (architecture note)
+     The Learning Path's template/snapshot product model (GHL JSON, n8n exports)
+     is structurally equivalent to Caphé LX's course units as reusable components.
+     The character engine + headless LMS stack can serve both curriculum tracks
+     without forking the runtime.
+
+── CALIFORNIA EDUCATOR STARTER KIT ─────────────────────────────────────────────
+
+  The Educator Starter Kit is a full HTML print-ready document (DM Sans /
+  Playfair Display fonts, Caphé forest/#173f35 palette). Key content confirmed
+  present:
+  • California HSS Framework alignment table
+  • 50/30/20 budget method explanation
+  • Group discussion prompts matching Unit 3 (zari / budgeting)
+  • Differentiations: English Language Learner extensions, acceleration tasks
+  • Rubric framework (source for the NOT_WIRED RUB-02 gap)
+
+  Recommendation for rubric wiring (P1 blocker):
+    Surface the rubric criteria from RUB-02 in the educator view after capstone
+    submission. The rubric in the Starter Kit has three dimensions:
+      a) Budget accuracy (do categories sum correctly?)
+      b) 50/30/20 target proximity (within 5% of target bands?)
+      c) Reflection quality (optional narrative field — not yet in schema)
+    Adding a 'reflection' text field to CapstoneSubmission and an educator
+    score overlay on /learn/progress would close this gap.
+
+── CHARACTER ASSET COMPLETION ──────────────────────────────────────────────────
+
+  COMPLETED 2026-11-30:
+    ✓  20 source WEBPs (4 chars × 5 poses) already in lx/public/ from prior session
+    ✓  8 poses per character now served (5 unique + 3 remapped via POSE_FALLBACKS)
+    ✓  character.json manifests created for all 4 characters
+    ✓  'encouraging' added to CharacterPose type with fallback → 'listening'
+    ✓  COURSE-CONFIG.yaml created (caphe_university/COURSE-CONFIG.yaml)
+    ✓  TypeScript compiles clean (exit 0, 0 errors)
+
+  DESIGN BRIEF ISSUED 2026-11-30:
+    Designer deliverable reference: COURSE-CONFIG.yaml + char-production-brief (Artifact)
+
+    ALL ASSETS COMPLETE 2026-11-30:
+
+    P0 — DONE: 16 WEBPs (zoey/ayden/zari/keito × explaining/pointing/celebrating/encouraging)
+      zoey:  explaining 242×438 · pointing 269×438 · celebrating 249×438 · encouraging 225×438
+      ayden: explaining 230×438 · pointing 266×438 · celebrating 250×438 · encouraging 210×438
+      zari:  explaining 235×438 · pointing 261×438 · celebrating 242×438 · encouraging 219×438
+      keito: explaining 229×438 · pointing 257×438 · celebrating 249×438 · encouraging 208×438
+      Source sheets → {char}/source/{char}-poses-p0.png
+
+    P1 — DONE: 9 WEBPs (Kammy all poses — from previous session)
+
+    P2 — DONE: 6 expression WEBPs for Kammy (600px height, TrueColorAlpha)
+      neutral 479×600 · happy 472×600 · curious 491×600
+      confused 473×600 · surprised 485×600 · concerned 479×600
+
+    Total delivered this sprint: 31 WEBPs
+    Total outstanding: 0
+
+  REGISTRY UPDATED 2026-11-30:
+    POSE_FALLBACKS cleared (all entries removed — every pose file exists on disk)
+    CSS .caphe-pose-* override rules in character-stage.css can now be removed
+    TypeScript: 0 errors confirmed
+
+  5TH CHARACTER ADDED 2026-11-30:
+    Kammy  id: kammy  accent: #C85E3A  traits: Energetic · Bold · Resourceful
+    Jacket: green-and-white varsity (Caphé brand green), gold accessories, natural hair
+    CharacterId type updated (both character-engine + api-client packages)
+    Registry entry added with full POSE_FALLBACKS
+    character.json manifest created (v1.0.0)
+    Directory scaffolded: lx/public/characters/kammy/{poses,expressions,source}/
+    Source sheet: source/kammy-pose-sheet.png (Gemini_Generated_Image_bqr7bobqr7bobqr7.png)
+
+    POSES COMPLETE 2026-11-30 — all 9 WEBPs exported from pose sheet:
+      idle.webp 152×438 · explaining.webp 215×438 · pointing.webp 245×438
+      thinking.webp 154×438 · listening.webp 204×438 · celebrating.webp 230×438
+      concerned.webp 219×438 · happy.webp 209×438 · encouraging.webp 203×438
+      Format: TrueColorAlpha WEBP (transparent bg), q90 — all unique poses, no remaps
+
+    STILL PENDING (P2):
+      6 expression crops: neutral, happy, curious, confused, surprised, concerned
+
+── MAPPING.TXT → COURSE-CONFIG.yaml RELATIONSHIP ───────────────────────────────
+
+  COURSE-CONFIG.yaml (caphe_university/COURSE-CONFIG.yaml) is the machine-readable
+  single source of truth for all wired/not-wired status, routes, DB tables,
+  API endpoints, character assets and deployment targets.
+
+  mapping.txt (this file) remains the narrative record, design notes and decisions.
+  When these two files conflict, COURSE-CONFIG.yaml is authoritative for
+  engineering; mapping.txt is authoritative for pedagogical rationale.
+
+================================================================================
 END OF MAPPING
 ================================================================================

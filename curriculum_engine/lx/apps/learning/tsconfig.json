@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "baseUrl": ".",
+    "paths": {
+      "@caphe/character-engine":  ["../../packages/character-engine/src"],
+      "@caphe/api-client":        ["../../packages/api-client/src"],
+      "@caphe/design-system":     ["../../packages/design-system"],
+      "react":                    ["./node_modules/@types/react"],
+      "react/jsx-runtime":        ["./node_modules/@types/react/jsx-runtime"],
+      "react/jsx-dev-runtime":    ["./node_modules/@types/react/jsx-dev-runtime"],
+      "react-dom":                ["./node_modules/@types/react-dom"],
+      "react-dom/client":         ["./node_modules/@types/react-dom/client"],
+      "react-router-dom":         ["./node_modules/react-router-dom"]
+    }
+  },
+  "include": ["src", "../../packages/character-engine/src", "../../packages/api-client/src"]
+}

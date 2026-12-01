@@ -1,0 +1,236 @@
+CAPHÈ UNIVERSITY LX — DEPLOYMENT FRAMEWORK
+===========================================
+Updated: 2026-11-30
+Product: Caphè LX · CAPHE-FIN-001 "Budgeting Your First Paycheck"
+Stack:   React/Vite (LX) + FastAPI (website-api) + Moodle PHP (LMS)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 1 — SYSTEM OVERVIEW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Component          Local port   Production host          Tech
+─────────────────  ───────────  ───────────────────────  ──────────────────────
+React LX (UI)      5174         caphe-lx.vercel.app      Vite + React 18
+website-api        8002         api.capheuniversity.tech  FastAPI + SQLite/PG
+Moodle LMS         8890         lms.capheuniversity.tech  PHP + MariaDB
+character assets   (served by LX) /characters/            WEBP via Vite public
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 2 — LOGIN SYSTEM (3 ROLES)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Role        Moodle account        Moodle role ID   Env var
+──────────  ────────────────────  ───────────────  ─────────────────────
+student     caphe-student          5 (student)     ROLE_TOKEN_STUDENT
+educator    caphe-educator         3 (edit teacher) ROLE_TOKEN_EDUCATOR
+admin       caphe-admin            1 (manager)     ROLE_TOKEN_ADMIN
+
+Login flow:
+  1. User visits /login — AuthGuard redirects unauthenticated requests here
+  2. User clicks role card (Student / Educator / Admin)
+  3. LX POSTs to  POST /auth/role  {"role": "student"}
+  4. website-api reads ROLE_TOKEN_{ROLE} from env
+  5. Validates token against Moodle: core_webservice_get_site_info
+  6. On success: sets HttpOnly cookie  caphe_session  (24h, SameSite=lax)
+  7. AuthGuard pings GET /auth/session on subsequent loads to verify cookie
+  8. Protected routes render; /login redirects to /learn on success
+
+✓ VERIFIED 2026-11-30:
+  student  → valid=True | user=Caphe Student
+  educator → valid=True | user=Caphe Educator
+  admin    → valid=True | user=Professor Zo Valentine
+
+Bug fixed 2026-11-30:
+  httpx (Python) was not following Moodle's 303 redirect.
+  Added follow_redirects=True to both httpx.post() calls in moodle.py.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 3 — LOCAL DEV LAUNCH (all 3 services)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Terminal A — Moodle LMS
+  cd "/Users/crafted_sphere/caphe edu/lms"
+  php -S localhost:8890 -t public/
+
+Terminal B — website-api (FastAPI)
+  cd "/Users/crafted_sphere/caphe edu/drvalentine/caphe_university/website-api"
+  .venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8002 --reload
+
+Terminal C — React LX (Vite)
+  cd "/Users/crafted_sphere/caphe edu/drvalentine/caphe_university/curriculum_engine/lx/apps/learning"
+  npm run dev
+
+Browser:
+  Login page:  http://localhost:5174/login
+  Classroom:   http://localhost:5174/learn/classroom/caphe-fin-001
+  Dashboard:   http://localhost:5174/learn
+
+Env mode toggle (apps/learning/.env):
+  VITE_USE_MOCK=true   → bypasses auth entirely (no API or Moodle needed)
+  VITE_USE_MOCK=false  → full auth stack required (use for login testing)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 4 — REQUIRED ENV VARIABLES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+File: caphe edu/.env  (repo root — loaded by website-api and scripts)
+
+  MOODLE_URL=http://localhost:8890       # dev  |  https://lms.capheuniversity.tech (prod)
+  MOODLE_TOKEN=<admin_webservice_token>  # Moodle admin service token
+  MOODLE_ADMIN_USERNAME=<admin_user>
+  MOODLE_ADMIN_PASSWORD=<admin_password>
+  MOODLE_COURSE_ID=7                     # CAPHE-FIN-001 course ID in Moodle
+  ROLE_TOKEN_STUDENT=<moodle_token>      # Issued by create_pilot_accounts.py
+  ROLE_TOKEN_EDUCATOR=<moodle_token>
+  ROLE_TOKEN_ADMIN=<moodle_token>
+
+File: apps/learning/.env  (LX Vite app)
+
+  VITE_USE_MOCK=false
+  VITE_API_BASE=http://localhost:8002    # dev  |  https://api.capheuniversity.tech (prod)
+
+Production additions (website-api .env or cloud secrets):
+
+  ENVIRONMENT=production                 # Enables secure=True on session cookie
+  ALLOWED_ORIGINS=https://lx.capheuniversity.tech,https://www.capheuniversity.tech
+  DATABASE_URL=postgresql://user:pass@host/caphe_lx
+  NOTION_API_KEY=<token>                 # Optional lead sync
+  NOTION_LEADS_DB_ID=<id>
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 5 — ONE-TIME PILOT ACCOUNT SETUP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Run once to create the 3 shared pilot accounts in Moodle and get tokens:
+
+  cd "/Users/crafted_sphere/caphe edu"
+  python3 drvalentine/caphe_university/curriculum_engine/moodle/CAPHE-FIN-001/scripts/create_pilot_accounts.py
+
+Output:
+  - Prints ROLE_TOKEN_STUDENT / ROLE_TOKEN_EDUCATOR / ROLE_TOKEN_ADMIN values
+  - Saves log to logs/caphe-fin-001/pilot-accounts-{timestamp}.log
+  - Copy the 3 token lines into caphe edu/.env
+
+Accounts created:
+  caphe-student   (student role 5)   enrolled in CAPHE-FIN-001
+  caphe-educator  (teacher role 3)   enrolled in CAPHE-FIN-001
+  caphe-admin     (manager role 1)   enrolled in CAPHE-FIN-001
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 6 — PRODUCTION DEPLOYMENT (Vercel + EC2/Render)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+LX (React/Vite) → Vercel
+─────────────────────────
+1. Build:
+     cd lx/apps/learning
+     npm run build
+   Output: lx/apps/learning/dist/
+
+2. Deploy:
+     vercel --prod
+   Or connect GitHub repo to Vercel project, set root to:
+     drvalentine/caphe_university/curriculum_engine/lx/apps/learning
+
+3. Set Vercel env vars (project settings → Environment Variables):
+     VITE_USE_MOCK=false
+     VITE_API_BASE=https://api.capheuniversity.tech
+
+4. The character WEBP assets are in lx/public/characters/ — Vite includes
+   them in the build output automatically. No separate CDN needed for pilot.
+
+website-api (FastAPI) → EC2 / Render / Railway
+───────────────────────────────────────────────
+Option A — EC2 (existing instance at 54.144.93.210)
+  1. SSH: ssh -i ~/.ssh/curbiq.pem ec2-user@54.144.93.210
+  2. Clone/pull the repo
+  3. cd website-api && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+  4. Set env vars in /etc/environment or systemd unit file
+  5. Run with gunicorn:
+       .venv/bin/gunicorn app.main:app -k uvicorn.workers.UvicornWorker \
+         -w 2 --bind 0.0.0.0:8002
+  6. Put Nginx in front with HTTPS + proxy_pass to :8002
+
+Option B — Render (simpler for MVP)
+  1. New Web Service → connect GitHub repo
+  2. Root: drvalentine/caphe_university/website-api
+  3. Build: pip install -r requirements.txt
+  4. Start: gunicorn app.main:app -k uvicorn.workers.UvicornWorker -w 2
+  5. Add all env vars in Render dashboard
+  6. Free tier gives HTTPS automatically
+
+Moodle LMS → production server
+───────────────────────────────
+  Moodle requires a full LAMP/LEMP stack. For the pilot phase:
+  - Keep Moodle on the existing EC2 instance (or separate EC2)
+  - Install: Apache/Nginx + PHP 8.x + MariaDB
+  - Point MOODLE_URL to the production domain
+  - Enable Moodle web services and the mobile app service
+  - Re-run create_pilot_accounts.py against production Moodle
+    to get new ROLE_TOKEN_* values for prod .env
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 7 — DATABASE MIGRATION (dev SQLite → prod Postgres)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Dev uses SQLite (auto-created on startup — no setup needed).
+Production should use Postgres.
+
+Switch:
+  1. Set DATABASE_URL=postgresql://user:pass@host/dbname in prod env
+  2. Run migrations:
+       cd website-api
+       .venv/bin/alembic upgrade head
+  3. The app reads DATABASE_URL via db.py — no code changes needed.
+
+Tables used by the LX:
+  university_leads     → lead capture form submissions
+  role_access_log      → login events per role (visit analytics)
+  learning_progress    → unit completion records per learner
+  pre_assessment_log   → pre-assessment submissions
+  exit_ticket_log      → exit ticket submissions
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 8 — HEALTH CHECKS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Service              Endpoint                  Expected response
+───────────────────  ────────────────────────  ───────────────────────────────
+website-api          GET /health               {"status":"ok","service":"..."}
+Moodle webservice    GET /webservice/rest/...  200 (with valid wstoken)
+Auth session check   GET /auth/session         {"active":true}  (with cookie)
+Auth role login      POST /auth/role           {"valid":true,"role":"..."}
+Visit analytics      GET /auth/visits          {"visits":[...]}
+
+Quick local check:
+  curl http://localhost:8002/health
+  curl http://localhost:8002/auth/visits
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 9 — KNOWN ISSUES & LIMITATIONS (pilot phase)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+- Shared pilot accounts: all "student" visitors share one Moodle session.
+  Progress records are per-token, not per-individual. Acceptable for public
+  pilot demo; replace with individual Moodle enrollment for real cohorts.
+
+- TOKEN_CACHE_TTL = 300s: tokens cached in-process. Multi-worker deployments
+  should use Redis for shared cache (replace _cache dict in moodle_auth.py).
+
+- Expression artwork for zoey/ayden/zari/keito is pending (P2).
+  Kammy has full expressions; others show SVG placeholders.
+
+- Kammy not yet assigned to a unit in mock data (units 1–4 = zoey/ayden/zari/keito).
+  Wire kammy to a unit when bonus content is added.
+
+- VITE_USE_MOCK=false is now the .env default — ensure website-api and Moodle
+  are running before the LX dev server or the login page will show an error.

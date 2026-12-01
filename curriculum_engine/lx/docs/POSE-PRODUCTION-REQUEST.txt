@@ -1,0 +1,188 @@
+CAPHÈ LX — CHARACTER POSE PRODUCTION REQUEST
+Full-Course Animation Rendering Brief · First Full Course Configuration
+Prepared: 2026-11-23
+================================================================================
+
+
+OVERVIEW
+---------
+The Caphè LX classroom uses a reactive character engine that swaps character
+poses in real time based on student interactions (answering questions, making
+mistakes, completing units). The system is fully wired and working — the only
+missing piece is unique artwork per pose.
+
+Currently, each character has ONE image file duplicated across all pose slots.
+The engine correctly dispatches different poses; the files just need to be
+distinct for the visual transitions to function.
+
+This document is the complete production handoff request.
+
+
+CHARACTERS
+-----------
+Four characters. Each needs a full set of 8 pose WEBPs.
+
+  ID     Name    Accent Color    Traits
+  ─────────────────────────────────────────────────────────────
+  zoey   Zoey    #D96F91 (rose)  Curious · Confident · Kind
+  ayden  Ayden   #1C6049 (green) Focused · Analytical · Supportive
+  zari   Zari    #D6A329 (gold)  Creative · Encouraging · Smart
+  keito  Keito   #3478B9 (blue)  Logical · Helpful · Driven
+
+
+FILE SPECIFICATIONS
+--------------------
+Format:         WEBP with transparency (alpha channel required)
+Dimensions:     235 × 438 px  (all four characters, including Keito)
+Background:     Fully transparent — no fill, no shadow on background layer
+Subject:        Full body, ground-anchored at the bottom edge, centered horizontally
+Character arc:  Clothing / color accent from production board (canonical reference)
+Naming:         Exact filenames as listed below (lowercase, .webp extension)
+
+Output path pattern:
+  lx/public/characters/{character-id}/poses/{pose}.webp
+
+Example for Zoey:
+  lx/public/characters/zoey/poses/idle.webp
+  lx/public/characters/zoey/poses/thinking.webp
+  lx/public/characters/zoey/poses/happy.webp
+  lx/public/characters/zoey/poses/concerned.webp
+  lx/public/characters/zoey/poses/listening.webp
+  lx/public/characters/zoey/poses/explaining.webp
+  lx/public/characters/zoey/poses/celebrating.webp
+  lx/public/characters/zoey/poses/pointing.webp
+
+
+POSE LIBRARY — FULL SET (8 poses per character)
+-------------------------------------------------
+Listed in priority order for classroom use.
+
+PRIORITY 1 — CLASSROOM REACTIONS (required for first full course release)
+These 4 poses are triggered directly by lesson events. They must be distinct
+from each other and emotionally readable at ~225px display width.
+
+  1. thinking
+     Body language:  Slight forward weight shift, contemplative. One hand near
+                     chin or chest. Head tilted slightly down or to the side.
+                     Calm, attentive energy — the character is processing.
+     Engine trigger: lesson.started, hint.requested
+     CSS stopgap:    scale(0.97) rotate(-1.5deg) translateY(3px)
+
+  2. happy
+     Body language:  Open, lifted posture. Slight rise onto toes or upward
+                     lean. Arms relaxed and open or slightly raised. Genuine
+                     smile energy in the full body — not just the face.
+     Engine trigger: answer.correct, activity.completed, lesson.completed
+     CSS stopgap:    scale(1.05) rotate(0.5deg) translateY(-6px)
+
+  3. concerned
+     Body language:  Empathetic lean toward the viewer. Slight droop in the
+                     shoulders — not sad, but attentive and caring. Head tilted
+                     at a gentle angle. The energy is "I'm here with you."
+     Engine trigger: answer.incorrect
+     CSS stopgap:    scale(0.95) rotate(1.5deg) translateY(4px)
+
+  4. idle
+     Body language:  Neutral, relaxed standing. Weight balanced. Arms at sides
+                     or hands loosely in front. Warm and present but at rest.
+                     Default state between interactions.
+     Engine trigger: set on character load; character switch
+     CSS stopgap:    scale(1) rotate(0deg) translateY(0) [base position]
+
+
+PRIORITY 2 — EXTENDED REACTIONS (required before v1.1 / full unit unlock)
+
+  5. listening
+     Body language:  Attentive, slight head tilt. Body angled slightly forward.
+                     Arms relaxed. The character is engaged and absorbing —
+                     a companion paying close attention.
+     Engine trigger: video.paused (future)
+     CSS stopgap:    scale(0.98) rotate(-0.5deg) translateY(1px)
+
+  6. explaining
+     Body language:  Gesturing forward or outward — teacher energy. One hand
+                     extended or open palm toward viewer. Confident, instructive
+                     posture. Used in course outline card preview.
+     Engine trigger: course outline portrait (CoursePage unit cards)
+     CSS stopgap:    scale(1.02) rotate(-1deg) translateY(-2px)
+     Note:           Current file is a 77–85px mini-crop. This is a full
+                     re-export, not an upscale.
+
+
+PRIORITY 3 — MILESTONE + INTERACTIVE (complete the full animation vocabulary)
+
+  7. celebrating
+     Body language:  High energy. Arms raised or expressive gesture. Big open
+                     stance. This is the "you did it" moment — full course
+                     completion, achievement unlocked.
+     Engine trigger: future: course.completed milestone
+     CSS stopgap:    scale(1.07) rotate(2deg) translateY(-8px)
+     Note:           Current file is a 77px mini-crop. Full re-export needed.
+
+  8. pointing
+     Body language:  Directional gesture — one arm extended toward the right
+                     or forward (into the content area). Used for future
+                     interactive "look at this" moments in the lesson.
+     Engine trigger: future: interactive prompt events
+     CSS stopgap:    scale(1.01) rotate(-2deg) translateY(-2px)
+     Note:           Current file is a 75–77px mini-crop. Full re-export needed.
+
+
+DELIVERY CHECKLIST
+-------------------
+Per character (× 4 characters = 32 files total):
+
+  [ ] idle.webp          235×438, transparent bg
+  [ ] thinking.webp      235×438, transparent bg
+  [ ] happy.webp         235×438, transparent bg
+  [ ] concerned.webp     235×438, transparent bg
+  [ ] listening.webp     235×438, transparent bg
+  [ ] explaining.webp    235×438, transparent bg  ← full re-export (not upscale)
+  [ ] celebrating.webp   235×438, transparent bg  ← full re-export (not upscale)
+  [ ] pointing.webp      235×438, transparent bg  ← full re-export (not upscale)
+
+Delivery total: 32 WEBP files across 4 character folders.
+
+
+CURRENT ASSET STATUS
+---------------------
+  Pose            All 4 characters         Notes
+  ─────────────────────────────────────────────────────────────────────────
+  idle            235×438 ⚠ placeholder   Identical file for all 5 poses per char
+  thinking        235×438 ⚠ placeholder   Same image as idle — needs unique export
+  happy           235×438 ⚠ placeholder   Same image as idle — needs unique export
+  concerned       235×438 ⚠ placeholder   Same image as idle — needs unique export
+  listening       235×438 ⚠ placeholder   Same image as idle — needs unique export
+  explaining      77–85×168 ✗ mini-crop   From reference strip — full re-export
+  celebrating     75–85×168 ✗ mini-crop   From reference strip — full re-export
+  pointing        75–77×168 ✗ mini-crop   From reference strip — full re-export
+
+  Keito note: current placeholder is 157×438 (narrower body). Target = 235×438
+  to match the other three characters for consistent display sizing.
+
+
+INTEGRATION HANDOFF (for engineering on receipt)
+--------------------------------------------------
+When artwork is delivered:
+
+  1. Place each file at:
+       lx/public/characters/{character-id}/poses/{pose}.webp
+
+  2. Verify serving for each file:
+       curl -I http://localhost:5175/characters/{id}/poses/{pose}.webp
+       Expected:  Content-Type: image/webp
+       If you see:  Content-Type: text/html → file is in wrong directory
+
+  3. Remove POSE_FALLBACKS entries in:
+       lx/packages/character-engine/src/characters/registry.ts
+     (entries for explaining, celebrating, pointing — once those have full art)
+
+  4. Remove the .caphe-pose-* CSS body-language stopgap rules in:
+       lx/packages/character-engine/src/classroom/character-stage.css
+     (the 8 .caphe-pose-* transform rules marked "stopgap")
+
+  5. Remove the PRELOAD_POSES-driven img.src preload in CharacterStage.tsx
+     (optional — image preloading is harmless to keep)
+
+  No other code changes required. The engine, registry, and serve path
+  are all wired correctly.

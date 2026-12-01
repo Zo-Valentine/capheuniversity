@@ -1,0 +1,142 @@
+.caphe-character-stage {
+  --character-accent: #1c6049;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+}
+
+/* ── Character art ── */
+.caphe-character-art {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.caphe-character-image {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  max-height: 420px;
+  object-fit: contain;
+  transform-origin: bottom center;
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: caphe-character-enter 280ms ease-out;
+}
+
+/* ── Placeholder (shown when WEBP assets aren't produced yet) ── */
+.caphe-character-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .5rem;
+  flex: 1;
+  width: 100%;
+  padding-bottom: 1rem;
+}
+
+.caphe-placeholder-figure {
+  width: 160px;
+  height: 220px;
+  background: color-mix(in srgb, var(--character-accent) 12%, transparent);
+  border: 2px dashed color-mix(in srgb, var(--character-accent) 40%, transparent);
+  border-radius: 80px 80px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  color: var(--character-accent);
+  animation: caphe-character-enter 300ms ease-out;
+}
+
+.caphe-placeholder-figure svg {
+  width: 72px;
+  height: 72px;
+  opacity: .7;
+}
+
+.caphe-placeholder-name {
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--character-accent);
+}
+
+.caphe-placeholder-pose {
+  font-size: .68rem;
+  color: color-mix(in srgb, var(--character-accent) 60%, transparent);
+  letter-spacing: .04em;
+}
+
+/* ── Dialogue bubble ── */
+.caphe-character-dialogue {
+  position: relative;
+  width: 100%;
+  padding: .85rem 1rem;
+  border: 1px solid var(--color-border, #e4e7e1);
+  border-radius: 14px;
+  background: var(--color-surface, #fffdf8);
+  color: var(--color-text, #18372d);
+  box-shadow: var(--shadow-sm, 0 4px 16px rgb(20 40 30 / 7%));
+  animation: caphe-dialogue-enter 200ms ease-out;
+}
+
+.caphe-character-dialogue strong {
+  display: block;
+  color: var(--character-accent);
+  font-weight: 700;
+  font-size: .78rem;
+  letter-spacing: .02em;
+  margin-bottom: .3rem;
+}
+
+.caphe-character-dialogue p {
+  margin: 0;
+  font-size: .88rem;
+  line-height: 1.55;
+  color: var(--color-text, #18372d);
+}
+
+/* ── Compact mode ── */
+.caphe-character-stage.is-compact .caphe-character-image {
+  max-width: 140px;
+  max-height: 200px;
+}
+
+.caphe-character-stage.is-compact .caphe-placeholder-figure {
+  width: 100px;
+  height: 140px;
+}
+
+/* ── Animations ── */
+@keyframes caphe-character-enter {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes caphe-dialogue-enter {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caphe-character-image,
+  .caphe-character-dialogue,
+  .caphe-placeholder-figure { animation: none; }
+}
+
+@media (max-width: 640px) {
+  .caphe-character-stage { flex-direction: column; }
+  .caphe-character-dialogue { max-width: 100%; }
+}

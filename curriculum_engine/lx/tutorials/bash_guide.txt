@@ -1,0 +1,130 @@
+BASH GUIDE — CAPHÈ UNIVERSITY SYSTEM SCRIPTS
+=============================================
+Updated: 2026-11-30
+
+This guide explains every bash script in this tutorials/ directory.
+Run all scripts from the LX root:
+  cd "/Users/crafted_sphere/caphe edu/drvalentine/caphe_university/curriculum_engine/lx"
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SCRIPT 1 — start_cu.sh
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+What it does:
+  Launches Moodle, website-api, and the React LX in the background.
+  Writes logs to logs/ and opens the browser to the login page.
+
+Usage:
+  bash tutorials/start_cu.sh
+
+What to expect:
+  [CU] Starting Moodle on :8890...
+  [CU] Starting website-api on :8002...
+  [CU] Starting LX on :5175...
+  [CU] All services up. Opening http://localhost:5175/login
+
+Log files written:
+  logs/moodle.log
+  logs/website-api.log
+  logs/lx.log
+
+How the script works (line by line):
+
+  REPO_ROOT   — absolute path to "caphe edu/"
+  LX_DIR      — path to lx/apps/learning/
+  API_DIR     — path to website-api/
+  LMS_DIR     — path to lms/ (Moodle public root)
+
+  Port check  — uses `lsof -ti:PORT` to skip services already running
+  Background  — each service starts with `&` and stdout/stderr go to log files
+  wait_port   — shell function that retries curl every second until a port responds
+  open        — macOS `open` command opens the browser once :5175 is up
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SCRIPT 2 — stop_cu.sh
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+What it does:
+  Kills the processes on ports 5175, 8002, and 8890.
+
+Usage:
+  bash tutorials/stop_cu.sh
+
+What to expect:
+  [CU] Stopping LX (:5175)...     killed
+  [CU] Stopping website-api (:8002)... killed
+  [CU] Stopping Moodle (:8890)... killed
+  [CU] Done.
+
+How the script works:
+
+  kill_port() — function that:
+    1. Runs `lsof -ti:PORT` to find the PID(s) on a port
+    2. If found, runs `kill PID` (graceful SIGTERM)
+    3. If nothing was listening, prints "nothing on :PORT"
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+BASH CONCEPTS USED IN THESE SCRIPTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+$( )   — command substitution: captures the output of a command as a string
+         Example: PID=$(lsof -ti:8002)  → PID = "1234"
+
+&      — run a command in the background (don't wait for it to finish)
+         Example: uvicorn app.main:app &
+
+>>     — append stdout to a file (doesn't erase existing content)
+         Example: uvicorn ... >> logs/website-api.log 2>&1
+
+2>&1   — redirect stderr (stream 2) into stdout (stream 1) so both go to log
+
+-z     — bash string test: true if the string is empty
+         Example: if [ -z "$PID" ]; then echo "nothing running"; fi
+
+lsof -ti:PORT
+         — lists open files on a port (-t = PIDs only, -i = network)
+         — returns the PID(s) of whatever process is listening on that port
+         — returns nothing (empty) if the port is free
+
+curl -s -o /dev/null -w "%{http_code}"
+         — silent curl that only prints the HTTP status code
+         — used to check if a service is responding
+
+sleep N  — pause for N seconds
+while loop with retry — pattern used in wait_port():
+         TRIES=0
+         while [ $TRIES -lt 20 ]; do
+           if curl -s http://localhost:PORT > /dev/null 2>&1; then break; fi
+           sleep 1
+           TRIES=$((TRIES + 1))
+         done
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+MANUAL BASH COMMANDS — QUICK REFERENCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Check which ports are in use:
+  for port in 5175 8002 8890; do
+    pid=$(lsof -ti:$port 2>/dev/null)
+    [ -n "$pid" ] && echo ":$port  UP  (pid $pid)" || echo ":$port  DOWN"
+  done
+
+Kill a service by port:
+  kill $(lsof -ti:5175)
+
+Tail all 3 logs at once:
+  tail -f logs/lx.log logs/website-api.log logs/moodle.log
+
+Restart just the API (after a code change):
+  kill $(lsof -ti:8002)
+  cd "/Users/crafted_sphere/caphe edu/drvalentine/caphe_university/website-api"
+  .venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8002 --reload &
+
+Test auth for one role inline:
+  curl -s -X POST http://localhost:8002/auth/role \
+    -H "Content-Type: application/json" \
+    -d '{"role":"student"}' | python3 -m json.tool

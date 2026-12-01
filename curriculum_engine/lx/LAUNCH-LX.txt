@@ -1,0 +1,118 @@
+CAPHÈ UNIVERSITY — LX (LEARNING EXPERIENCE) LAUNCH GUIDE
+==========================================================
+Updated: 2026-11-30
+App:     Caphè LX — CAPHE-FIN-001 "Budgeting Your First Paycheck"
+Stack:   React 18 + Vite · TypeScript · port 5174 (default) / 5175 (if 5174 is taken)
+
+
+─── DIRECTORY STRUCTURE ────────────────────────────────────────────────────
+
+curriculum_engine/lx/
+├── apps/
+│   ├── learning/          ← THE APP  (this is what you launch)
+│   │   ├── src/           ← React pages + components
+│   │   ├── public/        ← resolved via vite alias → lx/public/
+│   │   ├── node_modules/  ← must exist before first run (npm install)
+│   │   ├── package.json
+│   │   └── vite.config.ts
+│   └── website/           ← Marketing site, port 5173 (separate)
+├── packages/
+│   ├── character-engine/  ← aliased into learning via vite (no own node_modules needed)
+│   └── api-client/        ← aliased into learning via vite (no own node_modules needed)
+└── public/
+    └── characters/        ← WEBP assets served at /characters/
+        ├── zoey/   ayden/   zari/   keito/   kammy/
+        └── {id}/poses/*.webp  +  {id}/expressions/*.webp
+
+
+─── PRE-RUN CHECKLIST ──────────────────────────────────────────────────────
+
+Before launching, confirm:
+
+  1. node_modules present in apps/learning/
+     → If missing: cd into apps/learning and run  npm install
+
+  2. @caphe packages resolve via Vite aliases (NOT their own node_modules)
+     → character-engine and api-client do NOT need their own node_modules
+     → Vite reads them directly from packages/ source via vite.config.ts aliases
+
+  3. Public characters directory is populated
+     → lx/public/characters/ should contain 5 folders: ayden kammy keito zari zoey
+     → Each needs poses/ (9 WEBPs) — expressions/ optional but complete for kammy
+
+  4. Note which port Vite actually claims — if 5174 is taken it falls to 5175
+     → Check both: lsof -ti:5174 && lsof -ti:5175
+     → Vite prints the actual URL it bound to in the terminal — use that URL
+     → NOTE: the games/the_first_paycheck app also uses port 5174; if it's
+       running first, the LX will bind to 5175 instead
+
+  5. TypeScript clean (optional but recommended)
+     → cd apps/learning
+     → ./node_modules/.bin/tsc --noEmit
+     → Should exit with no output (exit code 0)
+
+
+─── HOW TO LAUNCH ──────────────────────────────────────────────────────────
+
+Step 1 — Open terminal and navigate to the learning app:
+
+  cd "/Users/crafted_sphere/caphe edu/drvalentine/caphe_university/curriculum_engine/lx/apps/learning"
+
+Step 2 — (First time only, or after pulling new dependencies) Install packages:
+
+  npm install
+
+Step 3 — Start the dev server:
+
+  npm run dev
+
+  Vite will print the actual port it bound to, e.g.:
+    ➜  Local:   http://localhost:5174/   (or 5175 if 5174 was taken)
+
+Step 4 — Open the browser to the classroom (characters + course):
+  Use whatever port Vite printed above. Examples:
+
+  http://localhost:5175/login                           ← Login (3 roles)
+  http://localhost:5175/learn/classroom/caphe-fin-001   ← Classroom + characters
+  http://localhost:5175/learn                           ← Dashboard
+  http://localhost:5175/learn/progress                  ← Progress tracker
+
+  Auth: both 5174 and 5175 are in CORS ALLOWED_ORIGINS — either port works.
+
+
+─── STOPPING THE SERVER ────────────────────────────────────────────────────
+
+In the terminal where Vite is running:
+  Press  Ctrl + C
+
+To kill any background/orphaned Vite process:
+  kill $(lsof -ti:5174)   # or :5175 depending on which port it bound to
+
+
+─── CHARACTER NOTES ────────────────────────────────────────────────────────
+
+All 5 characters are live with unique WEBP artwork for all 9 poses:
+
+  zoey  · #D96F91  · Unit 1 (Paychecks)
+  ayden · #1C6049  · Unit 2 (Budgeting)
+  zari  · #D6A329  · Unit 3 (Spending)
+  keito · #3478B9  · Unit 4 (Saving)
+  kammy · #C85E3A  · 5th character, full poses + expressions complete
+
+Poses: idle explaining pointing thinking listening celebrating concerned happy encouraging
+CSS pose overrides (.caphe-pose-*) removed 2026-11-30 — all transforms now driven by artwork.
+
+
+─── KNOWN NOTES ────────────────────────────────────────────────────────────
+
+- packages/character-engine and packages/api-client have no node_modules by design;
+  Vite resolves them directly from source via path aliases in vite.config.ts.
+
+- Both port 5174 and 5175 are in CORS ALLOWED_ORIGINS — auth works on either.
+  The LX binds to 5175 when the First Paycheck game (games/the_first_paycheck)
+  is already running on 5174. Check Vite's terminal output for the actual URL.
+  Auth is verified working on 5175 as of 2026-11-30.
+
+- The website app (apps/website) runs on port 5173 and is a separate launch.
+
+- Expressions for zoey/ayden/zari/keito are pending (P2) — kammy is complete.

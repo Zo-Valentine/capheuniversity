@@ -1,0 +1,318 @@
+# ============================================================
+# CAPHE UNIVERSITY — COURSE CONFIGURATION
+# CAPHE-FIN-001 · Budgeting Your First Paycheck
+# Updated: 2026-11-30
+# ============================================================
+# Single source of truth for the headless LMS wired state,
+# LX routes, DB tables, API endpoints, character assets,
+# and pending production decisions.
+# ============================================================
+
+meta:
+  course_id:    caphe-fin-001
+  slug:         budgeting-first-paycheck
+  title:        "Budgeting Your First Paycheck"
+  moodle_id:    7
+  california_standard: "Personal Finance — Grade 9–12 (HSS Framework)"
+  drive_teacher_folder: 12Y38NeaiP1t1CblB7duj-bRBeIMaK_9I
+
+# ── System Topology ──────────────────────────────────────────
+system:
+  frontend:
+    name:    React LX (Vite)
+    port:    5175
+    package: lx/apps/learning
+  backend:
+    name:    FastAPI website-api
+    port:    8002
+    package: website-api
+  lms:
+    name:    Moodle
+    port:    8890
+    role:    display-only  # completion source of truth = SQLite/Postgres
+  database:
+    local:   SQLite (website-api/app/database.db)
+    staging: Postgres (EC2 54.144.93.210)
+
+# ── Auth / Pilot Roles ────────────────────────────────────────
+auth:
+  flow:         "POST /auth/role {role} → HttpOnly cookie caphe_session"
+  session_check: "GET /auth/session (Bearer or cookie)"
+  roles:
+    student:
+      login: student@capheuniversity.com
+      env:   ROLE_TOKEN_STUDENT
+    educator:
+      login: educator@capheuniversity.com
+      env:   ROLE_TOKEN_EDUCATOR
+    admin:
+      login: zovalentine
+      env:   MOODLE_TOKEN / ROLE_TOKEN_ADMIN
+
+# ── Course Units ──────────────────────────────────────────────
+units:
+  - id:        unit-1
+    title:     "Understanding Your Paycheck"
+    character: zoey
+    moodle_cmid: 12
+    status:    live
+  - id:        unit-2
+    title:     "Gross vs. Net Pay"
+    character: ayden
+    moodle_cmid: 13
+    status:    live
+  - id:        unit-3
+    title:     "Build Your Budget"
+    character: zari
+    moodle_cmid: 14
+    status:    live
+  - id:        unit-4
+    title:     "Check Your Understanding"
+    character: keito
+    moodle_cmid: 14
+    status:    live
+  - id:        unit-5
+    status:    shell
+    locked:    true
+  - id:        unit-6
+    status:    shell
+    locked:    true
+  - id:        unit-7
+    status:    shell
+    locked:    true
+
+# ── Pedagogical Features ──────────────────────────────────────
+features:
+  pre_assessment:
+    status:      WIRED  # 2026-11-30
+    id:          pre-assessment-fin-001
+    questions:   5
+    character:   zoey
+    db_table:    pre_assessment_results
+    api_submit:  "POST /me/pre-assessment/submit"
+    api_get:     "GET  /me/pre-assessment/{course_id}"
+    lx_phase:    pre-assessment
+    skip_if:     unit_progress_exists  # returning learners bypass
+
+  exit_tickets:
+    status:      WIRED  # 2026-11-30
+    per_unit:    2 questions
+    db_table:    exit_ticket_results
+    api_submit:  "POST /activities/{unit_id}/exit-ticket"
+    lx_phase:    exit-ticket
+    unit_ids:    [unit-1, unit-2, unit-3, unit-4]
+
+  capstone:
+    status:      WIRED  # 2026-11-30
+    id:          capstone-fin-001
+    title:       "My 1-Year Budget Plan"
+    description: "Plan your monthly budget using the 50/30/20 method"
+    db_table:    capstone_submissions
+    api_submit:  "POST /me/capstone/submit"
+    api_get:     "GET  /me/capstone/{course_id}"
+    lx_route:    "/learn/classroom/:courseId/capstone"
+    budget_lines: 12
+    categories:
+      needs:   [rent, groceries, transportation, utilities, insurance, clothing]
+      wants:   [entertainment, dining_out, subscriptions]
+      savings: [emergency_fund, retirement_contributions, debt_repayment]
+
+  rubrics:
+    status:      NOT_WIRED
+    source:      "Drive: RUB-02 (folder 12Y38NeaiP1t1CblB7duj-bRBeIMaK_9I)"
+    gap:         No rubric display component in LX UI
+    priority:    P1
+
+  differentiation_guide:
+    status:      NOT_WIRED
+    gap:         No accommodation/differentiation layer in LX
+    priority:    P1
+
+  student_workbook:
+    status:      NOT_WIRED
+    source:      "Drive: Student Workbook 1H9cALuOaacZ3LuUkhzNV9GRRZLNmSM5D (52KB HTML)"
+    gap:         File exists in Drive; not surfaced in LX
+    priority:    P2
+
+# ── LX Phase Flow ─────────────────────────────────────────────
+lx_phases:
+  - phase: pre-assessment    # baseline 5 Qs — skipped for returning learners
+  - phase: intro             # unit intro + character welcome
+  - phase: activity          # main lesson questions
+  - phase: exit-ticket       # 2 formative Qs after activity
+  - phase: unit-complete     # completion card
+  - phase: course-complete   # all units done → capstone prompt
+
+# ── LX Routes ─────────────────────────────────────────────────
+routes:
+  dashboard:    /learn
+  course:       /learn/courses/:slug
+  classroom:    /learn/classroom/:courseId
+  capstone:     /learn/classroom/:courseId/capstone
+  progress:     /learn/progress
+  login:        /login
+
+# ── API Endpoints (website-api) ───────────────────────────────
+api_endpoints:
+  auth:
+    - "POST   /auth/role"
+    - "GET    /auth/session"
+    - "GET    /auth/visits"
+  courses:
+    - "GET    /courses"
+    - "GET    /courses/:slug"
+  activities:
+    - "POST   /activities/:cmid/complete"
+    - "POST   /activities/:unit_id/exit-ticket"
+  progress:
+    - "GET    /me/progress"
+    - "POST   /me/pre-assessment/submit"
+    - "GET    /me/pre-assessment/:course_id"
+    - "POST   /me/capstone/submit"
+    - "GET    /me/capstone/:course_id"
+
+# ── Database Tables ───────────────────────────────────────────
+db_tables:
+  - name:    CourseCompletion
+    purpose: "Unit completion per learner; SQLite source of truth"
+  - name:    RoleAccessLog
+    purpose: "Auth visit log; role + timestamp"
+  - name:    UniversityLead
+    purpose: "Lead capture"
+  - name:    PreAssessmentResult
+    purpose: "Pre-assessment score per learner × course; upsert"
+    unique:  [learner_id, course_id]
+  - name:    ExitTicketResult
+    purpose: "Exit ticket score per learner × unit; upsert"
+    unique:  [learner_id, unit_id]
+  - name:    CapstoneSubmission
+    purpose: "1-year budget plan; income as cents, budget as JSON"
+    unique:  [learner_id, course_id]
+
+# ── Character Assets ──────────────────────────────────────────
+characters:
+  base_path:  lx/public/characters/{id}/poses/
+  manifest:   lx/public/characters/{id}/character.json
+
+  pose_fallbacks:
+    explaining:  thinking    # attentive teacher-forward pose
+    celebrating: happy       # positive full-body
+    pointing:    idle        # neutral standing
+    encouraging: listening   # supportive attentive pose
+
+  asset_status:
+    delivered:   [idle, thinking, listening, concerned, happy]   # 5 unique WEBPs per character
+    placeholder: [explaining, pointing, celebrating]             # remapped copies, CSS differentiation
+    pending:     [encouraging]                                   # 1 per character — net 4 WEBPs needed
+    expressions: []                                             # all 6 pending per character (24 total)
+
+  characters:
+    zoey:  { accent: "#D96F91", traits: "Curious · Confident · Kind",          unit: 1 }
+    ayden: { accent: "#1C6049", traits: "Focused · Analytical · Supportive",   unit: 2 }
+    zari:  { accent: "#D6A329", traits: "Creative · Encouraging · Smart",      unit: 3 }
+    keito: { accent: "#3478B9", traits: "Logical · Helpful · Driven",           unit: 4 }
+
+  asset_note: >
+    explaining/pointing/celebrating files exist on disk but are copies of other poses.
+    CSS pose transforms in character-stage.css provide visual differentiation until
+    per-pose WEBPs are exported from the production board.
+    Remove POSE_FALLBACKS entries and CSS rules once unique artwork ships.
+
+# ── Drive → LX Alignment ─────────────────────────────────────
+drive_alignment:
+  teacher_folder_id: 12Y38NeaiP1t1CblB7duj-bRBeIMaK_9I
+  total_files: 21
+
+  wired:
+    - name: Syllabus — Module 02
+      coverage: course structure matches 4 live units
+    - name: Lesson Plan Unit 1 (Paycheck)
+      coverage: zoey / gross-net / FICA questions
+    - name: Lesson Plan Unit 2 (Gross vs Net)
+      coverage: ayden / W-4 / pre-tax questions
+    - name: Lesson Plan Unit 3 (Budgeting)
+      coverage: zari / 50-30-20 questions
+    - name: Lesson Plan Unit 4 (Review)
+      coverage: keito / integrated review questions
+    - name: Group Activity — Budgeting Method (D04-05)
+      coverage: 50/30/20, Envelope, Zero-Based questions
+    - name: Final Assessment (D05-06, 100 pts)
+      coverage: maps to Unit 4 "Check Your Understanding"
+    - name: Budget Builder Activity (OUT-M02-04)
+      coverage: Unit 3 cash-flow questions
+    - name: Educator Packet D09-01..D09-05
+      coverage: standalone Drive resources, educator role
+    - name: Student Handbook 2026-27
+      coverage: student-facing Drive reference
+    - name: Pre-Assessment (Baseline)
+      coverage: 5-question baseline; PreAssessmentResult table — WIRED 2026-11-30
+    - name: Exit Tickets / Formative Assessments
+      coverage: 2 Qs/unit after activity; ExitTicketResult table — WIRED 2026-11-30
+    - name: Capstone Project — 1-Year Budget
+      coverage: /capstone route; 12-line form + 50/30/20; CapstoneSubmission — WIRED 2026-11-30
+
+  not_wired:
+    - name: Rubrics (RUB-02)
+      gap:  No rubric display in LX UI
+    - name: Differentiation Guide
+      gap:  No accommodation layer
+    - name: Student Workbook (52KB HTML)
+      gap:  File in Drive; not surfaced in LX
+
+# ── Foundational Drive References ─────────────────────────────
+drive_references:
+  learning_path:
+    id:    13FzDa_4GTkspFzLib7tK7UnaOeUrHhiV
+    title: Caphe_University_Learning_Path.docx
+    note:  >
+      AI Systems Builder curriculum — 3 phases, 9 modules; GHL + n8n focus.
+      This is a SEPARATE product track (B2B/freelancer pipeline builder), NOT
+      the financial literacy course. Do not conflate with CAPHE-FIN-001 scope.
+  student_handbook:
+    id:    1o9PHttx7c51PLsZlhPp1CPFFPezTbpR6Q6pqrEMWfVo
+    title: Caphé University Student Handbook 2026-27
+  syllabus:
+    id:    1QPcdnm0-mRzussdP6_ppbm3LAnYAvlXu
+    title: Syllabus Module 02
+  educator_starter_kit:
+    id:    1dqlWuDrzSst9rkJIOddKs6ZpO9bn8tWB
+    title: "Caphé University — California PF Educator Starter Kit v1"
+  student_workbook:
+    id:    1H9cALuOaacZ3LuUkhzNV9GRRZLNmSM5D
+    title: Student Workbook M02 (52KB HTML)
+  ca_practical_guide:
+    id:    149pOrVSRVLk84ZMHSvNOqScfsSsAnGGy
+    title: California PF Practical Guide PDF
+
+# ── Blockers ──────────────────────────────────────────────────
+blockers:
+  P0:
+    - item: "Per-pose unique WEBPs for explaining / pointing / celebrating / encouraging (16 WEBPs: 4 chars × 4 poses)"
+      action: Export from production board; place at lx/public/characters/{id}/poses/; remove POSE_FALLBACKS + CSS rules
+  P1:
+    - item: Rubric display component (RUB-02)
+      action: Wire Drive rubric file into LX unit view
+    - item: Differentiation guide layer
+      action: Add educator-facing accommodation content to unit pages
+  P2:
+    - item: "EC2 Docker deployment (Docker not yet installed on 54.144.93.210)"
+      action: Install Docker on EC2; deploy Compose stack; migrate SQLite → Postgres
+    - item: Student workbook surface
+      action: Pull workbook HTML from Drive and render in LX
+
+  founder_decisions_needed:
+    - locked-module treatment (blurred preview vs. lock icon)
+    - pilot cohort go-live date
+    - Differentiation guide scope (full a11y spec vs. minimal reading level adjustments)
+
+# ── Deployment Targets ────────────────────────────────────────
+deployment:
+  local:
+    command: "docker compose up"
+    services: [postgres:5434, caphe-lx:8002, moodle:8890]
+  ec2_staging:
+    host:     54.144.93.210
+    key_pair: curbiq
+    status:   Docker install pending
+  production:
+    plan: SQLite → Postgres migration on EC2 when Docker live

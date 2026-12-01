@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caphè Business Cards — Zo Valentine</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap">
+<style>
+/* ── Ontology-driven card data is at the bottom in <script> ── */
+
+:root {
+  --espresso:    #2c1810;
+  --copper:      #b07d4f;
+  --gold:        #d4a76a;
+  --gold-light:  #e8c990;
+  --cream:       #faf6f0;
+  --warm-white:  #fff9f4;
+  --fog:         #8a7968;
+  --border:      #e8ddd0;
+  --forest:      #173f35;
+  --forest-soft: #285c4d;
+  --sage:        #dce5d9;
+  --ink:         #202b27;
+
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans:  'DM Sans', system-ui, sans-serif;
+
+  --bg: var(--warm-white);
+  --fg: var(--espresso);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--fg);
+  padding: 2.5rem 2rem 4rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* ── Page header ── */
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.75rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.page-header-left { display: flex; align-items: center; gap: .75rem; }
+.logo-mark {
+  width: 40px; height: 40px;
+  background: var(--espresso);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.logo-mark span { color: var(--gold); font-family: var(--serif); font-size: 1.1rem; font-weight: 700; }
+.page-title { font-family: var(--serif); font-size: 1.35rem; color: var(--espresso); }
+.page-subtitle { font-size: .78rem; color: var(--fog); margin-top: 2px; letter-spacing: .04em; text-transform: uppercase; }
+.print-btn {
+  padding: .55rem 1.25rem;
+  background: var(--espresso);
+  color: var(--cream);
+  border: none; border-radius: 6px;
+  font-family: var(--sans); font-size: .82rem; font-weight: 500;
+  cursor: pointer; letter-spacing: .03em;
+}
+.print-btn:hover { background: var(--copper); }
+
+/* ── Card grid ── */
+.card-section { margin-bottom: 3.5rem; }
+.card-section-label {
+  font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--copper); margin-bottom: 1.25rem;
+  display: flex; align-items: center; gap: .6rem;
+}
+.card-section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+
+.card-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+/* ── Business card base ── */
+/* Standard: 3.5" × 2" — rendered at 2.5× for screen (875 × 500 CSS px) is too big;
+   use 2× at 96 dpi ≈ 672 × 384 px; cap at viewport */
+.bcard {
+  width: 336px;
+  height: 192px;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 4px 24px rgba(44,24,16,.13), 0 1px 4px rgba(44,24,16,.08);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.bcard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(44,24,16,.18), 0 2px 8px rgba(44,24,16,.1);
+}
+
+/* ── Card content layout ── */
+.bcard-inner {
+  width: 100%; height: 100%;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.bcard-top { display: flex; flex-direction: column; gap: 2px; }
+.bcard-name {
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+}
+.bcard-title {
+  font-size: .68rem;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.bcard-tagline {
+  font-size: .64rem;
+  letter-spacing: .03em;
+  opacity: .72;
+  margin-top: 2px;
+}
+
+.bcard-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.bcard-contact { font-size: .62rem; line-height: 1.6; opacity: .85; }
+.bcard-brand {
+  font-family: var(--serif);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  text-align: right;
+}
+.bcard-brand span { opacity: .5; font-size: .6rem; display: block; letter-spacing: .08em; text-transform: uppercase; font-family: var(--sans); font-weight: 400; margin-bottom: 1px; }
+
+/* ── Accent line ── */
+.bcard-accent {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.bcard-mark {
+  position: absolute;
+  bottom: 16px; right: 16px;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-size: .9rem; font-weight: 700;
+  opacity: .18;
+}
+
+/* ═══════════════════════════════════════════
+   CARD VARIANT A — Espresso / Instructor
+═══════════════════════════════════════════ */
+.card-a {
+  background: var(--espresso);
+  color: var(--cream);
+}
+.card-a .bcard-accent { background: linear-gradient(90deg, var(--gold), var(--copper)); }
+.card-a .bcard-name   { color: var(--gold-light); }
+.card-a .bcard-title  { color: var(--gold); }
+.card-a .bcard-mark   { background: var(--gold); color: var(--espresso); opacity: .12; }
+
+/* ═══════════════════════════════════════════
+   CARD VARIANT B — Forest / Founder
+═══════════════════════════════════════════ */
+.card-b {
+  background: var(--forest);
+  color: var(--cream);
+}
+.card-b .bcard-accent { background: linear-gradient(90deg, var(--gold), #9ec9b8); }
+.card-b .bcard-name   { color: #fff; }
+.card-b .bcard-title  { color: var(--sage); }
+.card-b .bcard-mark   { background: var(--sage); color: var(--forest); opacity: .14; }
+
+/* ═══════════════════════════════════════════
+   CARD VARIANT C — Cream / Minimal
+═══════════════════════════════════════════ */
+.card-c {
+  background: var(--cream);
+  color: var(--espresso);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 16px rgba(44,24,16,.07), 0 1px 3px rgba(44,24,16,.05);
+}
+.card-c .bcard-accent { background: var(--espresso); height: 4px; }
+.card-c .bcard-name   { color: var(--espresso); }
+.card-c .bcard-title  { color: var(--copper); }
+.card-c .bcard-mark   { background: var(--espresso); color: var(--cream); opacity: .07; }
+.card-c .bcard-contact { opacity: .65; }
+
+/* ═══════════════════════════════════════════
+   CARD VARIANT D — Gold / Premium
+═══════════════════════════════════════════ */
+.card-d {
+  background: linear-gradient(135deg, #1a1008 0%, #3d2518 60%, #2c1810 100%);
+  color: var(--cream);
+}
+.card-d .bcard-accent { background: linear-gradient(90deg, var(--gold-light), var(--gold), var(--copper)); height: 2px; }
+.card-d .bcard-name   { color: var(--gold-light); font-style: italic; }
+.card-d .bcard-title  { color: rgba(228,196,131,.85); letter-spacing: .07em; }
+.card-d .bcard-tagline { color: rgba(250,246,240,.5); }
+.card-d .bcard-mark   { background: var(--gold); color: var(--espresso); opacity: .15; }
+.card-d .bcard-contact { opacity: .7; }
+.card-d .bcard-brand  { color: var(--gold); }
+
+/* ── Back face variant (shown beside front) ── */
+.bcard-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+}
+.bcard-back .back-logo {
+  font-family: var(--serif); font-size: 1.5rem; font-weight: 700;
+}
+.bcard-back .back-domain {
+  font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; opacity: .6;
+}
+.bcard-back .back-rule {
+  width: 32px; height: 1px; background: currentColor; opacity: .2; margin: 2px auto;
+}
+.bcard-back .back-tagline {
+  font-size: .62rem; letter-spacing: .04em; opacity: .5; max-width: 180px; line-height: 1.5;
+}
+
+/* ── Card pair (front + back) ── */
+.card-pair { display: flex; flex-direction: column; gap: .65rem; }
+.card-pair-label {
+  font-size: .68rem; color: var(--fog); letter-spacing: .05em; text-transform: uppercase;
+  text-align: center;
+}
+
+/* ── Ontology tag row ── */
+.ontology-tags {
+  display: flex; flex-wrap: wrap; gap: .4rem;
+  margin-top: .6rem;
+}
+.ont-tag {
+  font-size: .62rem; font-weight: 500; letter-spacing: .05em; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 20px;
+  background: rgba(176,125,79,.1); color: var(--copper);
+  border: 1px solid rgba(176,125,79,.22);
+}
+
+/* ── Notes ── */
+.notes-block {
+  background: rgba(44,24,16,.04);
+  border-left: 3px solid var(--copper);
+  border-radius: 0 6px 6px 0;
+  padding: 1rem 1.25rem;
+  font-size: .82rem;
+  color: var(--fog);
+  line-height: 1.65;
+  margin-top: 2.5rem;
+}
+.notes-block strong { color: var(--espresso); }
+
+/* ── Print ── */
+@media print {
+  body { padding: 0; background: white; max-width: none; }
+  .page-header, .print-btn, .card-section-label, .ontology-tags, .notes-block, .card-pair-label { display: none !important; }
+  .card-row { gap: .4in; flex-wrap: wrap; padding: .25in; }
+  .bcard { width: 3.5in; height: 2in; border-radius: 0; box-shadow: none; }
+  .bcard:hover { transform: none; }
+  /* force background colors to print */
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── Page header ── -->
+<header class="page-header">
+  <div class="page-header-left">
+    <div class="logo-mark"><span>Cᴴ</span></div>
+    <div>
+      <div class="page-title">Business Card Templates</div>
+      <div class="page-subtitle">Zo Valentine · Caphè University · 2026</div>
+    </div>
+  </div>
+  <button class="print-btn" onclick="window.print()">Print / Export PDF</button>
+</header>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 1 — INSTRUCTOR / EDUCATOR CARD
+═══════════════════════════════════════════ -->
+<section class="card-section" id="variant-educator">
+  <div class="card-section-label">Variant A — Instructor · Educator · LMS</div>
+  <div class="card-row">
+
+    <!-- Front -->
+    <div class="card-pair">
+      <div class="bcard card-a">
+        <div class="bcard-accent"></div>
+        <div class="bcard-mark">Cᴴ</div>
+        <div class="bcard-inner">
+          <div class="bcard-top">
+            <div class="bcard-name">Professor Zo Valentine</div>
+            <div class="bcard-title">Learning Systems Architect</div>
+            <div class="bcard-tagline">Financial Literacy · Caphè LMS Instructor</div>
+          </div>
+          <div class="bcard-bottom">
+            <div class="bcard-contact">
+              capheuniversity.tech<br>
+              prof.zovalentine@outlook.com
+            </div>
+            <div class="bcard-brand">
+              <span>Powered by</span>
+              Caphè
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-pair-label">Front</div>
+    </div>
+
+    <!-- Back -->
+    <div class="card-pair">
+      <div class="bcard card-a bcard-back">
+        <div class="bcard-accent"></div>
+        <div class="back-logo" style="color: var(--gold-light);">Caphè University</div>
+        <div class="back-rule"></div>
+        <div class="back-domain" style="color: var(--gold);">capheuniversity.tech</div>
+        <div class="back-tagline" style="color: var(--cream);">Financial Literacy Learning Systems</div>
+      </div>
+      <div class="card-pair-label">Back</div>
+    </div>
+
+  </div>
+  <div class="ontology-tags">
+    <span class="ont-tag">archetype: professor</span>
+    <span class="ont-tag">archetype: systems_architect</span>
+    <span class="ont-tag">domain: education</span>
+    <span class="ont-tag">outcome: learning · mastery · transfer</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 2 — FOUNDER / ENTERPRISE CARD
+═══════════════════════════════════════════ -->
+<section class="card-section" id="variant-founder">
+  <div class="card-section-label">Variant B — Founder · Enterprise · Forest</div>
+  <div class="card-row">
+
+    <!-- Front -->
+    <div class="card-pair">
+      <div class="bcard card-b">
+        <div class="bcard-accent"></div>
+        <div class="bcard-mark" style="font-size:.8rem; opacity:.12;">Cᴴ</div>
+        <div class="bcard-inner">
+          <div class="bcard-top">
+            <div class="bcard-name" style="font-family: var(--serif); font-size: 1.1rem;">Zo Valentine</div>
+            <div class="bcard-title" style="color: var(--sage); letter-spacing:.07em;">Founder · Learning Systems Architect</div>
+            <div class="bcard-tagline" style="color: rgba(220,229,217,.55);">Caphè · Financial Literacy Education Platform</div>
+          </div>
+          <div class="bcard-bottom">
+            <div class="bcard-contact" style="color: var(--cream); opacity:.75;">
+              capheuniversity.tech<br>
+              prof.zovalentine@outlook.com
+            </div>
+            <div class="bcard-brand" style="color: var(--sage);">
+              <span style="color: rgba(220,229,217,.5);">Founded</span>
+              Caphè
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-pair-label">Front</div>
+    </div>
+
+    <!-- Back -->
+    <div class="card-pair">
+      <div class="bcard card-b bcard-back">
+        <div class="bcard-accent"></div>
+        <div class="back-logo" style="color: #fff; font-style: italic;">Caphè</div>
+        <div class="back-rule" style="background: var(--sage);"></div>
+        <div class="back-domain" style="color: var(--sage);">capheuniversity.tech</div>
+        <div class="back-tagline" style="color: rgba(220,229,217,.65);">Building the infrastructure for financial literacy at scale</div>
+      </div>
+      <div class="card-pair-label">Back</div>
+    </div>
+
+  </div>
+  <div class="ontology-tags">
+    <span class="ont-tag">archetype: founder</span>
+    <span class="ont-tag">archetype: builder</span>
+    <span class="ont-tag">domain: education · business</span>
+    <span class="ont-tag">outcome: execution · organizational_capability</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 3 — MINIMAL / CREAM CARD
+═══════════════════════════════════════════ -->
+<section class="card-section" id="variant-minimal">
+  <div class="card-section-label">Variant C — Minimal · Cream · Print-safe</div>
+  <div class="card-row">
+
+    <!-- Front -->
+    <div class="card-pair">
+      <div class="bcard card-c">
+        <div class="bcard-accent"></div>
+        <div class="bcard-inner">
+          <div class="bcard-top">
+            <div class="bcard-name" style="font-size:1.12rem; color: var(--espresso);">Professor Zo Valentine</div>
+            <div class="bcard-title" style="color: var(--copper); margin-top: 3px;">Learning Systems Architect</div>
+            <div class="bcard-tagline" style="color: var(--fog);">Caphè Financial Literacy LMS · Instructor &amp; Founder</div>
+          </div>
+          <div class="bcard-bottom">
+            <div class="bcard-contact" style="color: var(--fog);">
+              capheuniversity.tech<br>
+              prof.zovalentine@outlook.com
+            </div>
+            <div class="bcard-brand" style="color: var(--espresso); font-style: italic;">
+              <span style="color: var(--fog);">Est.</span>
+              Caphè
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-pair-label">Front</div>
+    </div>
+
+    <!-- Back -->
+    <div class="card-pair">
+      <div class="bcard card-c bcard-back">
+        <div class="bcard-accent"></div>
+        <div class="back-logo" style="color: var(--espresso); font-style: italic; font-size: 1.3rem;">Caphè University</div>
+        <div class="back-rule" style="background: var(--espresso);"></div>
+        <div class="back-domain" style="color: var(--copper);">capheuniversity.tech</div>
+        <div class="back-tagline" style="color: var(--fog);">Financial Literacy Learning Systems</div>
+      </div>
+      <div class="card-pair-label">Back</div>
+    </div>
+
+  </div>
+  <div class="ontology-tags">
+    <span class="ont-tag">archetype: professor · systems_architect</span>
+    <span class="ont-tag">domain: education</span>
+    <span class="ont-tag">print-safe: yes</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 4 — PREMIUM / GOLD CARD
+═══════════════════════════════════════════ -->
+<section class="card-section" id="variant-premium">
+  <div class="card-section-label">Variant D — Premium · Gold · Deep Espresso</div>
+  <div class="card-row">
+
+    <!-- Front -->
+    <div class="card-pair">
+      <div class="bcard card-d">
+        <div class="bcard-accent"></div>
+        <div class="bcard-mark" style="color: var(--gold); opacity:.18; font-size:.85rem;">Cᴴ</div>
+        <div class="bcard-inner">
+          <div class="bcard-top">
+            <div class="bcard-name">Professor Zo Valentine</div>
+            <div class="bcard-title">Learning Systems Architect</div>
+            <div class="bcard-tagline">Financial Literacy · Caphè LMS</div>
+          </div>
+          <div class="bcard-bottom">
+            <div class="bcard-contact" style="color: var(--cream);">
+              capheuniversity.tech<br>
+              prof.zovalentine@outlook.com
+            </div>
+            <div class="bcard-brand" style="color: var(--gold); font-style: italic;">
+              <span style="color: rgba(228,196,131,.5);">Caphè</span>
+              Founder
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-pair-label">Front</div>
+    </div>
+
+    <!-- Back -->
+    <div class="card-pair">
+      <div class="bcard card-d bcard-back">
+        <div class="bcard-accent"></div>
+        <!-- decorative ring -->
+        <div style="position:absolute; width:120px; height:120px; border-radius:50%; border: 1px solid rgba(212,167,106,.12); top:50%; left:50%; transform:translate(-50%,-50%);"></div>
+        <div style="position:absolute; width:80px; height:80px; border-radius:50%; border: 1px solid rgba(212,167,106,.18); top:50%; left:50%; transform:translate(-50%,-50%);"></div>
+        <div class="back-logo" style="color: var(--gold-light); font-style: italic; position:relative; z-index:1;">Caphè</div>
+        <div class="back-rule" style="background: var(--gold);"></div>
+        <div class="back-domain" style="color: rgba(228,196,131,.7); position:relative; z-index:1;">capheuniversity.tech</div>
+      </div>
+      <div class="card-pair-label">Back</div>
+    </div>
+
+  </div>
+  <div class="ontology-tags">
+    <span class="ont-tag">archetype: founder · professor</span>
+    <span class="ont-tag">use-case: conference · keynote · premium</span>
+  </div>
+</section>
+
+
+<!-- ── Notes ── -->
+<div class="notes-block">
+  <strong>Ontology configuration note:</strong> Card variants map directly to <code>professional_identity.yaml</code> archetypes —
+  <em>professor</em> (A, C), <em>founder</em> (B, D), <em>systems_architect</em> (A, B, C) — and <code>domain-registry.yaml</code>
+  domains (<em>education</em>, <em>business</em>). To generate new variants: update the <code>CARDS</code> data object in
+  the <code>&lt;script&gt;</code> below and duplicate a section block referencing the new id.
+  <br><br>
+  <strong>Primary website across all deliverables:</strong> <code>capheuniversity.tech</code><br>
+  <strong>Instructor contact:</strong> prof.zovalentine@outlook.com (personal, instructor-facing)<br>
+  <strong>Print:</strong> Use Cmd+P → Save as PDF, or the "Print / Export PDF" button above. All backgrounds are forced-color-safe.
+</div>
+
+</body>
+</html>

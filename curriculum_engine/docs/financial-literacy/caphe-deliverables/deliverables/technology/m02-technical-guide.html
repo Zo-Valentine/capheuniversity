@@ -22,18 +22,18 @@ footer { font-size:.8rem; color:var(--muted); margin-top:3rem; border-top:1px so
 </head>
 <body>
 <h1>M02 Technical Guide</h1>
-<p style="font-size:.9rem;color:var(--muted)">D08-04 · Game Launch · Browser Compatibility · Paper Fallback · Moodle Submission · v0.1.0 · 2026-11-13</p>
+<p style="font-size:.9rem;color:var(--muted)">D08-04 · Game Launch · Browser Compatibility · Paper Fallback · Caphè LMS Submission · v0.1.0 · 2026-11-13</p>
 
 <h2>1. BudgetScene Game — The First Paycheck</h2>
 <p>The BudgetScene simulation runs entirely in the browser. No login required. No PII collected. Session data is local only and clears when the browser tab closes.</p>
 
 <h3 style="font-size:.95rem;color:var(--muted);margin-top:.8rem">Game Launch</h3>
-<p>Open the game by navigating to the index.html in the course's games directory, or access it through the Moodle Capstone section's External Resource link.</p>
+<p>Open the game by navigating to the index.html in the course's games directory, or access it through the Caphè LMS Capstone section's External Resource link.</p>
 <div class="code-block">
   # Local preview (instructor machine)
   open curriculum_engine/games/the_first_paycheck/public/index.html
 
-  # Moodle iframe src (after deployment)
+  # Caphè LMS iframe src (after deployment)
   &lt;iframe src="https://[your-domain]/games/budgetscene/" width="100%" height="600"&gt;&lt;/iframe&gt;
 </div>
 
@@ -51,11 +51,11 @@ footer { font-size:.8rem; color:var(--muted); margin-top:3rem; border-top:1px so
 
 <div class="note"><strong>Chromebook note:</strong> CAPHE-FIN-001 is fully compatible with Chromebook + ChromeOS (Chrome 120+). No app install required.</div>
 
-<h2>2. Moodle Course — CAPHE-FIN-001</h2>
+<h2>2. Caphè LMS Course — CAPHE-FIN-001</h2>
 <table>
   <thead><tr><th>Setting</th><th>Value</th></tr></thead>
   <tbody>
-    <tr><td>Moodle version</td><td>5.2.1+</td></tr>
+    <tr><td>Caphè LMS version</td><td>5.2.1+</td></tr>
     <tr><td>Course ID</td><td>7</td></tr>
     <tr><td>Shortname</td><td>CAPHE-FIN-001</td></tr>
     <tr><td>Local URL (dev)</td><td>http://localhost:8890/course/view.php?id=7</td></tr>
@@ -94,7 +94,7 @@ footer { font-size:.8rem; color:var(--muted); margin-top:3rem; border-top:1px so
 <table>
   <thead><tr><th>Issue</th><th>Likely Cause</th><th>Fix</th></tr></thead>
   <tbody>
-    <tr><td>Game won't load in Moodle iframe</td><td>Content Security Policy (X-Frame-Options)</td><td>Ensure game server sends X-Frame-Options: ALLOWALL or deploy to same origin as Moodle</td></tr>
+    <tr><td>Game won't load in Caphè LMS iframe</td><td>Content Security Policy (X-Frame-Options)</td><td>Ensure game server sends X-Frame-Options: ALLOWALL or deploy to same origin as Caphè LMS</td></tr>
     <tr><td>Quiz shows 0 questions</td><td>Question bank not assigned to quiz</td><td>Quiz settings → Question bank → Add all questions from Foundations bank</td></tr>
     <tr><td>Gradebook shows percentages not points</td><td>Aggregation mode mismatch</td><td>Gradebook setup → Change aggregation to "Weighted mean of grades"</td></tr>
     <tr><td>Student can't see course</td><td>Course visibility set to Hidden</td><td>Course settings → Visibility → Show</td></tr>

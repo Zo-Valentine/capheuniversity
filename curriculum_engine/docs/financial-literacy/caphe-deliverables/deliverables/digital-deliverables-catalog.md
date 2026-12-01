@@ -32,8 +32,8 @@
 - Glossary and capstone portfolio template
 
 ## Digital learning
-- Moodle course structure
-- Moodle-native resources/activities
+- Caphè LMS course structure
+- Caphè LMS-native resources/activities
 - SCORM only when required and validated
 - LTI only for an actual integration use case
 - xAPI only when an LRS and event model exist

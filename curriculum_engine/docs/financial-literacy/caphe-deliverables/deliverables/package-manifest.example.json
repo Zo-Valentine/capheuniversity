@@ -30,7 +30,7 @@
   "instructional_status": "pending",
   "accessibility_status": "pending",
   "local_adoption_status": "not_submitted",
-  "moodle": {
+  "caphe-lms": {
     "target": "staging",
     "course_id": null,
     "publish_status": "not_requested"

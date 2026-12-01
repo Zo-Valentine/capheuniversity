@@ -1,0 +1,156 @@
+CAPHÈ LX — ENGINEER REFERENCE
+Living document — update whenever a serving path, config, or pipeline decision changes.
+Last updated: 2026-11-23
+================================================================================
+
+
+MONOREPO LAYOUT
+---------------
+All learning-experience code lives under curriculum_engine/lx/
+
+  apps/
+    learning/          Student classroom app — port 5175
+    website/           Marketing site — port 5174
+  packages/
+    api-client/        Typed fetch wrapper + mock data
+                       (MOCK_COURSE, SHELL_UNITS, SHELL_COURSES)
+    character-engine/  CharacterEngine state machine + CharacterStage React component
+    design-system/     tokens.css (all brand tokens, --stage-w, --sidebar-w)
+  public/              ← VITE SERVES THIS (not apps/learning/public/)
+    characters/
+      {id}/
+        poses/         8 × WEBP per character — MUST land here
+        expressions/   6 × SVG data URI per character (placeholder until production crops)
+  website-api/         FastAPI backend — port 8002
+
+
+STATIC ASSET SERVING — CRITICAL RULE
+--------------------------------------
+apps/learning/vite.config.ts overrides publicDir:
+
+    publicDir: path.resolve(__dirname, '../../public')
+    // resolves to: curriculum_engine/lx/public/
+
+Vite ONLY serves static files from lx/public/. Files placed in
+apps/learning/public/ are INVISIBLE to Vite.
+
+For any unrecognised path, Vite returns index.html with
+Content-Type: text/html (SPA fallback). This causes <img> onError
+to fire even though HTTP status is 200. The character shows as the
+placeholder SVG with no visible error in the console.
+
+RULE: All static assets go in lx/public/ — NEVER apps/learning/public/
+
+Always verify a new asset after placing it:
+    curl -I http://localhost:5175/characters/zoey/poses/idle.webp
+    ✅  Content-Type: image/webp
+    ❌  Content-Type: text/html → file is NOT in lx/public/
+
+Adding a new character pose:
+  1. Export the WEBP to lx/public/characters/{id}/poses/{pose}.webp
+  2. Run curl -I to confirm Content-Type: image/webp
+  3. If the pose was previously listed in POSE_FALLBACKS in registry.ts, remove that entry
+  4. Update CharacterEngine.ts reactions if the new pose should be used for any lesson event
+
+
+CHARACTER ENGINE PIPELINE
+--------------------------
+Four layers from asset file to rendered React component:
+
+1. Registry  (packages/character-engine/src/characters/registry.ts)
+   Maps each character ID to 8 pose asset paths. Three poses
+   (explaining, celebrating, pointing) currently redirect via
+   POSE_FALLBACKS to full-size equivalents because the production
+   board only had 77–85px mini-crops for them.
+
+   Full-size poses (235×438 px for zoey/ayden/zari; 157×438 for keito):
+     idle, happy, listening, thinking, concerned
+
+   Mini-crop poses — do NOT use directly (77–85×168 px):
+     explaining, celebrating, pointing
+
+   POSE_FALLBACKS mapping:
+     explaining  → thinking   (attentive forward pose)
+     celebrating → happy      (positive full-body)
+     pointing    → idle       (neutral standing)
+
+   When proper full-size art is exported, drop those three POSE_FALLBACKS
+   entries and the fallback logic in createCharacter().
+
+2. CharacterEngine  (…/CharacterEngine.ts)
+   Framework-agnostic pub/sub state machine. Primary API:
+     setCharacter(), play(pose, expression), say(message), reactTo(event)
+   Calling reactTo({ type: 'lesson.started' }) sets pose + expression +
+   dialogue atomically and notifies all subscribers.
+
+3. useCharacter hook  (…/useCharacter.ts)
+   Binds a React component to the engine via useSyncExternalStore.
+   Returns { state, asset }. asset is re-computed on every render
+   from engine.getAsset().
+
+4. CharacterStage  (…/classroom/CharacterStage.tsx)
+   Renders <img src={asset}>. Falls back to PlaceholderFigure SVG if
+   onError fires. imgFailed resets on any asset URL change via useEffect.
+
+
+CHARACTER POSES — CLASSROOM REACTIONS
+--------------------------------------
+Current engine reactions (all use full-size art ✅):
+
+  lesson.started     → thinking  (attentive, teacher-forward)
+  hint.requested     → thinking
+  answer.correct     → happy     (positive full-body)
+  answer.incorrect   → concerned
+  activity.completed → happy
+  video.paused       → thinking
+  lesson.completed   → happy
+
+None of the classroom reactions request the 3 mini-crop poses.
+POSE_FALLBACKS is a safety net for CoursePage portrait calls and
+any future code that requests those poses directly.
+
+
+COURSE CONTENT PIPELINE
+------------------------
+VITE_USE_MOCK (default true) short-circuits all API calls to return
+in-memory mock data. Set to false in apps/learning/.env to point at
+the live FastAPI.
+
+  Source               File                                  Consumed by
+  ─────────────────────────────────────────────────────────────────────────
+  Mock course data     api-client/src/mock.ts                Dashboard, CoursePage, ProgressPage
+  Live course API      website-api/app/course_content.py     ClassroomPage (via fetch)
+  Shell units          mock.ts → SHELL_UNITS                 CoursePage outline only (locked)
+  Shell courses        mock.ts → SHELL_COURSES               Dashboard "Coming Soon" section
+
+RULE: mock.ts and course_content.py must stay in sync. Unit IDs,
+titles, questions, and character assignments must match exactly or
+getProgress() will silently drop completed units on restore.
+
+
+DEVELOPMENT ENVIRONMENT
+------------------------
+  Service        Start command                              Port
+  ──────────────────────────────────────────────────────────────
+  Learning app   cd apps/learning && npm run dev            5175
+  Website API    uvicorn app.main:app --reload --port 8002  8002
+  Moodle         Docker or Bitnami install                  8890
+
+Set MOODLE_TOKEN and MOODLE_URL in website-api/.env.
+The API degrades gracefully if Moodle is unreachable — SQLite is the
+primary store and always responds.
+
+
+KNOWN PITFALLS
+---------------
+  Symptom                               Root cause                        Fix
+  ───────────────────────────────────────────────────────────────────────────────────────────
+  Character shows placeholder SVG       WEBP not in lx/public/            Move file; verify with curl -I
+  Character image blurry or tiny        Pose file is a mini-crop (<100px) Add to POSE_FALLBACKS or re-export full-size art
+  Moodle error [cannotmanualctrack]     Quiz modules don't support         Use page-module cmids (9–14),
+                                        manual completion                  not quiz cmids (30–36)
+  Progress not restored on page load    getProgress() not called           Import and call in a useEffect on mount
+  New asset returns Content-Type:       File placed in                     Move to lx/public/
+    text/html                           apps/learning/public/
+  TypeScript error on locked unit prop  CourseUnit.locked is optional      Use unit.locked === true for explicit check
+                                        (boolean | undefined)

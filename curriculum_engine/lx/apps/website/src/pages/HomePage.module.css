@@ -1,0 +1,25 @@
+.page { min-height: 100dvh; display: flex; align-items: center; justify-content: center; }
+
+.hero { text-align: center; padding: 2rem 1.5rem; }
+
+.logoMark {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--caphe-espresso); color: var(--caphe-gold);
+  font-family: var(--font-serif); font-size: 1.3rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.25rem;
+}
+
+.title { font-family: var(--font-serif); font-size: var(--text-3xl); margin-bottom: .4rem; }
+.subtitle { font-size: var(--text-base); color: var(--caphe-fog); margin-bottom: 1.75rem; }
+
+.actions { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+
+.btnPrimary, .btnOutline {
+  display: inline-block; padding: .65rem 1.4rem;
+  border-radius: var(--radius-sm); font-size: var(--text-sm); font-weight: 500;
+}
+.btnPrimary { background: var(--caphe-forest); color: white; }
+.btnPrimary:hover { background: var(--caphe-forest-soft); }
+.btnOutline { border: 1px solid var(--color-border); color: var(--caphe-fog); }
+.btnOutline:hover { border-color: var(--caphe-copper); color: var(--caphe-espresso); }

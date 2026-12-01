@@ -1,0 +1,53 @@
+.page { max-width: 680px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+.header { padding: 2.5rem 0 1.5rem; border-bottom: 1px solid var(--color-border); margin-bottom: 2rem; }
+.title { font-family: var(--font-serif); font-size: var(--text-3xl); }
+.subtitle { font-size: var(--text-sm); color: var(--caphe-fog); margin-top: .3rem; }
+
+.card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
+
+.cardHeader { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--color-border); background: var(--caphe-espresso); }
+.courseCode { font-size: var(--text-xs); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--caphe-gold); margin-bottom: .3rem; }
+.courseTitle { font-family: var(--font-serif); font-size: var(--text-xl); color: var(--caphe-cream); }
+
+.units { display: flex; flex-direction: column; }
+
+.unitRow {
+  display: flex; align-items: center; gap: 1rem;
+  padding: .9rem 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.unitRow:last-child { border-bottom: none; }
+
+.unitDot {
+  width: 28px; height: 28px; border-radius: 50%;
+  color: white; font-size: .78rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.unitInfo { flex: 1; }
+.unitTitle { font-size: var(--text-sm); font-weight: 500; }
+.unitMeta  { font-size: var(--text-xs); color: var(--caphe-fog); margin-top: 2px; }
+.unitStatus { font-size: var(--text-xs); color: var(--caphe-fog); white-space: nowrap; }
+
+.cardFooter { padding: 1rem 1.5rem; }
+
+.continueBtn {
+  display: inline-block;
+  padding: .6rem 1.4rem;
+  background: var(--caphe-forest);
+  color: white;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+.continueBtn:hover { background: var(--caphe-forest-soft); }
+
+.progressRow { display: flex; align-items: center; gap: .75rem; margin-top: .9rem; }
+.progressBar { flex: 1; height: 4px; background: rgba(255,255,255,.18); border-radius: 2px; overflow: hidden; }
+.progressFill { height: 100%; background: var(--caphe-gold); border-radius: 2px; transition: width .4s ease; }
+.progressText { font-size: var(--text-xs); color: var(--caphe-gold); white-space: nowrap; font-weight: 500; }
+
+.unitStatusDone { font-size: var(--text-xs); color: #4caf7d; font-weight: 600; white-space: nowrap; }
+
+.note { margin-top: 1.25rem; font-size: var(--text-xs); color: var(--caphe-fog); text-align: center; }

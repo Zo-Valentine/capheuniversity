@@ -1,0 +1,139 @@
+CAPHÈ UNIVERSITY — FULL SYSTEM LAUNCH GUIDE
+============================================
+Updated: 2026-11-30
+Primary port: LX → 5175  |  API → 8002  |  Moodle → 8890
+
+This file covers launching all 3 services in the correct order.
+See tutorials/ for bash and python scripts that automate each step.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+QUICK START — 3 TERMINALS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Open 3 terminal windows and run one command in each:
+
+  Terminal 1 (Moodle LMS):
+    cd "/Users/crafted_sphere/caphe edu/lms"
+    php -S localhost:8890 -t public/
+
+  Terminal 2 (FastAPI):
+    cd "/Users/crafted_sphere/caphe edu/drvalentine/caphe_university/website-api"
+    .venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8002 --reload
+
+  Terminal 3 (React LX):
+    cd "/Users/crafted_sphere/caphe edu/drvalentine/caphe_university/curriculum_engine/lx/apps/learning"
+    npm run dev
+
+Then open:
+    http://localhost:5175/login              ← choose a role (Student / Educator / Admin)
+    http://localhost:5175/learn/classroom/caphe-fin-001   ← classroom with characters
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OR — USE THE BASH LAUNCH SCRIPT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+    bash tutorials/start_cu.sh
+
+Starts all 3 services in the background, tails logs, and opens the browser.
+See tutorials/bash_guide.txt for details on the script.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP-BY-STEP (DETAILED)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1 — VERIFY ENVIRONMENT
+
+  Confirm env vars are set (run from repo root):
+    python3 tutorials/check_env.py
+
+  Checks: MOODLE_URL, MOODLE_TOKEN, ROLE_TOKEN_STUDENT,
+          ROLE_TOKEN_EDUCATOR, ROLE_TOKEN_ADMIN, VITE_API_BASE
+
+STEP 2 — START MOODLE (PHP built-in server)
+
+  cd "/Users/crafted_sphere/caphe edu/lms"
+  php -S localhost:8890 -t public/
+
+  Verify: curl -s http://localhost:8890 -o /dev/null -w "%{http_code}"
+  Expect: 303 (redirect to Moodle login — this is correct)
+
+STEP 3 — START WEBSITE-API (FastAPI / uvicorn)
+
+  cd "/Users/crafted_sphere/caphe edu/drvalentine/caphe_university/website-api"
+  .venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8002 --reload
+
+  Verify: curl -s http://localhost:8002/health
+  Expect: {"status":"ok","service":"caphe-university-website-api"}
+
+STEP 4 — TEST AUTH (all 3 roles)
+
+  python3 tutorials/check_auth.py
+
+  Or manually:
+    curl -s -X POST http://localhost:8002/auth/role \
+      -H "Content-Type: application/json" \
+      -d '{"role":"student"}'
+
+  Expect: {"valid":true,"role":"student","user":{"fullname":"Caphe Student",...}}
+
+STEP 5 — START REACT LX (Vite)
+
+  cd "/Users/crafted_sphere/caphe edu/drvalentine/caphe_university/curriculum_engine/lx/apps/learning"
+  npm run dev
+
+  Expect: ➜  Local:   http://localhost:5175/
+  Note: 5175 is the primary port. If taken, Vite falls to 5176.
+
+STEP 6 — OPEN IN BROWSER
+
+  Login:      http://localhost:5175/login
+  Dashboard:  http://localhost:5175/learn
+  Classroom:  http://localhost:5175/learn/classroom/caphe-fin-001
+  Capstone:   http://localhost:5175/learn/classroom/caphe-fin-001/capstone
+  Progress:   http://localhost:5175/learn/progress
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PORT REFERENCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  5175 — Caphè LX (React learning app)       ← PRIMARY
+  5174 — The First Paycheck game (separate)
+  5173 — Caphè marketing website (separate)
+  8002 — website-api (FastAPI)
+  8890 — Moodle LMS (PHP)
+
+  Check all at once:
+    for port in 5173 5174 5175 8002 8890; do
+      status=$(lsof -ti:$port > /dev/null 2>&1 && echo "UP" || echo "DOWN")
+      echo "  :$port  $status"
+    done
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STOPPING SERVICES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Kill all CU services at once:
+    bash tutorials/stop_cu.sh
+
+  Or individually:
+    kill $(lsof -ti:5175)   # LX
+    kill $(lsof -ti:8002)   # website-api
+    kill $(lsof -ti:8890)   # Moodle
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TUTORIALS IN THIS DIRECTORY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  launch_cu.txt        ← THIS FILE — human-readable launch guide
+  bash_guide.txt       ← Bash tutorial: start/stop/status scripts explained
+  python_guide.txt     ← Python tutorial: check_env.py and check_auth.py explained
+  start_cu.sh          ← One-command launcher (all 3 services + browser)
+  stop_cu.sh           ← One-command stop (kills all 3 services)
+  check_env.py         ← Validates all required env vars before launch
+  check_auth.py        ← Tests all 3 login roles against the live API
