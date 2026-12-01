@@ -1,0 +1,856 @@
+<title>California Financial Literacy Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap">
+
+<style>
+:root {
+  --navy:   #0D1620;
+  --teal:   #2A8FA3;
+  --teal-lt:#3BAEC6;
+  --gold:   #C4972E;
+  --gold-lt:#E0B84A;
+  --cream:  #F8F5F0;
+  --fog:    #EEF1F4;
+  --ink:    #1A2332;
+  --muted:  #6B7A8D;
+  --white:  #FFFFFF;
+  --r:      8px;
+  --bg: var(--white);
+  --fg: var(--ink);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A1018; --fg: #E8EDF2; --cream: #111926; --fog: #141E2A; --muted: #8A99AA; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] { --bg: #0A1018; --fg: #E8EDF2; --cream: #111926; --fog: #141E2A; --muted: #8A99AA; color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  padding-left:  max(0px, env(safe-area-inset-left,  0px));
+  padding-right: max(0px, env(safe-area-inset-right, 0px));
+}
+img { max-width: 100%; }
+
+/* ── Layout ── */
+.page {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 60px max(24px, env(safe-area-inset-left, 24px));
+  border-bottom: 1px solid color-mix(in srgb, var(--muted) 20%, transparent);
+}
+.page:last-child { border-bottom: none; }
+
+/* ── Typography ── */
+h1, h2, h3, h4 { font-family: 'Fraunces', Georgia, serif; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; line-height: 1.1; }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2.2rem); font-weight: 600; line-height: 1.2; }
+h3 { font-size: clamp(1.1rem, 2.5vw, 1.4rem); font-weight: 600; line-height: 1.3; }
+h4 { font-size: 1rem; font-weight: 600; }
+p { margin-bottom: 1rem; }
+p:last-child { margin-bottom: 0; }
+strong { font-weight: 600; }
+em { font-style: italic; }
+
+/* ── Cover (p1) ── */
+.cover {
+  background: var(--navy);
+  padding: 80px max(32px, env(safe-area-inset-left, 32px));
+  color: var(--white);
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+.cover-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: color-mix(in srgb, var(--teal) 20%, transparent);
+  border: 1px solid var(--teal);
+  color: var(--teal-lt);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 100px;
+  width: fit-content;
+}
+.cover-badge::before { content: "✦"; font-size: 0.6rem; }
+.cover-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+  margin-bottom: 16px;
+}
+.cover h1 { color: var(--white); margin-bottom: 24px; }
+.cover-sub {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: rgba(255,255,255,0.75);
+  max-width: 560px;
+  line-height: 1.5;
+  margin-bottom: 36px;
+}
+.cover-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cover-tag {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.8);
+  font-size: 0.8rem;
+  padding: 6px 14px;
+  border-radius: 100px;
+}
+.cover-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+.cover-brand {
+  font-family: 'Fraunces', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--white);
+}
+.cover-brand span { color: var(--teal-lt); }
+.cover-free {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.6);
+}
+.free-pill {
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 100px;
+}
+
+/* ── Section headers ── */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+.section-num {
+  width: 36px; height: 36px;
+  background: var(--teal);
+  color: var(--white);
+  border-radius: 50%;
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.section-label h2 { margin: 0; }
+
+/* ── Stat tiles ── */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 32px 0;
+}
+.stat-tile {
+  background: var(--fog);
+  border-radius: var(--r);
+  padding: 24px 20px;
+  border-top: 3px solid var(--teal);
+}
+.stat-tile.gold-top { border-top-color: var(--gold); }
+.stat-tile.navy-top { border-top-color: var(--navy); }
+.stat-num {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 700;
+  color: var(--teal);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.stat-tile.gold-top .stat-num { color: var(--gold); }
+.stat-tile.navy-top .stat-num { color: var(--navy); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .stat-tile.navy-top .stat-num { color: var(--teal-lt); }
+}
+:root[data-theme="dark"] .stat-tile.navy-top .stat-num { color: var(--teal-lt); }
+.stat-label { font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
+
+/* ── Callout box ── */
+.callout {
+  background: color-mix(in srgb, var(--teal) 10%, var(--bg));
+  border-left: 4px solid var(--teal);
+  border-radius: 0 var(--r) var(--r) 0;
+  padding: 20px 24px;
+  margin: 28px 0;
+}
+.callout.gold { background: color-mix(in srgb, var(--gold) 10%, var(--bg)); border-left-color: var(--gold); }
+.callout.navy { background: color-mix(in srgb, var(--navy) 12%, var(--bg)); border-left-color: var(--navy); }
+.callout-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 8px;
+}
+.callout.gold .callout-label { color: var(--gold); }
+.callout.navy .callout-label { color: var(--navy); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .callout.navy .callout-label { color: var(--teal-lt); }
+}
+:root[data-theme="dark"] .callout.navy .callout-label { color: var(--teal-lt); }
+.callout p { margin-bottom: 0; font-size: 0.95rem; }
+
+/* ── Pull quote ── */
+.pull-quote {
+  border-left: 4px solid var(--gold);
+  padding: 16px 24px;
+  margin: 32px 0;
+}
+.pull-quote blockquote {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--fg);
+  margin-bottom: 10px;
+}
+.pull-quote cite { font-size: 0.8rem; color: var(--muted); font-style: normal; }
+
+/* ── Topic cards ── */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 32px 0;
+}
+.topic-card {
+  background: var(--cream);
+  border-radius: var(--r);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.topic-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+}
+.topic-icon.teal { background: color-mix(in srgb, var(--teal) 15%, transparent); }
+.topic-icon.gold { background: color-mix(in srgb, var(--gold) 15%, transparent); }
+.topic-icon.navy { background: color-mix(in srgb, var(--navy) 15%, transparent); }
+.topic-icon.green { background: rgba(75, 171, 110, 0.15); }
+.topic-card h4 { font-size: 0.95rem; }
+.topic-card p { font-size: 0.85rem; color: var(--muted); margin: 0; line-height: 1.4; }
+
+/* ── Unit stack ── */
+.unit-stack { display: flex; flex-direction: column; gap: 12px; margin: 28px 0; }
+.unit-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: var(--cream);
+  border-radius: var(--r);
+  padding: 18px 20px;
+}
+.unit-num {
+  font-family: 'Fraunces', serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--teal);
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.unit-body h4 { margin-bottom: 4px; }
+.unit-body p { font-size: 0.85rem; color: var(--muted); margin: 0; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip {
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 100px;
+  border: 1px solid color-mix(in srgb, var(--teal) 40%, transparent);
+  color: var(--teal);
+}
+
+/* ── Checklist ── */
+.checklist { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 24px 0; }
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.checklist li::before {
+  content: "✓";
+  font-weight: 700;
+  color: var(--white);
+  background: var(--teal);
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.checklist li.pending::before { content: "○"; background: var(--fog); color: var(--muted); border: 1.5px solid var(--muted); }
+
+/* ── Two-col layout ── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+@media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+
+/* ── Timeline ── */
+.timeline { display: flex; flex-direction: column; gap: 0; margin: 28px 0; position: relative; }
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 15px; top: 0; bottom: 0;
+  width: 2px;
+  background: color-mix(in srgb, var(--teal) 25%, transparent);
+}
+.tl-row { display: flex; gap: 20px; padding-bottom: 24px; position: relative; }
+.tl-dot {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--navy);
+  border: 3px solid var(--teal);
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; z-index: 1;
+}
+.tl-dot.active { background: var(--teal); }
+.tl-dot span { font-size: 0.65rem; font-weight: 700; color: var(--white); }
+.tl-body h4 { font-size: 0.9rem; margin-bottom: 4px; }
+.tl-body p { font-size: 0.82rem; color: var(--muted); margin: 0; }
+.tl-year { font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 700; color: var(--teal); }
+
+/* ── Character row ── */
+.char-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 24px 0; }
+.char-av {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--white);
+  flex-shrink: 0;
+}
+.char-av.zoey   { background: #4D9EAF; }
+.char-av.ayden  { background: #7B6FAD; }
+.char-av.zari   { background: #4BAB6E; }
+.char-av.keito  { background: #D4A843; }
+.char-av.kammy  { background: #C85E3A; }
+
+/* ── CTA section ── */
+.cta-section {
+  background: var(--navy);
+  color: var(--white);
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  margin: 36px 0 0;
+}
+.cta-section h3 { color: var(--white); margin-bottom: 12px; }
+.cta-section p { color: rgba(255,255,255,0.75); margin-bottom: 28px; max-width: 500px; margin-left: auto; margin-right: auto; }
+.cta-btn {
+  display: inline-block;
+  background: var(--teal);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 14px 32px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background .2s;
+}
+.cta-btn:hover { background: var(--teal-lt); }
+.cta-contact { margin-top: 20px; font-size: 0.85rem; color: rgba(255,255,255,0.5); }
+.cta-contact strong { color: rgba(255,255,255,0.8); }
+
+/* ── Resource list ── */
+.resource-list { display: flex; flex-direction: column; gap: 12px; margin: 24px 0; }
+.resource-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--cream);
+  border-radius: var(--r);
+}
+.resource-icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--teal) 15%, transparent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.resource-body h4 { font-size: 0.9rem; margin-bottom: 3px; }
+.resource-body p { font-size: 0.82rem; color: var(--muted); margin: 0; }
+.tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 100px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.tag-free { background: rgba(75,171,110,0.2); color: #2D8A4E; }
+.tag-included { background: color-mix(in srgb, var(--teal) 20%, transparent); color: var(--teal); }
+
+/* ── Footer band ── */
+.guide-footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  padding: 28px max(24px, env(safe-area-inset-left, 24px));
+  font-size: 0.8rem;
+}
+.guide-footer strong { color: rgba(255,255,255,0.8); }
+
+/* ── Responsive ── */
+@media (max-width: 540px) {
+  .cover { min-height: auto; padding: 48px 20px; }
+  .stat-row { grid-template-columns: 1fr 1fr; }
+  .topic-grid { grid-template-columns: 1fr 1fr; }
+  .cta-section { padding: 28px 20px; }
+}
+</style>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 1 — COVER
+═══════════════════════════════════════════════ -->
+<section class="cover">
+  <div>
+    <div class="cover-badge">Free Resource</div>
+  </div>
+
+  <div>
+    <p class="cover-eyebrow">Caphè University · 2024–25 Edition</p>
+    <h1>California Financial<br>Literacy Guide</h1>
+    <p class="cover-sub">What AB 2927 means for students, schools, and families — and how to make the most of this new graduation requirement.</p>
+    <div class="cover-meta-row">
+      <span class="cover-tag">AB 2927 Explained</span>
+      <span class="cover-tag">Class of 2030–31</span>
+      <span class="cover-tag">Educator Resources</span>
+      <span class="cover-tag">Student Readiness</span>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <div class="cover-brand">Caphè <span>University</span></div>
+    <div class="cover-free">
+      <span class="free-pill">Free</span>
+      Complimentary resource — share freely
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 2 — THE LAW
+═══════════════════════════════════════════════ -->
+<section class="page">
+  <div class="section-label">
+    <div class="section-num">1</div>
+    <h2>California's New Financial Literacy Law</h2>
+  </div>
+
+  <p>In 2024, California made a landmark decision: every high school student must complete a personal finance course before graduating. <strong>Assembly Bill 2927</strong> (AB 2927) adds personal finance to the existing graduation requirements — joining English, math, science, and history as a subject every student must demonstrate competency in.</p>
+
+  <p>This isn't a soft elective. It's a graduation requirement. And it reflects a growing national consensus: financial literacy is a life skill as essential as reading and arithmetic.</p>
+
+  <div class="callout">
+    <div class="callout-label">What AB 2927 Requires</div>
+    <p>One semester (or equivalent) of personal financial literacy instruction that covers budgeting, saving, credit, banking, taxes, and financial goal-setting — integrated into the core graduation pathway for all California high school students.</p>
+  </div>
+
+  <h3 style="margin-top:36px; margin-bottom:16px;">Implementation Timeline</h3>
+
+  <div class="timeline">
+    <div class="tl-row">
+      <div class="tl-dot active"><span>✓</span></div>
+      <div class="tl-body">
+        <span class="tl-year">2024</span>
+        <h4>Bill signed into law</h4>
+        <p>AB 2927 passes. Districts begin curriculum review and planning.</p>
+      </div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-dot active"><span>✓</span></div>
+      <div class="tl-body">
+        <span class="tl-year">2025–26</span>
+        <h4>Adoption window opens</h4>
+        <p>Schools may begin offering compliant courses. Early-adopters get a head start on teacher preparation.</p>
+      </div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-dot"><span></span></div>
+      <div class="tl-body">
+        <span class="tl-year">2027–28</span>
+        <h4>Full district rollout expected</h4>
+        <p>Most districts will have completed curriculum adoption and instructor training cycles.</p>
+      </div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-dot"><span></span></div>
+      <div class="tl-body">
+        <span class="tl-year">2030–31</span>
+        <h4>First graduating class affected</h4>
+        <p>Students entering 9th grade in 2026–27 will be the first class required to complete the course for a diploma.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout gold">
+    <div class="callout-label">Why It Matters Now</div>
+    <p>Districts that begin now have time to train educators, select curriculum, and pilot programs — avoiding last-minute scrambles before the 2030–31 deadline. Students who take the course early gain years of financial advantage over their peers.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 3 — BY THE NUMBERS
+═══════════════════════════════════════════════ -->
+<section class="page">
+  <div class="section-label">
+    <div class="section-num">2</div>
+    <h2>The Case for Financial Education</h2>
+  </div>
+
+  <p>The data tells a consistent story: when young people learn money management skills early, the outcomes — across income levels and backgrounds — are measurably better.</p>
+
+  <div class="stat-row">
+    <div class="stat-tile">
+      <div class="stat-num">1 in 5</div>
+      <div class="stat-label">California teens say they've never discussed budgeting with an adult</div>
+    </div>
+    <div class="stat-tile gold-top">
+      <div class="stat-num">$1,819</div>
+      <div class="stat-label">Average annual cost of financial illiteracy per household (NFEC estimate)</div>
+    </div>
+    <div class="stat-tile navy-top">
+      <div class="stat-num">3×</div>
+      <div class="stat-label">More likely to save regularly — teens who received formal financial education vs. those who didn't</div>
+    </div>
+    <div class="stat-tile">
+      <div class="stat-num">57%</div>
+      <div class="stat-label">Of US adults report having less than $1,000 in emergency savings</div>
+    </div>
+  </div>
+
+  <div class="pull-quote">
+    <blockquote>"Financial literacy education is not about teaching kids to be rich — it's about teaching them to be free."</blockquote>
+    <cite>— Zo Valentine, Instructional Learning Systems Designer, Caphè University</cite>
+  </div>
+
+  <div class="two-col" style="margin-top:32px;">
+    <div>
+      <h3 style="margin-bottom:16px;">What Students Miss Without It</h3>
+      <ul class="checklist">
+        <li class="pending">How their paycheck is calculated — and why the numbers never match</li>
+        <li class="pending">The real cost of a credit card balance carried month-to-month</li>
+        <li class="pending">Why starting a savings habit at 16 beats starting at 26</li>
+        <li class="pending">How to protect themselves from predatory financial products</li>
+        <li class="pending">The relationship between credit scores and long-term financial access</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-bottom:16px;">What They Gain With It</h3>
+      <ul class="checklist">
+        <li>Confidence reading and interpreting a pay stub</li>
+        <li>A personal budget built to their own life and goals</li>
+        <li>An understanding of compound interest — both for and against them</li>
+        <li>Vocabulary to navigate banks, loans, and financial services</li>
+        <li>Goal-setting tools that connect today's choices to tomorrow's outcomes</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 4 — WHAT STUDENTS LEARN
+═══════════════════════════════════════════════ -->
+<section class="page">
+  <div class="section-label">
+    <div class="section-num">3</div>
+    <h2>What Financial Literacy Actually Covers</h2>
+  </div>
+
+  <p>AB 2927 specifies four core domains of personal finance education. Here's what each means in plain language — and why it belongs in every student's toolkit.</p>
+
+  <div class="topic-grid">
+    <div class="topic-card">
+      <div class="topic-icon teal">💵</div>
+      <h4>Income & Paychecks</h4>
+      <p>Understanding gross vs. net pay, tax withholding, W-4s, and what every line on a pay stub actually means.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon gold">📊</div>
+      <h4>Budgeting & Spending</h4>
+      <p>Building a realistic personal budget, tracking spending categories, and making deliberate trade-offs with limited income.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon navy">🏦</div>
+      <h4>Banking & Saving</h4>
+      <p>How checking and savings accounts work, how to compare financial institutions, and the mechanics of building an emergency fund.</p>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon green">🎯</div>
+      <h4>Credit & Goals</h4>
+      <p>How credit scores are calculated, the true cost of debt, and how to set S.M.A.R.T. financial goals that connect to real life plans.</p>
+    </div>
+  </div>
+
+  <div class="callout navy">
+    <div class="callout-label">AB 2927 Core Areas</div>
+    <p>The law specifically names: <strong>earning and income, spending and budgeting, saving and investing, credit and debt management, financial risk management, and financial goal-setting</strong>. A compliant course must meaningfully address each area — not just mention them.</p>
+  </div>
+
+  <h3 style="margin-top:40px; margin-bottom:16px;">Connecting It to Real Life</h3>
+
+  <p>Effective financial literacy instruction doesn't use hypothetical millionaire scenarios. It meets students where they are: first jobs, first paychecks, first debit cards. The best courses anchor each concept to decisions students are already making or will make within the next 2–4 years.</p>
+
+  <p>When a student sees their own name on a sample pay stub and calculates their own take-home pay — that's when the concept clicks. When they build a budget for a real post-graduation scenario they've chosen, the lesson lasts.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 5 — CAPHE-FIN-001 COURSE
+═══════════════════════════════════════════════ -->
+<section class="page">
+  <div class="section-label">
+    <div class="section-num">4</div>
+    <h2>Inside CAPHE-FIN-001</h2>
+  </div>
+
+  <p>Caphè University's <strong>Financial Literacy Foundations: Budgeting & Your First Paycheck</strong> is a one-semester, standards-aligned course built for California high school students. Every unit was designed with AB 2927 compliance at its core — and engagement at its heart.</p>
+
+  <div class="unit-stack">
+    <div class="unit-row">
+      <div class="unit-num">1</div>
+      <div class="unit-body">
+        <h4>The Paycheck Decoded</h4>
+        <p>Students examine a real pay stub, identify every deduction, and calculate their actual take-home pay from a gross salary. Covers W-4, FICA, state taxes, and voluntary deductions.</p>
+        <div class="chip-row">
+          <span class="chip">Pay stubs</span>
+          <span class="chip">Tax withholding</span>
+          <span class="chip">W-4</span>
+          <span class="chip">Net vs. gross</span>
+        </div>
+      </div>
+    </div>
+    <div class="unit-row">
+      <div class="unit-num">2</div>
+      <div class="unit-body">
+        <h4>Budget Architecture</h4>
+        <p>Students build a personal monthly budget using the 50/30/20 framework, then stress-test it against real-world scenarios: unexpected car repair, job loss, a medical bill.</p>
+        <div class="chip-row">
+          <span class="chip">50/30/20 rule</span>
+          <span class="chip">Fixed vs. variable</span>
+          <span class="chip">Budget simulation</span>
+        </div>
+      </div>
+    </div>
+    <div class="unit-row">
+      <div class="unit-num">3</div>
+      <div class="unit-body">
+        <h4>The Saving Mindset</h4>
+        <p>Covers compound interest, the time value of money, emergency funds, and how to open and use a high-yield savings account. Students run their own compound interest projections.</p>
+        <div class="chip-row">
+          <span class="chip">Compound interest</span>
+          <span class="chip">Emergency fund</span>
+          <span class="chip">HYSAs</span>
+          <span class="chip">Time value</span>
+        </div>
+      </div>
+    </div>
+    <div class="unit-row">
+      <div class="unit-num">4</div>
+      <div class="unit-body">
+        <h4>Financial Goals That Stick</h4>
+        <p>Students create a 1-year and 5-year financial plan anchored to their own goals. Introduces credit scores, good vs. bad debt, and long-term goal alignment.</p>
+        <div class="chip-row">
+          <span class="chip">Credit scores</span>
+          <span class="chip">S.M.A.R.T. goals</span>
+          <span class="chip">Debt management</span>
+          <span class="chip">Financial plan</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:40px; margin-bottom:12px;">Meet the Cast</h3>
+  <p>The course follows five student characters through every unit — each from a different financial starting point, each making different choices, each showing students that there is no single "right" financial story.</p>
+
+  <div class="char-row">
+    <div class="char-av zoey">Z</div>
+    <div class="char-av ayden">A</div>
+    <div class="char-av zari">Za</div>
+    <div class="char-av keito">K</div>
+    <div class="char-av kammy">Ka</div>
+  </div>
+  <p style="font-size:0.85rem; color:var(--muted);">Zoey · Ayden · Zari · Keito · Kammy — five students, five financial journeys, one course.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 6 — FOR EDUCATORS & SCHOOLS
+═══════════════════════════════════════════════ -->
+<section class="page">
+  <div class="section-label">
+    <div class="section-num">5</div>
+    <h2>What Schools Need to Know</h2>
+  </div>
+
+  <p>For counselors, curriculum coordinators, and administrators, AB 2927 creates both a compliance obligation and an opportunity. Here's a practical overview of what implementation looks like — and what to plan for.</p>
+
+  <div class="two-col">
+    <div>
+      <h3 style="margin-bottom:16px;">Compliance Checklist</h3>
+      <ul class="checklist">
+        <li>Identify where the course will fit in the graduation sequence (typically 9th–11th grade)</li>
+        <li>Select or develop a compliant curriculum that covers all 6 AB 2927 content areas</li>
+        <li>Assign or recruit qualified instructors — financial literacy, economics, or business background preferred</li>
+        <li>Ensure instructors complete orientation or professional development before the first cohort</li>
+        <li>Establish assessment and reporting protocols that satisfy state documentation requirements</li>
+        <li>Communicate requirements to current students and incoming 9th graders</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-bottom:16px;">Common Adoption Questions</h3>
+      <div class="resource-list">
+        <div class="resource-item">
+          <div class="resource-icon">📅</div>
+          <div class="resource-body">
+            <h4>When does our district need to be ready?</h4>
+            <p>Mandatory for the class of 2030–31. Recommended to adopt by 2027–28 to allow pilot cycles and instructor prep time.</p>
+          </div>
+        </div>
+        <div class="resource-item">
+          <div class="resource-icon">🎓</div>
+          <div class="resource-body">
+            <h4>Who can teach this course?</h4>
+            <p>Teachers credentialed in social science, economics, math, or business are common fits. Caphè provides instructor orientation and ongoing coaching.</p>
+          </div>
+        </div>
+        <div class="resource-item">
+          <div class="resource-icon">⏱</div>
+          <div class="resource-body">
+            <h4>How long is the course?</h4>
+            <p>One semester (approximately 90 instructional hours), structured across four units with weekly assessments and a capstone project.</p>
+          </div>
+        </div>
+        <div class="resource-item">
+          <div class="resource-icon">💻</div>
+          <div class="resource-body">
+            <h4>What technology is required?</h4>
+            <p>Any device with a modern browser. The Caphè LMS runs on school-issued Chromebooks, iPads, and laptops with no additional installs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:32px;">
+    <div class="callout-label">For District Administrators</div>
+    <p>Caphè University offers cohort-based institutional partnerships — single-contract coverage for multiple schools, centralized reporting, and district-wide professional development. Contact us for a custom scope of work and pricing for your district.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 7 — FREE RESOURCES & NEXT STEPS
+═══════════════════════════════════════════════ -->
+<section class="page">
+  <div class="section-label">
+    <div class="section-num">6</div>
+    <h2>Free Resources in This Guide</h2>
+  </div>
+
+  <p>This guide is part of a broader set of free resources Caphè University offers to California educators, students, and families navigating the AB 2927 requirement.</p>
+
+  <div class="resource-list">
+    <div class="resource-item">
+      <div class="resource-icon">📋</div>
+      <div class="resource-body">
+        <h4>AB 2927 Plain-Language Summary <span class="tag tag-included">Included</span></h4>
+        <p>A 1-page explanation of what the law requires — written for parents and students, not lawyers.</p>
+      </div>
+    </div>
+    <div class="resource-item">
+      <div class="resource-icon">📊</div>
+      <div class="resource-body">
+        <h4>California Standards Alignment Map <span class="tag tag-included">Included</span></h4>
+        <p>A table mapping AB 2927's 6 content areas to CAPHE-FIN-001 course units and learning objectives.</p>
+      </div>
+    </div>
+    <div class="resource-item">
+      <div class="resource-icon">📝</div>
+      <div class="resource-body">
+        <h4>School Readiness Checklist <span class="tag tag-free">Free</span></h4>
+        <p>A 12-point implementation checklist for curriculum coordinators and department heads.</p>
+      </div>
+    </div>
+    <div class="resource-item">
+      <div class="resource-icon">🎒</div>
+      <div class="resource-body">
+        <h4>Student Financial Literacy Workbook — Unit 1 Preview <span class="tag tag-free">Free</span></h4>
+        <p>The first unit of our student workbook — ready to use in class or share with families.</p>
+      </div>
+    </div>
+    <div class="resource-item">
+      <div class="resource-icon">🏫</div>
+      <div class="resource-body">
+        <h4>Educator Orientation Slide Deck <span class="tag tag-free">Free</span></h4>
+        <p>A 20-slide overview of AB 2927, course structure, and what instructors need to know to get started.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <h3>Ready to Get Started?</h3>
+    <p>Whether you're an educator looking for a compliant curriculum, a school exploring a pilot, or a parent who wants to understand what your student will learn — we're here to help.</p>
+    <a href="caphe-educator-partnership-ebook.html" class="cta-btn">View the Educator Partnership Guide →</a>
+    <p class="cta-contact">Questions? Reach us at <strong>capheuniversity.edu</strong> · Partnership inquiries: <strong>partnerships@capheuniversity.edu</strong></p>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer class="guide-footer">
+  <p><strong>Caphè University</strong> · California Financial Literacy Guide · Free Resource · 2024–25 Edition</p>
+  <p style="margin-top:6px;">This guide may be reproduced and distributed freely for educational purposes. AB 2927 information is provided as a public resource and does not constitute legal advice.</p>
+</footer>

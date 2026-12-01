@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free California financial literacy resources, educator downloads, and the Caphé learning platform demo — all in one place.">
+  <meta name="theme-color" content="#173f35">
+  <title>Caphé University | Learn &amp; Explore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    /* ── Learn page extras ──────────────────────────────────────────── */
+
+    /* Featured download card */
+    .resource-featured {
+      background: var(--forest);
+      border-radius: 16px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+    .resource-featured .eyebrow { color: var(--gold); margin-bottom: 12px; }
+    .resource-featured h2 { color: #fff; font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 16px; }
+    .resource-featured p { color: rgba(255,255,255,0.75); margin: 0 0 28px; max-width: 52ch; }
+    .resource-featured .featured-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .featured-cover {
+      width: 160px; height: 200px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.14);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; gap: 10px; padding: 20px;
+      flex-shrink: 0;
+    }
+    .featured-cover .cover-label {
+      font-family: var(--serif);
+      font-size: .75rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      line-height: 1.4;
+    }
+    .featured-cover .cover-mark {
+      width: 48px; height: 48px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      color: var(--forest-deep, #102f29);
+      font-weight: 700;
+    }
+
+    /* Resource grid */
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .resource-card {
+      background: var(--paper, #fffefa);
+      border: 1px solid var(--sage, #dce5d9);
+      border-radius: 12px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: box-shadow .18s, border-color .18s;
+    }
+    .resource-card:hover {
+      box-shadow: 0 4px 20px rgba(23,63,53,.10);
+      border-color: rgba(23,63,53,.20);
+    }
+    .resource-tag {
+      display: inline-block;
+      font-size: .68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      padding: 3px 9px;
+      border-radius: 4px;
+      background: var(--sage, #dce5d9);
+      color: var(--forest);
+      width: fit-content;
+    }
+    .resource-tag.tag-free { background: #d8ede7; color: #0d4b35; }
+    .resource-tag.tag-educator { background: #fff0d4; color: #7a5500; }
+    .resource-tag.tag-admin { background: #ede9f9; color: #3c2f7a; }
+    .resource-card h3 { font-family: var(--serif); font-size: 1.08rem; color: var(--ink); margin: 0; line-height: 1.35; }
+    .resource-card p { font-size: .86rem; color: var(--muted); margin: 0; line-height: 1.6; flex: 1; }
+    .resource-card-links { display: flex; gap: 10px; align-items: center; margin-top: 4px; flex-wrap: wrap; }
+    .resource-card-links a {
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--forest);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-bottom: 1px solid transparent;
+      transition: border-color .15s;
+    }
+    .resource-card-links a:hover { border-color: var(--forest); }
+    .resource-card-links .pdf-link {
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 500;
+    }
+    .resource-card-links .pdf-link:hover { color: var(--forest); }
+
+    /* Demo section */
+    .demo-section {
+      background: var(--forest);
+      border-radius: 20px;
+      padding: 64px 56px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .demo-copy .eyebrow { color: var(--gold); margin-bottom: 16px; }
+    .demo-copy h2 { color: #fff; font-size: clamp(1.5rem, 3vw, 2.2rem); margin: 0 0 16px; }
+    .demo-copy p { color: rgba(255,255,255,.75); line-height: 1.7; margin: 0 0 32px; }
+    .demo-copy .demo-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .demo-screen {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+      padding: 24px;
+      aspect-ratio: 4/3;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .demo-screen-bar {
+      display: flex; gap: 6px; align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+    }
+    .demo-dot { width: 9px; height: 9px; border-radius: 50%; }
+    .demo-dot:nth-child(1) { background: #ff5f57; }
+    .demo-dot:nth-child(2) { background: #febc2e; }
+    .demo-dot:nth-child(3) { background: #28c840; }
+    .demo-screen-label {
+      font-size: .68rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: rgba(255,255,255,.35);
+      margin-left: auto;
+    }
+    .demo-row {
+      background: rgba(255,255,255,.06);
+      border-radius: 7px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .demo-row-icon {
+      width: 28px; height: 28px; border-radius: 6px;
+      background: var(--gold);
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .78rem;
+      color: var(--forest);
+      font-weight: 700;
+    }
+    .demo-row-text { font-size: .78rem; color: rgba(255,255,255,.75); line-height: 1.4; }
+    .demo-row-text strong { color: #fff; display: block; font-size: .82rem; }
+    .demo-progress {
+      height: 4px;
+      background: rgba(255,255,255,.12);
+      border-radius: 2px;
+      margin-top: auto;
+      overflow: hidden;
+    }
+    .demo-progress-fill {
+      height: 100%;
+      width: 42%;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    /* Stats strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--sage, #dce5d9);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 64px;
+    }
+    .stat-cell {
+      background: var(--ivory);
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .stat-cell .stat-num {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--forest);
+      display: block;
+    }
+    .stat-cell .stat-label {
+      font-size: .78rem;
+      color: var(--muted);
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* Audience tracks */
+    .track-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .track-card {
+      border: 1px solid var(--sage);
+      border-radius: 14px;
+      padding: 32px;
+      background: var(--paper, #fffefa);
+    }
+    .track-card.track-educator { border-top: 3px solid var(--forest); }
+    .track-card.track-partner  { border-top: 3px solid var(--gold); }
+    .track-card h3 { font-family: var(--serif); font-size: 1.15rem; color: var(--ink); margin: 0 0 10px; }
+    .track-card p { font-size: .86rem; color: var(--muted); line-height: 1.6; margin: 0 0 20px; }
+    .track-list { list-style: none; padding: 0; margin: 0 0 24px; display: flex; flex-direction: column; gap: 8px; }
+    .track-list li {
+      font-size: .84rem;
+      color: var(--ink);
+      padding-left: 18px;
+      position: relative;
+      line-height: 1.5;
+    }
+    .track-list li::before {
+      content: "→";
+      position: absolute; left: 0;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    /* Button variants for this page */
+    .button-ghost {
+      color: rgba(255,255,255,.85);
+      border: 1px solid rgba(255,255,255,.25);
+      background: transparent;
+      border-radius: 8px;
+      padding: 13px 22px;
+      font-size: .86rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background .15s, border-color .15s;
+      min-height: 50px;
+    }
+    .button-ghost:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.4); }
+
+    /* Section with muted bg for resources */
+    .section-resources {
+      background: var(--ivory);
+      padding: 88px 0;
+    }
+
+    @media (max-width: 860px) {
+      .resource-featured {
+        grid-template-columns: 1fr;
+        padding: 36px;
+      }
+      .featured-cover { display: none; }
+      .demo-section {
+        grid-template-columns: 1fr;
+        padding: 40px 32px;
+      }
+      .demo-screen { display: none; }
+      .stats-strip { grid-template-columns: 1fr 1fr; }
+      .track-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 540px) {
+      .resource-featured { padding: 28px 22px; }
+      .stats-strip { grid-template-columns: 1fr 1fr; }
+      .demo-section { padding: 32px 22px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="announcement">
+    <div class="container announcement-inner">
+      <span>California personal finance education</span>
+      <a href="learn/resources/caphe-california-financial-literacy-guide.html">Get the free CA guide <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="Caphé University home">
+        <span class="brand-mark">C</span>
+        <span class="brand-copy">
+          <strong>CAPHÉ UNIVERSITY</strong>
+          <small>Financial Literacy &amp; Institutional Learning</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html#california">California</a>
+        <a href="teachers.html">For Educators</a>
+        <a href="index.html#instruction">Instruction</a>
+        <a href="index.html#institutions">Schools</a>
+        <a href="index.html#partners">Partners</a>
+        <a class="nav-login" href="learn/resources/" aria-current="page">Resources</a>
+        <a class="button button-small button-primary" href="learn/resources/caphe-california-financial-literacy-guide.html">Free CA guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ── HERO ──────────────────────────────────────────────────────── -->
+    <section class="section">
+      <div class="container">
+
+        <div class="eyebrow"><span class="eyebrow-dot"></span> Free educator resources &amp; learning platform</div>
+        <h1 style="font-size:clamp(2rem,5vw,3rem);max-width:22ch;margin:16px 0 20px;">
+          Everything you need to teach financial literacy in California.
+        </h1>
+        <p style="font-size:1.08rem;color:var(--muted);max-width:60ch;margin:0 0 40px;line-height:1.75;">
+          Free guides, curriculum-aligned resources, and educator toolkits built for
+          AB 2927 — California's new personal finance graduation requirement. Download,
+          use, and share with your school.
+        </p>
+
+        <!-- Stats strip -->
+        <div class="stats-strip">
+          <div class="stat-cell">
+            <span class="stat-num">9</span>
+            <span class="stat-label">Free resources</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-num">AB 2927</span>
+            <span class="stat-label">California aligned</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-num">4</span>
+            <span class="stat-label">Course units</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-num">Free</span>
+            <span class="stat-label">For educators</span>
+          </div>
+        </div>
+
+        <!-- Featured download -->
+        <div class="resource-featured">
+          <div>
+            <div class="eyebrow">Featured free download</div>
+            <h2>California Financial Literacy Guide</h2>
+            <p>
+              Understand AB 2927, the state's new personal finance graduation requirement.
+              Get a plain-language breakdown of the law, the timeline, what schools must
+              provide, and how Caphé University's curriculum maps to California standards.
+            </p>
+            <div class="featured-actions">
+              <a class="button button-primary" href="learn/resources/caphe-california-financial-literacy-guide.html">
+                Read the guide →
+              </a>
+              <a class="button-ghost" href="learn/resources/pdfs/caphe-california-financial-literacy-guide.pdf">
+                Download PDF ↓
+              </a>
+            </div>
+          </div>
+          <div class="featured-cover" aria-hidden="true">
+            <div class="cover-mark">C</div>
+            <span class="cover-label">California Financial Literacy Guide</span>
+            <span style="font-size:.7rem;color:rgba(255,255,255,.4);margin-top:4px;">Free · 2025</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── RESOURCES ─────────────────────────────────────────────────── -->
+    <section class="section-resources" id="resources">
+      <div class="container">
+
+        <div class="eyebrow" style="margin-bottom:12px;"><span class="eyebrow-dot"></span> Educator downloads</div>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:36px;">
+          <h2 style="margin:0;max-width:34ch;">All resources, free for educators and schools.</h2>
+          <a class="text-link" href="teachers.html">More educator tools →</a>
+        </div>
+
+        <div class="resource-grid">
+
+          <div class="resource-card">
+            <span class="resource-tag tag-free">Free</span>
+            <h3>Educator Partnership Ebook</h3>
+            <p>A full overview of Caphé's educator partnership model — curriculum design, instructor support, and school implementation pathways.</p>
+            <div class="resource-card-links">
+              <a href="learn/resources/caphe-educator-partnership-ebook.html">View guide →</a>
+              <a class="pdf-link" href="learn/resources/pdfs/caphe-educator-partnership-ebook.pdf">↓ PDF</a>
+            </div>
+          </div>
+
+          <div class="resource-card">
+            <span class="resource-tag tag-educator">Educator</span>
+            <h3>California Alignment Guide</h3>
+            <p>Maps every CAPHE-FIN-001 unit to California personal finance standards, competency areas, and AB 2927 topic requirements.</p>
+            <div class="resource-card-links">
+              <a href="learn/resources/caphe-university-california-alignment-guide.html">View guide →</a>
+              <a class="pdf-link" href="learn/resources/pdfs/caphe-university-california-alignment-guide.pdf">↓ PDF</a>
+            </div>
+          </div>
+
+          <div class="resource-card">
+            <span class="resource-tag tag-educator">Educator</span>
+            <h3>FIN-001 Course Syllabus</h3>
+            <p>Full syllabus for Financial Literacy Foundations — Budgeting &amp; Your First Paycheck. 4 units, learning objectives, and weekly schedule.</p>
+            <div class="resource-card-links">
+              <a href="learn/resources/fin001-syllabus.html">View syllabus →</a>
+            </div>
+          </div>
+
+          <div class="resource-card">
+            <span class="resource-tag tag-admin">Admin</span>
+            <h3>Services Menu</h3>
+            <p>A complete overview of Caphé University's professional services for schools, districts, and institutional partners — curriculum, instruction, and implementation.</p>
+            <div class="resource-card-links">
+              <a href="learn/resources/caphe-services-menu.html">View services →</a>
+              <a class="pdf-link" href="learn/resources/pdfs/caphe-services-menu.pdf">↓ PDF</a>
+            </div>
+          </div>
+
+          <div class="resource-card">
+            <span class="resource-tag tag-admin">Admin</span>
+            <h3>Executive Brochure</h3>
+            <p>A one-pager for school leaders and district decision-makers on Caphé University's institutional programs, partnerships, and platform.</p>
+            <div class="resource-card-links">
+              <a href="learn/resources/caphe-university-executive-brochure.html">View brochure →</a>
+              <a class="pdf-link" href="learn/resources/pdfs/caphe-university-executive-brochure.pdf">↓ PDF</a>
+            </div>
+          </div>
+
+          <div class="resource-card">
+            <span class="resource-tag tag-free">Free</span>
+            <h3>Full Resource Hub</h3>
+            <p>Browse all Caphé financial literacy deliverables in one place — guides, toolkits, alignment documents, and course materials.</p>
+            <div class="resource-card-links">
+              <a href="learn/resources/caphe-financial-literacy-hub.html">Open hub →</a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Audience tracks -->
+        <div class="track-grid">
+          <div class="track-card track-educator">
+            <h3>For educators &amp; teachers</h3>
+            <p>Get everything you need to plan and deliver California financial literacy instruction — curriculum, syllabus, and lesson resources.</p>
+            <ul class="track-list">
+              <li>Free CA guide and alignment matrix</li>
+              <li>FIN-001 course syllabus and unit plan</li>
+              <li>California standard mappings for AB 2927</li>
+              <li>Educator partnership pathway</li>
+            </ul>
+            <a class="button button-primary" href="teachers.html">Educator resources →</a>
+          </div>
+          <div class="track-card track-partner">
+            <h3>For schools &amp; institutions</h3>
+            <p>Explore institutional partnerships, pilot programs, and how Caphé University can support your district's AB 2927 implementation.</p>
+            <ul class="track-list">
+              <li>Executive brochure for school leadership</li>
+              <li>Full services menu and program overview</li>
+              <li>California alignment documentation</li>
+              <li>Pilot program and inquiry pathway</li>
+            </ul>
+            <a class="button button-outline" href="index.html#institutions">School partnerships →</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── PLATFORM DEMO ──────────────────────────────────────────────── -->
+    <section class="section" id="platform">
+      <div class="container">
+        <div class="demo-section">
+          <div class="demo-copy">
+            <div class="eyebrow">Caphé learning platform</div>
+            <h2>See the digital learning experience.</h2>
+            <p>
+              The Caphé learning platform is designed for financial literacy instruction —
+              guided lessons, character-driven scenarios, practice activities, and progress
+              tracking. Explore the CAPHE-FIN-001 course in a demo environment.
+            </p>
+            <div class="demo-actions">
+              <a class="button button-primary" href="learn/app/login" id="demo-cta">
+                Explore the platform demo →
+              </a>
+              <a class="button-ghost" href="index.html#access">Educator registration</a>
+            </div>
+            <p style="font-size:.78rem;color:rgba(255,255,255,.45);margin-top:16px;">
+              Demo environment — no account required. Full platform registration is being integrated.
+            </p>
+          </div>
+
+          <div class="demo-screen" aria-hidden="true">
+            <div class="demo-screen-bar">
+              <div class="demo-dot"></div>
+              <div class="demo-dot"></div>
+              <div class="demo-dot"></div>
+              <span class="demo-screen-label">CAPHE-FIN-001</span>
+            </div>
+            <div class="demo-row">
+              <div class="demo-row-icon">1</div>
+              <div class="demo-row-text">
+                <strong>Unit 1 — Your First Paycheck</strong>
+                Gross pay, net pay, and deductions
+              </div>
+            </div>
+            <div class="demo-row">
+              <div class="demo-row-icon">2</div>
+              <div class="demo-row-text">
+                <strong>Unit 2 — Building a Budget</strong>
+                50/30/20 and needs vs. wants
+              </div>
+            </div>
+            <div class="demo-row">
+              <div class="demo-row-icon">3</div>
+              <div class="demo-row-text">
+                <strong>Unit 3 — Banking Basics</strong>
+                Checking, savings, and digital tools
+              </div>
+            </div>
+            <div class="demo-row">
+              <div class="demo-row-icon">4</div>
+              <div class="demo-row-text">
+                <strong>Unit 4 — Credit &amp; Goals</strong>
+                Credit scores and financial planning
+              </div>
+            </div>
+            <div class="demo-progress">
+              <div class="demo-progress-fill"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CTA BAND ───────────────────────────────────────────────────── -->
+    <section class="section section-ivory" id="partnerships">
+      <div class="container access-banner">
+        <div>
+          <div class="eyebrow">School and institutional partnerships</div>
+          <h2>Ready to bring financial literacy to your school?</h2>
+          <p>
+            Caphé University works with schools, districts, and institutional partners
+            to design and deliver AB 2927-aligned financial education programs.
+          </p>
+        </div>
+        <div class="access-actions">
+          <a class="button button-primary" href="index.html#institution-inquiry">Request a pilot conversation</a>
+          <a class="text-link" href="index.html#partners">Partnership programs →</a>
+          <span class="fine-print">Educator access, curriculum licensing, and institutional program partnerships available.</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="index.html">
+          <span class="brand-mark">C</span>
+          <span class="brand-copy">
+            <strong>CAPHÉ UNIVERSITY</strong>
+            <small>Financial Literacy &amp; Institutional Learning</small>
+          </span>
+        </a>
+        <p>Practical financial education. Educator-led learning. Institutional partnerships.</p>
+      </div>
+
+      <div class="footer-column">
+        <strong>Explore</strong>
+        <a href="index.html#california">California framework</a>
+        <a href="teachers.html">Teacher resources</a>
+        <a href="index.html#instruction">Instruction</a>
+        <a href="#resources">Downloads</a>
+      </div>
+      <div class="footer-column">
+        <strong>Resources</strong>
+        <a href="learn/resources/caphe-california-financial-literacy-guide.html">CA Literacy Guide</a>
+        <a href="learn/resources/caphe-educator-partnership-ebook.html">Educator Ebook</a>
+        <a href="learn/resources/caphe-university-california-alignment-guide.html">Alignment Guide</a>
+        <a href="learn/resources/caphe-financial-literacy-hub.html">Full Hub</a>
+      </div>
+      <div class="footer-column">
+        <strong>Platform</strong>
+        <a href="learn/app/login">Platform demo</a>
+        <a href="index.html#access">Platform access</a>
+        <a href="teachers.html#educator-access">Educator registration</a>
+        <a href="index.html#institution-inquiry">Institutional inquiry</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span data-year></span> Caphé University. All rights reserved.</span>
+      <span>Independent educational resources. Consult official California guidance for statutory requirements.</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    // Demo CTA: show a coming-soon tooltip if LX not yet deployed
+    document.getElementById('demo-cta')?.addEventListener('click', function(e) {
+      // Once LX is deployed and /learn/app/* is wired, remove this handler
+      const url = this.getAttribute('href');
+      if (url === 'learn/app/login') {
+        e.preventDefault();
+        this.textContent = 'Platform demo coming soon →';
+        this.style.opacity = '.65';
+        this.style.pointerEvents = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1078 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caphè University — Professional Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap">
+<style>
+/* ── Design tokens (matches executive brochure) ───── */
+:root {
+  --bg:       #F9F8F7;
+  --surface:  #FFFFFF;
+  --cover-bg: #0D1620;
+  --fg:       #12181F;
+  --muted:    #6B7585;
+  --border:   #E4E0DB;
+  --teal:     #2A8FA3;
+  --teal-lt:  #E6F4F7;
+  --gold:     #C4972E;
+  --gold-lt:  #FDF6E3;
+  --navy:     #0D1620;
+  --r: 10px;
+  --max: 980px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.65; }
+img { max-width: 100%; display: block; }
+
+/* ── Nav ──────────────────────────────────────────── */
+.top-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(13,22,32,.96);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 max(32px, env(safe-area-inset-left,0px));
+  height: 56px; border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.nav-brand { font-family: 'Fraunces', Georgia, serif; font-size: 17px; font-weight: 600; color: #fff; }
+.nav-brand span { color: var(--teal); }
+.nav-links { display: flex; gap: 24px; list-style: none; }
+.nav-links a {
+  font-size: 12px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: .08em;
+  color: rgba(255,255,255,.5); text-decoration: none; transition: color .15s;
+}
+.nav-links a:hover { color: #fff; }
+.nav-cta { background: var(--teal); color: #fff !important; padding: 7px 16px; border-radius: 20px; }
+@media (max-width: 680px) { .nav-links { display: none; } }
+
+/* ── Layout helpers ───────────────────────────────── */
+section { scroll-margin-top: 56px; }
+.inner {
+  max-width: var(--max); margin: 0 auto;
+  padding-left: max(32px, env(safe-area-inset-left,0px));
+  padding-right: max(32px, env(safe-area-inset-right,0px));
+}
+.section-eyebrow {
+  font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .13em;
+  color: var(--teal); margin-bottom: 14px;
+}
+.section-heading {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-weight: 600; letter-spacing: -.02em;
+  line-height: 1.15; color: var(--fg);
+  text-wrap: balance; margin-bottom: 16px;
+}
+.section-sub {
+  font-size: 16px; color: var(--muted);
+  max-width: 620px; line-height: 1.65; margin-bottom: 48px;
+}
+
+/* ── COVER ───────────────────────────────────────── */
+#cover {
+  background: var(--cover-bg);
+  padding-block: 72px 64px;
+  position: relative; overflow: hidden;
+}
+#cover::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 50% 70% at 90% 50%, rgba(42,143,163,.15) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 60% at 5% 90%, rgba(196,151,46,.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+.cover-inner {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 48px; align-items: end;
+}
+@media (max-width: 720px) { .cover-inner { grid-template-columns: 1fr; gap: 32px; } }
+.cover-eyebrow {
+  font-size: 11px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: .14em;
+  color: var(--teal); margin-bottom: 20px;
+}
+.cover-heading {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 600; line-height: 1.1;
+  color: #fff; letter-spacing: -.02em;
+  text-wrap: balance; margin-bottom: 20px;
+}
+.cover-heading em { font-style: italic; color: var(--teal); }
+.cover-sub {
+  font-size: 17px; color: rgba(255,255,255,.6);
+  line-height: 1.6; max-width: 520px; margin-bottom: 32px;
+}
+.cover-creds {
+  display: flex; flex-direction: column; gap: 8px;
+}
+.cred-item {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; color: rgba(255,255,255,.55);
+}
+.cred-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+.cover-card {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 12px; padding: 28px 28px 24px;
+  min-width: 260px;
+}
+.cover-card-label {
+  font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: rgba(255,255,255,.35); margin-bottom: 16px;
+}
+.cover-card-name {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 600;
+  color: #fff; margin-bottom: 6px;
+}
+.cover-card-title {
+  font-size: 13px; color: rgba(255,255,255,.55);
+  line-height: 1.5; margin-bottom: 20px;
+}
+.cover-card-divider { height: 1px; background: rgba(255,255,255,.1); margin-bottom: 16px; }
+.cover-card-org {
+  font-size: 12px; color: var(--teal); font-weight: 500;
+}
+.cover-card-sub { font-size: 11px; color: rgba(255,255,255,.35); margin-top: 3px; }
+
+/* ── PILLARS ─────────────────────────────────────── */
+#pillars { background: var(--surface); padding-block: 72px; border-bottom: 1px solid var(--border); }
+.pillars-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+@media (max-width: 720px) { .pillars-grid { grid-template-columns: 1fr; gap: 16px; } }
+.pillar-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r); padding: 28px 24px;
+  border-top: 3px solid;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.pillar-icon { font-size: 24px; }
+.pillar-title { font-size: 16px; font-weight: 600; }
+.pillar-desc { font-size: 13px; color: var(--muted); line-height: 1.55; flex: 1; }
+.pillar-ids {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  padding-top: 12px; border-top: 1px solid var(--border);
+}
+.service-id {
+  font-size: 10px; font-weight: 600;
+  font-family: 'DM Sans', monospace;
+  letter-spacing: .04em;
+  background: var(--cover-bg); color: rgba(255,255,255,.65);
+  padding: 3px 8px; border-radius: 4px;
+}
+
+/* ── SERVICE CATALOG ─────────────────────────────── */
+#catalog { background: var(--bg); padding-block: 72px; }
+.catalog-section { margin-bottom: 56px; }
+.catalog-section:last-child { margin-bottom: 0; }
+.catalog-header {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 20px;
+}
+.div-badge {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .08em;
+  padding: 5px 12px; border-radius: 4px;
+  flex-shrink: 0;
+}
+.catalog-title { font-size: 18px; font-weight: 600; }
+.catalog-purpose { font-size: 14px; color: var(--muted); line-height: 1.5; margin-bottom: 16px; }
+.service-table { width: 100%; border-collapse: collapse; }
+.service-table thead th {
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: var(--muted); padding: 8px 14px;
+  border-bottom: 2px solid var(--border);
+  text-align: left; background: var(--surface);
+}
+.service-table tbody tr { border-bottom: 1px solid var(--border); }
+.service-table tbody tr:hover { background: var(--surface); }
+.service-table tbody td { padding: 12px 14px; vertical-align: top; font-size: 13px; }
+.td-id {
+  font-family: 'DM Sans', monospace;
+  font-size: 11px; font-weight: 600;
+  color: var(--muted); white-space: nowrap;
+}
+.td-name { font-weight: 500; color: var(--fg); }
+.td-audience { font-size: 12px; color: var(--muted); }
+.td-price {
+  font-weight: 600; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.td-speed { white-space: nowrap; }
+.speed-pill {
+  display: inline-block; font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .06em;
+  padding: 2px 8px; border-radius: 10px;
+}
+.speed-fast { background: rgba(75,171,110,.15); color: #2d7a4e; }
+.speed-med  { background: rgba(196,151,46,.15); color: #9c7120; }
+.speed-slow { background: rgba(107,117,133,.15); color: #4b5563; }
+.priority-star { color: var(--gold); font-size: 12px; }
+.overflow-wrap { overflow-x: auto; }
+
+/* ── PACKAGES ────────────────────────────────────── */
+#packages { background: var(--surface); padding-block: 72px; border-top: 1px solid var(--border); }
+.packages-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+@media (max-width: 860px) { .packages-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 540px) { .packages-grid { grid-template-columns: 1fr; gap: 16px; } }
+.pkg-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r); padding: 28px 24px;
+  display: flex; flex-direction: column; gap: 0;
+  position: relative;
+}
+.pkg-card.featured {
+  background: var(--cover-bg);
+  border-color: var(--teal);
+  box-shadow: 0 0 0 1px var(--teal);
+}
+.pkg-featured-label {
+  position: absolute; top: -11px; left: 20px;
+  background: var(--teal); color: #fff;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: .07em; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 10px;
+}
+.pkg-label {
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: var(--teal); margin-bottom: 10px;
+}
+.pkg-card.featured .pkg-label { color: var(--teal); }
+.pkg-name {
+  font-family: 'Fraunces', serif;
+  font-size: 17px; font-weight: 600;
+  margin-bottom: 6px;
+}
+.pkg-card.featured .pkg-name { color: #fff; }
+.pkg-price {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem; font-weight: 600;
+  margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.pkg-card:not(.featured) .pkg-price { color: var(--fg); }
+.pkg-card.featured .pkg-price { color: #fff; }
+.pkg-price-note {
+  font-size: 11px; color: var(--muted); margin-bottom: 20px;
+}
+.pkg-card.featured .pkg-price-note { color: rgba(255,255,255,.45); }
+.pkg-divider { height: 1px; background: var(--border); margin-bottom: 16px; }
+.pkg-card.featured .pkg-divider { background: rgba(255,255,255,.12); }
+.pkg-includes {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .09em;
+  color: var(--muted); margin-bottom: 10px;
+}
+.pkg-card.featured .pkg-includes { color: rgba(255,255,255,.4); }
+.pkg-items { list-style: none; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+.pkg-items li {
+  font-size: 13px; display: flex; gap: 8px; align-items: flex-start;
+}
+.pkg-card:not(.featured) .pkg-items li { color: var(--muted); }
+.pkg-card.featured .pkg-items li { color: rgba(255,255,255,.7); }
+.pkg-items li::before {
+  content: '→'; font-size: 10px; color: var(--teal);
+  flex-shrink: 0; margin-top: 3px;
+}
+.pkg-upgrade {
+  margin-top: 20px; padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 11px; color: var(--muted);
+}
+.pkg-card.featured .pkg-upgrade { border-top-color: rgba(255,255,255,.12); color: rgba(255,255,255,.4); }
+.pkg-upgrade strong { color: var(--teal); }
+
+/* ── FUNNEL ──────────────────────────────────────── */
+#funnel { background: var(--bg); padding-block: 72px; }
+.funnel-track {
+  display: flex; flex-direction: column; gap: 0;
+  max-width: 700px; margin: 0 auto;
+}
+.funnel-step {
+  display: flex; gap: 24px; align-items: flex-start;
+  position: relative;
+}
+.funnel-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 19px; top: 40px; bottom: -20px;
+  width: 2px; background: var(--border);
+}
+.funnel-icon {
+  flex-shrink: 0; width: 40px; height: 40px;
+  border-radius: 50%; border: 2px solid var(--border);
+  background: var(--surface);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; position: relative; z-index: 1;
+}
+.funnel-content { padding-bottom: 36px; flex: 1; }
+.funnel-label {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: var(--muted); margin-bottom: 4px;
+}
+.funnel-title { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.funnel-desc { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 10px; }
+.funnel-price {
+  display: inline-block;
+  font-family: 'Fraunces', serif;
+  font-size: 15px; font-weight: 600;
+  color: var(--teal);
+  background: var(--teal-lt);
+  padding: 4px 12px; border-radius: 20px;
+}
+.funnel-free {
+  display: inline-block; font-size: 12px; font-weight: 500;
+  color: var(--muted); background: var(--border);
+  padding: 4px 12px; border-radius: 20px;
+}
+
+/* ── CTA ─────────────────────────────────────────── */
+#engage { background: var(--surface); padding-block: 72px; border-top: 1px solid var(--border); }
+.engage-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 20px; margin-bottom: 48px;
+}
+@media (max-width: 600px) { .engage-grid { grid-template-columns: 1fr; } }
+.engage-card {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 28px 24px;
+}
+.engage-eyebrow {
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: var(--teal); margin-bottom: 10px;
+}
+.engage-title { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+.engage-desc { font-size: 13px; color: var(--muted); line-height: 1.55; }
+.cta-band {
+  background: var(--navy); border-radius: 16px;
+  padding: 52px 48px;
+  display: flex; flex-direction: column;
+  align-items: center; text-align: center; gap: 20px;
+  position: relative; overflow: hidden;
+}
+.cta-band::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 50% 100%, rgba(42,143,163,.18) 0%, transparent 60%);
+  pointer-events: none;
+}
+.cta-band * { position: relative; z-index: 1; }
+.cta-heading {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 600; color: #fff; text-wrap: balance;
+}
+.cta-sub { font-size: 16px; color: rgba(255,255,255,.55); max-width: 480px; }
+.cta-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.btn-primary {
+  display: inline-block; background: var(--teal); color: #fff;
+  font-size: 14px; font-weight: 500;
+  padding: 13px 28px; border-radius: 6px;
+  text-decoration: none; transition: background .15s;
+}
+.btn-primary:hover { background: #248093; }
+.btn-ghost {
+  display: inline-block;
+  border: 1px solid rgba(255,255,255,.25); color: rgba(255,255,255,.7);
+  font-size: 14px; font-weight: 500;
+  padding: 12px 24px; border-radius: 6px;
+  text-decoration: none; transition: border-color .15s, color .15s;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,.55); color: #fff; }
+.cta-contact {
+  font-size: 13px; color: rgba(255,255,255,.35); line-height: 1.65;
+}
+
+/* ── Footer ──────────────────────────────────────── */
+footer {
+  background: var(--navy);
+  padding-block: 32px;
+  border-top: 1px solid rgba(255,255,255,.06);
+}
+.footer-inner {
+  max-width: var(--max); margin: 0 auto;
+  padding-left: max(32px, env(safe-area-inset-left,0px));
+  padding-right: max(32px, env(safe-area-inset-right,0px));
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+}
+.footer-brand { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 600; color: rgba(255,255,255,.65); }
+.footer-brand span { color: var(--teal); }
+.footer-note { font-size: 11px; color: rgba(255,255,255,.3); line-height: 1.6; text-align: right; }
+</style>
+</head>
+<body>
+
+<!-- ── Sticky Nav ─────────────────────────────────── -->
+<nav class="top-nav">
+  <div class="nav-brand">Caphè<span> University</span></div>
+  <ul class="nav-links">
+    <li><a href="#pillars">Services</a></li>
+    <li><a href="#catalog">Catalog</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#funnel">Engagement Path</a></li>
+    <li><a href="#engage" class="nav-cta">Start a Conversation</a></li>
+  </ul>
+</nav>
+
+<!-- ── COVER ─────────────────────────────────────── -->
+<section id="cover">
+  <div class="inner">
+    <div class="cover-inner">
+      <div>
+        <p class="cover-eyebrow">Education Intelligence · Curriculum · Institutional Partnerships</p>
+        <h1 class="cover-heading">Professional Services <em>for Educators &amp; Institutions</em></h1>
+        <p class="cover-sub">
+          Caphè University is an education intelligence and instructional design practice —
+          connecting requirements to curriculum, curriculum to classroom, and classroom to measurable impact.
+        </p>
+        <div class="cover-creds">
+          <div class="cred-item"><span class="cred-dot"></span>Instructional Learning Systems Designer</div>
+          <div class="cred-item"><span class="cred-dot"></span>Professor of Information Systems</div>
+          <div class="cred-item"><span class="cred-dot"></span>California Financial Literacy Specialist</div>
+          <div class="cred-item"><span class="cred-dot"></span>Curriculum Architecture · LMS Deployment · Educator Readiness</div>
+        </div>
+      </div>
+
+      <div class="cover-card">
+        <div class="cover-card-label">Service Provider</div>
+        <div class="cover-card-name">Zo Valentine</div>
+        <div class="cover-card-title">
+          Instructional Learning Systems Designer<br>
+          Professor of Information Systems
+        </div>
+        <div class="cover-card-divider"></div>
+        <div class="cover-card-org">Caphè University</div>
+        <div class="cover-card-sub">Education Intelligence &amp; Curriculum Design</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICE PILLARS ─────────────────────────────── -->
+<section id="pillars">
+  <div class="inner">
+    <p class="section-eyebrow">Service Architecture</p>
+    <h2 class="section-heading">Six connected practice areas.</h2>
+    <p class="section-sub">
+      Each service area can be engaged independently or sequenced into a full implementation — from requirements research
+      through curriculum delivery and institutional impact reporting.
+    </p>
+
+    <div class="pillars-grid">
+      <div class="pillar-card" style="border-top-color:var(--teal)">
+        <div class="pillar-icon">🔭</div>
+        <div class="pillar-title">Intelligence Services</div>
+        <div class="pillar-desc">Turn policy, standards, and institutional requirements into actionable briefs. The gateway service — produces results before a full course is built.</div>
+        <div class="pillar-ids">
+          <span class="service-id">INT-01</span>
+          <span class="service-id">INT-02</span>
+          <span class="service-id">INT-03</span>
+          <span class="service-id">INT-04</span>
+          <span class="service-id">INT-05</span>
+          <span class="service-id">INT-06</span>
+        </div>
+      </div>
+      <div class="pillar-card" style="border-top-color:var(--gold)">
+        <div class="pillar-icon">📐</div>
+        <div class="pillar-title">Curriculum Services</div>
+        <div class="pillar-desc">Design complete, standards-aligned course packages — from course blueprints to full multi-unit curriculum development with assessments and instructor resources.</div>
+        <div class="pillar-ids">
+          <span class="service-id">CUR-01</span>
+          <span class="service-id">CUR-02</span>
+          <span class="service-id">CUR-03</span>
+          <span class="service-id">CUR-04</span>
+          <span class="service-id">CUR-05</span>
+          <span class="service-id">CUR-06</span>
+          <span class="service-id">CUR-07</span>
+          <span class="service-id">CUR-08</span>
+        </div>
+      </div>
+      <div class="pillar-card" style="border-top-color:#7B6FAD">
+        <div class="pillar-icon">🧑‍🏫</div>
+        <div class="pillar-title">Educator Services</div>
+        <div class="pillar-desc">Prepare instructors to teach effectively — professor readiness audits, orientation, professional development workshops, and ongoing educator support.</div>
+        <div class="pillar-ids">
+          <span class="service-id">EDU-01</span>
+          <span class="service-id">EDU-02</span>
+          <span class="service-id">EDU-03</span>
+          <span class="service-id">EDU-04</span>
+          <span class="service-id">EDU-05</span>
+          <span class="service-id">EDU-06</span>
+        </div>
+      </div>
+      <div class="pillar-card" style="border-top-color:#4BAB6E">
+        <div class="pillar-icon">🏫</div>
+        <div class="pillar-title">Institutional Services</div>
+        <div class="pillar-desc">Help schools move from planning to live course delivery — implementation plans, LMS deployment, institutional workspace, and program management.</div>
+        <div class="pillar-ids">
+          <span class="service-id">INS-01</span>
+          <span class="service-id">INS-02</span>
+          <span class="service-id">INS-03</span>
+          <span class="service-id">INS-04</span>
+          <span class="service-id">INS-05</span>
+          <span class="service-id">INS-06</span>
+        </div>
+      </div>
+      <div class="pillar-card" style="border-top-color:#C85E3A">
+        <div class="pillar-icon">💻</div>
+        <div class="pillar-title">Digital Learning Services</div>
+        <div class="pillar-desc">Deliver curriculum through LMS-ready courseware, interactive activities, educational simulations, and digital learning analytics for institutions.</div>
+        <div class="pillar-ids">
+          <span class="service-id">DIG-01</span>
+          <span class="service-id">DIG-02</span>
+          <span class="service-id">DIG-03</span>
+          <span class="service-id">DIG-04</span>
+          <span class="service-id">DIG-05</span>
+          <span class="service-id">DIG-06</span>
+        </div>
+      </div>
+      <div class="pillar-card" style="border-top-color:rgba(42,143,163,.5)">
+        <div class="pillar-icon">🤝</div>
+        <div class="pillar-title">Partnership &amp; Impact Services</div>
+        <div class="pillar-desc">Design funded learning programs connecting schools, sponsors, and community organizations — with implementation support and aggregate outcome reporting.</div>
+        <div class="pillar-ids">
+          <span class="service-id">PAR-01</span>
+          <span class="service-id">PAR-02</span>
+          <span class="service-id">PAR-03</span>
+          <span class="service-id">PAR-04</span>
+          <span class="service-id">PAR-05</span>
+          <span class="service-id">PAR-06</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICE CATALOG ─────────────────────────────── -->
+<section id="catalog">
+  <div class="inner">
+    <p class="section-eyebrow">Service Catalog</p>
+    <h2 class="section-heading">What we deliver — and to whom.</h2>
+    <p class="section-sub">
+      Each service has a defined scope, target buyer, and clear expansion path. Pricing represents
+      commercial range; final scope is confirmed at proposal.
+    </p>
+
+    <!-- Division 01 -->
+    <div class="catalog-section">
+      <div class="catalog-header">
+        <span class="div-badge" style="background:var(--teal-lt);color:var(--teal)">01 — Intelligence</span>
+        <div class="catalog-title">Education Intelligence Services</div>
+      </div>
+      <p class="catalog-purpose">Research and interpret requirements, audit institutional readiness, and monitor policy changes — so decisions are made from evidence, not assumptions.</p>
+      <div class="overflow-wrap">
+        <table class="service-table">
+          <thead><tr>
+            <th>ID</th><th>Service</th><th>Buyer</th><th>Price Range</th><th>Speed</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td class="td-id">INT-01</td>
+              <td class="td-name">Requirements Brief <span class="priority-star">★</span></td>
+              <td class="td-audience">Principal · Curriculum Director</td>
+              <td class="td-price" style="color:var(--teal)">$350–$900</td>
+              <td class="td-speed"><span class="speed-pill speed-fast">Fast</span></td>
+            </tr>
+            <tr>
+              <td class="td-id">INT-02</td>
+              <td class="td-name">Curriculum Alignment Audit</td>
+              <td class="td-audience">Curriculum Director · Academic Dean</td>
+              <td class="td-price">$1,500–$4,000</td>
+              <td class="td-speed"><span class="speed-pill speed-med">Medium</span></td>
+            </tr>
+            <tr>
+              <td class="td-id">INT-03</td>
+              <td class="td-name">Institutional Readiness Audit</td>
+              <td class="td-audience">Principal · Superintendent · COO</td>
+              <td class="td-price">$1,250–$3,500</td>
+              <td class="td-speed"><span class="speed-pill speed-med">Medium</span></td>
+            </tr>
+            <tr>
+              <td class="td-id">INT-04</td>
+              <td class="td-name">Policy Monitoring</td>
+              <td class="td-audience">Compliance · Curriculum Director</td>
+              <td class="td-price">$300–$900/mo</td>
+              <td class="td-speed"><span class="speed-pill speed-med">Medium</span></td>
+            </tr>
+            <tr>
+              <td class="td-id">INT-05</td>
+              <td class="td-name">Local Curriculum Intelligence</td>
+              <td class="td-audience">Curriculum Director · Instructional Lead</td>
+              <td class="td-price">$2,500–$7,500</td>
+              <td class="td-speed"><span class="speed-pill speed-slow">Slow</span></td>
+            </tr>
+            <tr>
+              <td class="td-id">INT-06</td>
+              <td class="td-name">Education Intelligence Subscription</td>
+              <td class="td-audience">Superintendent · COO</td>
+              <td class="td-price">$500–$2,000/mo</td>
+              <td class="td-speed"><span class="speed-pill speed-slow">Slow</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Division 02 -->
+    <div class="catalog-section">
+      <div class="catalog-header">
+        <span class="div-badge" style="background:var(--gold-lt);color:var(--gold)">02 — Curriculum</span>
+        <div class="catalog-title">Curriculum &amp; Instructional Design Services</div>
+      </div>
+      <p class="catalog-purpose">Build complete, teachable courses connected to standards, outcomes, assessments, and instructor materials — not isolated documents.</p>
+      <div class="overflow-wrap">
+        <table class="service-table">
+          <thead><tr>
+            <th>ID</th><th>Service</th><th>Buyer</th><th>Price Range</th><th>Speed</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td class="td-id">CUR-01</td>
+              <td class="td-name">Course Blueprint <span class="priority-star">★</span></td>
+              <td class="td-audience">Curriculum Director · Program Director</td>
+              <td class="td-price" style="color:var(--teal)">$750–$2,000</td>
+              <td class="td-speed"><span class="speed-pill speed-fast">Fast</span></td>
+            </tr>
+            <tr>
+              <td class="td-id">CUR-02</td>
+              <td class="td-name">Syllabus Development</td>
+              <td class="td-audience">Professor · Department Chair</td>
+              <td class="td-price">$400–$1,200</td>
+              <td class="td-speed"><span class="speed-pill speed-fast">Fast</span></td>
+            </tr>
+            <tr>
+              <td class="td-id">CUR-03</td>
+              <td class="td-name">Full Course Development</td>
+              <td class="td-audience">Schools · Nonprofits · Employers</td>
+              <td class="td-price">$8,000–$25,000+</td>
+              <td class="td-speed"><span class="speed-pill speed-slow">Slow</span></td>
+            </tr>
+            <tr>
+              <td class="td-id">CUR-04</td>
+              <td class="td-name">Lesson Development</td>
+              <td class="td-audience">Professor · Instructional Lead</td>
+              <td class="td-price">$250–$650 / lesson</td>
+              <td class="td-speed"><span class="speed-pill speed-med">Medium</span></td>
+            </tr>
+            <tr>
+              <td class="td-id">CUR-05</td>
+              <td class="td-name">Assessment Development</td>
+              <td class="td-audience">Academic Director · Assessment Lead</td>
+              <td class="td-price">$1,000–$3,500</td>
+              <td class="td-speed"><span class="speed-pill speed-med">Medium</span></td>
+            </tr>
+            <tr>
+              <td class="td-id">CUR-08</td>
+              <td class="td-name">Curriculum Licensing</td>
+              <td class="td-audience">Superintendent · Procurement</td>
+              <td class="td-price">$2,500–$12,000/yr</td>
+              <td class="td-speed"><span class="speed-pill speed-slow">Slow</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Division 03 -->
+    <div class="catalog-section">
+      <div class="catalog-header">
+        <span class="div-badge" style="background:rgba(123,111,173,.12);color:#7B6FAD">03 — Educator</span>
+        <div class="catalog-title">Educator Readiness Services</div>
+      </div>
+      <p class="catalog-purpose">Ensure instructors are prepared to teach — not simply handed a folder of materials. Includes readiness audits, orientation, rehearsal, and ongoing professional support.</p>
+      <div class="overflow-wrap">
+        <table class="service-table">
+          <thead><tr>
+            <th>ID</th><th>Service</th><th>Buyer</th><th>Price Range</th><th>Speed</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td class="td-id">EDU-01</td>
+              <td class="td-name">Professor Readiness Audit <span class="priority-star">★</span></td>
+              <td class="td-audience">Principal · Department Chair</td>
+              <td class="td-price" style="color:var(--teal)">$350–$850</td>
+              <td class="td-speed"><span class="speed-pill speed-fast">Fast</span></td>
+            </tr>
+            <tr>
+              <td class="td-id">EDU-02</td>
+              <td class="td-name">Instructor Orientation</td>
+              <td class="td-audience">Program Director · Academic Dean</td>
+              <td class="td-price">$500–$1,500 / cohort</td>
+              <td class="td-speed"><span class="speed-pill speed-fast">Fast</span></td>
+            </tr>
+            <tr>
+              <td class="td-id">EDU-03</td>
+              <td class="td-name">Professional Development Workshop <span class="priority-star">★</span></td>
+              <td class="td-audience">Principal · Professional Learning Director</td>
+              <td class="td-price">$1,000–$3,000</td>
+              <td class="td-speed"><span class="speed-pill speed-med">Medium</span></td>
+            </tr>
+            <tr>
+              <td class="td-id">EDU-04</td>
+              <td class="td-name">Teaching Rehearsal</td>
+              <td class="td-audience">Department Chair · Instructional Coach</td>
+              <td class="td-price">$500–$1,200</td>
+              <td class="td-speed"><span class="speed-pill speed-med">Medium</span></td>
+            </tr>
+            <tr>
+              <td class="td-id">EDU-05</td>
+              <td class="td-name">Instructor Resource Subscription</td>
+              <td class="td-audience">Curriculum Director</td>
+              <td class="td-price">$300–$1,000/mo</td>
+              <td class="td-speed"><span class="speed-pill speed-med">Medium</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Division 04 -->
+    <div class="catalog-section">
+      <div class="catalog-header">
+        <span class="div-badge" style="background:rgba(75,171,110,.12);color:#2d7a4e">04 — Institutional</span>
+        <div class="catalog-title">Institutional Implementation Services</div>
+      </div>
+      <p class="catalog-purpose">Move from course planning to live classroom delivery — implementation plans, LMS course deployment, institutional workspace, and ongoing program operations.</p>
+      <div class="overflow-wrap">
+        <table class="service-table">
+          <thead><tr>
+            <th>ID</th><th>Service</th><th>Buyer</th><th>Price Range</th><th>Speed</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td class="td-id">INS-01</td>
+              <td class="td-name">School Implementation Plan</td>
+              <td class="td-audience">Principal · COO · Superintendent</td>
+              <td class="td-price">$1,500–$4,000</td>
+              <td class="td-speed"><span class="speed-pill speed-med">Medium</span></td>
+            </tr>
+            <tr>
+              <td class="td-id">INS-02</td>
+              <td class="td-name">Course Deployment</td>
+              <td class="td-audience">IT Director · Curriculum Director</td>
+              <td class="td-price">$2,000–$6,000</td>
+              <td class="td-speed"><span class="speed-pill speed-med">Medium</span></td>
+            </tr>
+            <tr>
+              <td class="td-id">INS-03</td>
+              <td class="td-name">LMS Integration</td>
+              <td class="td-audience">IT Director · CTO</td>
+              <td class="td-price">$3,000–$12,000+</td>
+              <td class="td-speed"><span class="speed-pill speed-slow">Slow</span></td>
+            </tr>
+            <tr>
+              <td class="td-id">INS-05</td>
+              <td class="td-name">Implementation Management</td>
+              <td class="td-audience">Program Director · COO</td>
+              <td class="td-price">$1,500–$5,000/mo</td>
+              <td class="td-speed"><span class="speed-pill speed-slow">Slow</span></td>
+            </tr>
+            <tr>
+              <td class="td-id">INS-06</td>
+              <td class="td-name">Annual Program Review</td>
+              <td class="td-audience">Superintendent · Curriculum Director</td>
+              <td class="td-price">$2,000–$6,000</td>
+              <td class="td-speed"><span class="speed-pill speed-slow">Slow</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── PACKAGES ───────────────────────────────────── -->
+<section id="packages">
+  <div class="inner">
+    <p class="section-eyebrow">Packaged Engagements</p>
+    <h2 class="section-heading">Six ways to start.</h2>
+    <p class="section-sub">
+      Standard packages reduce scoping time and give institutions a clear entry point.
+      Each has a defined upgrade path.
+    </p>
+
+    <div class="packages-grid">
+      <!-- Package A -->
+      <div class="pkg-card featured">
+        <div class="pkg-featured-label">Fastest Path to Revenue</div>
+        <div class="pkg-label">Package A</div>
+        <div class="pkg-name">Education Intelligence Brief</div>
+        <div class="pkg-price">$750</div>
+        <div class="pkg-price-note">Fixed scope · 1 buyer · 1–2 week turnaround</div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-includes">Includes</div>
+        <ul class="pkg-items">
+          <li>Requirements summary &amp; source references</li>
+          <li>Initial curriculum coverage checklist</li>
+          <li>Implementation implications report</li>
+          <li>One review meeting included</li>
+        </ul>
+        <div class="pkg-upgrade">
+          <strong>Upgrade:</strong> Curriculum alignment audit or institutional readiness audit
+        </div>
+      </div>
+
+      <!-- Package B -->
+      <div class="pkg-card featured">
+        <div class="pkg-featured-label">Strongest Early Relationship</div>
+        <div class="pkg-label">Package B</div>
+        <div class="pkg-name">Professor Ready</div>
+        <div class="pkg-price">$1,500</div>
+        <div class="pkg-price-note">Per course · Per instructor</div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-includes">Includes</div>
+        <ul class="pkg-items">
+          <li>Professor readiness audit</li>
+          <li>Syllabus &amp; course outline review</li>
+          <li>Lesson and activity inventory</li>
+          <li>Assessment readiness review</li>
+          <li>Instructor preparation checklist</li>
+          <li>Remediation report &amp; sign-off recommendation</li>
+        </ul>
+        <div class="pkg-upgrade">
+          <strong>Upgrade:</strong> Instructor orientation &amp; professional development
+        </div>
+      </div>
+
+      <!-- Package C -->
+      <div class="pkg-card">
+        <div class="pkg-label">Package C</div>
+        <div class="pkg-name">Course Foundation</div>
+        <div class="pkg-price" style="color:var(--fg)">$5,000–$8,500</div>
+        <div class="pkg-price-note" style="color:var(--muted)">Core project · Multi-week engagement</div>
+        <div class="pkg-divider" style="background:var(--border)"></div>
+        <div class="pkg-includes" style="color:var(--muted)">Includes</div>
+        <ul class="pkg-items">
+          <li>Course blueprint &amp; syllabus</li>
+          <li>Learning outcomes mapping</li>
+          <li>Scope and sequence document</li>
+          <li>Sample lesson plans</li>
+          <li>Assessment framework</li>
+          <li>Curriculum alignment report</li>
+        </ul>
+        <div class="pkg-upgrade" style="border-top-color:var(--border)">
+          <strong style="color:var(--teal)">Upgrade:</strong> Full course development
+        </div>
+      </div>
+
+      <!-- Package D -->
+      <div class="pkg-card">
+        <div class="pkg-label">Package D</div>
+        <div class="pkg-name">Complete Course Build</div>
+        <div class="pkg-price" style="color:var(--fg)">$12,000–$25,000+</div>
+        <div class="pkg-price-note" style="color:var(--muted)">District · Charter · Employer</div>
+        <div class="pkg-divider" style="background:var(--border)"></div>
+        <div class="pkg-includes" style="color:var(--muted)">Includes</div>
+        <ul class="pkg-items">
+          <li>Full syllabus &amp; curriculum map</li>
+          <li>Complete lesson plans &amp; instructor guides</li>
+          <li>Student activities, readings &amp; workbook</li>
+          <li>Assessment bank, rubrics &amp; answer keys</li>
+          <li>Accessibility &amp; rights review</li>
+          <li>Professor readiness materials</li>
+          <li>Digital deployment specifications</li>
+        </ul>
+        <div class="pkg-upgrade" style="border-top-color:var(--border)">
+          <strong style="color:var(--teal)">Upgrade:</strong> LMS deployment, licensing &amp; annual updates
+        </div>
+      </div>
+
+      <!-- Package E -->
+      <div class="pkg-card">
+        <div class="pkg-label">Package E</div>
+        <div class="pkg-name">Institutional Learning Operations</div>
+        <div class="pkg-price" style="color:var(--fg)">$2,500–$5,000<span style="font-size:1rem">/mo</span></div>
+        <div class="pkg-price-note" style="color:var(--muted)">Recurring · Charter networks · Districts</div>
+        <div class="pkg-divider" style="background:var(--border)"></div>
+        <div class="pkg-includes" style="color:var(--muted)">Includes</div>
+        <ul class="pkg-items">
+          <li>Institutional readiness tracking</li>
+          <li>Course maintenance &amp; content updates</li>
+          <li>Educator resource support</li>
+          <li>Monthly implementation review</li>
+          <li>Document &amp; version management</li>
+          <li>Scheduled progress reports</li>
+        </ul>
+        <div class="pkg-upgrade" style="border-top-color:var(--border)">
+          <strong style="color:var(--teal)">Upgrade:</strong> Multi-site workspace &amp; additional courses
+        </div>
+      </div>
+
+      <!-- Package F -->
+      <div class="pkg-card">
+        <div class="pkg-label">Package F</div>
+        <div class="pkg-name">Sponsored Learning Program</div>
+        <div class="pkg-price" style="color:var(--fg)">$25,000–$75,000+</div>
+        <div class="pkg-price-note" style="color:var(--muted)">Banks · Foundations · Employers</div>
+        <div class="pkg-divider" style="background:var(--border)"></div>
+        <div class="pkg-includes" style="color:var(--muted)">Includes</div>
+        <ul class="pkg-items">
+          <li>Sponsor program design &amp; logic model</li>
+          <li>School or institutional engagement plan</li>
+          <li>Sponsored course or learning resources</li>
+          <li>Educator preparation</li>
+          <li>Delivery coordination</li>
+          <li>Aggregate reporting &amp; outcomes framework</li>
+        </ul>
+        <div class="pkg-upgrade" style="border-top-color:var(--border)">
+          <strong style="color:var(--teal)">Upgrade:</strong> Multi-school annual partnership
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ENGAGEMENT FUNNEL ──────────────────────────── -->
+<section id="funnel">
+  <div class="inner">
+    <p class="section-eyebrow">Engagement Path</p>
+    <h2 class="section-heading">From first conversation to full implementation.</h2>
+    <p class="section-sub">
+      Most engagements follow a natural progression — from a quick diagnostic through implementation
+      and into a recurring institutional relationship.
+    </p>
+
+    <div class="funnel-track">
+      <div class="funnel-step">
+        <div class="funnel-icon">📄</div>
+        <div class="funnel-content">
+          <div class="funnel-label">Entry — Free Resource</div>
+          <div class="funnel-title">California Financial Literacy Guide</div>
+          <div class="funnel-desc">Download the free public resource — California requirements overview, 13-topic financial literacy matrix, and institutional readiness overview.</div>
+          <span class="funnel-free">Free Download</span>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-icon">🔍</div>
+        <div class="funnel-content">
+          <div class="funnel-label">Paid Diagnostic · Fastest Close</div>
+          <div class="funnel-title">Requirements Brief or Professor Readiness Audit</div>
+          <div class="funnel-desc">INT-01 or EDU-01. A defined engagement that produces a tangible deliverable within 1–2 weeks. The fastest path to a paid contract.</div>
+          <span class="funnel-price">$350–$900</span>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-icon">📐</div>
+        <div class="funnel-content">
+          <div class="funnel-label">Implementation Project</div>
+          <div class="funnel-title">Course Foundation or Full Course Build</div>
+          <div class="funnel-desc">Package C or D. Turn the diagnostic findings into a complete course package — blueprint, curriculum, assessments, and instructor resources.</div>
+          <span class="funnel-price">$5,000–$25,000+</span>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-icon">🔄</div>
+        <div class="funnel-content">
+          <div class="funnel-label">Recurring Relationship</div>
+          <div class="funnel-title">Institutional Learning Operations</div>
+          <div class="funnel-desc">Package E. Ongoing curriculum maintenance, educator support, program reporting, and implementation management on a monthly retainer.</div>
+          <span class="funnel-price">$2,500–$5,000/mo</span>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-icon">🤝</div>
+        <div class="funnel-content">
+          <div class="funnel-label">Strategic Funding Relationship</div>
+          <div class="funnel-title">Sponsored Learning Program</div>
+          <div class="funnel-desc">Package F. Connect schools, banks, foundations, and community organizations through a fully managed, funded financial literacy program with aggregate impact reporting.</div>
+          <span class="funnel-price">$25,000–$75,000+</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ENGAGE ─────────────────────────────────────── -->
+<section id="engage">
+  <div class="inner">
+    <p class="section-eyebrow">Who We Work With</p>
+    <h2 class="section-heading">The right service for every buyer.</h2>
+    <p class="section-sub">
+      Caphè University works with individual educators, school leadership, district administrators,
+      community organizations, and institutional sponsors.
+    </p>
+
+    <div class="engage-grid">
+      <div class="engage-card">
+        <div class="engage-eyebrow">Educators &amp; Professors</div>
+        <div class="engage-title">Course preparation, readiness &amp; resources</div>
+        <div class="engage-desc">Start with a Professor Readiness Audit or Course Blueprint. Receive a complete teaching package — lesson plans, activities, assessments, and a structured preparation review.</div>
+      </div>
+      <div class="engage-card">
+        <div class="engage-eyebrow">Schools &amp; Charter Networks</div>
+        <div class="engage-title">Curriculum implementation &amp; educator support</div>
+        <div class="engage-desc">Start with an Education Intelligence Brief or Institutional Readiness Audit. Understand requirements, identify curriculum gaps, prepare educators, and organize implementation.</div>
+      </div>
+      <div class="engage-card">
+        <div class="engage-eyebrow">District Administrators</div>
+        <div class="engage-title">Standards alignment &amp; institutional execution</div>
+        <div class="engage-desc">Curriculum Alignment Audit and institutional services — from planning to multi-site deployment. AB 2927 compliance readiness, educator cohorts, and program management.</div>
+      </div>
+      <div class="engage-card">
+        <div class="engage-eyebrow">Banks, Foundations &amp; Sponsors</div>
+        <div class="engage-title">Funded learning programs &amp; impact reporting</div>
+        <div class="engage-desc">Sponsor Program Design through Package F. Fund an educational program with defined objectives, institutional delivery, educator resources, and aggregate reporting.</div>
+      </div>
+    </div>
+
+    <div class="cta-band">
+      <h2 class="cta-heading">Start the conversation — no obligation.</h2>
+      <p class="cta-sub">Every engagement begins with a discovery conversation to understand your goals, timeline, and decision criteria. From there, we scope an appropriate starting offer.</p>
+      <div class="cta-actions">
+        <a href="#cover" class="btn-primary" style="font-size:15px;padding:14px 32px">Request a Proposal</a>
+        <a href="#cover" class="btn-ghost" style="font-size:15px;padding:13px 28px">Download the Educator Guide</a>
+      </div>
+      <p class="cta-contact">
+        Zo Valentine — Instructional Learning Systems Designer<br>
+        Caphè University · Education Intelligence &amp; Curriculum Design
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ─────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">Caphè<span> University</span></div>
+    <div class="footer-note">
+      Professional Services Catalog v1.0 · 2026<br>
+      Pricing represents commercial ranges. Scope and final pricing confirmed at proposal stage.
+    </div>
+  </div>
+</footer>
+
+<script>
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting)
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  });
+}, { threshold: 0.25 });
+sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
