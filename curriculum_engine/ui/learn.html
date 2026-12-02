@@ -513,7 +513,7 @@
               <a class="button-ghost" href="index.html#access">Educator registration</a>
             </div>
             <p style="font-size:.78rem;color:rgba(255,255,255,.45);margin-top:16px;">
-              Demo environment — no account required. Full platform registration is being integrated.
+              Demo environment — no account required. Uses mock data for the CAPHE-FIN-001 course.
             </p>
           </div>
 
@@ -625,18 +625,5 @@
 
   <script src="assets/js/data.js"></script>
   <script src="assets/js/app.js"></script>
-  <script>
-    // Demo CTA: show a coming-soon tooltip if LX not yet deployed
-    document.getElementById('demo-cta')?.addEventListener('click', function(e) {
-      // Once LX is deployed and /learn/app/* is wired, remove this handler
-      const url = this.getAttribute('href');
-      if (url === 'learn/app/login') {
-        e.preventDefault();
-        this.textContent = 'Platform demo coming soon →';
-        this.style.opacity = '.65';
-        this.style.pointerEvents = 'none';
-      }
-    });
-  </script>
 </body>
 </html>

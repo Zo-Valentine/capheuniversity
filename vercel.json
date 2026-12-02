@@ -5,6 +5,10 @@
     {
       "source": "/api/:path*",
       "destination": "http://54.144.93.210:8002/api/:path*"
+    },
+    {
+      "source": "/learn/app/:path*",
+      "destination": "https://dist-omega-one-46.vercel.app/:path*"
     }
   ],
   "redirects": [
