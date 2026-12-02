@@ -1,0 +1,9 @@
+{
+  "name": "caphe-lx",
+  "private": true,
+  "version": "0.1.0",
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "build": "cd apps/learning && npm install && VITE_USE_MOCK=true npm run build"
+  }
+}
