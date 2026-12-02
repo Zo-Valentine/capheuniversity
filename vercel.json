@@ -8,7 +8,7 @@
     },
     {
       "source": "/learn/app/:path*",
-      "destination": "https://dist-omega-one-46.vercel.app/:path*"
+      "destination": "https://learning-git-main-wolf-os.vercel.app/:path*"
     }
   ],
   "redirects": [
